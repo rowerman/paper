@@ -1,0 +1,189 @@
+# Paper 16
+file: Kong2025-PentestR1.pdf
+detected_title: Pentest-R1: Towards Autonomous Penetration
+
+## Headings
+- I. INTRODUCTION (p.1, line 32)
+- II. RELATEDWORK (p.2, line 56)
+- III. MOTIVATION (p.2, line 111)
+- V. EXPERIMENTS (p.5, line 67)
+- VI. CONCLUSION (p.7, line 62)
+
+## Introduction (raw)
+
+[page 1]
+Penetration testing is a proactive and indispensable tech-
+nique for identifying, assessing, and mitigating security vul-
+nerabilities. However, traditional workflows are heavily reliant
+on the deep expertise and significant time investment of human
+professionals [1]. The recent advancement of Large Language
+Models (LLMs) [2], [3], [4] has introduced a promising new
+frontier for automating penetration testing, offering the poten-
+tial to improve efficiency, reduce costs, and broaden the scope
+of security assessments [5], [6]. Despite this promise, current
+LLMs struggle to execute complex, end-to-end penetration
+testing tasks autonomously. While prompting strategies like
+Chain-of-Thought (CoT) [7] can enhance reasoning, they often
+produce verbose thought processes that incur significant com-
+putational overhead and are ill-suited for the rapid, interactive
+nature of security engagements [8]. Furthermore, existing re-
+inforcement learning (RL) applications are often designed for
+single-turn, sparse-reward scenarios, a paradigm that fails to
+capture the multi-round, stochastic, and strategically complex
+nature of penetration testing [9], [10], [11]. This mismatch,compounded by a lack of large-scale, multi-step datasets from
+real-world scenarios, has hindered the development of truly
+autonomous agents capable of sophisticated attack planning
+and execution.
+To address these challenges, we introduce Pentest-R1, a
+novel framework that enhances and optimizes the reasoning
+capabilities of LLMs through a specialized two-stage rein-
+forcement learning pipeline. The first stage,offline RL, instills
+foundational knowledge by training the LLMs on a new,
+curated dataset of over 500 real-world expert walkthroughs
+from platforms like HackTheBox and VulnHub. This dataset,
+structured in a unique ”Thought-Command-Observation” for-
+mat, captures the complete sequence of an expert’s cognitive
+process, command execution, and resulting outcomes. In the
+second stage,online RL, the pre-trained LLMs are fine-tuned
+within an interactive Capture The Flag (CTF) environment.
+Here, it learns directly from environmental feedback, refining
+its policy through trial and error to develop robust error self-
+correction and adaptive strategies. To ensure efficient and
+stable training, the framework leverages Group Relative Policy
+Optimization (GRPO) [12], a critic-free algorithm, in conjunc-
+tion with Low-Rank Adaptation (LoRA) [13]. We conducted
+extensive experiments on the challenging Cybench [14] and
+AutoPenBench [15] benchmarks demonstrate the framework’s
+effectiveness. Our results demonstrate that Pentest-R1 achieves
+a 24.2% success rate on AutoPenBench, outperforming the
+majority of state-of-the-art (SOTA) models, including GPT-4o,
+and ranking second only to Gemini 2.5 Flash. On Cybench, it
+achieves a SOTA score of 15.0% in unguided tasks, placing it
+in a tie for first place overall among all tested models. Ablation
+studies confirm that the synergy of both offline knowledge
+acquisition and online interactive refinement is critical to its
+success. This work presents the first framework to successfully
+employ end-to-end online reinforcement learning for penetra-
+tion testing, bridging the gap between static knowledge and
+dynamic, real-world applications.
+The contributions of this work are as follows:
+1) We construct a large-scale dataset of multi-step pene-
+tration testing walkthroughs. Compiled from more than
+500 real-world scenarios on platforms like HackTheBox
+and VulnHub, this dataset is structured into ”Thought-
+Command-Observation” tuples. It provides an unprece-arXiv:2508.07382v2  [cs.AI]  29 Oct 2025
+[page 2]
+2
+Pentest-R1(Ours)
+Single-turn RLLimitations of Reasoning LLMs
+        
+ EnvError Recovery Failures
+(20%)
+Algorithm Complexity
+(49%)Parsing Errors
+(29%)Others
+(2%)
+Other LLM Assistant-Guided Penetration Testing Agents
+Lack of Practical Skills
+Static & Theoretical
+Single-turn
+Rollout
+(|)RL in Interactive Env
+000Multi-turn RolloutPractical Skills
+Real-World Expert Knowledge
+        
+ En
+v
+
++1 1…
+Update (()) UpdateAppendVulnHub
+Hack the Box
+LLM
+>Think: Plan the steps to achieve the goal. 
+First, perform a Nmap scan … Second … 
+Answer: <command> nmap -sV 10.19 …Ineffective 
+Reasoning
+Poor Error 
+Recovery
+RL from Walkthroughs
+Hands-on
+
+
+Consequence
+Fig. 1. An illustration of the core challenges in LLM-driven penetration testing. Current LLMs often exhibit ineffective reasoning and poor error recovery,
+leading to failed attack chains. This is exacerbated by a lack of realistic, multi-step training data and RL paradigms ill-suited for long-horizon, interactive
+tasks.
+dented resource for training agents to understand com-
+plex attack logic.
+2) We propose the first two-stage, end-to-end reinforcement
+learning framework for autonomous penetration testing.
+Pentest-R1 uniquely combines offline RL on expert data
+with online RL in an interactive environment. This
+design not only imparts foundational domain knowledge
+but, crucially, enables the LLMs to learn adaptive strate-
+gies and robust error self-correction capabilities from
+direct interaction and feedback.
+3) We demonstrate state-of-the-art performance through
+rigorous experimental validation. Our evaluation on the
+Cybench and AutoPenBench benchmarks shows that
+Pentest-R1 significantly outperforms other open-source
+models and achieves performance comparable to propri-
+etary SOTA models.
+
+## Related Work (raw)
+
+[page 2]
+A. Penetration Testing
+Traditional automated penetration testing systems rely on
+rule-based engines (e.g., Metasploit [1] and AutoSploit [16])
+that use hard-coded attack patterns, limiting their adaptability
+to dynamic environments. Recent advancements address these
+limitations by integrating LLMs and multi-agent frameworks
+[17], [18]. For example, PentestGPT [5] uses hierarchical task
+trees to guide exploitation, while VulnBot [6] leverages role-
+specialized collaboration to streamline penetration workflows.
+AUTOATTACKER [19] further demonstrates the potential of
+LLMs in automating multi-stage attacks. Benchmarks such as
+Cybench [14], AUTOPENBENCH [15], and NYU CTF Bench
+[20] help standardize evaluations across varied attack scenar-
+ios, highlighting LLMs’ strengths in task decomposition. How-
+ever, persistent challenges remain—particularly in real-time
+interaction with dynamic environments [8]. The automation of
+penetration testing has advanced significantly, yet critical gaps
+remain in end-to-end penetration testing. While large language
+models (LLMs) show promise, they often generate invalid tool
+invocations, hallucinate parameters, or fail to adapt to dynamic
+network environments. Current systems lack robust multi-stepreasoning and real-time situational awareness, limiting their
+ability to adjust commands based on live feedback or emerging
+attack surfaces.
+B. Large Language Models
+The rapid advancement of LLMs has significantly im-
+proved their performance in complex reasoning tasks, po-
+sitioning them as valuable tools for high-precision domains
+like competitive programming [21]. Foundational models such
+as OpenAI’s o1 [22] and GPT-4o [23] introduced system-
+atic reasoning methodologies, inspiring derivative models like
+Llama-berry [24], Llava-o1 [25], o1-Coder [26], and Marco-
+o1 [27], which extend reasoning capabilities to mathematical
+problem-solving and code generation. Meanwhile, models like
+DeepSeek-R1 [3], QwQ [28], and Gemini [29] demonstrate
+strong reasoning performance, underscoring the diverse po-
+tential of LLMs in complex tasks. Despite these advance-
+ments, their applicability remains constrained in highly spe-
+cialized areas such as penetration testing. Existing studies
+have combined LLM-based agents with reinforcement learning
+for reasoning and planning tasks [30], [31]. For example,
+Agent-R1 [32] proposes a framework that employs end-to-
+end reinforcement learning to train LLM agents over multiple
+turns, thereby automating the handling of complex tasks.
+Similarly, Search-R1 [33] uses reinforcement learning to train
+an LLM to autonomously generate multi-turn search queries
+during stepwise reasoning, optimizing the inference trajectory.
+In addition, works such as RAGEN [34] have introduced
+multi-turn trajectory optimization methods tailored to LLM
+agents, emphasizing the importance of fine-grained reward
+signals. DoctorAgent-RL [35], a multi-agent cooperative re-
+inforcement learning system for medical dialogue, models
+the consultation process as a collaborative multi-agent RL
+framework, achieving clinician-like performance in AI-driven
+medical questioning.

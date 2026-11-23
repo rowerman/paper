@@ -1,0 +1,215 @@
+# Paper 41
+file: Shaikh2026-KubernetesTopologyContext.pdf
+detected_title: Does Runtime Topology Context Improve
+
+## Headings
+- 1. Introduction (p.1, line 38)
+- 2. Background and Related Work (p.3, line 25)
+- 3. System Architecture (p.5, line 58)
+- 4. The VulnCare Benchmark (p.7, line 11)
+- 5. Graph-Based Attack Path Analysis (p.11, line 7)
+- 6. Evaluation (p.13, line 1)
+- 7. Conclusion (p.16, line 3)
+
+## Introduction (raw)
+
+[page 1]
+Kubernetes is an orchestration platform that runs containerised applications
+across a cluster of machines. It groups an application’s containers intoPods,
+arXiv:2607.25995v2  [cs.CR]  31 Aug 2026
+[page 2]
+2 F. Shaikh
+the smallest unit it schedules, isolates related workloads into separatenames-
+paces, and exposes a single declarative interface governing how those workloads
+reach one another, which privileges they hold, and what data they may read.
+This consolidation of networking, access control, and runtime privilege into one
+configuration surface is both Kubernetes’ operational strength and its security
+exposure: even a moderate cluster spans thousands of interdependent configu-
+ration fields, and a single over-broad setting opens an attacker foothold. LLM-
+based systems can now automate the remediation of such misconfigurations,
+generating corrective configurations from KSPM findings and hardening cluster
+manifests without human authoring [3,16,23,31]. These systems prompt the
+model with individual resource findings ranked by severity in isolation, on the
+assumption that the LLM’s general knowledge of hardening guidelines suffices
+for producing a correct fix. This assumption fails whenever the patch must pre-
+serve a runtime service dependency invisible to the model. Dropping a required
+Linux capability prevents a service from binding its port, so it never starts and
+every downstream caller that depends on it fails; applying a default-deny egress
+NetworkPolicy severs all observed call edges from the target service; deleting an
+overly-broad role-based access control (RBAC) role removes the Kubernetes API
+access the workload exercises at startup. Each such fix is statically compliant
+yet carries a destructivefunctionalblast radius; the disruption it inflicts on live
+cluster behaviour as opposed to theattackblast radius security analysis con-
+ventionally quantifies. The same root cause, the absence of service dependency
+context, manifests across capability, network-policy, RBAC, secret, credential,
+pod-security-policy, and storage configuration classes, making it a structural
+property of the prompting paradigm rather than a failure confined to a single
+misconfiguration type.
+The missing element is runtime service topology: which services communi-
+cate with which at runtime, which containers bind privileged ports to serve
+downstream callers, and which compliance violations accumulate compound risk
+across multi-hop service paths. A cluster of moderate size can routinely yield
+hundreds of KSPM findings, yet per-resource severity rankings conceal this path-
+level exposure; a LOW-severity finding on an internet-facing service combines
+with a CRITICAL-severity misconfigured backend to form a high-priority attack
+path that neither finding signals independently. Attack graph tools [11,20] re-
+construct topology from static manifest snapshots or cluster API enumeration,
+producing views that diverge from the live call graph as workloads evolve; none
+exposesthiscontextforLLMgenerationtasks.Runtimemonitors[14,26]observe
+live behaviour reactively on individual events; they do not provide structured
+topology context suitable for conditioning generative model prompts.
+No prior work measures, under controlled conditions, whether supplying
+topology context to an LLM changes the correctness of generated security
+patches. GenKubeSec [16], LLMSecConfig [31], and KubeIntellect [3] validate
+patches against resource schemas, and KubeGuard [23] uses runtime logs for
+configuration generation. To this end,KuTIEcollects live service-call topology
+from Istio telemetry and KSPM findings from the Trivy Operator, constructs a
+[page 3]
+Topology Context for LLM-Generated Kubernetes Security Patches 3
+compliance-weighted attack graph, and conditions LLM remediation prompts
+on the resulting service-call edges, bound ports, and service-account resource
+bindings. The contributions are threefold.
+–KuTIE.A system that builds a structured topology context from Istio call
+edges, Trivy KSPM findings, and the service-account bindings a workload
+reads, ranks compliance-weighted attack paths over it, conditions LLM re-
+mediation on the result, and gates each patch on itsfunctionalblast radius
+before application; the evaluation isolates the remediation conditioning, the
+ranking, annotation and gate being described but not separately measured
+(§3,§5).
+– The VulnCare benchmark.A 36-deployment, four-namespace healthcare
+cluster with 31 injectable findings across seven dependency classes, each la-
+belled topology-dependent (TD) or topology-independent (TI) against clus-
+ter ground truth and scored by a deterministic protocol that operationalises
+the concept of functional blast radius, crediting a patch only when it clears
+the finding while preserving the workload’s observed call edges and readiness,
+released for replication (§4).
+– A controlled methodology for isolating the topology effect.A fac-
+torial design labelling each finding topology-dependent or independent and
+scoring patches by functional blast radius isolates topology context from
+generic prompt enrichment. Across 248 trials it raises topology-dependent
+correctness from11.1%to78.0%(∆= 0.669), for every model and six of
+seven classes (credential and network-policy∆= 0.95, RBAC∆= 0.31); the
+topology-independent control shows no effect (∆= 0.0) (§6.2–§6.5).
+
+## Related Work (raw)
+
+[page 3]
+Work related toKuTIEfalls into three families: KSPM and static hardening,
+attack-graph construction, and LLM-driven remediation. All three share a struc-
+tural limitation: findings are scoped to individual resources, edges are derived
+from static configuration, and repair context centres on manifests; none condi-
+tions on the observed runtime service-call graph.
+2.1 KSPM, Misconfiguration Detection, and Static Hardening
+Kubernetes schedules containerised workloads asPodsacross a cluster of nodes;
+security configuration spans multiple resource types, including podsecurityCon-
+text(Linux capabilities, privilege escalation),NetworkPolicy(inter-Pod traffic
+rules),RoleandRoleBinding(RBAC for the Kubernetes API), andSecretand
+ConfigMap(sensitive data at rest). Each resource type carries hardening require-
+ments codified in recommended baselines [7,18].
+KSPM tools audit cluster configuration against hardening frameworks.
+Checkov [5] and KICS [9] scan static manifests against policy rules; the Trivy
+Operator [2] derives findings from live cluster state and exports them as
+in-cluster Custom Resources. On the other hand, Haque et al. [13] represent
+[page 4]
+4 F. Shaikh
+container security relationships as a knowledge graph for posture analysis,
+demonstrating the value of graph structure over flat finding lists. KubeFence [8]
+implements fine-grain API-call filtering tailored to specific client workloads,
+reducing the Kubernetes API attack surface beyond what RBAC achieves,
+while Bufalino et al. [6] characterise lateral movement arising from permissive
+NetworkPolicyrules. Runtime monitors Falco [26] and Tetragon [14] comple-
+ment posture analysis with eBPF-based syscall detection. Across these tools the
+unit of analysis remains the individual resource: each finding is scored based
+primarily on the resource in question, not on its position in the live service-call
+graph along which its impact propagates.KuTIEaddresses this limitation by
+using per-workload KSPM severity as edge weights in an attack graph grounded
+in live Istio call telemetry.
+2.2 Attack Graph Construction for Cloud-Native Systems
+The formal attack graph model of Sheyner et al. [24] represents a system as
+states and attacker-executable transitions; MulVal [20] instantiates this model
+via Datalog rules, producing high-fidelity paths at the cost of manual rule au-
+thoring per environment. Risk-assessment graph work extends attack graphs
+with countermeasures and consequences for security assessment [28]. For cloud-
+native and infrastructure deployments, KubeHound [11] models Kubernetes API
+objects as typed graph nodes and enumerates attack-relevant edges from offline
+manifest snapshots; and Graphene [15] analyzes infrastructure posture through
+AI-generated attack graphs. Zhang et al. [33] apply LLMs to construct attack
+knowledge graphs from cyber threat intelligence reports, showing that language
+model representations recover graph structure from unstructured text, a design
+principle reflected inKuTIE’s path annotation step.KuTIEconstructs edges
+from live Istio request counters, so paths reflect the service interactions actually
+executed in the cluster, and annotates each hop against the MITRE ATT&CK
+for Containers matrix [17] via semantic search over the ATT&CK Structured
+Threat Information Expression (STIX) bundle [19].
+2.3 LLM-Driven Security Automation and Remediation
+RecentworkmostcloselyrelatedtoKuTIEappliesLLMsdirectlytoKubernetes
+configuration remediation. GenKubeSec [16] detects, localises, and remediates
+Kubernetes misconfigurations with 0.990 precision against rule-based baselines.
+LLMSecConfig [31] augments this with retrieval-augmented generation (RAG),
+reporting 94% repair success on 1,000 real-world manifests. Topology context
+and documentation-based RAG are orthogonal enrichment channels: RAG re-
+trieves static hardening guidance, whereasKuTIEsupplies observed runtime
+call edges that no documentation source contains. KubeGuard [23] incorporates
+runtime-log evidence into the hardening loop, enabling least-privilege configu-
+ration generation that static manifest analysis alone cannot produce. KubeIn-
+tellect [3] orchestrates modular LLM agents for end-to-end cluster management
+via natural language interaction, while MetaKube [25] adds episodic memory
+[page 5]
+Topology Context for LLM-Generated Kubernetes Security Patches 5
+♂shield-altTrivy
+audit reports
+severity labels/da◎abaseFAISS
+Index
+ATT&CK
+techniques
+bge-small vectors/brainLLM
+Annotator
+MITRE labels
+priority ordering
+risk narrative
+/char◎-linePrometheus
+mesh metrics
+call-graph edges/cubesClusterContext
+KSPM findings
+topology edges
+name map♂project-diagra¶Prioritiser
+Bellman-Ford
+top-kpaths/file-altAttack
+Report
+technique IDs
+path priority
+cluster risk
+ὒ7Remediation
+patch generation
+schema validation
+health gate◎Functional
+Blast Radius
+finding cleared
+edges preserved
+health-gate passfindings
+edges snapshottechniques
+ranked pathsannotated
+topologytargets
+measure
+Fig.1.KuTIEpipeline: a liveClusterContextfeeds path prioritisation, LLM anno-
+tation, and functional-blast-radius-gated remediation.
+for Kubernetes failure diagnosis. Beyond remediation, intent-based configura-
+tion applies LLMs to generate manifests from natural-language operator intent:
+Sacco et al. [21] fine-tune open-source models for this task and evaluate them
+with text-similarity metrics, leaving deployment-based correctness testing and
+problem-specific evaluation as open challenges.KuTIEaddresses both, scoring
+each patch by its effect on the running cluster rather than by textual resem-
+blance to a reference. End-to-end remediation benchmarks reinforce this empha-
+sis on functional outcome: MicroRemed [32] evaluates whether LLM-generated
+playbooks actually restore faulty microservices, though it targets runtime fault
+recovery rather than security configuration under live topology. Xu et al. [30]
+evaluate four LLM-based patching architectures, fixed-workflow, single-agent,
+multi-agent, and general-purpose code agents, and show that patching effective-
+ness depends on the architecture in which the LLM is embedded. Evidence from
+general program repair underscores the stakes: large-scale analysis shows LLM-
+generated patches frequently introduce vulnerabilities, especially for issues that
+omit relevant context [22], and adversarially crafted reports can elicit patches
+that pass every test yet remain exploitable [10].KuTIEdiffers by conditioning
+remediation prompts on the Istio-derived call graph and by measuring, under a
+controlled factorial design, the class-specific effect of topology context on patch
+correctness across seven dependency classes.

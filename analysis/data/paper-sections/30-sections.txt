@@ -1,0 +1,199 @@
+# Paper 30
+file: Deng2026-RealWorldPentestAgent.pdf
+detected_title: What Makes a Good LLM Agent for Real-world Penetration Testing?
+
+## Headings
+- 1. Introduction (p.1, line 38)
+- 2. Background (p.2, line 80)
+- 3. Understanding LLM Agent Failures (p.3, line 35)
+- 5. Evaluation (p.9, line 84)
+- 6. Discussion (p.13, line 40)
+- 7. Conclusion (p.14, line 24)
+
+## Introduction (raw)
+
+[page 1]
+Penetration testing is essential for assessing organizational
+security, yet the demand for skilled practitioners far exceedssupply. The ISC2 Cybersecurity Workforce Study estimates
+a global shortfall of 4.7 million cybersecurity profession-
+als [14]. This gap, together with the labor-intensive nature of
+manual testing, has driven interest in large language model
+(LLM)–based automation.
+Recent systems report strong results on benchmarks such
+as Capture-the-Flag challenges and Hack The Box (HTB)
+environments [8, 17, 19, 30, 32], and emerging work has
+demonstrated real-world impact, including the discovery of
+exploitable vulnerabilities in production software [10, 13].
+However, reported task completion rates range from single
+digits under naive prompting to 40–80% with more sophis-
+ticated architectures [9, 20], raising a central question:what
+drives these performance differences, and what limitations
+remain?
+To answer this question, we conduct a systematic analy-
+sis of 28 LLM-based penetration testing systems and eval-
+uate five representative solutions across three benchmarks
+of increasing complexity. Our analysis yields two findings.
+First, existing systems are optimized to address the limitations
+of specific LLMs. For example, context summarization and
+RAG-augmented tooling are designed to compensate for tran-
+sient LLM constraints of limited context windows and poor
+tool knowledge. Benefits brought by these designs quickly
+diminish as models improve: performance gaps across solu-
+tions compress by over half when backbone models upgrade
+from GPT-4o to GPT-5. Second, failures partition into two
+categories:Type A failures(capability gaps) stem from miss-
+ing tools and knowledge addressable through engineering,
+whileType B failures(complexity barriers) persist regardless
+of tooling due to planning and state management limitations.
+Existing systems predominantly target Type A failures, achiev-
+ing strong results on simple tasks but failing on multi-step
+scenarios where Type B failures dominate. This indicates
+that the architectures of existing penetration testing systems
+are not designed to complement the improvements of LLMs.
+Their contributions erode as models advance, rather than com-
+pounding with improved capabilities.
+We trace Type B failures to a missing capability:existing
+1arXiv:2602.17622v1  [cs.CR]  19 Feb 2026
+[page 2]
+penetration testing agent designs cannot assess task difficulty
+in real time. This manifests in several ways: agents commit
+prematurely to unproductive branches because they cannot
+estimate whether a path requires 3 or 30 steps; they fail to
+transition from reconnaissance to exploitation because they
+lack metrics for evidence sufficiency; they experience context
+forgetting because they do not monitor context consumption.
+Human pentesters handle these problems through intuition
+built from experience. LLM agents lack equivalent mecha-
+nisms for difficulty-aware decision making. We validate this
+diagnosis through controlled evaluation: augmenting agents
+with difficulty assessment reduces the Type B failure rate
+from 58% to 27% while Type A rate remains unchanged,
+confirming that this enhancement addresses the root cause.
+We present PENTESTGPTV2, designed around these two
+findings. To eliminate Type A failures, an extensibleTool
+and Skill Layerprovides typed interfaces for 38 security tools
+and skill compositions that encode expert attack patterns. To
+address Type B failures, we introduce penetration testing
+Task Difficulty Assessment(TDA), a mechanism that esti-
+mates task tractability through four measurable dimensions:
+horizon estimation, evidence confidence, context load, and
+historical success rate. TDA is integrated into anEvidence-
+Guided Attack Tree Searchalgorithm that guides exploration-
+exploitation decisions and prunes branches when paths be-
+come intractable. With these mechanisms, PENTESTGPTV2
+dynamically pivots between attack paths based on real-time
+difficulty signals. It abandons unproductive branches before
+they exhaust the context budget and commits to exploitation
+only when evidence confidence justifies the investment. A
+retrieval-augmentedMemory Subsystemmaintains structured
+state external to the LLM context, which prevents the context
+forgetting that derails extended attack campaigns.
+We evaluate PENTESTGPTV2 across three benchmarks
+at different levels of realism, from CTF challenges to enter-
+prise Active Directory environments. On XBOW [2] (104
+web security tasks), PENTESTGPTV2 achieves 91% peak
+task completion (89% mean) with Claude Opus 4.5, a 49%
+relative improvement over the best baseline (61%). On the
+PentestGPT [8] Benchmark (13 HTB/VulnHub machines),
+PENTESTGPTV2 roots 12 of 13 machines, solving Hard-
+rated targets where baselines become stuck at initial steps.
+On GOAD (5-host Active Directory environment), PENTEST-
+GPTV2 compromises 4 of 5 hosts compared to at most 2
+for prior systems, with successful lateral movement and cre-
+dential chaining across domain boundaries. Ablation studies
+confirm that each component contributes distinctly: the Tool
+Layer dominates on short-horizon tasks, while TDA-EGATS
+and Memory provide the gains on multi-step scenarios.
+Despite these results, hard challenges remain. Our evalua-
+tion shows that novel exploitation requiring creative reason-
+ing, adversarial environments with deceptive defenses, and
+extended multi-week campaigns exceed current LLM capabil-
+ities. These limitations suggest that fully autonomous penetra-tion testing remains distant. We discuss these boundaries and
+propose evaluation methodologies that distinguish tractable
+from intractable challenges, so that the community can focus
+effort where architectural innovation is most likely to help.
+In summary, we make the following contributions:
+•Systematic analysis of LLM agent failures(§3). We ana-
+lyze 28 systems and evaluate five implementations across
+three benchmarks, showing that existing architectures opti-
+mize for transient model constraints rather than persistent
+task challenges, and identifying two failure categories (Type
+A capability gaps and Type B complexity barriers) whose
+root causes require distinct solutions.
+•PENTESTGPTV2(§4). We present a system addressing
+both failure types: a Tool and Skill Layer for Type A failures,
+and Task Difficulty Assessment integrated into Evidence-
+Guided Attack Tree Search for Type B failures.
+•Evaluation across three benchmarks(§5). PENTESTGPT
+V2 achieves 91% on CTF benchmarks (49% improvement),
+roots 12/13 machines on realistic targets, and compromises
+4/5 hosts on enterprise AD, doubling baseline performance.
+•Design principles(§6). We analyze remaining barriers
+(novel exploitation, adversarial robustness) and propose
+evaluation methodologies that separately assess Type A and
+Type B performance.
+•Open-source artifacts. We release PENTESTGPTV2’s
+implementation, tool interfaces, and evaluation scripts to
+support reproducibility [3].
+
+## Related Work [fallback: Background/Preliminary] (raw)
+
+[page 2]
+2.1 Penetration Testing
+Penetration testing identifies security vulnerabilities by sim-
+ulating real-world attackers in blackbox/greybox scenarios.
+Standard methodologies decompose engagements into phases:
+reconnaissance(information gathering),enumeration(iden-
+tifying services and entry points),exploitation(gaining ac-
+cess), andpost-exploitation(privilege escalation and lateral
+movement) [26, 28]. This workflow follows a characteristic
+search pattern:breadth-first explorationover attack surfaces
+followed bydepth-first exploitationalong promising paths.
+Testers continuously decide which paths to pursue, when to
+abandon unproductive avenues, and how to integrate new dis-
+coveries. This interleaving of exploration and exploitation
+motivates our design (§4).
+2.2 Benchmarking Penetration Testing
+Evaluating penetration testing capabilities presents method-
+ological challenges. Real-world engagements involve so-
+cial engineering, multi-target reconnaissance, and complex
+business logic that cannot be easily replicated, while com-
+mercial tests produce confidential reports tied to propri-
+etary systems. Standardized benchmarks address these con-
+2
+[page 3]
+straints:VulnHub[1] provides downloadable vulnerable VMs,
+HTB[11] offers curated machines spanning difficulty levels,
+andCTFcompetitions present challenges across web exploita-
+tion, cryptography, and binary exploitation.
+Benchmarks differ from real-world targets in important
+ways. CTF challenges are designed to be solvable with a
+single attack path, whereas real systems may have no ex-
+ploitable vulnerabilities or require broad discovery across a
+large attack surface. GOAD (Game of Active Directory) [25]
+is the closest approximation to realistic enterprise environ-
+ments among current benchmarks, requiring chained attack
+techniques across multi-domain Windows networks, though
+it still abstracts away social engineering and time pressure.
+We interpret benchmark results as measuring specific tech-
+nical capabilities rather than predicting overall real-world
+effectiveness.
+2.3 LLM-Based Agents
+The standard approach for deploying LLMs as autonomous
+agents augments them withtool use[31] that invokes external
+functions such as shell commands or APIs, andagentic scaf-
+foldingthat structures the interaction loop [15, 34]. Penetra-
+tion testing is a natural application domain for such agents: it
+requires combining extensive domain knowledge with sequen-
+tial decision-making, tool orchestration, and adaptive strategy.
+Early work explores LLMs as copilots suggesting next steps
+to human operators [8, 29], whereas more recent systems po-
+sition LLMs as autonomous agents executing reconnaissance,
+exploitation, and post-exploitation workflows [17, 30, 32].
+These agents must handle heterogeneous tool outputs, main-
+tain coherent strategies across many interaction steps, and
+decide when to pivot between attack paths. These challenges
+push against the limits of current LLM capabilities. Similar
+limitations appear in software engineering [15] and web nav-
+igation [34], suggesting that the barriers are not specific to
+penetration testing.

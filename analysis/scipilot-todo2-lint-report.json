@@ -1,0 +1,57 @@
+{
+  "summary": {
+    "verdict": "WARN",
+    "fail": 0,
+    "warn": 3,
+    "info": 2,
+    "total": 5
+  },
+  "mode": "markdown",
+  "lang": "zh",
+  "issues": [
+    {
+      "severity": "WARN",
+      "code": "AI_NEG_PARALLEL",
+      "message": "否定式平行 '不仅……而且……' ×2，AI 高频句式，建议直陈",
+      "line": 5,
+      "count": 2,
+      "examples": []
+    },
+    {
+      "severity": "WARN",
+      "code": "AI_WORD_ZH",
+      "message": "中文 AI 味词：'闭环' ×1",
+      "line": 36,
+      "count": 1,
+      "examples": [
+        "闭环"
+      ]
+    },
+    {
+      "severity": "WARN",
+      "code": "AI_WORD_ZH",
+      "message": "中文 AI 味词：'本质上' ×1",
+      "line": 343,
+      "count": 1,
+      "examples": [
+        "本质上"
+      ]
+    },
+    {
+      "severity": "INFO",
+      "code": "AI_EMDASH",
+      "message": "破折号 ×33（在阈值内）",
+      "line": 0,
+      "count": 33,
+      "examples": []
+    },
+    {
+      "severity": "INFO",
+      "code": "AI_MONOTONE",
+      "message": "句长 mean=56.0 sd=83.1 cv=1.48（min 4 / max 986）",
+      "line": 0,
+      "count": 1,
+      "examples": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+**/.agents/
+**/.codex/
+**/.figures/
+**/experiment/
+**/.agents/
+**/.codex/
+**/framework-runs/
+**/secrets/
+**/extra_experiments/
+**/benchmark/

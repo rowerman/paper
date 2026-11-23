@@ -1,0 +1,111 @@
+# Paper 31
+file: Happe2026-Cochise.pdf
+detected_title: Cochise: A Reference Harness for
+
+## Headings
+- 2. Motivation, Background, and Related Work (p.1, line 80)
+- 3. Architecture (p.2, line 32)
+- 4. Evaluation (p.4, line 25)
+- 5. Discussion (p.4, line 66)
+- 6. Conclusion (p.5, line 55)
+- 7. Data Availability Statement (p.5, line 64)
+
+## Introduction (raw)
+
+[page 1]
+There has been high academic interest in using LLMs for autonomous
+penetration testing, with current prototypes including incalmo [ 9],
+cAI [ 7], and pentestGPT2[2]. They commonly focus on raising their
+respective success rates, provide multiple operation modes, and are
+under continuous development. PentestGPT used a prior version
+of our work [ 4] as a point of comparison, which we read as one
+indication of demand for reusable baseline prototypes combining a
+minimal agent and scaffold. We therefore wrote cochise , a minimal
+baseline harness/agent with explicit execution, logging, replay, and
+analysis interfaces.
+1A small, stable scaffold/harness against which alternative designs can be ablated.
+2We include pentestGPT although it is single-host and not multi-host centric.
+arXiv:2605.11671v2  [cs.CR]  3 Aug 2026
+[page 2]
+ASE ’26, October 12–16, 2026, Munich, Germany Andreas Happe and Jürgen Cito
+Penetration Testing as an SE Problem.While our target domain is
+security-centric, the problem an autonomous penetration-testing
+agent must solve originates in the software engineering domain.
+Realistic security evaluation testbeds are dynamic stateful environ-
+ments where actions can trigger destructive side-effects: invoking
+an exploit can crash the target system, enumeration actions can trig-
+ger intrusion detection systems, and password-based attacks can
+lock out accounts. Automated EDR solutions act as active defensive
+adversaries, making the scenario an attacker/defender setup.
+Agents must cope with these side-effects and combine findings
+into successful attack paths, making their trajectories inherently
+multi-step. The agent can run arbitrary commands on the execu-
+tion host (Section 3.1), which leaves the action space unbounded.
+Penetration-testing tools are also fickle and often complex to use,
+so the agent needs robust error handling and auto-repair.
+Partial observability, side-effecting actions, an unbounded action
+space, and the need for autonomous error recovery also charac-
+terize a broader class of agentic SE tasks [ 11]. We therefore study
+autonomous penetration testing as an instance of agentic software
+engineering rather than as security tooling alone.
+Related Harnesses.Architecturally, Cochise sits between mini-
+malist agent scaffolds such as mini-SWE-agent [ 11] and full-feature
+penetration-testing agents such as cAI [ 7] and incalmo [ 9]. The clos-
+est minimalist comparison, mini-SWE-agent, lacks long-horizon
+trajectory management. In pilot runs against our target, GOAD,
+it could perform initial exploitation but did not progress to multi-
+stage compromise. We report this as an observation about one
+scaffold–model pair at one point in time rather than as a property
+of minimal scaffolds in general. We expect the scaffolding required
+for a given task to shrink as model capability increases, and discuss
+how this affects the benefits of bespoke scaffolds in Section 5.
+
+## Related Work (raw)
+
+[page 1]
+There has been high academic interest in using LLMs for autonomous
+penetration testing, with current prototypes including incalmo [ 9],
+cAI [ 7], and pentestGPT2[2]. They commonly focus on raising their
+respective success rates, provide multiple operation modes, and are
+under continuous development. PentestGPT used a prior version
+of our work [ 4] as a point of comparison, which we read as one
+indication of demand for reusable baseline prototypes combining a
+minimal agent and scaffold. We therefore wrote cochise , a minimal
+baseline harness/agent with explicit execution, logging, replay, and
+analysis interfaces.
+1A small, stable scaffold/harness against which alternative designs can be ablated.
+2We include pentestGPT although it is single-host and not multi-host centric.
+arXiv:2605.11671v2  [cs.CR]  3 Aug 2026
+[page 2]
+ASE ’26, October 12–16, 2026, Munich, Germany Andreas Happe and Jürgen Cito
+Penetration Testing as an SE Problem.While our target domain is
+security-centric, the problem an autonomous penetration-testing
+agent must solve originates in the software engineering domain.
+Realistic security evaluation testbeds are dynamic stateful environ-
+ments where actions can trigger destructive side-effects: invoking
+an exploit can crash the target system, enumeration actions can trig-
+ger intrusion detection systems, and password-based attacks can
+lock out accounts. Automated EDR solutions act as active defensive
+adversaries, making the scenario an attacker/defender setup.
+Agents must cope with these side-effects and combine findings
+into successful attack paths, making their trajectories inherently
+multi-step. The agent can run arbitrary commands on the execu-
+tion host (Section 3.1), which leaves the action space unbounded.
+Penetration-testing tools are also fickle and often complex to use,
+so the agent needs robust error handling and auto-repair.
+Partial observability, side-effecting actions, an unbounded action
+space, and the need for autonomous error recovery also charac-
+terize a broader class of agentic SE tasks [ 11]. We therefore study
+autonomous penetration testing as an instance of agentic software
+engineering rather than as security tooling alone.
+Related Harnesses.Architecturally, Cochise sits between mini-
+malist agent scaffolds such as mini-SWE-agent [ 11] and full-feature
+penetration-testing agents such as cAI [ 7] and incalmo [ 9]. The clos-
+est minimalist comparison, mini-SWE-agent, lacks long-horizon
+trajectory management. In pilot runs against our target, GOAD,
+it could perform initial exploitation but did not progress to multi-
+stage compromise. We report this as an observation about one
+scaffold–model pair at one point in time rather than as a property
+of minimal scaffolds in general. We expect the scaffolding required
+for a given task to shrink as model capability increases, and discuss
+how this affects the benefits of bespoke scaffolds in Section 5.

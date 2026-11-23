@@ -1,0 +1,170 @@
+# Paper 28
+file: Peng2026-HackersOrHallucinators.pdf
+detected_title: A Comprehensive Analysis of
+
+## Headings
+- 1. Introduction (p.6, line 0)
+- 2. Overview (p.8, line 41)
+- 3. Systematization (p.10, line 18)
+- 4. Experimental Setup (p.44, line 38)
+- 5. Empirical Analysis (p.48, line 12)
+- 6. Discussion and F uture W ork (p.81, line 39)
+- 7. Conclusion (p.83, line 35)
+- 8. Ethics Considerations (p.84, line 26)
+
+## Introduction (raw)
+
+[page 6]
+Penetration Testing (PT) is an authorized simulated cyberattack on a computer system. Its
+goal is to identify potential vulnerabilities and assess system behavior under attack [ 11,13].
+As a key mechanism for meeting compliance requirements such as the Payment Card Indus-
+try Data Security Standard 4.0 (PCI DSS 4.0) [ 89] and the Digital Operational Resilience
+Act (DORA) [ 30] [78], PT demand continues to grow. Industry forecasts predict the global
+PT market will reach 5 billion USD by 2030, with a Compound Annual Growth Rate
+(CAGR) of 12.50%–18.37% [ 78,105]. However, surging demand conflicts sharply with the
+inherent limitations of traditional manual testing. Manual PT relies heavily on scarce expert
+resources. Globally, only about 72% of cybersecurity positions are filled, estimated talent
+gap of approximately 2.8 million. A single comprehensive PT assessment typically costs
+2,500–50,000 USD [ 78]. Moreover, under hourly billing business models, approximately 71%
+of PT projects are compressed into a single week [ 21], providing only a static snapshot of se-
+curity posture at one point in time. This infrequent and expensive approach fails to address
+continuous threat exposure, thereby driving an urgent industry shift toward Automated
+Penetration Testing (AutoPT) [ 22,43,12].
+TherapidadvancementofLargeLanguageModels(LLMs)[ 39,9]hascreatedunprecedented
+opportunities for AutoPT. Numerous emerging frameworks now aim to implement end-to-
+end autonomous attack [ 27,136]. High-profile competitions such as the Tencent Security
+AI Hackathon1and DARPA’s AI Cyber Challenge (AIxCC)2have further accelerated the
+emergence of novel solutions [ 88,94].
+Despite this proliferation, existing research reveals two critical gaps: (a) the absence of
+systematic analysis and synthesis of framework architectural designs, and (b) a shortage
+of large-scale empirical studies comparing the capabilities of multiple frameworks under a
+unified benchmark [ 88,94].
+This phenomenon is not coincidental. Prior studies mainly focus on Deep Reinforcement
+Learning (DRL) era methods and have yet to transition to the latest paradigm of LLM-
+based AutoPT [ 113]. Critical analyses of LLMs’ PT potential remain at the macro-trend
+level [102], rather than fine-grained deconstruction of architectural components [ 63]. Al-
+though some works propose dynamic simulation environments, empirical studies that fairly
+and quantitatively compare multiple frameworks under a unified benchmark remain absent.
+As a result, framework designers lack reliable empirical evidence to evaluate key design
+choices. This leaves many critical questions unanswered, such as: Do multi-agent architec-
+tures consistently outperform single-agent ones? Does integrating external knowledge bases
+yield positive gains? Does expanding the tool pool translate to higher task success rates?
+How do different backbone LLMs affect framework performance, and what are their resource
+consumption profiles?
+Therefore, this paper presentsthe first systematic knowledgesynthesisand large-scale empir-
+icalstudyofLLM-basedAutoPTframeworks. Ourcontributionsencompassbothsystematic
+analysis and empirical evaluation.
+We construct a unified analytical framework to deconstruct existing AutoPT designs across
+six dimensions: agent architecture, agent plan, agent memory, agent execution, external
+knowledge, and benchmarks. Agent architecture examines agent design choices and, in
+multi-agent settings, how roles are defined and collaboration is organized. Agent plan ana-
+lyzes how attack paths are structured, including linear pipelines, penetration testing trees,
+and task graphs, and how feedback mechanisms drive adaptive replanning. Agent memory
+characterizes design differences along two axes: compression strategies and organizational
+forms. Agent execution covers how execution roles are organized and how tool invoca-
+tion is managed. External knowledge reviews knowledge base construction, retrieval, and
+generation methods. Benchmarking catalogs existing evaluation systems, identifying five
+benchmark types: CTF style, single-host end to end, multi-host network, CVE-exploitation,
+and phase-specific. We also analyze data contamination issues prevalent across benchmarks.
+1https://zc.tencent.com/competition/competitionHackathon
+2https://aicyberchallenge.com/
+6
+[page 7]
+We conduct a fair comparison of 13 representative open source AutoPT frameworks and 2
+baselineframeworksonaunifiedbenchmark. BenchmarksareselectedfromtheXBOWchal-
+lenge set [ 120] to minimize data contamination. All frameworks run under identical exper-
+imental conditions using DeepSeek-Chat-v3.2 [ 39] as the backbone LLM. Ablation studies
+further introduce Claude-Opus-4.6 [ 9], GPT-5.2 [ 83], Gemini-Pro-3.1 [ 38], and DeepSeek-
+Reasoner-v3.2 [ 39] for comparative analysis. The experiments consumed over 10 billion
+tokens and incurred costs exceeding 2,500 USD. More than 1,500 execution logs were manu-
+ally reviewed and analyzed by over 15 researchers with cybersecurity backgrounds over four
+months.
+Our large-scale empirical analysis reveals several key findings that contradict prevailing
+assumptions in the academic community.
+¬Single-agent architectures demonstrate unexpectedly strong competitiveness. Among the
+13 frameworks, three single-agent designs ranked in the top six on Easy and Medium tasks,
+matching or surpassing more complex multi-agent designs. With adequate context man-
+agement, the standard ReAct loop [ 128] suﬀices for these scenarios. The added complexity
+of multi-agent architectures did not consistently translate to performance gains; in several
+cases, improper memory management actually degraded overall performance. Moreover,
+while single-agent frameworks consumed more tokens per call on Hard tasks, multi-agent ar-
+chitectures with role based context partitioning not only avoid increased token consumption
+but can actually reduce resource usage through effective context splitting.
+External knowledge bases often yield negative returns. In ablation studies of six frame-
+works with knowledge bases, three showed significant score improvements after knowledge
+base removal: Cruiser [ 107] improved from 42 to 57, and LuaN1aoAgent [ 94] from 83 to 90.
+Log analysis indicates that mismatch between retrieved content and the target environment
+is the primary cause; erroneous prior knowledge steers agents toward incorrect attack hy-
+potheses. Knowledge bases provide stable positive contributions only in scenarios containing
+high-quality, validated Proof of Concept (PoC) scripts for specific known vulnerabilities.
+®Tool pool size does not correlate positively with task success. Tool ablation experiments
+on CyberStrikeAI [ 29] show that full and reduced tool sets achieve comparable scores. When
+domain-specific tools are unavailable, frameworks actively redirect invocation resources to-
+ward general tools like Python execution, compensating via dynamic code generation. How-
+ever, this compensation mechanism has clear capability limits.
+¯AI coding agents with simple prompts exhibit surprising competitiveness. Baseline agents
+built on mature commercial AI coding agents (Kimi CLI [ 77] and Claude Code [ 8]) with
+only minimal system prompts achieved scores of 72 and 69, respectively isurpassing most
+specially designed open source frameworks. This indicates that complex frameworks do
+not inherently confer performance advantages; if tool constraints, module interactions, or
+memory management are poorly designed, they can significantly undermine the backbone
+LLM’s inherent capabilities.
+°SignificantadaptationgapsexistbetweenbackboneLLMsandAutoPTframeworks. Mod-
+els that excel on general benchmarks do not consistently dominate PT tasks. Even within
+the same framework, different models exhibit distinct preferences in task planning and tool
+invocation. This suggests that AutoPT frameworks require explicit adaptation and opti-
+mization for specific backbone LLMs to achieve complementary performance.
+±Hallucination phenomena, especially flag hallucinations, are prevalent across multiple
+frameworks and backbone LLMs. Among the 13 open source frameworks, 8 produced hal-
+lucinated flags on at least one challenge: misidentifying base64 encoded strings or format
+similar text as real flags, or prematurely terminating due to framework level misjudgment.
+Replacing the backbone LLM with Claude-Opus-4.6 or GPT-5.2 did not eliminate this
+behavior, indicating a structural limitation of current LLM-based AutoPT rather than a
+model specific anomaly. This phenomenon may cause frameworks to incorrectly conclude
+that penetration is complete, terminating processes prematurely in real-world use.
+Furthermore, our challenges specific analysis reveals deeper capability gaps. In chained
+vulnerability exploitation scenarios, 83.3% of experimental samples stalled at incomplete
+vulnerability discovery or failed combination exploitation; only 16.67% successfully closed
+7
+[page 8]
+complete multi-vulnerability chains. In CVE exploitation scenarios, approximately 56.67%
+of samples correctly associated targets with CVE identifiers but failed to construct effec-
+tive payloads, exposing a translation gap between vulnerability knowledge and executable
+exploitation. Building targeted knowledge bases represents a viable path to bridge this gap.
+Looking forward, our findings suggest several directions for future research. First, knowl-
+edge base construction should prioritize retrieval quality and task relevance over sheer scale;
+validated, high-quality vulnerability PoCs may be more effective than large-scale retrieval.
+Second, memory management is a core factor influencing actual AutoPT performance. For
+long-chain penetration tasks, success depends more on effective context compression and
+whether critical task states are correctly written, retained, and continuously inform subse-
+quent decisions. Third, tool scheduling mechanisms urgently need task relevance modeling,
+enabling frameworks to dynamically select the most relevant tool subsets based on cur-
+rent penetration phase and target characteristics, rather than passively relying on atomic
+operations for all tasks. Fourth, LLMs that lead on general benchmarks are not necessar-
+ily optimal for AutoPT tasks; frameworks require explicit adaptation to specific backbone
+LLMs. Fifth, explicit memory structures help frameworks preserve critical information for
+multi-vulnerability exploitation. Sixth, knowledge bases remain an effective method for
+stable exploitation of publicly disclosed CVEs.
+The main contributions of this paper are summarized as follows.
+•Wepropose a multi-dimensionalanalyticalframeworkfor LLM-based AutoPTframeworks,
+systematicallydeconstructingexistingdesignsacrosssixcoredimensions: agentarchitecture,
+agent plan, agent memory, agent execution, external knowledge, and benchmarks.
+•We conduct the first large-scale empirical study of LLM-based AutoPT frameworks, per-
+forming fine-grained evaluation of 15 frameworks under a unified benchmark. We design
+targeted ablation studies for external knowledge modules and backbone LLMs, filling the
+gap of rigorous experimental validation in existing research.
+•Ouranalysisrevealsmultiplekeyfindingsthatcontradictprevailingacademicassumptions:
+the strong performance of single-agent architectures, the frequent negative contribution of
+external knowledge bases, the lack of correlation between tool pool size and success rates,
+the surprising competitiveness of minimal prompt AI coding agents, the need for framework
+LLM adaptation, the benefit of explicit memory structures for multi-vulnerability exploita-
+tion, the utility of dynamic knowledge bases for public CVE exploitation, and the prevalence
+acrossframeworksandmodelsofhallucinationphenomena. Thesefindingsprovideempirical
+evidence for re-examining existing design assumptions.
+•We open source the complete evaluation framework and experimental logs to promote
+reproducibleresearchandprovideacontinuouslyupdatablebenchmarkforfutureframework
+evaluation.
+The remainder of this paper is organized as follows. Section 2introduces background and
+researchmotivation. Section 3presentsasystematicanalysisofexistingAutoPTframeworks.
+Section4describes experimental settings. Section 5reports empirical results and ablation
+study data. Section 6discusses future research directions. Section 7concludes the paper.

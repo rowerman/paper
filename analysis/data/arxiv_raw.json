@@ -1,0 +1,101 @@
+{
+  "fetched_at": "2026-09-19T07:41:08.741112+00:00",
+  "per_query": {
+    "LLM penetration testing": {
+      "fetched": 93,
+      "in_window": 91
+    },
+    "large language model autonomous penetration testing agent": {
+      "fetched": 26,
+      "in_window": 26
+    },
+    "LLM agent offensive security framework": {
+      "fetched": 34,
+      "in_window": 34
+    },
+    "autonomous penetration testing benchmark": {
+      "fetched": 19,
+      "in_window": 19
+    },
+    "LLM vulnerability exploitation automation": {
+      "fetched": 100,
+      "in_window": 100
+    },
+    "LLM capture the flag agent": {
+      "fetched": 41,
+      "in_window": 41
+    },
+    "cloud penetration testing large language model": {
+      "fetched": 5,
+      "in_window": 5
+    },
+    "kubernetes security LLM agent": {
+      "fetched": 4,
+      "in_window": 4
+    },
+    "LLM agent memory experience reuse": {
+      "fetched": 96,
+      "in_window": 96
+    },
+    "world model LLM agent security": {
+      "fetched": 100,
+      "in_window": 100
+    },
+    "automated attack path discovery LLM": {
+      "fetched": 7,
+      "in_window": 7
+    },
+    "LLM red teaming autonomous agent": {
+      "fetched": 42,
+      "in_window": 42
+    },
+    "AI agent offensive security evaluation benchmark": {
+      "fetched": 11,
+      "in_window": 11
+    },
+    "tool-using LLM agent vulnerability exploitation": {
+      "fetched": 11,
+      "in_window": 11
+    },
+    "Cybench cybersecurity capabilities benchmark agents": {
+      "fetched": 5,
+      "in_window": 5
+    },
+    "AI agents capture the flag benchmark cybersecurity": {
+      "fetched": 4,
+      "in_window": 4
+    },
+    "LLM autonomous cyber attack emulation": {
+      "fetched": 1,
+      "in_window": 1
+    },
+    "LLM cloud security misconfiguration detection agent": {
+      "fetched": 2,
+      "in_window": 2
+    },
+    "LLM attack graph reasoning network penetration": {
+      "fetched": 1,
+      "in_window": 1
+    },
+    "long-term memory agent security operations tasks": {
+      "fetched": 5,
+      "in_window": 5
+    },
+    "LLM evasive agent honeypot detection": {
+      "fetched": 0,
+      "in_window": 0
+    },
+    "LLM web application vulnerability exploitation agent": {
+      "fetched": 11,
+      "in_window": 11
+    },
+    "LLM active directory attack automation": {
+      "fetched": 1,
+      "in_window": 1
+    },
+    "benchmark LLM offensive cybersecurity tasks evaluation": {
+      "fetched": 10,
+      "in_window": 10
+    }
+  }
+}

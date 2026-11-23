@@ -1,0 +1,316 @@
+# Paper 15
+file: Luong2025-xOffense.pdf
+detected_title: xOffense: An Autonomous Multi-Agent Framework for Penetration Testing with
+
+## Headings
+- 1. Introduction (p.1, line 26)
+- 2. Related work (p.3, line 11)
+- 3. Background (p.4, line 41)
+- 4. Methodology (p.5, line 73)
+- 5. Implementation, Benchmark Dataset and Metrics (p.9, line 97)
+- 6. Evaluation and results (p.13, line 6)
+- 7. Threats to Validity (p.15, line 59)
+- 9. Conclusion and Future Work (p.17, line 42)
+
+## Introduction (raw)
+
+[page 1]
+Pentest remains one of the most effective ways to assess
+the real-world security posture of modern information systems.
+Unfortunately, the prevailing approach manual testing conducted
+by small teams of human experts cannot keep pace with today’s
+rapidly expanding attack surface. In 2024 alone, the National
+Vulnerability Database listed more than 29,000 new CVEs, a
+38% year-over-year increase [1] [2]. As networks grow in scale
+and complexity, the gap between the appearance of new vulner-
+abilities and the ability of security professionals to detect and
+remediate them is widening. This growing imbalance under-
+scores the urgent necessity for automated and intelligent pentest
+solutions.
+∗Corresponding author
+Email addresses:21522312@gm.uit.edu.vn(Phung Duc Luong ),
+22520105@gm.uit.edu.vn(Le Tran Gia Bao ),
+22521293@gm.uit.edu.vn(Nguyen Vu Khai Tam ),
+23520734@gm.uit.edu.vn(Dong Huu Nguyen Khoa ),
+quyennh@uit.edu.vn(Nguyen Huu Quyen ),haupv@uit.edu.vn
+(Van-Hau Pham ),duypt@uit.edu.vn(Phan The Duy )Early attempts to narrow this gap focused on fullydetermin-
+isticorheuristicautomation. Notable examples include Deep-
+Exploit [3], and Metasploit-based scripting frameworks [4] that
+chain banner grabbing, version mapping, and exploit invoca-
+tion. Despite their efficiency, these systems rely on rigid expert
+rules and struggle with unseen configurations or incomplete in-
+formation.
+A second, more adaptive line of work leveragesRL. Sys-
+tems like IAPTS [5] and HA-DRL [6] model pentest as a se-
+quential decision-making problem in partially observable envi-
+ronments, enabling agents to autonomously explore and learn
+effective attack strategies through interaction and reward-based
+learning. RL agents can, in principle, discover novel attack
+paths, yet in practice they face two key obstacles: (i) their action
+space must be heavily simplified such as “scan port”, “exploit
+CVE-xxx”, and (ii) training requires a large number of environ-
+ment interactions that are expensive to obtain and seldom trans-
+fer between real networks. Consequently, even state-of-the-art
+RL-based pentesters achieve modest coverage and require sig-
+nificant engineering to integrate new tools or protocols.
+These limitations illustrate that purely DL or RL-based au-
+Preprint submitted to Elsevier April 28, 2026arXiv:2509.13021v2  [cs.CR]  27 Apr 2026
+[page 2]
+tomation is insufficient for the inherently multi-phase and dy-
+namic nature of pentest. To overcome this, recent works have
+turned toward AI agent-based paradigms, in which multiple
+specialized agents collaborate to emulate the workflow of hu-
+man red teams. In such systems, each agent assumes a dis-
+tinct role: aReconnaissance Agentfocuses on host and ser-
+vice discovery, aVulnerability Analysis Agentcorrelates find-
+ings with CVE and CWE knowledge bases, and anExploita-
+tion Agentgenerates and tests candidate payloads. This agent-
+oriented decomposition enables modularity, context retention
+across phases, and the possibility of scaling to complex attack
+paths that traditional ML/DL/RL pipelines cannot handle.
+Recent advancements in LLMs have opened new possibil-
+ities for automating modern pentest. Leveraging their strong
+reasoning and code generation capabilities, LLMs have been
+adopted in several research prototypes such as PentestGPT [7],
+PentestAgent [8], and VulnBot [9], where models assist or au-
+tonomously conduct reconnaissance, scanning, and exploita-
+tion. In particular, VulnBot represents a major step forward: it
+frames pentest as a collaborative workflow between specialized
+LLM agents guided by a Penetration Task Graph (PTG), en-
+abling the simulation of expert-level pentesting with limited or
+no human intervention. Empirical results from benchmarks like
+AutoPenBench [10] and AI-Pentest-Benchmark [11] have vali-
+dated VulnBot’s capacity to outperform other automated meth-
+ods in structured testing environments.
+However, most of these systems rely heavily on extremely
+large or commercial LLMs, such as GPT-4o, LLaMA3-70B, or
+DeepSeek-V3. Despite their capabilities, these models present
+significant operational hurdles including high resource consump-
+tion, costly API dependencies, and limited adaptability to domain-
+specific fine-tuning. Additionally, their general-purpose nature
+often leads to hallucinations, loss of context across phases, or
+poor command translation in complex penetration workflows.
+As such, there is a pressing need to explore whether smaller,
+fine-tuned open-source models can serve as more efficient, spe-
+cialized alternatives, which offers better controllability, lower
+cost, and targeted reasoning.
+This work is motivated by two core observations. First,
+while large LLMs have demonstrated strong potential in se-
+curity domains, scale alone does not guarantee effectiveness,
+particularly when models are deployed in structured, multi-step
+tasks like pentest. Despite their size, large-scale LLMs still suf-
+fer from context loss across phases, generate incorrect tool us-
+age, and require significant human supervision. Second, most
+current systems adopt LLMs as black-box assistants or instruc-
+tion followers, without integrating deeper task-specific guid-
+ance or domain adaptation. To address these limitations, we ex-
+plore an alternative paradigm: leveraging a mid-sized, domain-
+adapted LLM that is explicitly trained for pentest tasks. We
+present xOffense, a refined evolution of the VulnBot framework
+that substitutes its dependence on large, general-purpose mod-
+els with a fine-tuned Qwen3-32B [12], a 32-billion-parameter
+open-source language model. Through dedicated training on
+pentest workflows, including vulnerability scanning, exploit craft-
+ing, and security tool interaction, xOffense achieves sharper
+task alignment, enhanced operational fidelity, and greater adapt-ability in nuanced or low-visibility environments.
+Beyond simply replacing the core language model, xOf-
+fense also incorporates a context-aware prompting scheme we
+refer to as grey-box prompting. In this setup, agents are equipped
+with partial system insights, such as protocol hints, observed
+services, or prior scan summaries, enabling them to make more
+informed decisions without relying on full system disclosure.
+This strategy preserves the operational constraints of black-box
+testing while offering minimal structured guidance, striking a
+balance between realism and agent effectiveness. By preserv-
+ing VulnBot’s three-phase pipeline reconnaissance, scanning,
+and exploitation xOffense ensures compatibility with existing
+workflows, facilitates direct benchmarking, and provides a ro-
+bust foundation for comparative evaluation.
+In this paper, we present the design, implementation, and
+evaluation of xOffense, a lightweight, domain-adaptive, and
+highly effective autonomous pentest system. Our key contri-
+butions are as follows:
+•An AI-driven multi-agent pentest system.We propose
+a novel agent-based framework in which specialized agents
+collaborate to cover all critical phases of pentest recon-
+naissance, vulnerability analysis, and exploitation. This
+design emulates the workflow of human red teams, en-
+sures modularity across tasks, and enables coherent or-
+chestration of complex attack paths in an autonomous
+manner.
+•A domain-adapted mid-scale LLM.At the core of our
+system lies Qwen3-32B, a 32B-parameter open-source
+model fine-tuned with Chain-of-Thought (CoT) pentest
+data. This adaptation empowers the model with precise
+multi-phase reasoning, accurate tool command genera-
+tion, and strong adaptability in complex exploitation work-
+flows.
+•Grey-box phase prompting.We introduce a context-
+aware prompting mechanism that selectively integrates
+environmental cues such as observed protocols, discov-
+ered services, and prior scan outputs into the agent rea-
+soning process. This strategy strikes a balance between
+black-box and white-box testing, reducing context loss
+and improving continuity across phases.
+•Extensive empirical validation.We conduct rigorous
+evaluations of xOffense on AutoPenBench and AI-Pentest-
+Benchmark, demonstrating state-of-the-art performance
+in both synthetic and real-world pentest scenarios. The
+system achieves superior task and sub-task completion
+rates compared to prior methods, confirming the effec-
+tiveness of multi-agent orchestration and domain-adapted
+LLMs.
+The remainder of this paper is organized as follows. Sec-
+tion 2 reviews prior studies on pentest and automation approaches,
+while Section 3 introduces the fundamental concepts that un-
+derpin automated systems. Section 4 describes the architecture
+of the proposed xOffense framework, including its fine-tuned
+2
+[page 3]
+Qwen3-32B model, grey-box prompting strategy, and multi-
+agent orchestration. We describe the experimental settings and
+benchmark datasets, evaluation metrics in Section 5. In Sec-
+tion 6 empirical results on two benchmarks and real-world ex-
+ploitation scenarios are reported and analyzed. Section 7 dis-
+cusses potential threats to validity and their implications for
+generalizability. In Section 8, we discuss ethical considerations
+and responsible use of the proposed framework, including po-
+tential misuse risks, deployment constraints, and implications
+for defensive cybersecurity research. Finally, Section 9 con-
+cludes the paper and outlines directions for future research.
+
+## Related Work (raw)
+
+[page 3]
+2.1. Pre-LLM automation and RL
+Deterministic orchestrators, such as DeepExploit, integrate
+scanners and exploit frameworks, including Metasploit, Nmap,
+Nikto, and WPScan, but rely on rigid rules and shallow evi-
+dence fusion, limiting adaptability to dynamic attack scenarios
+[3, 4, 13, 14, 15]. RL-based agents formulate pentesting as a
+Partially Observable Markov Decision Process (POMDP) with
+reward shaping, providing a principled approach to automating
+attack strategies [5, 6, 16]. Notably, the Raiju framework has
+made significant strides in automating post-exploitation tasks
+by leveraging RL algorithms, specifically Advantage Actor-Critic
+(A2C) and Proximal Policy Optimization (PPO) [17]. Inte-
+grated with Metasploit, Raiju trains specialized agents to per-
+form tasks such as privilege escalation, hashdump gathering,
+and lateral movement in real-world environments, achieving a
+success rate exceeding 84% across diverse attack types in four
+tested environments. However, RL-based approaches, includ-
+ing Raiju, face two primary challenges: (i) the need for exten-
+sive state and action space engineering, and (ii) limited cross-
+target transferability without costly retraining. These limita-
+tions highlight the need for more adaptive methods, such as
+LLMs, to enhance efficiency and generalization in pentest.
+2.2. LLM single-few-agent pipelines
+PentestGPT demonstrates a modular, self-interacting scaf-
+fold where an LLM plans, parses tool outputs, and synthesizes
+commands; this closes the perception↔action loop while mit-
+igating context loss via summarization [7]. AutoAttacker fo-
+cuses onpost-breachrealism with shell/Metasploit control across
+Windows/Linux, executing multi-step attacks [18]. Both high-
+light that language-grounded synthesis and disciplined tool use
+can automate substantial portions of a Cyber Kill Chain, yet
+often rely on large backbones and ad-hoc grounding.
+2.3. LLM multi-agent orchestration
+PentestAgent adopts RAG-grounded, role-based collabora-
+tion (reconnaissance, triage, exploitation) to reduce hallucina-
+tions and improve next step selection [8]. Additionally, VulnBotstructures collaboration via a PTG to preserve phase order (re-
+con→scanning→exploitation) and constrain branching; re-
+ported results include 30.3% overall and 69.05% sub-task com-
+pletion on AutoPenBench and strong performance on AI-Pentest-
+Benchmark [9, 10, 11]. RefPentester [19] introduces knowledge-
+informed self-reflection tied to stage recognition, improving re-
+covery from failed operations on Hack The Box targets. Rapid-
+Pen targets theinitial foothold(IP-to-shell) with a ReAct-style
+loop and retrieval of exploit knowledge, demonstrating fully
+autonomous compromises on HTB within minutes at modest
+cost [20]. The work of Weber et al. [21] presents Perses,
+a notable effort to enable small language models (SLMs) to
+perform automated privilege escalation through an extensible,
+role-specialized multi-LLM architecture. Perses shows that het-
+erogeneity, which assigns lightweight models to Planner, Com-
+mander, Summariser and domain-specific Overseers, can sub-
+stantially improve exploitation of simple misconfigurations. Im-
+portantly, the evaluation in Perses is narrowly scoped: experi-
+ments are conducted primarily on FreeBSD targets, employ a
+limited and largely handcrafted set of privilege escalation vul-
+nerabilities, and use a threat model tailored to configuration er-
+rors rather than broad end-to-end attacks. As a result, Perses
+demonstrates the viability of SLM heterogeneity in constrained
+environments but leaves open questions about transferability
+to full penetration pipelines (reconnaissance, scanning, multi-
+stage exploitation), complex real-world services, and heteroge-
+neous network topologies.
+2.4. Focused exploit studies (one-day, zero-day) and CTF-style
+agents.
+Fang et al. [22] show that, given CVE descriptions, GPT-4
+can exploit 87% of a 15 one-day vulnerability set, whereas other
+LLMs and scanners achieve 0%; without the description, suc-
+cess drops markedly (7%). Zhu et al. [23] further extend this
+to teams of agents (HPTSA) forzero-dayweb vulnerabilities,
+reporting up to 42% pass@5 and 18% pass@1 on 14 real-world
+cases with GPT-4. For broader skill evaluation, HackSynth
+proposes a two-module agent and two CTF-based benchmarks
+(PicoCTF/OverTheWire; 200 tasks) [24], while NYU CTF Bench
+(NeurIPS D&B) contributes a scalable open-source dataset and
+automation framework (200 CSAW CTF tasks) [25].
+2.5. Benchmarks and methodology
+The emergence of AI-driven pentest has been accompanied
+by a rapid proliferation of evaluation suites designed to mea-
+sure autonomy, tool integration, and end-to-end performance
+under controlled conditions. While the space remains nascent,
+a few benchmarks have begun to dominate experimental pro-
+tocols. Notably,AutoPenBenchandAI-Pentest-Benchmarkap-
+pear most frequently in recent studies, reflecting their alignment
+with realistic, multi-phase pentesting workflows and their abil-
+ity to grade performance across autonomy levels and subtasks.
+Conversely, more specialized testbeds such asCVE-Benchtar-
+get specific exploitability dimensions, such as real-world CVEs
+in web contexts, and thus see adoption in works focusing on
+vulnerability exploitation rather than full-cycle orchestration.
+3
+[page 4]
+Capture The Flag resources such asNYU CTF Benchand the
+datasets introduced byHackSynthhave also gained traction,
+particularly for skill-granular or task-decomposed evaluations,
+though their scenarios often differ from operational pentests in
+scope and realism.
+Within this landscape, AutoPenBench offers open and stan-
+dardized graded tasks spanning web, network, and cryptographic
+targets, with configurable autonomy modes to support com-
+parisons between orchestration strategies and model backbones
+[10]. AI-Pentest-Benchmark provides VM-based targets, en-
+abling reproducible end-to-end penetration tests [11], thereby
+supporting performance attribution across discovery, exploita-
+tion, and post-exploitation phases. CVE-Bench grounds eval-
+uation in real-world web CVEs, reporting typical success rates
+in the low teens even for state-of-the-art agents, highlighting
+the gap between research prototypes and robust autonomy [26].
+Methodological recommendations across these works increas-
+ingly emphasize standardizing budget constraints, clearly label-
+ing autonomy levels, and reporting detailed error modes to pre-
+vent overestimation of capabilities [27].
+2.6. Positioning of our work
+Relative to single-agentPentestGPT[7] and post-breach
+AutoAttacker[18], we retain a multi-agent/PTG discipline akin
+toPentestAgent/VulnBot[8, 9] but differ in three ways: (i) pri-
+oritizing mid-scale, open backbones for cost-effective, on-prem
+deployment; (ii) employinggrey-box phase promptingto main-
+tain phase continuity while effectively limiting drift; and (iii)
+aligning evaluation with open substrates (AutoPenBench, AI-
+Pentest-Benchmark, and where applicable CVE-Bench) under
+fixed budgets and sub-task breakdowns [10, 11, 26, 27].
+2.7. Takeaways.
+Outcomes hinge on (i)grounding quality(RAG/summaries/-
+validators) and (ii)orchestration discipline(roles/PTG/reflec-
+tion). Single-agent pipelines set baselines; role-structured multi-
+agent systems consistently improve reliability; reflective and
+IP-to-shell variants further push autonomy at kill-chain ends;
+one-day/zero-day studies quantify limits of discovery vs. ex-
+ploitation [22, 23]. Our approach emphasizes cost-effective, re-
+producible deployment with mid-scale open models, PTG struc-
+ture, and grey-box prompts under open, reproducible protocols
+[10, 11, 26, 27].

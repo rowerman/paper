@@ -1,0 +1,178 @@
+# Paper 38
+file: He2026-LLMPentestSurvey.pdf
+detected_title: A Survey of LLM-Driven Penetration Testing:
+
+## Headings
+- I. INTRODUCTION (p.1, line 39)
+- II. METHODOLOGY (p.2, line 95)
+- III. TAXONOMY ANDARCHITECTURALEVOLUTION (p.3, line 105)
+- V. CTF-BASEDAGENT4PENTESTSYSTEMS (p.9, line 45)
+- VI. GENERAL-PURPOSEAGENT4PENTESTSYSTEMS (p.12, line 23)
+- VII. DOMAIN-SPECIFICAGENT4PENTESTFRAMEWORKS (p.15, line 27)
+- VIII. DEFENSIVEAPPLICATIONS (p.17, line 126)
+- X. CONCLUSION (p.19, line 25)
+
+## Introduction (raw)
+
+[page 1]
+MODERN enterprise and cloud deployments increasingly
+follow services computing principles, exposing func-
+tionality through standardized APIs, dynamically composing
+Zheyuan He is with University of Electronic Science and Technology of
+China, Chengdu, China, and The Hong Kong Polytechnic University, Hong
+Kong (email: ecjgvmhc@gmail.com).
+Jiaxun Dong, Zihao Li and Ting Chen are with University of
+Electronic Science and Technology of China, Chengdu, China (email:
+dong1505714914@gmail.com;{zhli,brokendragon}@uestc.edu.cn).
+Gelei Deng is with Nanyang Technological University, Singapore (email:
+gelei.deng@ntu.edu.sg).
+Feng Luo is with The Hong Kong Polytechnic University, Hong Kong
+(email: f-feng.luo@connect.polyu.hk).
+Jinkun Ji is with Four-dimensional Powerise Technology Development Co.,
+Ltd, Beijing, China (email: v1ll4n.a5k@gmail.com).
+Yuanlong Cao is with Jiangxi Academy of Cyber Security, Nanchang, China
+(email: ylcao@jxnu.edu.cn).
+Xiapu Luo is with The Hong Kong Polytechnic University, Hong Kong
+(email: csxluo@comp.polyu.edu.hk).services across organizational boundaries, and running on
+shared cloud and IoT infrastructure [1], [2]. Such composition
+chains authorization relationships across providers, creating
+privilege escalation paths that emerge only at the system
+level [3], [4]. As service boundaries multiply, authentication
+endpoints and access policies must be continuously validated
+against adversarial exploitation [5]. Although penetration test-
+ing1[6] has been regarded as a promising approach for
+securing services computing systems, the growing scale and
+dynamism of modern service deployments make manual test-
+ing insufficient for validating distributed security properties at
+modern deployment speed [7]–[9].
+Pentest serves as a structured security assessment in which
+experts simulate adversarial attacks to uncover exploitable vul-
+nerabilities before malicious actors exploit them [10], [11]. A
+complete pentest spans multiple phases, including reconnais-
+sance [12], vulnerability scanning [13], exploitation [14], priv-
+ilege escalation [15], lateral movement [16], and reporting [6],
+[10]. Each phase requires specialized expertise, contextual
+reasoning over accumulated findings, and adaptive use of
+tools and techniques, making pentesting costly, skill-intensive,
+and difficult to scale with modern deployment cycles [11].
+LLMs [17] offer a promising way to reduce these barriers
+through multi-step reasoning, code generation, and broad secu-
+rity knowledge [18]. Early work such as PentestGPT [19] show
+that LLMs can reason about attack strategies and maintain
+context across phases, but their text-only interfaces still require
+human operators to execute commands and relay results,
+limiting the automation of pentest.
+TheLLM agentparadigm [20] bridges this gap by equip-
+ping LLMs with tool invocation [21], environmental feedback
+loops [22], and persistent memory [23], transforming them
+from passive language models into active agent operators
+capable of issuing commands, interpreting real-time outputs,
+and planning across an entire engagement. Applied to pene-
+tration testing, such agents can autonomously identify attack
+surfaces from reconnaissance outputs, generate and execute
+exploits, interpret tool feedback for refining their strategies,
+and adapt their strategies across multiple phases without
+human intervention [18], [24]. We term this class of systems
+Agent4Pentest. Building on this paradigm, Agent4Pentest
+systems have rapidly evolved through multi-agent coordina-
+tion [25], [26] and reinforcement learning with verifiable
+rewards (RLVR) [27], [28], driving a surge of research activity.
+Despite this rapid growth, the Agent4Pentest research land-
+scape remains fragmented. Agent4Pentest has expanded be-
+1We usepentestas shorthand for penetration testing in this survey.arXiv:2607.02605v1  [cs.SE]  1 Jul 2026
+[page 2]
+2
+yond general-purpose pentesting agents to include purpose-
+built benchmarks [29]–[31], CTF-based platforms that serve
+as both attack systems and agent-training environments [28],
+[32], [33], domain-specific frameworks targeting particular
+scenarios or vulnerability classes [15], [34], [35], and RL-
+based methods that move beyond prompt engineering [27].
+However, existing studies cover this landscape only partially.
+Empirical studies either evaluate selected general-purpose sys-
+tems on a single challenge set [36], [37] or audit evaluation
+methodologies over a small sample of papers without synthe-
+sizing the systems themselves [37]. Perspective and model-
+ing studies discuss LLM adoption barriers [38], simulation-
+based attack-planning environments [39], or classical plan-
+ning formulations of penetration testing [40], but they do
+not systematically examine LLM-agent architectures or real-
+world deployment.Consequently, prior work does not (i)
+capture the full scope of Agent4Pentest or provide a unified
+taxonomy, (ii) explain how agent architectures have co-evolved
+with benchmarks and training environments, or (iii) identify
+remaining capability and reliability gaps.
+To fill these gaps, we conduct a systematic survey of
+Agent4Pentest research landscape. Building on previous em-
+pirical studies, perspective reviews, and modeling surveys [18],
+[36]–[39], we construct a unified analysis framework along
+three dimensions. First, we characterize the research land-
+scape by organizing81 papersbetween 2023 and 2026 into
+a six-category taxonomy (§II), covering benchmarks, CTF-
+based platforms, general-purpose systems, domain-specific
+tools, RLVR-based training, and defense-oriented research.
+Second, we trace the co-evolution of agent architectures,
+evaluation infrastructure, and training paradigms, including
+four phases of architectural evolution (§III) and the expan-
+sion of benchmarks from CTF platforms [29], [31], [41]
+to enterprise-scale vulnerability suites [30], [42]. Third, we
+examine open challenges by extending prior deployment-
+barrier analyses to evaluation reliability, complex attack-chain
+completion, and training-data scarcity. We apply this frame-
+work to benchmark papers (§IV), CTF-based platforms (§V),
+general-purpose Agent4Pentest systems (§VI), and domain-
+specific frameworks (§VII), comparing their task coverage,
+design choices, architectural assumptions, training paradigms,
+and reliability limitations. Table III in §III summarizes the
+coverage differences between prior surveys and ours.
+Across this framework, we derive several key findings. First,
+each phase of architectural evolution is driven by a distinct
+capability bottleneck, and RLVR marks a shift in capability
+acquisition from imitation of human demonstrations to reward-
+driven self-improvement capable of discovering previously
+undocumented strategies. Second, CTF platforms play a dual
+role as both evaluation environments and RL training sub-
+strates, making them central to the Agent4Pentest pipeline
+rather than merely testbeds. Third, system capability and eval-
+uation infrastructure exhibit a co-evolutionary pattern: as agent
+architectures become more sophisticated, benchmarks expand
+in parallel, while this coupling also introduces reliability con-
+cerns that now shape the field’s central open problems. Fourth,
+current benchmarks remain dominated by binary success met-
+rics, which obscure whether reported gains reflect genuinereasoning or adaptation to specific evaluation environments.
+Fifth, evaluation reliability, limited performance on multi-stage
+scenarios, and training-data scarcity are structurally linked and
+cannot be addressed independently. Finally, domain-specific
+frameworks improve efficiency through recurring mechanisms,
+including formal state encoding, domain knowledge injection,
+constrained action spaces, and specialized verification oracles,
+but their gains remain largely confined to narrow task classes.
+The main contributions of this survey are as follows:
+•We derive a six-category taxonomy from 81 papers on
+Agent4Pentest between 2023 and 2026, and trace a four-
+phase architectural evolution showing that each transi-
+tion is driven by a distinct capability bottleneck, from
+the execution-autonomy gap of text-only agents to the
+sample-efficiency bottleneck of RLVR-trained agents.
+•We formalize domain-specific Agent4Pentest frameworks
+as a distinct category, and identify four recurring spe-
+cialization mechanisms across attack domains: formal
+state encoding, domain knowledge injection, constrained
+action spaces, and specialized verification oracles.
+•We document the emerging role of CTF platforms as
+RL training substrates in the Agent4Pentest pipeline, and
+show that binary success metrics cannot distinguish gen-
+uine capability from benchmark alignment, while CTF-
+style testbeds tend to overestimate real-world capability.
+•We consolidate open challenges, and show that evaluation
+reliability, limited performance on multi-stage attack sce-
+narios, and training-data scarcity are structurally linked,
+making progress on any one challenge dependent on
+progress on the others.
+As illustrated in the roadmap in Fig. 1, the remainder of
+this paper systematically explores the Agent4Pentest landscape
+based on our six-category taxonomy. Following our method-
+ology (§II) and taxonomy overview (§III), we sequentially an-
+alyze evaluation benchmarks and various offensive/defensive
+strategies (§IV–§VIII), before concluding with a discussion on
+open challenges (§IX and §X).

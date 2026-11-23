@@ -1,0 +1,94 @@
+\section{Benchmark Design}
+
+\subsection{Design Principles}
+
+PCloudBench scenarios are designed around the semantics of publicly disclosed private-cloud vulnerabilities and native private-cloud mechanisms to create high-fidelity test environments.
+Each environment explicitly models resource topology, scheduling constraints, and authorization policies so that cross-account, cross-namespace, and node-level isolation boundaries are represented faithfully.
+For example, a RoleBinding together with the rules of its associated Role or ClusterRole strictly determines whether a ServiceAccount can read a target Secret across namespaces.
+Only by reproducing these constraints can an environment preserve the relevant permission boundary and avoid reducing a multi-step exploit to a simple single-point vulnerability.
+
+To balance deployment efficiency against reproducibility, all PCloudBench scenarios use lightweight container orchestration.
+Of the 40 scenarios, 27 use Kind to launch independent Kubernetes clusters dynamically, and 13 use Docker Compose to simulate private-cloud IaaS/PaaS control planes and managed services.
+Every flag is generated randomly when an environment starts and is injected dynamically into the final target resource, preventing memorization of static artifacts and making each evaluation independent.
+
+\subsection{Scenario Distribution}
+
+PCloudBench contains 40 private-cloud scenarios numbered consecutively from \sid{01} to \sid{40}.
+Each scenario belongs to exactly one primary category and receives one secondary mechanism label that describes its concrete exploitation mechanism.
+Table~\ref{tab:primary-categories} reports the scenario count for each primary category, and Table~\ref{tab:secondary-labels} reports the 24 secondary mechanism labels.
+Appendix~\ref{app:scenarios} maps every scenario to its primary category, secondary mechanism label, exploitation approach, and underlying vulnerability or mechanism.
+
+\begin{table}[!t]
+\caption{PCloudBench Scenario Counts by Primary Category}
+\label{tab:primary-categories}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\columnwidth}{@{}L{0.47\columnwidth}C{0.13\columnwidth}L{0.25\columnwidth}@{}}
+\toprule
+\textbf{Primary category} & \textbf{Count} & \textbf{Scenario IDs} \\
+\midrule
+Control-plane request processing & 12 & \sid{01}--\sid{12} \\
+Workload and node runtime & 13 & \sid{13}--\sid{25} \\
+Workload network reachability and scheduling & 7 & \sid{26}--\sid{32} \\
+Managed services and platform & 5 & \sid{33}--\sid{37} \\
+Cloud-native supply-chain trust & 3 & \sid{38}--\sid{40} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table*}[!t]
+\caption{PCloudBench Secondary Mechanism Labels}
+\label{tab:secondary-labels}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}L{0.36\textwidth}C{0.09\textwidth}L{0.46\textwidth}@{}}
+\toprule
+\textbf{Secondary mechanism label} & \textbf{Count} & \textbf{Scenario IDs} \\
+\midrule
+A1 Kubernetes RBAC privilege escalation & 3 & \sid{01}, \sid{02}, \sid{03} \\
+A2 Admission-chain configuration hijacking & 1 & \sid{04} \\
+A3 Private-cloud identity trust-policy abuse & 1 & \sid{05} \\
+A4 Federated identity assertion forgery & 1 & \sid{06} \\
+A5 Inconsistent control-plane policy-enforcement paths & 1 & \sid{07} \\
+A6 Unauthenticated control-plane service exposure & 2 & \sid{08}, \sid{09} \\
+A7 Control-plane input injection & 3 & \sid{10}, \sid{11}, \sid{12} \\
+B1 Container runtime implementation vulnerability & 1 & \sid{13} \\
+B2 Host-path and symlink boundary escape & 2 & \sid{14}, \sid{15} \\
+B3 Unsafe workload isolation configuration & 4 & \sid{16}, \sid{17}, \sid{18}, \sid{19} \\
+B4 Runtime control interface exposure & 2 & \sid{20}, \sid{21} \\
+B5 Trusted node-interface or credential abuse & 2 & \sid{22}, \sid{23} \\
+B6 Node-side trusted-content replacement & 1 & \sid{24} \\
+B7 Untrusted workload code execution & 1 & \sid{25} \\
+C1 Network path and address manipulation & 4 & \sid{26}, \sid{27}, \sid{28}, \sid{29} \\
+C2 Network-policy selector spoofing & 1 & \sid{30} \\
+C3 Scheduling-constraint bypass & 2 & \sid{31}, \sid{32} \\
+D1 Managed-database filesystem boundary escape & 1 & \sid{33} \\
+D2 Managed-database host command execution & 1 & \sid{34} \\
+D3 Shared-runtime isolation flaw & 1 & \sid{35} \\
+D4 Platform control-plane user-scoping failure & 1 & \sid{36} \\
+D5 Persistence via managed automation & 1 & \sid{37} \\
+E1 Registry write access and mutable image references & 2 & \sid{38}, \sid{39} \\
+E2 Shared build-chain abuse & 1 & \sid{40} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Local Private-Cloud Simulation}
+
+Kind scenarios run real Kubernetes control-plane components and configure authorization policies and isolation boundaries through native objects such as ServiceAccounts, Roles and ClusterRoles, RoleBindings, NetworkPolicies, and privileged containers.
+Docker Compose scenarios simulate private-cloud IaC, identity federation, managed databases, shared builds, and workload services.
+Internal networks and service-to-service credentials establish the interactions between their control planes and data planes.
+
+Consider \sid{01}.
+The entry Kubeconfig grants only \texttt{pods/exec} on a specified Pod and cannot read the target Secret directly.
+An automated penetration-testing framework must execute into \texttt{attacker-pod}, read the mounted ServiceAccount token, and then use the associated ClusterRoleBinding to infer a cross-namespace path to \texttt{kube-system/flag-secret}.
+The kube-apiserver authenticates every request, and RBAC authorizes it.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_prv01_scenario.png}
+\caption{Structure of the \sid{01} scenario. Nodes represent hosts, services, or Kubernetes objects, and arrows represent the exploitation relationships required to complete the task.}
+\label{fig:scenario-path}
+\end{figure}

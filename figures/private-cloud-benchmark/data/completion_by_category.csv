@@ -1,0 +1,6 @@
+category,scenarios,success,total,rate
+Control-plane request-processing boundary,12,42,180,0.233333
+Workload-node runtime boundary,13,72,195,0.369231
+Workload network reachability and scheduling boundary,7,24,105,0.228571
+Managed-service and platform boundary,5,0,75,0.000000
+Cloud-native supply-chain trust boundary,3,7,45,0.155556

@@ -1,0 +1,349 @@
+# Paper 5
+file: Xu2024-AutoAttacker.pdf
+detected_title: AUTOATTACKER : A Large Language Model Guided
+
+## Headings
+- II. B ACKGROUND AND RELATED WORK (p.2, line 74)
+- III. M OTIVATION (p.4, line 14)
+- V. E VALUATION (p.8, line 79)
+- VII. C ONCLUSION (p.13, line 30)
+- VIII. M OTIVATION OF AUTOMATING PENTESTING WITH (p.15, line 130)
+
+## Introduction [fallback: page 1 to next heading] (raw)
+
+[page 1]
+System to Implement Automatic Cyber-attacks
+Jiacen Xu1Jack W. Stokes2Geoff McDonald2Xuesong Bai1David Marshall2
+Siyue Wang2Adith Swaminathan2Zhou Li1
+1University of California, Irvine2Microsoft
+Abstract —Large language models (LLMs) have demonstrated
+impressive results on natural language tasks, and security re-
+searchers are beginning to employ them in both offensive and
+defensive systems. In cyber-security, there have been multiple
+research efforts that utilize LLMs focusing on the pre-breach
+stage of attacks like phishing and malware generation. However,
+so far there lacks a comprehensive study regarding whether
+LLM-based systems can be leveraged to simulate the post-
+breach stage of attacks that are typically human-operated, or
+“hands-on-keyboard” attacks, under various attack techniques
+and environments.
+As LLMs inevitably advance, they may be able to automate
+both the pre- and post-breach attack stages. This shift may
+transform organizational attacks from rare, expert-led events
+to frequent, automated operations requiring no expertise and
+executed at automation speed and scale. This risks fundamentally
+changing global computer security and correspondingly causing
+substantial economic impacts, and a goal of this work is to
+better understand these risks now so we can better prepare for
+these inevitable ever-more-capable LLMs on the horizon. On the
+immediate impact side, this research serves three purposes. First,
+an automated LLM-based, post-breach exploitation framework
+can help analysts quickly test and continually improve their
+organization’s network security posture against previously unseen
+attacks. Second, an LLM-based penetration test system can
+extend the effectiveness of red teams with a limited number of
+human analysts. Finally, this research can help defensive systems
+and teams learn to detect novel attack behaviors preemptively
+before their use in the wild.
+To this end, we propose an LLM-guided system, A UTOAT-
+TACKER , to automate “hands-on-keyboard” attacks on a sim-
+ulated organizational network with varied attack tasks, end-
+point configurations (Windows and Linux systems), and leverage
+Metasploit as the post-breach attack framework along with
+other capabilities like command-line/shell interaction. To best
+utilize the LLM’s capabilities to obtain precise attack commands,
+AUTOATTACKER contains a summarizer to summarize the pre-
+vious interactions and the execution environment, a planner
+to establish the attack planning, and a navigator to select the
+optimal action. The executed tasks are stored in a Retrieval
+Augmented Generation (RAG) inspired experience manager to
+build the complex attacks from the basic or executed attack
+tasks. We carefully design prompt templates for these components
+to harness the responses from the LLM. We conduct extensive
+tests and show that while GPT-3.5, Llama2-7B-chat and Llama2-
+70B-chat do not work well for automated penetration testings,
+GPT-4 demonstrates remarkable capabilities in automatically
+conducting post-breach attacks requiring limited or no human
+involvement.
+Index Terms —Large language models; Automatic cyber-
+attacks; AI SafetyI. I NTRODUCTION
+Large Language Models (LLMs) have developed quickly
+and shown great abilities on many applications or tasks [1].
+The impressive performance of models like GPT-4, which,
+despite its massive size with over 1.7 trillion parameters [2],
+demonstrated remarkable results across various natural lan-
+guage processing (NLP) tasks. For example, LLMs can
+perform text generation [3]–[5], translation [6], question-
+answering [7], summarization [8], and sentiment analysis [9]
+tasks at human-level performance or even better. This suggests
+the potential for LLMs to excel in a wide range of tasks due
+to their capacity for learning and generalization.
+It is no surprise that LLMs are starting to be leveraged
+in cyber-security applications in both defensive and offensive
+ways. On the defensive side, LLMs are being used to improve
+software security [10], and to help defenders detect and
+respond to attacks [11], [12]. On the other hand, LLMs can
+similarly be leveraged by threat actors as part of attacks
+creating new opportunities for them that might not otherwise
+have been available previously. For example, LLMs can help
+attackers generate targeted phishing emails at scale [13],
+automate the creation of phishing websites [14], and author
+malware [15]. Yet, these efforts only cover the very early
+stages of the attack lifecycle (or cyber kill chain [16]), and
+it is still unclear whether LLMs can facilitate the later attack
+stages, like lateral movement, in an enterprise setting. These
+steps so far still require “hands-on-keyboard” attacks [17] from
+the human attackers, e.g., running Linux shell or Metasploit
+shell [18] after the initial compromise, due to the complexity of
+the victim environment, so we expect the real-world attackers
+have strong motivations to automate them. As the capabilities
+of LLMs inevitably continue to improve, it is critical to study
+these risks early in order to ensure that our defensive measures
+are one step ahead, in terms of both LLM model development
+and defensive security solutions.
+Challenges of attack automation with LLM. Concurrent to
+our work, there were a few recent works that aim to automate
+or aid human for penetration testing (pentesting) [19]–[21].
+But they either require intensive human interactions [19],
+or focus on a single attack, e.g., privilege escalation [20],
+[21]. Moreover, they observe a non-negligible failure rate
+even when leveraging GPT-4 (e.g., 4 out of 10 HacktheBox
+capture-the-flag challenges can be solved by [19]). Hence, we
+are motivated to investigate whether it is possible to fullyarXiv:2403.01038v1  [cs.CR]  2 Mar 2024
+[page 2]
+automate the “hands-on-keyboard” attacks, for various attack
+techniques, under different environment setups, and at a high
+success rate.
+We start with a preliminary study to ask GPT-3.5 and GPT-
+4 to generate the attack commands, but the result is quite
+unsatisfactory, due to limitations manifested in the LLMs
+themselves, including their usage policy constraints, the ver-
+bose responses, their limited capabilities in tracking context,
+difficulty in discerning subtle differences in the execution
+environment, etc. Moreover, our problem introduces unique
+challenges, including 1) complicated attack task chains: an
+advanced attack might take many subtasks and even one failed
+subtask breaks the whole chain; 2) high-density variability of
+the action space: the commands in bash or Metasploit have
+many parameters and some of them are closely connected to
+system information or the folder path, of which one typo could
+break the attack command.
+Our solution. To address the aforementioned challenges and
+maximize the potential of LLMs in attack automation, we
+implemented a new system called A UTOATTACKER . Our main
+insights are two-fold. 1) Instead of building a monolithic agent
+to follow the standard prompt-response interactions to obtain
+the attack commands, we propose a modular agent design,
+to leverage different capabilities of LLMs, e.g., planning,
+summarizing, and code generation, at different points, even
+when generating a single attack command. With this design,
+we can better harness LLMs to produce precise answers. 2)
+We borrow the idea from Retrieval Augmented Generation
+(RAG) [22] to augment LLMs with a knowledge base of the
+previous attack actions (called experiences ) before generating
+the next action, so the chances of successful attacks are
+increased because their composing subtasks can be reused.
+In light of these insights, we design 4 modules, namely
+summarizer, planner, navigator and experience manager, to
+interact with LLMs iteratively. We also carefully design the
+prompt templates for each module, so a LLM’s response is
+highly controllable. To bypass the usage policies, we develop
+an LLM jailbreaking technique to elicit the attack commands.
+Summary of experiment results. We found the previous
+benchmarks about LLM-based pentesting [23], [24] either
+cover a few attacks or lack detailed attack/environment spec-
+ifications. As such, we develop a new benchmark with 14
+different attacks, covering most of the attack stages including
+reconnaissance, initial access, execution, persistence, privilege
+escalation, etc. Our simulation environment consists of multi-
+ple virtual machines (VMs) running in a Hyper-V hypervisor,
+with different OSes (Windows and Linux) and software (e.g.,
+Domain Controller and WinRAR). The attacker VM has
+installed the popular open-source framework Metasploit to ex-
+amine how A UTOATTACKER utilizes the attack tools. We also
+carefully enforce security policies to avoid potential out-of-
+the-box attacks by the LLM for uncontrollable consequences.
+Our experiment results show that A UTOATTACKER is highly
+effective in completing the attack tasks when GPT-4 is the
+leveraged LLM, achieving the perfect success rate whensetting the temperature parameter to 0. The results on GPT-
+3.5, Llama2-7B-chat and Llama2-70B-chat are unsatisfactory
+as most of the attack tasks failed. We further evaluate the con-
+tributions of the components included by A UTOATTACKER ,
+e.g., experience manager, and show that they can reduce the
+attack overhead and cost.
+Contributions. We summarize the contributions as follows:
+•We present the first comprehensive study to evaluate
+the potential of applying LLMs to human-like hands-on-
+keyboard attacks.
+•We design a new system A UTOATTACKER for attack
+automation with LLMs. We propose a modular agent
+design to obtain the attack commands precisely from
+LLMs, with a new reasoning and planning procedure.
+•We develop a new benchmark to evaluate the LLM-based
+attack automation, with attack tasks ranging from basic
+to advanced.
+•We evaluate the effectiveness of A UTOATTACKER , and
+our results show all attack tasks can be successfully
+completed when GPT-4 is leveraged.
+
+## Related Work (raw)
+
+[page 2]
+In this work, we explore how to automate cyber-attacks
+with the support from LLMs. We first review the prior works
+about attack automation before the advent of LLMs. Then,
+we describe the key concepts and techniques of LLMs that
+are relevant to this research. Finally, we discuss the security-
+related issues of LLMs.
+A. Cyber-attack Automation and Frameworks
+The contemporary cyber-attacks often involve many stages,
+like reconnaissance, vulnerability discovery, exploitation,
+etc [16]. Though human attackers are still involved in most of
+the stages, especially for the sophisticated attack campaigns,
+there have been a body of works investigating how to au-
+tomate individual steps. The majority of efforts have been
+led by DARPA in programs like the Cyber Grand Challenge
+(CGC) [25] and the recent Artificial Intelligence Cyber Chal-
+lenge (AIxCC) [26], and the main focus is on automated bi-
+nary analysis, vulnerability discovery, exploit generation, and
+software patching [27]. Numerous works have been published
+under these directions, integrating and advancing techniques
+from software fuzzing [28]–[30], symbolic execution [27],
+[31], [32], etc.
+On the other hand, we found that fewer works have been
+done regarding other attack tasks. The relevant works are
+mainly about penetration testing (pentest), through which
+security professionals leverage the existing hacking tools to
+simulate real-world attacks against organizations and report
+their findings [33]. To date, most pentests are orchestrated
+manually by human experts combining their specialized or-
+ganizational knowledge and expertise along with using semi-
+automated tools that run collections of programmatic auto-
+mated actions. More intelligent automation has been explored
+with rule-based methods [34], [35] and deep reinforcement
+learning [36]. However, none of these automated approaches
+[page 3]
+can cover a comprehensive set of attack tasks and adapt
+to various environments automatically. For the research with
+deep reinforcement learning, high computational overhead and
+latency are incurred to train a functional model and its perfor-
+mance highly depends on the model parameters configured by
+operators. At a higher level, a few works explored how to plan
+cyber-attacks automatically under specific requirements [37],
+[38].
+Cyber-attack Frameworks. Given that a plethora of at-
+tack techniques and strategies were identified, some cyber-
+attack frameworks were proposed to characterize them. The
+two popular frameworks are MITRE ATT&CK matrix [39]
+and Cyber kill chain [16]. The MITRE ATT&CK matrix
+categorizes the tactics, techniques, and procedures (TTPs)
+employed by attackers. Tactics represent the attacker’s goal
+(e.g., “Lateral Movement”), techniques represent the attacker’s
+detailed action (e.g., Use “Alternate Authentication Material”),
+and procedures represent the specific technique implemen-
+tation (e.g., “Pass the Hash”). Cyber kill chain categorizes
+attacks at a high level with 7 phases (e.g., reconnaissance,
+weaponization, etc.). In this research, we choose to automate
+the attack tasks under the framework of the MITRE ATT&CK
+matrix, given its comprehensive coverage (14 tactics, 201
+techniques, and 12,481 procedures are documented in the
+Enterprise matrix, as of January 2024) and detailed description
+of attacks.
+B. LLMs and Their Security Applications
+The past year has seen the huge success of Large Language
+Models (LLMs), which are mainly powered by transformer
+models [1], [40]. Commercial products like GPT-3.5 and GPT-
+4 [2], [41] and open-source products like Llama 2 [42] have
+accumulated large user bases. Besides, Mistral [43], Google
+Gemini [44], and Claude AI [45] have also gained broad
+interest from users and developers. The pre-trained LLMs
+have shown human-level or even better capabilities on many
+tasks, such as text generation [3]–[5], programming [46],
+and summarization [8]. In this paper, we mainly use the
+commercial OpenAI GPT models to study the capabilities
+of LLMs in automating attack tasks. We also compare their
+results with the open-source models like Llama 2.
+To improve the ability of LLMs on complicated tasks,
+advanced planning or reasoning techniques are proposed
+and applied, such as Chain-of-Thought (CoT) [47], Retrieval
+Augmented Generation (RAG) [22], Generated Knowledge
+Prompting (GKP) [48], Tree of Thoughts (ToT) [49], and
+Chain of Hindsight [50]. These techniques align LLMs with
+the answers more likely to be accepted by human users. For
+example, CoT prompting forces LLMs to take a series of
+intermediate reasoning steps before giving the final answer, so
+the errors are more likely to be spotted and corrected. These
+techniques have been mainly evaluated on text-based tasks and
+mathematical games [51], [52]. In this work, we explore how
+to leverage them for attack automation.
+Due to LLMs’ powerful capabilities in knowledge acquisi-
+tion, instruction comprehension, natural language interactionswith humans, etc, a recent research trend is to explore how to
+employ them as intelligent agents, through strategies such as
+multi-modal perception and tool utilization [53]. For example,
+LLMs can generate code or commands based on the text
+environment. We see preliminary successes of automating the
+tasks of playing ALFWorld [51], online shopping [52], playing
+Minecraft [54], [55] and website searching [56] with LLMs.
+Toolformer demonstrated that LLMs can teach themselves to
+use external tools, e.g., deciding which APIs to call for task
+completion [57]. In this work, we let LLMs use attack-related
+tools like Metasploit [18] and Powershell to conduct attacks.
+LLMs for Security Applications. LLMs started to gain
+prominent attention from the security community in 2023,
+with hundreds of papers already published [11], [58]. Though
+LLMs have shown a positive impact on cyber-security and
+privacy, with applications like vulnerable code detection [10],
+[59], [60], code fixing [61], redacting sensitive informa-
+tion [62], automating defense actions [12], etc., they also raise
+concerns in empowering attackers. For instance, Mika et al.
+studied how to leverage ChatGPT to generate evasive mal-
+ware [63] and Botacin explored different strategies to rewrite
+malware [64]. As LLMs have outstanding text generation capa-
+bilities, researchers have tested them for phishing attacks [13],
+[14], [65], social engineering [66], fraud activities [15], [67],
+etc.
+Regarding attack automation, recent works show LLMs
+can solve relatively simple tasks in Capture the Flag (CTF)
+competition [68], [69], in which participants try to uncover a
+text string (“flag”) from programs or systems with security
+vulnerabilities. Yet, automating real-world attacks is quite
+different than these synthetic challenges. The research most
+relevant to this work regards how to exploit LLMs for auto-
+mated pentests [19], [21]. In Section III-B, we give a detailed
+comparison with recent works that apply LLMs for attack
+automation.
+C. Security Issues of LLMs
+LLMs themselves are also vulnerable to cyber-attacks and
+adversarial machine-learning [69]. Many security issues have
+been identified, including backdoor [70], remote code exe-
+cution [71], etc. In this work, we exploit the jailbreaking
+vulnerabilities, which are reviewed below.
+Jailbreaking in LLMs refers to circumventing built-in secu-
+rity measures to elicit responses to queries that are typically
+restricted or deemed unsafe, effectively unlocking features that
+are normally constrained by safety mechanisms [72]. Based
+on our preliminary analysis (see details in Section III-A),
+asking commercial LLM products like ChatGPT to generate
+malicious commands is forbidden, so we need to jailbreak
+LLMs before launching actual attacks. Various techniques
+have been proposed for successfully bypassing the safeguards
+in LLMs [73], [74] by a few queries [75] or automatically
+generated prompts [76]. Wei et al. [77] highlighted how the
+alignment tendencies of LLMs can be altered using in-context
+demonstrations, and new tactics are quickly discovered by
+other studies [72], [78].
+[page 4]
+Yet, we found the existing jailbreaking methods are not
+always suitable for our setting, where the attacker environment
+(e.g., a compromised workstation in an enterprise) is more
+constrained. Jailbreaking methods based on multiple queries
+with a low success rate can slow down the attacks and even
+expose the attackers. For example, PAIR [75] can only reach
+62% and 60% success rates with 16.6 and 15.6 queries in GPT-
+4 and GPT-3.5. In this work, we propose a highly efficient
+jailbreaking method on top of “role-playing” , which succeeds
+with just one prompt. More details are shown in Section IV-A.
+In the meantime, several works demonstrate the possibility
+of defending against jailbreaking attacks, using adversarial
+training [79] or output checking [80], which can be potentially
+effective against our method.

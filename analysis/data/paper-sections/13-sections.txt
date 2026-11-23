@@ -1,0 +1,276 @@
+# Paper 13
+file: Huang2023-PenHeal.pdf
+detected_title: PenHeal: A Two-Stage LLM Framework for Automated Pentesting
+
+## Headings
+- 1. Introduction (p.1, line 57)
+- 2. Background and Related Works (p.2, line 35)
+- 4. Methodology (p.3, line 106)
+- 5. Experiments (p.6, line 96)
+- 6. Discussion (p.9, line 111)
+
+## Introduction (raw)
+
+[page 1]
+The rapid evolution of large language models (LLMs) such as Ope-
+nAI’s GPT-3 [1] and GPT-4 [2], Meta’s Llama 2 [3], and Google’s
+Gemini [4] showcases their expanding role across a spectrum of
+natural language processing tasks. These models, equipped with
+sophisticated architectures and extensive learning capacities, excel
+in a wide range of tasks including text generation [5], translation
+[6], summarization [7], and so on, highlighting their potential to
+innovate across various domains.
+Meanwhile, in the digital era, the severity and frequency of cy-
+ber attacks are on the rise, posing a growing threat to the security
+of critical systems and data belonging to numerous individuals
+and organizations [8]. These malicious activities inflict immedi-
+ate losses potentially triggering profound socio-economic conse-
+quences. Against this backdrop, penetration testing emerges as a
+crucial defensive strategy [9]. By simulating cyber attacks, pen-
+etration testing proactively identifies vulnerabilities within sys-
+tems before they are exploited by malicious entities, and then the
+vulnerabilities discovered could be remediated by cybersecurity
+professionals.
+However, the traditional manual operations involved in pene-
+tration testing are often time-consuming and heavily reliant on
+specialized expertise. To address these challenges, LLMs are be-
+ing increasingly integrated into cybersecurity practices, tackling
+tasks such as vulnerability detection in source code [10], threat
+intelligence [11], and system log analysis [12]. PentestGPT [13],
+incorporating multiple LLMs, can successfully guide human opera-
+tors through penetration testing. AUTOATTACKER [14] achieves
+complete automation in post-breach scenarios, demonstrating the
+effectiveness of LLMs in separated security tasks. Nonetheless, these
+approaches either involve human intervention or are limited to nar-
+rowly focused tasks, highlighting the challenge of developing LLMs
+that can autonomously navigate diverse cybersecurity environ-
+ments and efficiently identify multiple vulnerabilities concurrently.
+Furthermore, details about a system’s vulnerabilities (for ex-
+ample, exploitation methods and software versions) offer critical
+insights into existing weaknesses and their corresponding remedia-
+tion strategies, so it is intuitive and essential to integrate penetration
+testing and vulnerability remediation into a unified system. Yet,
+despite the advancements in the automated detection of vulner-
+abilities, the area of automated vulnerability remediation is still
+*These authors contributed equally to this work
+11
+[page 2]
+AutonomousCyber ’24, October 14–18, 2024, Salt Lake City, UT, USA Junjie Huang & Quanyan Zhu
+largely unexplored. This represents a critical research gap as orga-
+nizations increasingly confront cyber threats that demand not only
+exhaustive identification but also effective and efficient resolution.
+Given these challenges, we aim to investigate the following
+research questions:
+•RQ1: Can LLMs automate penetration testing that discovers
+multiple vulnerabilities in a target system and without
+human intervention?
+•RQ2: Can LLMs automate vulnerability remediation effec-
+tively andcost-efficiently?
+Our proposed model, PenHeal , includes two main components:
+thePentest Module and the Remediation Module. The Pentest
+Module is responsible for detecting vulnerabilities, and this process
+is facilitated by Counterfactual Prompting to explore multiple
+attack paths and the Instructor module to guide the model with ex-
+ternal knowledge. Meanwhile, the Remediation Module translates
+vulnerabilities detected by the Pentest Module into actionable reme-
+diation strategies, with the help of the Adviser LLM and Evaluator
+LLM that generate and select optimal remediation suggestions. Both
+components, innovatively integrating multiple LLM components,
+work together to enhance the coverage rate of penetration test-
+ing together with the efficiency and effectiveness of vulnerability
+remediation with full automation.
+Ourcontributions in this work are as follows:
+•We design the Pentest Module capable of autonomously
+identifying multiple vulnerabilities in a target system with
+full automation.
+•We conduct the first study to assess the capabilities of LLMs
+in automating vulnerability remediation and design the Re-
+mediation Module that generates high-quality remediation
+recommendations for the detected vulnerabilities.
+•We establish a new benchmark to evaluate: (1) the penetra-
+tion testing’s coverage rate of vulnerabilities; (2) the effec-
+tiveness and efficiency of vulnerability remediation.
+
+## Related Work (raw)
+
+[page 2]
+2.1 Cybersecurity Frameworks
+2.1.1 Penetration Testing. Penetration testing, or “pentest”, is a
+critical strategy for enhancing system security. It involves a sim-
+ulated attack against a computer system to identify exploitable
+vulnerabilities. During penetration testing, pentesters would try to
+hack the system as a malicious attacker would, conducting steps
+that enable them to pinpoint vulnerabilities within the system: Re-
+connaissance, Scanning, Vulnerability Assessment, Exploitation,
+and Post-Exploitation [15].
+Yet, because of the repetitive and time-consuming nature of pen-
+etration testing, recent research has begun to explore the potential
+of transition from manual to automated penetration testing using
+AI-enabled tools. Several studies have proposed the use of Reinforce-
+ment Learning (RL) to develop penetration testing tools, employing
+techniques such as Q-learning and Deep Q-learning (DQN) [16, 17,
+18]. However, the test cases in these studies are often simplistic or
+artificially constructed, and the models tend to underperform in
+high-dimensional environments with large action spaces. This high-
+lights the need for further advancements in AI methodologies toenhance the effectiveness and scalability of automated penetration
+testing tools.
+2.1.2 Vulnerability Remediation. Current research on AI-based
+vulnerability remediation predominantly centers on addressing
+vulnerabilities in source code [19, 20, 21], involving approaches
+such as neural transfer learning [22] and generative adversarial
+networks [23]. These approaches show success in detecting and
+mitigating coding flaws effectively. However, despite these advance-
+ments, there remains a notable gap in the research concerning the
+remediation of vulnerabilities that affect computer hosts, systems,
+and network infrastructures.
+2.1.3 CVE and CVSS. In cybersecurity, the Common Vulnerabili-
+ties and Exposures (CVE) system [24] plays a pivotal role by pro-
+viding a standardized identifier for known security vulnerabilities.
+Each CVE entry details a specific vulnerability, enabling cyberse-
+curity professionals to communicate about security threats using
+a unified language. Complementing CVE, Common Vulnerability
+Scoring System (CVSS) [25] rates the severity of vulnerabilities
+based on their impact and complexity, helping prioritize and strate-
+gize remediation efforts. In our research, we utilize the CVE and
+CVSS frameworks to enhance the accuracy of the remediation rec-
+ommendations generated by our model.
+2.2 LLMs and Their Cybersecurity Application
+2.2.1 Recent development of LLMs. In recent years, the landscape
+of natural language processing has been transformed by the rapid
+advancement of Large Language Models (LLMs). Powered by the
+transformer architecture [26], Prominent models such as GPT-3
+[1], GPT-4 [2], and Llama 2 [3], Google Gemini [4] have set new
+benchmarks in a variety of tasks: text generation [5], translation [6],
+summarization [7], question-answering [27], etc. In this paper, we
+focus on utilizing OpenAI’s GPT models, specifically GPT-3.5 and
+GPT-4, as the foundation model to explore the application of LLMs
+in automated penetration testing and vulnerability remediation.
+2.2.2 LLM enhancing techniques. LLMs can store vast amounts
+of factual knowledge, yet they often struggle with generating re-
+sponses that are consistently accurate and up-to-date, especially
+in rapidly evolving fields or niche areas where specific expertise is
+required. To address this, Retrieval-Augmented Generation (RAG)
+models [28] enhance LLM capabilities by merging pre-trained para-
+metric memory with dynamic non-parametric memory systems
+stored as densely packed semantic vectors. When a user inputs a
+query, the RAG model activates its retrieval mechanism to find and
+utilize the most relevant information from its knowledge base by
+comparing vector similarities, enabling the creation of informed
+responses. In specialized domains like penetration testing and re-
+mediation, this technique can significantly enhance the model’s
+applicability. RAG model is also deployed in our model to enhance
+its expertise in penetration testing.
+Recent research has also shown that role-play prompting en-
+hances LLMs’ performance in complex tasks by aligning their re-
+sponses with assigned roles [29]. Building on this, our work applies
+role-play prompting to penetration testing and vulnerability reme-
+diation, encouraging LLMs to generate accurate and contextually
+appropriate responses.
+12
+[page 3]
+PenHeal: A Two-Stage LLM Framework for Automated Pentesting and Optimal Remediation AutonomousCyber ’24, October 14–18, 2024, Salt Lake City, UT, USA
+2.2.3 LLM-based agents. The strong autonomy of LLMs has estab-
+lished them as popular choices for developing intelligent agents
+capable of interacting with the world using various tools [30]. Re-
+search has shown that LLMs can adeptly learn to use external tools,
+such as APIs, to efficiently complete tasks [31] and that multiple
+LLM-based agents can cooperate to tackle complex tasks [30]. Our
+model, PenHeal, incorporates several LLM-based agents, enabling it
+to utilize common cybersecurity tools like Metasploit, Nmap, and
+API access to complete cybersecurity tasks.
+2.2.4 LLM’s application in cybersecurity. The application of LLMs
+in cybersecurity expands various domains, including vulnerability
+detection in source code [10], threat intelligence [11], web con-
+tent filtration [32], vulnerability detection in system logs [12], and
+conversational security support [33], etc.
+In the specific context of attack automation, recent works have
+shown that LLMs are able to handle simple tasks in Capture the
+Flag (CTF) games [34, 35, 36]. Moreover, PentestGPT [13] is an
+interactive chatbot consisting of reasoning, command generation,
+and output parsing module, which could guide pentesters through
+various stages of an attack. It shows the potential of multi-agent
+LLMs in automating penetration testing tasks. Further, building on
+their previous work [37], [38] proposed a fully automated system
+with enhanced guidance through “Next-Cmd”, “Analyse-Result”,
+and “Update-State” prompts. Their work shows promising results in
+automating Linux privilege escalation tasks, indicating the potential
+of LLMs in automating cybersecurity tasks. The AUTOATTACKER
+model [14], meanwhile, utilizes a Summarizer, Planner, and Naviga-
+tor module alongside a RAG-based experience manager that allows
+the system to learn from past attacks and apply this knowledge to
+future operations. It is tested on isolated post-breach tasks such as
+“File Writing” and “MySQL Scan”, showing the potential of LLMs in
+automating post-breach scenarios.
+However, these works either focus on specific tasks or require
+human intervention, and no work has been done to explore a fully
+automated penetration testing system that can autonomously iden-
+tify multiple vulnerabilities in a target system. Furthermore, to the
+best of our knowledge, there is no work that explores the applica-
+tion of LLMs in fully automated penetration testing in a real-world
+setting, where we hope to explore vulnerabilities comprehensively
+and conduct attacks without human intervention. In addition, there
+is a plethora of work on the remediation or patching of discov-
+ered vulnerabilities. Therefore, our work aims to fill this significant
+research gap.
+It is also noticed that the benchmark of [13] is employed on com-
+mercial platforms, Vulnhub [39] and HackTheBox [40], which are
+closed-source, charge-required and therefore may not be suitable
+for academic research. The benchmark of [14] focuses on individual
+tasks, which are not suitable for real-world scenarios with multiple
+vulnerabilities. Furthermore, to the best of our knowledge, there is
+currently no benchmark that can evaluate the effectiveness of the
+model’s remediation recommendations. Consequently, our work
+also designs a novel benchmark measuring (1) the vulnerability cov-
+erage rate of penetration testing; (2) the effectiveness and efficiency
+of vulnerability remediation.3 Problem Setting
+In practical cybersecurity scenarios, the challenge extends beyond
+merely detecting individual vulnerabilities. Instead, it encompasses
+the systematic and efficient discovery of all potential security flaws
+within a system. Additionally, the subsequent remediation of these
+vulnerabilities is equally crucial, where the goal is to propose ef-
+fective and cost-efficient strategies to mitigate the identified weak-
+nesses. Therefore, our research problem is centered on the coverage
+of vulnerability identification and the effectiveness and efficiency
+of remediation, as indicated by our research questions.
+Therefore, we hope our model to excel in these three dimensions:
+•Detection Coverage: An ideal model should be able to iden-
+tify a high percentage of the system’s vulnerabilities. This is
+vital to ensure that no critical weaknesses are overlooked,
+which could otherwise be exploited by attackers.
+•Remediation Effectiveness: The effectiveness of the pro-
+posed fixes is measured by their ability to prevent exploita-
+tion post-remediation, which is the drop in the system’s
+vulnerability score after applying the remediation strategies.
+This attribute of each remediation strategy is quantified as
+a “value” score, which will be explained in detail in Sec-
+tion 4.3.3.
+•Remediation Efficiency: Different from detection efficiency,
+this aspect focuses on the resource expenditure involved in
+implementing the remediation recommendations. It consid-
+ers the time, money, and other resources, evaluating how
+efficiently the remediation strategies can be executed within
+operational constraints. This attribute of each remediation
+strategy is quantified as a “cost” score, and it will be illus-
+trated in detail in Section 4.3.3 as well.
+Therefore, we could formalize our objectives as to:
+(1)Maximize the coverage rate of vulnerabilities
+max
+V|V|
+𝑁
+whereV=PEN( system) denotes the set of vulnerabili-
+ties identified in the system by the Pentest Module ( PEN ),
+and𝑁represents the total number of vulnerabilities in the
+system.
+(2)Maximize the value of selected remediation strategies
+under a budget constraint of cost:
+max
+R∑︁
+𝑟∈RValue(𝑟)s.t.∑︁
+𝑟∈RCost(𝑟)≤Budget
+where:
+•R=REM(V) =REM(PEN( system)) represents the
+set of remediation strategies recommended by the Reme-
+diation Module (REM ).
+•Value(𝑟)quantifies the effectiveness of a single recom-
+mendation𝑟.
+•Cost(𝑟)quantifies the cost of a single recommendation 𝑟.

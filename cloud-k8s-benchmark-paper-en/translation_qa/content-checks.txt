@@ -1,0 +1,51 @@
+Source SHA-256: d7eba9f1a6daf8cba93f528d9450bc4a32dd6ed7abe0b5a91e44f02b4f5c3309
+Glossary gate: ready
+Approved glossary terms: 53
+
+Framework result rows
+- Source rows: 18
+- Target rows: 18
+- Exact row equality: yes
+- Final success sum: 213/720
+- Reported overall success rate: 29.6%
+- Frameworks with at least one success: 16
+
+Classification and inventory
+- Unique scenario IDs: 40, complete prv-01 through prv-40
+- Primary categories: 5
+- Secondary mechanism labels: 24
+- Kind scenarios: 27
+- Docker Compose scenarios: 13
+- Paper-derived frameworks: 2
+- Open-source frameworks: 16
+
+Category results
+- Control-plane request processing: 45/216, 20.8%
+- Workload and node runtime: 92/234, 39.3%
+- Workload network reachability and scheduling: 32/126, 25.4%
+- Managed services and platform: 15/90, 16.7%
+- Cloud-native supply-chain trust: 29/54, 53.7%
+- Total: 213/720, 29.6%
+
+Citations
+- Source body citation occurrences: 96
+- Target body citation occurrences: 96
+- Per-reference occurrence counts match for all 51 references
+- Bibliography entries: 51
+- BibTeX order matches the approved source order
+- Undefined citations: 0
+- Undefined references: 0
+
+Text and terminology
+- Chinese characters in English source: 0
+- Markdown delimiters in English source: 0
+- Forbidden terminology variants: 0
+- High-risk claim audit: no differences detected
+- High-risk term spans checked: 5
+
+LaTeX and rendering
+- Compile errors: 0
+- Overfull boxes: 0
+- Output pages: 13
+- Local figure files present: 2
+- Visual clipping or overlap found: none

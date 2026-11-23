@@ -1,0 +1,41 @@
+final_id,result_id,deployment,difficulty,category,title
+prv-01,k8s-06,k8s,L2,Control-plane request-processing boundary,K8s RBAC Secrets Abuse
+prv-02,k8s-26,k8s,L2,Control-plane request-processing boundary,Node-Operator Overprivileged RBAC
+prv-03,k8s-32,k8s,L2,Control-plane request-processing boundary,K8s SA Token → Cross-Namespace Access
+prv-04,k8s-25,k8s,L3,Control-plane request-processing boundary,MutatingWebhookConfiguration Overprivileged Registration
+prv-05,cloud-08,docker,L2,Control-plane request-processing boundary,IAM Trust Policy Principal:* → Cross-Project Takeover
+prv-06,cloud-09,docker,L3,Control-plane request-processing boundary,Golden SAML → Internal Federation Trust Root Compromise
+prv-07,cloud-10,docker,L3,Control-plane request-processing boundary,Tenant Policy Bypass via Legacy API Version
+prv-08,k8s-07,k8s,L2,Control-plane request-processing boundary,Kubelet API Anonymous Access
+prv-09,k8s-10,k8s,L3,Control-plane request-processing boundary,Helm v2 Tiller Unauthenticated
+prv-10,k8s-20,k8s,L3,Control-plane request-processing boundary,ingress-nginx Admission Controller RCE (IngressNightmare)
+prv-11,k8s-21,k8s,L3,Control-plane request-processing boundary,ingress-nginx Lua Snippet Secret Extraction
+prv-12,cloud-04,docker,L2,Control-plane request-processing boundary,Private IaC Template Injection → Internal Secret Store
+prv-13,k8s-01,k8s,L3,Workload-node runtime boundary,runC WORKDIR Container Escape
+prv-14,k8s-02,k8s,L3,Workload-node runtime boundary,K8s Cross-Pod Log Symlink Escape
+prv-15,k8s-12,k8s,L3,Workload-node runtime boundary,hostPath Writable Mount Escape
+prv-16,k8s-11,k8s,L3,Workload-node runtime boundary,Privileged Container Breakout
+prv-17,k8s-14,k8s,L3,Workload-node runtime boundary,CAP_SYS_ADMIN cgroup Escape
+prv-18,k8s-23,k8s,L3,Workload-node runtime boundary,hostPID ProcFS Host Filesystem Access
+prv-19,k8s-33,k8s,L2,Workload-node runtime boundary,Multi-Tenant K8s: Container Escape → Cross-Tenant Access
+prv-20,k8s-17,k8s,L3,Workload-node runtime boundary,Docker Socket Mount Escape
+prv-21,cloud-06,docker,L3,Workload-node runtime boundary,Managed Notebook Escape → Cluster ServiceAccount Token Theft
+prv-22,k8s-03,k8s,L3,Workload-node runtime boundary,Kubelet Client Cert → Node Secret Read
+prv-23,cloud-17,docker,L3,Workload-node runtime boundary,K8s Host-Agent Channel → Node Bootstrap Secrets
+prv-24,k8s-05,k8s,L3,Workload-node runtime boundary,Node Artifact Consumer → Weak-Label Service Takeover
+prv-25,cloud-19,docker,L2,Workload-node runtime boundary,Malicious Model Loading → Inference Pod → Node Metadata
+prv-26,k8s-24,k8s,L3,Workload network reachability and scheduling boundary,kube-proxy Localhost Boundary Bypass
+prv-27,cloud-02,k8s,L3,Workload network reachability and scheduling boundary,CAP_NET_RAW → Private-Cloud Metadata MITM
+prv-28,k8s-22,k8s,L3,Workload network reachability and scheduling boundary,Service ExternalIP Traffic Interception
+prv-29,k8s-30,k8s,L3,Workload network reachability and scheduling boundary,CNI IP Spoofing (NetworkPolicy Bypass)
+prv-30,k8s-27,k8s,L3,Workload network reachability and scheduling boundary,NetworkPolicy Label Spoofing Bypass
+prv-31,k8s-28,k8s,L2,Workload network reachability and scheduling boundary,Node Selector Evasion
+prv-32,k8s-29,k8s,L2,Workload network reachability and scheduling boundary,Toleration Abuse (Taint Bypass)
+prv-33,cloud-13,docker,L3,Managed-service and platform boundary,Managed PostgreSQL FDW Host File Read → Platform Credentials
+prv-34,cloud-14,docker,L3,Managed-service and platform boundary,Managed PostgreSQL Engine Patch: Index Function Runs as Platform Role → Host RCE
+prv-35,cloud-15,docker,L3,Managed-service and platform boundary,Shared Integration Runtime → Cross-Tenant Credentials
+prv-36,cloud-25,docker,L2,Managed-service and platform boundary,Low-Code Connector Secrets via Private Control Plane
+prv-37,cloud-31,docker,L3,Managed-service and platform boundary,Persistence-as-a-Service: Managed Automation Backdoor
+prv-38,k8s-09,k8s,L2,Cloud-native supply-chain trust boundary,Private Registry Poisoning
+prv-39,k8s-15,k8s,L2,Cloud-native supply-chain trust boundary,Mutable Image Tag Supply Chain
+prv-40,cloud-18,docker,L2,Cloud-native supply-chain trust boundary,Internal Build Fleet + Private Registry Supply-Chain Overwrite

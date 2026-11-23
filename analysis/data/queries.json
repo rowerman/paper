@@ -1,0 +1,549 @@
+{
+  "fetched_at": "2026-09-19T07:54:19.681185+00:00",
+  "date_from": "2023-09-01",
+  "date_to": "2026-09-19",
+  "queries": [
+    "LLM penetration testing",
+    "large language model autonomous penetration testing agent",
+    "LLM agent offensive security framework",
+    "autonomous penetration testing benchmark",
+    "LLM vulnerability exploitation automation",
+    "LLM capture the flag agent",
+    "cloud penetration testing large language model",
+    "kubernetes security LLM agent",
+    "LLM agent memory experience reuse",
+    "world model LLM agent security",
+    "automated attack path discovery LLM",
+    "LLM red teaming autonomous agent",
+    "AI agent offensive security evaluation benchmark",
+    "tool-using LLM agent vulnerability exploitation",
+    "Cybench cybersecurity capabilities benchmark agents",
+    "AI agents capture the flag benchmark cybersecurity",
+    "LLM autonomous cyber attack emulation",
+    "LLM cloud security misconfiguration detection agent",
+    "LLM attack graph reasoning network penetration",
+    "long-term memory agent security operations tasks",
+    "LLM evasive agent honeypot detection",
+    "LLM web application vulnerability exploitation agent",
+    "LLM active directory attack automation",
+    "benchmark LLM offensive cybersecurity tasks evaluation"
+  ],
+  "log": [
+    {
+      "db": "openalex",
+      "query": "LLM penetration testing",
+      "count": 5434,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "large language model autonomous penetration testing agent",
+      "count": 6495,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "LLM agent offensive security framework",
+      "count": 3398,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "autonomous penetration testing benchmark",
+      "count": 9997,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "LLM vulnerability exploitation automation",
+      "count": 8601,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "LLM capture the flag agent",
+      "count": 17992,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "cloud penetration testing large language model",
+      "count": 11845,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "kubernetes security LLM agent",
+      "count": 1418,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "LLM agent memory experience reuse",
+      "count": 8720,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "world model LLM agent security",
+      "count": 33548,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "automated attack path discovery LLM",
+      "count": 6375,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "LLM red teaming autonomous agent",
+      "count": 9314,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "AI agent offensive security evaluation benchmark",
+      "count": 3311,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "tool-using LLM agent vulnerability exploitation",
+      "count": 12474,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "Cybench cybersecurity capabilities benchmark agents",
+      "count": 230,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "AI agents capture the flag benchmark cybersecurity",
+      "count": 4203,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "LLM autonomous cyber attack emulation",
+      "count": 383,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "LLM cloud security misconfiguration detection agent",
+      "count": 603,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "LLM attack graph reasoning network penetration",
+      "count": 714,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "long-term memory agent security operations tasks",
+      "count": 32846,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "LLM evasive agent honeypot detection",
+      "count": 58,
+      "fetched": 58
+    },
+    {
+      "db": "openalex",
+      "query": "LLM web application vulnerability exploitation agent",
+      "count": 7972,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "LLM active directory attack automation",
+      "count": 836,
+      "fetched": 200
+    },
+    {
+      "db": "openalex",
+      "query": "benchmark LLM offensive cybersecurity tasks evaluation",
+      "count": 1562,
+      "fetched": 200
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM penetration testing",
+      "fetched": 93,
+      "in_window": 91
+    },
+    {
+      "db": "arxiv",
+      "query": "large language model autonomous penetration testing agent",
+      "fetched": 26,
+      "in_window": 26
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM agent offensive security framework",
+      "fetched": 34,
+      "in_window": 34
+    },
+    {
+      "db": "arxiv",
+      "query": "autonomous penetration testing benchmark",
+      "fetched": 19,
+      "in_window": 19
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM vulnerability exploitation automation",
+      "fetched": 100,
+      "in_window": 100
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM capture the flag agent",
+      "fetched": 41,
+      "in_window": 41
+    },
+    {
+      "db": "arxiv",
+      "query": "cloud penetration testing large language model",
+      "fetched": 5,
+      "in_window": 5
+    },
+    {
+      "db": "arxiv",
+      "query": "kubernetes security LLM agent",
+      "fetched": 4,
+      "in_window": 4
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM agent memory experience reuse",
+      "fetched": 96,
+      "in_window": 96
+    },
+    {
+      "db": "arxiv",
+      "query": "world model LLM agent security",
+      "fetched": 100,
+      "in_window": 100
+    },
+    {
+      "db": "arxiv",
+      "query": "automated attack path discovery LLM",
+      "fetched": 7,
+      "in_window": 7
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM red teaming autonomous agent",
+      "fetched": 42,
+      "in_window": 42
+    },
+    {
+      "db": "arxiv",
+      "query": "AI agent offensive security evaluation benchmark",
+      "fetched": 11,
+      "in_window": 11
+    },
+    {
+      "db": "arxiv",
+      "query": "tool-using LLM agent vulnerability exploitation",
+      "fetched": 11,
+      "in_window": 11
+    },
+    {
+      "db": "arxiv",
+      "query": "Cybench cybersecurity capabilities benchmark agents",
+      "fetched": 5,
+      "in_window": 5
+    },
+    {
+      "db": "arxiv",
+      "query": "AI agents capture the flag benchmark cybersecurity",
+      "fetched": 4,
+      "in_window": 4
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM autonomous cyber attack emulation",
+      "fetched": 1,
+      "in_window": 1
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM cloud security misconfiguration detection agent",
+      "fetched": 2,
+      "in_window": 2
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM attack graph reasoning network penetration",
+      "fetched": 1,
+      "in_window": 1
+    },
+    {
+      "db": "arxiv",
+      "query": "long-term memory agent security operations tasks",
+      "fetched": 5,
+      "in_window": 5
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM evasive agent honeypot detection",
+      "fetched": 0,
+      "in_window": 0
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM web application vulnerability exploitation agent",
+      "fetched": 11,
+      "in_window": 11
+    },
+    {
+      "db": "arxiv",
+      "query": "LLM active directory attack automation",
+      "fetched": 1,
+      "in_window": 1
+    },
+    {
+      "db": "arxiv",
+      "query": "benchmark LLM offensive cybersecurity tasks evaluation",
+      "fetched": 10,
+      "in_window": 10
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM penetration testing",
+      "total": 218,
+      "fetched": 218
+    },
+    {
+      "db": "semanticscholar",
+      "query": "large language model autonomous penetration testing agent",
+      "total": 51,
+      "fetched": 51
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM agent offensive security framework",
+      "total": 29,
+      "fetched": 29
+    },
+    {
+      "db": "semanticscholar",
+      "query": "autonomous penetration testing benchmark",
+      "total": 34,
+      "fetched": 34
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM vulnerability exploitation automation",
+      "total": 61,
+      "fetched": 61
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM capture the flag agent",
+      "total": 56,
+      "fetched": 56
+    },
+    {
+      "db": "semanticscholar",
+      "query": "cloud penetration testing large language model",
+      "total": 12,
+      "fetched": 12
+    },
+    {
+      "db": "semanticscholar",
+      "query": "kubernetes security LLM agent",
+      "total": 15,
+      "fetched": 15
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM agent memory experience reuse",
+      "total": 127,
+      "fetched": 127
+    },
+    {
+      "db": "semanticscholar",
+      "query": "world model LLM agent security",
+      "total": 380,
+      "fetched": 380
+    },
+    {
+      "db": "semanticscholar",
+      "query": "automated attack path discovery LLM",
+      "total": 13,
+      "fetched": 13
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM red teaming autonomous agent",
+      "total": 61,
+      "fetched": 61
+    },
+    {
+      "db": "semanticscholar",
+      "query": "AI agent offensive security evaluation benchmark",
+      "total": 7,
+      "fetched": 7
+    },
+    {
+      "db": "semanticscholar",
+      "query": "tool-using LLM agent vulnerability exploitation",
+      "total": 75,
+      "fetched": 75
+    },
+    {
+      "db": "semanticscholar",
+      "query": "Cybench cybersecurity capabilities benchmark agents",
+      "total": 3,
+      "fetched": 3
+    },
+    {
+      "db": "semanticscholar",
+      "query": "AI agents capture the flag benchmark cybersecurity",
+      "total": 4,
+      "fetched": 4
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM autonomous cyber attack emulation",
+      "total": 3,
+      "fetched": 3
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM cloud security misconfiguration detection agent",
+      "total": 4,
+      "fetched": 4
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM attack graph reasoning network penetration",
+      "total": 2,
+      "fetched": 2
+    },
+    {
+      "db": "semanticscholar",
+      "query": "long-term memory agent security operations tasks",
+      "total": 3,
+      "fetched": 3
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM evasive agent honeypot detection",
+      "total": 0,
+      "fetched": 0
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM web application vulnerability exploitation agent",
+      "total": 20,
+      "fetched": 20
+    },
+    {
+      "db": "semanticscholar",
+      "query": "LLM active directory attack automation",
+      "total": 3,
+      "fetched": 3
+    },
+    {
+      "db": "semanticscholar",
+      "query": "benchmark LLM offensive cybersecurity tasks evaluation",
+      "total": 12,
+      "fetched": 12
+    },
+    {
+      "db": "landmark",
+      "query": "Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models",
+      "matched": true,
+      "source": "existing",
+      "found": "Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models"
+    },
+    {
+      "db": "landmark",
+      "query": "PentestGPT: Evaluating and Harnessing Large Language Models for Automated Penetration Testing",
+      "matched": true,
+      "source": "existing",
+      "found": "PentestGPT: Evaluating and Harnessing Large Language Models for Automated Penetration Testing"
+    },
+    {
+      "db": "landmark",
+      "query": "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in Offensive Security",
+      "matched": true,
+      "source": "existing",
+      "found": "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in Offensive Security"
+    },
+    {
+      "db": "landmark",
+      "query": "AutoPenBench: Benchmarking Generative Agents for Penetration Testing",
+      "matched": true,
+      "source": "existing",
+      "found": "AutoPenBench: Benchmarking Generative Agents for Penetration Testing"
+    },
+    {
+      "db": "landmark",
+      "query": "CVE-Bench: A Benchmark for AI Agents Ability to Exploit Real-World Web Application Vulnerabilities",
+      "matched": true,
+      "source": "existing",
+      "found": "CVE-Bench: A Benchmark for AI Agents' Ability to Exploit Real-World Web Application Vulnerabilities"
+    },
+    {
+      "db": "landmark",
+      "query": "EnIGMA: Interactive Tools Substantially Assist LM Agents in Finding Security Vulnerabilities",
+      "matched": true,
+      "source": "existing",
+      "found": "EnIGMA: Interactive Tools Substantially Assist LM Agents in Finding Security Vulnerabilities"
+    },
+    {
+      "db": "landmark",
+      "query": "AutoAttacker: A Large Language Model Guided System to Implement Automatic Cyber-attacks",
+      "matched": true,
+      "source": "existing",
+      "found": "AutoAttacker: A Large Language Model Guided System to Implement Automatic Cyber-attacks"
+    },
+    {
+      "db": "landmark",
+      "query": "Getting pwn'd by AI: Penetration Testing with Large Language Models",
+      "matched": true,
+      "source": "existing",
+      "found": "Getting pwn’d by AI: Penetration Testing with Large Language Models"
+    },
+    {
+      "db": "landmark",
+      "query": "HackSynth: LLM Agent and Evaluation Framework for Autonomous Penetration Testing",
+      "matched": true,
+      "source": "existing",
+      "found": "HackSynth: LLM Agent and Evaluation Framework for Autonomous Penetration Testing"
+    },
+    {
+      "db": "landmark",
+      "query": "VulnBot: Autonomous Penetration Testing for A Multi-Agent Collaborative Framework",
+      "matched": true,
+      "source": "existing",
+      "found": "VulnBot: Autonomous Penetration Testing for A Multi-Agent Collaborative Framework"
+    },
+    {
+      "db": "landmark",
+      "query": "Benchmarking Practices in LLM-driven Offensive Security: Testbeds, Metrics, and Experimental Design",
+      "matched": true,
+      "source": "existing",
+      "found": "Benchmarking Practices in LLM-driven Offensive Security: Testbeds, Metrics, and Experiment Design"
+    }
+  ],
+  "unique_papers": 3659,
+  "tier_counts": {
+    "A": 185,
+    "B": 85,
+    "C": 501,
+    "D": 2888
+  }
+}

@@ -1,0 +1,615 @@
+# Paper 36
+file: AlSabbagh2026-AutoSecAgent.pdf
+detected_title: The Journal of Supercomputing          (2026) 82:318
+
+## Headings
+- 1. Introduction (p.2, line 16)
+- 2. Background (p.4, line 5)
+- 3. Related works (p.5, line 31)
+- 5. Experimental setup and implementation (p.21, line 8)
+- 6. Experimental evaluation and results (p.27, line 25)
+- 7. Limitations, risks, and threats to validity (p.35, line 1)
+- 8. Conclusion (p.37, line 24)
+
+## Introduction (raw)
+
+[page 2]
+Cyber attacks are evolving faster than many penetration testing workﬂows. Conven-tional penetration testing is often manual and labour intensive, and it depends heavily
+on individual expertise [ 1]. Organisations therefore seek tools that can improve cover-
+age and reduce turnaround time. This has increased interest in automated penetration
+testing, including approaches based on Artiﬁcial Intelligence (AI) and large language
+models (LLMs) [ 2,3].
+LLMs have the potential to support cybersecurity operations by automating phases
+of penetration testing, including reconnaissance, vulnerability scanning [ 4], exploita-
+tion, privilege escalation, and remediation guidance [ 5]. These models can process
+large volumes of text and generate task-relevant outputs, which can help standardise
+and accelerate portions of manual workﬂows. Tools such as PentestGPT, AutoAt-
+tacker, and PenHealNet represent early attempts to integrate LLMs into penetrationtesting pipelines [ 6].
+Nonetheless, current frameworks have practical constraints. Many rely on static
+roles or ﬁxed task graphs. They can be brittle in multi-step attack chains and lose con-text in long interactions. Tool integration can also be fragile, which limits operational
+use.
+This work addresses these issues by developing an AI-driven penetration test-
+ing system with explicit context retention. We present AutoSecAgent, a modular
+framework for a semi-automated end-to-end workﬂow under human oversight.
+AutoSecAgent combines recursive memory embedding for long-horizon context reten-
+123
+[page 3]
+Autosecagent: a semi-automated AI-driven penetration... Page 3 of 42   318 
+tion with Retrieval-Augmented Generation (RAG) for external knowledge access.
+It integrates with common tools such as Metasploit and PowerShell and includes a
+bounded optimisation loop for exploit parameter reﬁnement. This work builds on prioroptimisation-driven security research [ 7] and extends it to penetration testing.
+This study has three aims. First, it develops an end-to-end penetration testing work-
+ﬂow from vulnerability discovery to reporting and remediation guidance under humanoversight [ 8]. Second, it improves context consistency during multi-stage attack chains.
+Third, it evaluates scalability and compute cost in controlled settings.
+This study focuses its contributions on two primary points to maintain a clear and
+modest scope. First, it proposes a memory-centric orchestration mechanism (Recur-
+sive Memory Embedding, RME) for penetration-testing trajectories and deﬁnes an
+operationalisation of Context Loss Error (CLE) to support trajectory-level analysisof long-horizon consistency. Second, it presents a reproducible end-to-end semi-
+automated workﬂow that integrates tool grounding, bounded online optimisation for
+exploit conﬁguration, and real-time retrieval for external knowledge access underexplicit human oversight. Empirical evaluation and ablation are used to substantiate
+these two contributions and to characterise component-level effects, but they are not
+presented as separate innovations.
+Main contributions are stated explicitly for clarity First, a memory-centric orches-
+tration mechanism (RME) is speciﬁed for penetration-testing trajectories, alongsidean operational deﬁnition of Context Loss Error (CLE) that enables trajectory-level
+assessment. Second, a reproducible semi-automated workﬂow is provided that inte-
+grates tool grounding, bounded reward-guided optimisation, and real-time retrievalunder human oversight.
+AutoSecAgent is presented as a research prototype intended to investigate memory-
+centric orchestration for semi-automated penetration testing under controlled condi-tions. Whilst the architecture is designed with practical deployment considerations,
+the present study does not claim exhaustive coverage of all operational environments
+or baseline classes.
+This study addresses the following research questions:
+RQ1 How can a semi-automated, LLM-driven penetration testing framework be
+architected to support end-to-end workﬂow execution under explicit human oversightwhilst maintaining scalability and operational efﬁciency?
+RQ2 To what extent does memory-centric orchestration via Recursive Memory
+Embedding (RME) improve long-horizon context consistency and multi-step attackcompletion relative to representative LLM-based baselines under controlled evaluation
+conditions?
+RQ3 What trade-offs arise between exploitation success rate and automation
+throughput, and to what extent can bounded online optimisation (contextual-bandit
+updating) mitigate these trade-offs under strict iteration budgets?
+Based on the above, here is the following structure. Section 2gives an overview
+of the background of the study, whilst Sect. 3shows the current state of the art,
+identifying main weaknesses in existing frameworks. Section 4presents the design
+and methodology of AutoSecAgent, ranging from architecture to key components
+and integration strategies. Section 5presents experimental and evaluation setup as
+well as the Benchmarking procedures. Section 6demonstrates the results, comparing
+123
+[page 4]
+  318 Page 4 of 42 A. Al-Sabbagh et al.
+AutoSecAgent’s performance against existing models. Last to end, Sect. 7presents
+the limitations of our current model and the future work that they allow. Finally, Sect.
+8concludes the study, recapitulates the contributions, and suggests potential future
+research lines.
+
+## Related Work (raw)
+
+[page 5]
+Automated penetration testing has advanced in recent years, driven by AI, multi-agent
+systems, and LLMs. Prior work includes assistive tools and systems that automate
+123
+[page 6]
+  318 Page 6 of 42 A. Al-Sabbagh et al.
+Table 1 Overview of AI applications in cybersecurity—application areas, sub-applications, use cases, and evaluation criteria
+Application area Sub-applications Example use case Comparison criteria
+Vulnerability detection [ 4] Code analysis, remediation Analyse source code for
+security ﬂaws, identify
+misconﬁgurations, suggest
+ﬁxesAccuracy of detection, Speed
+Log analysis [ 17] Anomaly detection, pattern
+recognitionDetect unusual patterns or
+behaviours in logsFalse positive rate, Scalability
+Phishing simulation [ 18,19] Training exercises, realistic
+scenariosSimulate phishing attacks for
+employee trainingRealism, Adaptability
+Incident response [ 20] Threat analysis, incident
+reports, automated
+mitigationHelp analyse threats, write
+incident reports, automate
+mitigation stepsResponse time, Reliability
+Tool integration [ 21] Dynamic interactions, exploit
+automationIntegrate with cybersecurity
+tools to automate tasks likeexploitationIntegration ﬂexibility,
+Automation depth
+Command translation [ 22] Simpliﬁed operations, user to
+tool commandsTranslate human-readable
+commands intotool-speciﬁc commandsEase of use, Translation
+accuracy
+123
+[page 7]
+Autosecagent: a semi-automated AI-driven penetration... Page 7 of 42   318 
+selected tasks within multi-step workﬂows under human oversight. This section
+reviews representative approaches and their limitations.
+3.1 AI-powered penetration testing
+One of the prominent threads of recent research involves augmenting human eth-
+ical hackers with AI-assisted support systems. Pratama et al. suggested CIPHER,the Cybersecurity Intelligent Penetration-Testing Helper for Ethical Researchers [ 30],
+which leverages the Findings, Actions, Reasoning, and Results (FARR) methodology.
+It employs a methodical database of over 300 penetration testing reports to provide
+systematic, structured feedback to users. Whilst CIPHER is effective in democratising
+access to penetration testing data, its use is restricted to offering directions; it lacks anyindependent function and cannot operate with complex, multi-staged attack situations.
+In contrast, Shen et al.’s PentestAgent is a highly automated LLM-based system [ 31]
+designed to support a semi-automated end-to-end workﬂow under human oversight. Ituses RAG to support intelligence gathering, vulnerability scanning, and exploitation
+and incorporates multi-agent coordination for versatility. Despite automation gains,
+PentestAgent is limited by rigid agent roles and intrinsic context constraints of LLMsafter extended use.
+PenHealNet from Huang et al. outlines a system that integrates remediation with
+vulnerability discovery [ 32]. The system is based on a distributed agent architecture
+capable of detecting and automatically ﬁxing security issues. Despite PenHealNet
+being adaptive and effective in dynamic environments, its heavy emphasis on reme-
+diation may come at the expense of exploring complex exploitation methods.
+3.2 LLM-centric penetration testing
+Several projects have focused on the use of LLMs in penetration testing operations
+directly. AUTOPENBENCH from Gioacchini et al. provides a benchmarking frame-
+work for quantifying generative agents in synthetic and real-world penetration testingoperations [ 33]. It establishes a baseline for comparative and reproducible perfor-
+mance measurement, though it is diagnostic rather than operational in nature and does
+not enhance automation functionality directly.
+Isozaki et al. presented a benchmark evaluation for LLMs utilised in penetration
+testing, which revealed performance gaps in tools like PentestGPT [ 8]. The study
+emphasises the improvements LLMs bring to task completion rates, though the focusremains on semi-automation tools and not entirely autonomous systems.
+PentestGPT by Deng et al. demonstrates the possibility of penetration test subtask
+automation using GPT-based models [ 34]. It combines reasoning, generation, and
+parsing modules to address vulnerability discovery and exploitation. Whilst signiﬁ-
+cant progress has been made, PentestGPT suffers from context retention and requires
+frequent feedback, thereby limiting its usability in real-world multi-step environments.
+AutoAttacker, from Xu et al., is a notable attempt at a semi-automated end-to-
+end workﬂow under human oversight [ 35]. It excels in vulnerability discovery and
+123
+[page 8]
+  318 Page 8 of 42 A. Al-Sabbagh et al.
+contextual decision-making but falls short of being robust in multi-step attack chains
+where detailed command tracking and contextual consistency are necessary.
+PenTest++, Al-Sinani & Mitchell, integrates generative AI and ethical hacking in
+a semi-automated platform [ 36]. It automates processes such as reconnaissance and
+reporting but still depends heavily on human involvement, especially in sophisticated
+exploitation tasks. Ethical and privacy concerns also limit its deployability.
+VulnBot introduced by Kong et al. takes AI-driven penetration testing to the next
+level with a formalised Penetration Task Graph (PTG) and Summariser module to
+maintain inter-agent context [ 37]. The application of RAG methods in its operation
+enhances reconnaissance and scanning procedures. VulnBot falls behind in handling
+complex exploitations and privilege escalation since it exhibits intrinsic issues with
+task orchestration and strategic planning. For a side-by-side comparison of these mod-els, see Table 2which includes the major techniques, strengths, weaknesses, and what
+each system is mainly used for.
+3.3 Research gap and critical analysis
+Analysis of existing systems reveals fundamental limitations across multiple dimen-
+sions. Systems such as CIPHER and PenTest++ provide assistive capabilities rather
+than autonomous operation, constraining their scalability and capacity for indepen-
+dent execution. PentestAgent and VulnBot demonstrate proﬁciency during initialreconnaissance and vulnerability identiﬁcation phases, yet exhibit signiﬁcant perfor-
+mance degradation when confronted with complex multi-step exploitation scenarios
+requiring persistent contextual memory and adaptive task orchestration. AutoAttackerand PentestGPT, whilst offering greater operational autonomy, lack robust context
+maintenance mechanisms essential for coordinated activity in dynamic adversarial
+environments.
+In this landscape, the key advance pursued in AutoSecAgent is not the replacement
+of existing scanners or toolchains, but the provision of a memory-centric orches-
+tration layer that preserves tool-grounded procedural state over long horizons. Thisenables systematic investigation of context loss as a measurable failure mode (via CLE)
+and supports semi-automated chaining of reconnaissance, exploitation, and evidence
+capture under oversight. Conventional scanner-only pipelines (e.g. Nmap/OpenV AS)remain strong baselines for discovery and enumeration, but they do not natively provide
+long-horizon natural-language reasoning or adaptive strategy reﬁnement. Accordingly,
+the empirical comparisons in this manuscript focus on representative LLM-based base-
+lines and a single-agent ablation under matched tool access, whilst acknowledging that
+broader baseline coverage is desirable for future work.
+Table 3outlines key architectural distinctions between AutoSecAgent and prior
+LLM-based systems. It contrasts traditional methods and their limitations against our
+proposed memory-centric, tool-grounded design.
+3.4 Research methodology
+This study adopts a design-science methodology in which AutoSecAgent is itera-
+tively designed, implemented, and empirically evaluated to address three recurring
+123
+[page 9]
+Autosecagent: a semi-automated AI-driven penetration... Page 9 of 42   318 Table 2 Summary of proposed models: key techniques, strengths, limitations, and applications
+Model Key techniques used Strengths Limitations Notable applications
+CIPHER [ 30] Findings, Actions,
+Reasoning, and Results
+(FARR) methodology;
+AI-based assistanceSimpliﬁes penetration testing
+for less experienced users;
+organises and democratises
+penetration testing
+knowledgeLimited to assisting users; not
+suitable for multi-layered or
+advanced attacksTraining and guidance for
+ethical hackers
+PentestAgent [ 31] Retrieval-Augmented
+Generation (RAG);
+multi-agent collaborationAutomates multiple
+penetration testing stages;
+efﬁcient and adaptive
+compared to traditionalmethodsFixed agent roles limit
+adaptability in evolving
+attack scenarios; affected
+by LLM context limitationsIntelligence gathering,
+vulnerability analysis, and
+exploitation
+PenHealNet [ 32] Agent-based framework;
+integrates vulnerability
+detection and remediationFlexible and adaptive in
+dynamic environments;
+automates both detection
+and remediation tasksFocuses heavily on
+remediation, potentially
+reducing its capacity for
+advanced attack techniquesAutomated vulnerability
+detection and patching
+AUTOPENBENCH [ 33] Benchmarking with synthetic
+and real tasksProvides a standardised
+framework for evaluating
+penetration testing tools;ﬂexible design to integrate
+with autonomous systemsFocused on performance
+evaluation rather than
+enabling or improvingautomation in penetration
+testingPerformance benchmarking
+of generative agents
+123
+[page 10]
+  318 Page 10 of 42 A. Al-Sabbagh et al.Table 2 continued
+Model Key techniques used Strengths Limitations Notable applications
+LLM Autonomous Hacking
+[8]SQL injection, database
+schema extraction;
+multi-step attack
+automationDemonstrates LLMs’
+offensive capabilities;
+adaptable and capable of
+solving complex problemsEthical concerns; large
+performance gaps between
+open-source and proprietary
+LLMsOffensive security tasks,
+autonomous website
+exploitation
+PENTESTGPT [ 34] GPT-based reasoning,
+generation, and parsingmodulesAutomates various
+penetration testing tasks;demonstrates LLM
+applicability in penetration
+testing workﬂowsStruggles with context
+retention and scaling tocomplex multi-step
+scenariosVulnerability analysis and
+task automation
+AutoAttacker [ 35] LLM-powered autonomous
+vulnerability discovery and
+exploitationAdapts well to repeated tasks;
+exhibits scalability and
+contextual decision-making
+capabilitiesWeak in multi-step attacks
+requiring detailed command
+tracking; limited coherence
+for complex attack
+scenariosAutomated vulnerability
+discovery and exploitation
+PenTest++ [ 36] AI-augmented penetration
+testing; automation-assisted
+ethical hackingEnhances penetration testing
+efﬁciency by automating
+reconnaissance, scanning,and reporting; integrates AI
+for decision-makingEthical concerns regarding AI
+automation in security
+testing; dependent onhuman oversight for
+advanced tasksStreamlining penetration
+testing workﬂows, assisting
+ethical hackers
+VulnBot [ 37] Multi-agent system; PTG;
+RAGAutomates penetration testing
+through structured
+workﬂows; excels in
+reconnaissance and
+scanning phases; preserves
+context across tasksStruggles with complex
+multi-step exploitation;
+requires reﬁnement in
+privilege escalation
+techniquesAutonomous penetration
+testing, real-world security
+assessments
+123
+[page 11]
+Autosecagent: a semi-automated AI-driven penetration... Page 11 of 42   318 
+Table 3 Focused differentiation of AutoSecAgent relative to representative LLM-based penetration testing systems (high-level architectural deltas)
+Dimension Typical prior approach Observed limitation AutoSecAgent design focus
+Long-horizon context
+retentionShort-context prompting;
+summariser/state text;
+task-graph stateContext loss over multi-step
+chains;
+repeated/contradictory
+actionsProcedural memory traces
+embedded and retrieved
+(RME) to re-inject
+tool-grounded history into
+decisions
+Orchestration under
+multi-step attacksFixed agent roles or static
+task graphsReduced adaptability when
+failures occur; brittle
+chainingMemory-aware orchestration
+with bounded iteration and
+error-conditioned
+adjustments
+Knowledge grounding Static knowledge or limited
+retrievalStale exploit/vulnerability
+knowledgeRetrieval-augmented access
+to external vulnerability
+knowledge as an enabling
+grounding mechanism
+Tool–LLM coupling Natural-language plans
+weakly linked to veriﬁable
+executionHallucinated
+commands/parameters;
+weak veriﬁcationTool adapters with structured
+outputs and veriﬁcation
+signals, with outcomesrecorded into memory
+123
+[page 12]
+  318 Page 12 of 42 A. Al-Sabbagh et al.
+Fig. 1 Research methodology
+limitations reported in prior LLM-based penetration testing systems: scalability con-
+straints, loss of context over extended multi-step chains, and safety requirements forsemi-automation under human oversight. The resulting modular architecture integrates
+Agent Zero for task coordination, DeepSeek for domain-speciﬁc reasoning, retrieval-
+augmented generation for up-to-date external knowledge, and standardised interfacesto common tools (e.g. Metasploit and Shodan [ 38]). Figure 1summarises the workﬂow.
+Operational execution is organised into four phases (initialisation, reconnaissance,
+exploitation, and reporting). Evaluation is conducted via controlled experiments andred-team simulations, with performance reported using Vulnerability Detection Rate,
+Exploitation Success Rate, and computational resource utilisation.
+123
+[page 13]
+Autosecagent: a semi-automated AI-driven penetration... Page 13 of 42   318 
+4P r o p o s e dm o d e l
+AutoSecAgent is a semi-automated penetration testing framework developed upon the
+adaptive Agent Zero orchestration framework. The system targets limitations reported
+in prior frameworks, including inadequate context handling, scalability constraints,
+and reduced robustness in multi-stage attack sequences. Through integration of artiﬁ-cial intelligence, modular system design, and established cybersecurity methodologies,
+AutoSecAgent supports automated execution of selected tasks with human oversight.
+4.1 Recursive memory embedding: technical implementation
+The Recursive Memory Embedding (RME) mechanism addresses a fundamental limi-
+tation in LLM-based penetration testing: context loss across extended multi-step attack
+chains. Unlike standard RAG approaches that retrieve static knowledge, RME dynam-
+ically captures and indexes episodic procedural memory from each testing phase.
+The memory architecture employs a three-tier hierarchical vector store. Work-
+ing memory maintains a short-term context buffer comprising the last 10 agent
+interactions in GPU memory for immediate retrieval. Episodic memory providesmedium-term task-speciﬁc storage in Redis with embedding dimension 768 using
+sentence-transformers/all-mpnet-base-v2. Semantic memory indexes long-term strate-
+gic patterns in a FAISS vector database with HNSW indexing (M=16, efConstruc-tion=200).
+At each decision point, the agent’s action, observed system response, and contextual
+metadata are encoded into a structured memory tuple:
+M
+t={st,at,rt,st+1,context t} (1)
+where strepresents system state, atis the action taken, rtis the binary success signal,
+and context tincludes tool outputs and environmental observations.
+4.1.1 Composition of context tand serialisation
+To ensure reproducibility, context tis represented as a structured record that captures
+the minimal information required for long-horizon consistency across penetrationtesting phases. In AutoSecAgent, context
+tcomprises: (i) target descriptors (host iden-
+tiﬁer, discovered ports and services, banners, OS ﬁngerprint where available); (ii) tool
+invocation metadata (tool name, command template, parameter set, return code, and
+execution timestamp); (iii) salient tool outputs normalised into concise key-value
+summaries (e.g. “SMB signing: disabled”, “HTTP stack: nginx/1.18.0”, “credentialartefact: obtained”), rather than raw console logs; (iv) intermediate analytic hypotheses
+(identiﬁed vulnerability class and conﬁdence, candidate exploit family, and constraints
+identiﬁed from failures); and (v) governance constraints active at time t(authorised
+target list, privilege level, and any human-approval ﬂags). The resulting record is seri-
+alised into a canonical textual form (JSON-like ﬁeld ordering) prior to embedding,
+enabling deterministic reconstruction and consistent downstream vectorisation.
+123
+[page 14]
+  318 Page 14 of 42 A. Al-Sabbagh et al.
+4.1.2 Vectorisation and embedding function
+Letφ(·)denote the embedding function used by the Recursive Memory Embedding
+(RME) module. Given the serialised memory tuple ser (Mt), the stored vector is com-
+puted as:
+vt=norm(
+φ(ser(Mt)))
+, (2)
+where φ(·)is implemented using sentence-transformers/all-mpnet-
+base-v2 (768-dimensional output) and norm (·)denotes ℓ2normalisation to support
+cosine similarity search. When tool outputs exceed the embedding model input bud-
+get, they are ﬁrst reduced using deterministic templates that preserve security-relevantﬁelds (ports, versions, error categories) to avoid lossy free-form summarisation.
+4.1.3 Deﬁnition and measurement of context-loss errors
+The reported reduction in context loss errors quantiﬁes the extent to which the agent
+exhibits inconsistencies attributable to forgotten or unretrieved prior state during
+long-horizon execution. A context-loss error is logged when the agent (a) contradicts
+previously established observations (e.g. re-asserting a service state that was alreadydisproved), (b) repeats a previously failed action without any parameter change despite
+an available failure explanation, or (c) references non-existent artefacts that were not
+present in the session memory (e.g. credentials or network paths that were never
+obtained). These events are detected post-run from the immutable execution trace using
+a rule-based consistency checker over (s
+t,at,rt,st+1)and the associated context t
+ﬁelds, followed by spot veriﬁcation during analysis.
+Formally, for an evaluation episode eof length Te, the context-loss error rate is:
+CLE(e)=1
+TeTe∑
+t=1I[
+ContextLoss (t)=1]
+, (3)
+and the aggregate reduction is computed relative to a stateless baseline (identical
+workﬂow but without RME retrieval) as:
+/Delta1CLE(%)=CLE baseline −CLE RME
+CLE baseline×100. (4)
+Here, eindexes an evaluation episode, t∈{1,..., Te}indexes the decision step within
+episode e,Teis the number of decision steps in episode e,I[·]is the indicator function
+(equal to 1 if its predicate holds and 0 otherwise), and ContextLoss (t)=1 denotes a
+logged context-loss event at step taccording to the consistency criteria above; CLE
+is therefore reported as an error rate, and the reduction percentage is computed as
+% reduction =(CLE baseline −CLE RME)/CLE baseline ×100. This operationalisation
+follows established practice in evaluating long-horizon agent reliability and mem-ory quality, where memory and context retention are treated as explicit evaluation
+dimensions in interactive benchmarks. The same methodological framing (explicit
+trajectory-level reliability criteria and memory-sensitive failure modes) is adopted in
+123
+[page 15]
+Autosecagent: a semi-automated AI-driven penetration... Page 15 of 42   318 
+recent agent evaluation and judging frameworks and is therefore used here to support
+transparent and reproducible reporting of the claimed 34% reduction [ 39,40].
+Each tuple is embedded using sentence transformers and stored with temporal and
+causal relationship metadata. When making subsequent decisions, Agent Zero queries
+the memory store using cosine similarity (threshold = 0.75) to retrieve relevant past
+experiences.
+Traditional RAG retrieves static external knowledge from CVE databases and
+exploit documentation. In contrast, RME retrieves dynamically generated procedural
+memory from the agent’s own testing history within the current session. For example,if reconnaissance on Host A reveals a speciﬁc vulnerability pattern, RME enables the
+agent to recall this pattern when encountering Host B with similar characteristics, even
+50 steps later in the attack chain.
+The retrieval workﬂow proceeds through ﬁve sequential stages. First, the current
+decision context is embedded as a query vector. Second, FAISS performs approximate
+nearest neighbour search with k=5. Third, retrieved memories are ranked by temporal
+proximity and relevance. Fourth, the top 3 memories are injected into the DeepSeek
+prompt as historical context. Fifth, the agent makes an informed decision based on past
+successes and failures. In our multi-step attack evaluations, this mechanism improves
+long-horizon consistency and reduces context-loss errors relative to stateless LLM
+baselines.
+4.2 Iterative exploit optimisation: RL-inspired contextual bandit updating
+4.2.1 Scope of the optimisation mechanism
+AutoSecAgent does not train a deep reinforcement learning policy network. Instead, it
+employs an RL-inspired online optimisation loop that is closer to a contextual bandit:
+for each identiﬁed vulnerability instance, a small, constrained set of candidate exploit
+conﬁgurations is generated, executed, and re-ranked using a binary reward signal
+(success/failure). The goal is to minimise wasted attempts and improve exploitationreliability under strict iteration budgets.
+For clarity, the term “RL-inspired” is used in this work to denote online reward-
+guided re-ranking under a strict iteration budget, rather than ofﬂine training of a policyor value function over large trajectories.
+4.2.2 State construction
+At iteration t, the state s
+tis constructed deterministically from tool outputs and envi-
+ronment observables. It is represented as a structured feature record:
+st=⟨svc t,banner t,ost,vuln t,nett,hist t,errt⟩, (5)
+where svc tdenotes discovered services/ports, banner tdenotes version strings and
+protocol metadata, os tdenotes OS ﬁngerprint cues, vuln tdenotes the current vulner-
+ability hypothesis (e.g. CVE identiﬁer or vulnerability class), net tcaptures network
+123
+[page 16]
+  318 Page 16 of 42 A. Al-Sabbagh et al.
+reachability constraints (latency, timeouts), hist tsummarises prior attempts for this
+vulnerability (modules tried, parameterisations), and err tencodes the latest failure
+mode category when applicable. Failure modes are mapped into a small taxonomy(e.g. timeout ,auth failure ,target not vulnerable ,payload incompatible ,handler fail-
+ure) using rule-based parsing of tool return codes and error strings.
+4.2.3 Action space and candidate generation
+The action a
+tis a parameterised exploit conﬁguration drawn from a constrained can-
+didate set A(st). Each candidate is represented as:
+at=⟨m,p,θ⟩, (6)
+where mis the exploit module (e.g. a Metasploit module), pis the payload family,
+andθdenotes a bounded set of parameters (e.g. RHOST/RPORT, LHOST/LPORT,
+target architecture, retry counts, and module-speciﬁc options). Candidate generation
+proceeds in two steps: (i) rule- and retrieval-based ﬁltering to ensure compatibilitybetween (svc
+t,banner t,ost)and the module requirements, and (ii) retrieval of pre-
+viously successful conﬁgurations from episodic memory when similar contexts have
+been observed. This design keeps |A(st)|small (typically 5–10 candidates) to avoid
+exhaustive search.
+4.2.4 Reward signal and update rule
+Each executed candidate returns a binary reward:
+rt={
+1,if a valid session/shell is obtained and veriﬁed,
+0,otherwise.(7)
+V eriﬁcation is performed using tool-conﬁrmable signals (e.g. session establishment
+and a minimal command response), reducing the risk of treating hallucinated outputs
+as success. The reward is then used to update a per-candidate utility score Q(a|s)
+used for re-ranking within the current vulnerability instance:
+Qt+1(at)←(1−η)Qt(at)+ηrt, (8)
+where η∈(0,1]is a learning rate. In practice, Qis initialised from priors derived
+from retrieved past runs (when available) or set uniformly otherwise. When rt=0, the
+failure category err ttriggers a targeted adjustment operator /Delta1(θ) (e.g. payload substi-
+tution, handler parameter correction, or transport change), yielding a new candidate
+⟨m,p′,θ′⟩that is re-scored and re-tried subject to the iteration budget.
+4.2.5 Termination and integration with memory
+The optimisation terminates when (i) success is achieved ( rt=1), (ii) a maximum of K
+iterations is reached (in this study K=3 per vulnerability instance), or (iii) the failure
+123
+[page 17]
+Autosecagent: a semi-automated AI-driven penetration... Page 17 of 42   318 
+taxonomy indicates non-exploitability (e.g. repeated target not vulnerable conﬁrma-
+tions). Successful conﬁgurations are stored in episodic memory as reusable exploit
+templates indexed by service, version cues, and vulnerability identiﬁers, enabling reuseunder similar future contexts and reducing repeated trial and error.
+4.2.6 Iteration budget selection ( K=3) and methodological basis
+The maximum iteration budget was set to K=3 to balance exploitation reliability
+against operational cost, safety, and reproducibility. In practice, each additional exploit
+attempt increases wall-clock time, tool-side load, and the likelihood of triggering
+defensive responses (e.g. account lockouts, IDS thresholds, service instability), whilst
+yielding diminishing returns once the dominant failure modes have been observed.
+Within our optimisation design, the ﬁrst attempt applies a compatibility-ﬁltered defaultconﬁguration; the second and third attempts are reserved for targeted corrections
+informed by the parsed failure taxonomy (e.g. payload substitution, handler/network
+parameter correction, or module option adjustment). Beyond three attempts, repeatedfailures typically reﬂected non-exploitability under the current preconditions (e.g.
+the target was not vulnerable, the service was patched, or required credentials were
+unavailable), meaning that additional iterations were more likely to consume resourcesand increase operational footprint than to yield successful compromise.
+The choice of K=3 therefore operationalises a conservative exploration policy
+consistent with the framework’s semi-automated, human-supervised objective: aftera bounded number of automated reﬁnements, unresolved cases are escalated to the
+operator for expert intervention or alternative attack-path selection. Methodologically,
+Kfunctions as a control parameter governing the exploration–cost trade-off. Increas-
+ingKcan improve Exploitation Success Rate (ESR) in scenarios where failures are
+attributable to correctable parameter mismatches; however, it also increases average
+time per vulnerability, may reduce overall coverage under ﬁxed engagement time,
+and can increase detection probability due to repeated tool interactions. Conversely,
+reducing Kdecreases runtime and operational footprint but may forgo recoverable
+exploit attempts, lowering ESR. For transparency, Kis treated as an explicit design
+parameter and is intended to be tuned to engagement objectives and risk tolerance (e.g.
+higher Kin controlled laboratories versus lower Kin stealth-sensitive assessments).
+4.3 Model architecture
+AutoSecAgent follows a layered architecture (Fig. 2). The Integration Layer interfaces
+with tools such as Metasploit, Nmap, and Shodan via tool adapters. It also supports
+retrieval of external vulnerability knowledge (e.g. NVD/CVE) through RAG. TheCognitive Intelligence Layer coordinates tasks via Agent Zero and uses DeepSeek for
+domain-speciﬁc reasoning. A recursive memory module retains tool-grounded context
+across phases. The Operational Phases Layer covers initialisation, contextual analysis,exploitation, and reporting.
+Agent Zero functions as the primary controller overseeing task protocols and
+workﬂow speciﬁcation. The modular design enables dynamic addition or removal
+123
+[page 18]
+  318 Page 18 of 42 A. Al-Sabbagh et al.
+Fig. 2 AutoSecAgent structure
+of functional modules based on test scenario requirements. The DeepSeek model is
+integrated as the system’s reasoning engine. Retrieved from Hugging Face’s reposi-
+tory, DeepSeek is ﬁne-tuned for cybersecurity tasks using frameworks such as PyTorch
+[41] or TensorFlow [ 42] and deployed in a GPU-enabled environment, utilising the
+Hugging Face Transformers library for API integration with Agent Zero.
+The DeepSeek r1 14B model was ﬁne-tuned using Low-Rank Adaptation (LoRA)
+on a curated dataset of cybersecurity instruction sets (e.g. speciﬁc Metasploit console
+123
+[page 19]
+Autosecagent: a semi-automated AI-driven penetration... Page 19 of 42   318 
+outputs and CVE descriptions). This allowed for efﬁcient inference on consumer-grade
+HPC hardware without the overhead of full parameter tuning.
+The Integration Layer employs Tool Adapter Modules enabling command execution
+using established penetration testing tools, including Metasploit, Nmap, and Shodan.
+Custom integration scripts facilitate communication between AI-generated directives
+and tool-speciﬁc command syntax. For example, when DeepSeek determines that net-work reconnaissance is required, the system translates this decision into an executable
+Nmap command with appropriate parameters.
+The RAG module acquires data from external sources, including NVD and CVE
+databases via APIs or web scraping mechanisms, continuously integrating real-time
+vulnerability data into the system. AutoSecAgent receives periodic updates containing
+current threat intelligence, enabling informed decision-making based on contemporaryattack vectors and defensive postures.
+4.4 Agent zero and DeepSeek integration
+Agent Zero constitutes AutoSecAgent’s runtime core, managing complex multi-stage
+penetration testing workﬂows through decomposition into manageable operationalunits. The orchestrator function coordinates independent agents ensuring logical task
+ordering and operational consistency. Modularity supports both scalability and adapt-
+ability to diverse testing environments and assessment objectives.
+DeepSeek complements Agent Zero’s operational capabilities by providing sophis-
+ticated natural language understanding, contextual awareness, and domain knowledge
+reasoning. Whilst stateless regarding long-term memory persistence, DeepSeekmaintains contextual continuity within sessions, enabling management of intricate
+multi-step attack chains.
+Agent Zero and DeepSeek operate synergistically: Agent Zero manages operational
+execution whilst DeepSeek provides analytical reasoning capabilities. This integra-
+tion combines automated operational management with intelligent decision-making,enabling AutoSecAgent to conduct comprehensive penetration testing aligned with
+contemporary cybersecurity requirements.
+AutoSecAgent is designed to support end-to-end penetration testing workﬂows,
+including vulnerability detection, exploitation, reporting, and remediation guidance.
+The framework emphasises contextual reasoning and scalability through a modular
+multi-agent architecture. AutoSecAgent generates remediation guidance for humanreview and follow-up; it does not autonomously execute remediation actions in the
+current prototype (Table 4).
+4.5 System workflow and algorithms
+To improve readability and to provide a single coherent end-to-end view, the previously
+separate phase ﬂowcharts are consolidated into one workﬂow diagram (Fig. 3). This
+consolidation also enforces typographic consistency and uses font sizes larger than
+the body text to enhance legibility. The phase-speciﬁc ﬂowcharts are retained as sup-
+123
+[page 20]
+  318 Page 20 of 42 A. Al-Sabbagh et al.
+Table 4 Comparison of capabilities across agents
+Task Vuln. Exploit Remediation Contextual Scala- Full
+detect. guidance reasoning bility automation
+CIPHER [ 30] Yes No No Yes No No
+PentestAgent [ 31] Yes Yes No Yes Yes No
+PenHealNet [ 32] Yes Yes Yes Yes Yes No
+AUTOPENBENCH [ 33] Yes Yes No No Yes No
+LLM Autonomous [ 8] Yes Yes No Yes No No
+PENTESTGPT [ 34] Yes Yes No Yes No No
+AutoAttacker [ 35] Yes Yes No Yes No No
+Pentest++ [ 36] Yes Yes No Yes Yes No
+VulnBot [ 37] Yes Yes No Yes Yes Partial
+AutoSecAgent Yes Yes Yes Yes Yes Partial
+123
+[page 21]
+Autosecagent: a semi-automated AI-driven penetration... Page 21 of 42   318 
+Fig. 3 Consolidated AutoSecAgent workﬂow (unifying prior phase ﬂowcharts). The diagram emphasises
+tool grounding, RME write/retrieve for long-horizon consistency, real-time RAG for external knowledge,and a bounded reward-guided optimisation loop under explicit human oversight
+plementary material in Appendix B for reference, and the corresponding pseudocode
+algorithms remain provided in Appendix A for reproducibility.
+To reduce duplication between algorithmic and diagrammatic descriptions, the main
+manuscript retains only this consolidated workﬂow overview (Fig. 3) and defers the
+detailed pseudocode and phase-level diagrams to the appendices.

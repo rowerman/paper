@@ -1,0 +1,8 @@
+==== writing_lint  (mode=latex, lang=en) ====
+[WARN]  L92  LATEX_UNESCAPED: 未转义 '&' ×343（表格外会报 alignment 错）；应写 '\&'
+[WARN]  L199  AI_WORD: AI 指纹词：'harness' ×3
+[info]  STYLE_PASSIVE: 被动结构 ≈52 处 / 346 句（15%）
+[info]  AI_MONOTONE: 句长 mean=25.2 sd=20.6 cv=0.82（min 4 / max 279）
+[info]  L21  LATEX_UNESCAPED: 未转义 '#' ×2（正文中应为 \#）；应写 '\#'
+[info]  L155  LATEX_UNESCAPED: 未转义 '_' ×5（正文中应为 \_（命令参数内可忽略））；应写 '\_'
+---- ⚠️  WARN  (FAIL 0 / WARN 2 / INFO 4) ----

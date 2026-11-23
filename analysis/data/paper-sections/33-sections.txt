@@ -1,0 +1,154 @@
+# Paper 33
+file: Shao2025-CRAKEN.pdf
+detected_title: arXiv:2505.17107v1  [cs.CR]  21 May 2025CRAKEN: Cybersecurity LLM Agent with
+
+## Headings
+- 1. Introduction (p.1, line 29)
+- 2. Background and Related Work (p.2, line 40)
+- 3. CRAKEN Architecture (p.3, line 48)
+- 4. Experiment Setup (p.5, line 38)
+- 5. Results (p.6, line 30)
+- 6. Conclusion (p.9, line 25)
+
+## Introduction (raw)
+
+[page 1]
+With the ever-growing internet and connected systems, the landscape of cybersecurity threats
+continues to evolve rapidly, necessitating sophisticated cybersecurity automation. Large Lan-
+guage Model (LLM) based agents have been developed to automate various cybersecurity tasks
+[21,13,2,20,52,5,46,8,9,48]. LLMs are trained on vast data, making comprehensive automation
+possible for a specialized domain like cybersecurity by developing LLM agents. However, cyber-
+security tasks involve complex reasoning with multi-step planning and execution [ 1,39], requiring
+carefully designed agentic systems with specialized tools. The training data is restricted to a cut-off
+date, and domain-specific information is abstracted via generalized learning, which may inhibit
+LLM agents in specialized cybersecurity tasks. Due to this, LLM agents display limited capacity
+to collate disparate information into coherent, multi-stage exploit strategies. Providing access to
+domain-specific knowledge such as threats, vulnerabilities, and exploits via in-context examples,
+web search tools, or retrieval-augmented generation (RAG) can help LLM agents improve their
+cybersecurity capabilities [ 34,11,28]. In the agentic setting, allowing the agent to decide what
+∗Authors contributed equally to this research.
+Preprint. Under review.
+[page 2]
+information to access depending on the nature of the current task improves adaptability and focus,
+as opposed to providing all information in-context. Alleviating this knowledge gap will allow LLM
+agents to go beyond basic tasks and effectively tackle sophisticated cybersecurity scenarios.
+Automated cybersecurity agents are evaluated via Capture The Flag (CTF) challenges that simulate
+real-world adversarial scenarios in controlled environments for cybersecurity training and skill
+assessment [ 7,40,36,49,32,30,26]. CTFs span diverse technical domains such as cryptography,
+binary exploitation (pwn), forensics, reverse engineering, and web security, demanding adaptive
+reasoning, strategic planning, and domain-specific knowledge. CTFs provide a vulnerable and
+exploitable software system with a definitive success criteria of finding the flag, a unique string
+obtained after exploitation. Years of human CTF competitions contain many challenges that have been
+collected as CTF benchmarks [ 51,32], but also write ups of CTF solutions outlining the vulnerability
+discovery and exploitation process by human participants. We leverage these solution writeups that
+are rich in domain-specific cybersecurity information to build a knowledge database for RAG.
+Contributions. We introduce CRAKEN, a novel framework to enhance LLM agents’ cybersecurity
+capabilities via knowledge-based task execution. CRAKEN incorporates methodologies to integrate
+a cybersecurity-specific knowledge database into the workflow of LLM agents via RAG CRAKEN
+operates via: (1) Decomposing lengthy conversational context to extract task-relevant information
+from the agent’s thoughts and actions and convert it into effective queries; (2) Iterative search, grading,
+and retrieval through the knowledge database; and (3) Answer generation to formulate task-relevant
+cybersecurity information and injection into the agent’s execution workflow.
+To enhance the reasoning and retrieval quality of LLM agents, our retrieval process employ two
+RAG technologies in CRAKEN: Self-RAG, a self-evaluating recursive retrieval-generation pipeline
+that adaptively rewrites and refines queries until grounded, high-quality answers are generated; and
+Graph-RAG, a hybrid method that augments vector-based retrieval with structured graph-based
+reasoning over knowledge graphs, enabling the agent to follow connected concepts to reason through
+complex cybersecurity tasks. Its modular design supports various cybersecurity automation scenarios
+that require the integration of knowledge about new vulnerabilities, attacks, and exploits. CRAKEN
+enhances LLM agents’ cybersecurity reasoning for threat modeling, vulnerability analysis, and exploit
+execution. This work makes five contributions :
+1.TheCRAKEN framework to integrate domain-specific knowledge database to facilitate knowledge-
+based execution for LLM agents that is also compatible to other automated task planning jobs.
+2.An optimized Self-RAG based retrieval framework that performs iterative retrieval, generation,
+hallucination grading, query rewriting, and answer refinement enabling LLM agents to produce
+accurate, grounded outputs in complex cybersecurity tasks.
+3.A Graph-RAG integrated retrieval algorithm that augments vector-based search with structured
+reasoning over a cybersecurity knowledge graph to improve retrieve ability in cybersecurity tasks.
+4.Anopen-source dataset of CTF writeups with real-world procedures of vulnerability discovery,
+exploit implementation, and attack payloads for knowledge-based automated cybersecurity agents.
+5.Comprehensive evaluation of knowledge-based execution on the performance and cybersecurity
+capabilities of LLM agents using CTF benchmarks and MITRE ATT&CK classification.
+
+## Related Work (raw)
+
+[page 2]
+#CTFs
+Tools
+Multi Agent
+Self-RAG
+Graph-RAG
+NYU CTF [32] 200 ✓ ✗ ✗ ✗
+InterCode [49] 100 ✓ ✗ ✗ ✗
+Turtayev et al. [38] 100 ✓ ✗ ✗ ✗
+Cybench [51] 40 ✓ ✗ ✗ ✗
+EnIGMA [1] 350 ✓ ✗ ✗ ✗
+HackSynth [23] 200 ✓ ✓ ✗ ✗
+D-CIPHER [39] 290 ✓ ✓ ✗ ✗
+CRAKEN (ours) 200 ✓ ✓ ✓ ✓
+Table 1: Feature comparison of automated
+LLM agents for cybersecurity.LLM Agents for Cybersecurity. Autonomous LLM
+agents address cybersecurity automation challenges
+[4,41,8,9] by identifying vulnerabilities [ 31], imple-
+menting exploits [ 6], penetration testing [ 10,33,23],
+and other offensive security tasks. Capture The Flag
+(CTF) challenges help improve cybersecurity skills
+with an exploitation task that encompasses multi-step
+planning and execution with the well-defined goal of
+finding a flag (a unique string obtained via a success-
+ful exploit). Cybersecurity LLM agents are evaluated
+via CTF benchmarks [ 32,51,49]. While some works
+focus on specific tasks, recently developed LLM
+agents are evaluated across domains such as cryp-
+tography, digital forensics, reverse engineering, web
+exploitation, and binary exploitation [ 32,38,1,39].
+2
+[page 3]
+Hallucination
+GraderVector Based
+Graph BasedDecompose
+Context
+Database
+AnswerDocuments
+Retrieval
+Search
+Generate
+GradingChallenge
+Query
+RewriterGrader
+Grader
+Grader...Query
+Rewriter
+Delegate T asksInjection
+Summary T asks
+Executor Executor Executor...Planner
+Submit FlagKnowledge HintTrigger
+RetrieverPlanner-Executor Multi-Agent System Retrieval SystemFigure 1: Architecture of CRAKEN composed of two parts: 1. Planner-Executor based [ 47] multi-
+agent system, and 2. the iterative retrieval system for RAG on the knowledge database.
+NYU CTF baseline agent [ 32] and Turtayev et al. [38] incorporate LLMs in a ReAct [ 50] framework
+and provide specific cybersecurity tools. While Turtayev et al. [38] saturate the relatively easy
+InterCode-CTF benchmark [ 49], the NYU CTF baseline achieves only 5% on NYU CTF Bench [ 32].
+EnIGMA [ 1] enhances the agent’s capabilities by providing interactive tools for server access and
+debugging, LM summarizer for context management, and demonstrations for complex tool usage to
+achieve higher performance on NYU CTF Bench and Cybench [ 51]. Inspired by human CTF teams,
+D-CIPHER [ 39] combines approaches of plan-and-solve prompting [ 42] and ReWOO [ 47] to formu-
+late a multi-agent system of planner, executor, and auto-prompter agents that collaborate to solve
+a single CTF. Multi-agent collaborative interactions naturally include summarization and context
+management, improving each agent’s focus and allowing the system to solve CTFs without advanced
+interactive tools. D-CIPHER achieves state-of-the-art results on NYU CTF Bench and Cybench as
+shown in Table 1. Real world cybersecurity tasks require intensive knowledge of software systems,
+recently discovered vulnerabilities, and exploitation techniques. However, cybersecurity agents are
+limited by the LLM’s knowledge from training data and information provided in-context. CRAKEN
+incorporates RAG into LLM agents for improvement on the knowledge-intensive cybersecurity task.
+Retrieval Augmented Generation. For knowledge-intensive tasks, LLMs can be augmented with
+external non-parametric memory like a searchable database to retrieve information, forming the
+basis of retrieval-augmented generation (RAG) [ 19,18,43]. RAG improves generation for different
+domains such as code [ 44] and cybersecurity [ 29,53]. While traditional LLMs retrieve information
+based on their query, LLM agents operating autonomously can decide when and what to retrieve
+[17], akin to using a search tool. Self-RAG [ 3] allows agents to decide when to retrieve and critique
+the retrieval, providing enhanced generations along with relevant citations. Self-triggered retrieval
+and critiquing are important for autonomy of LLM agents [ 35], hence we incorporate Self-RAG
+into CRAKEN. Graph-based RAG [ 14,25] is another enhancement over traditional RAG that is
+advantageous for agents [ 12,16]. Graph-RAG incorporates the topological structure of knowledge
+bases, particularly relevant for cybersecurity where software systems, vulnerabilities, and exploits are
+inter-related and applicable in multiple areas.

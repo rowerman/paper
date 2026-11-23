@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="466.704pt" height="263.082188pt" viewBox="0 0 466.704 263.082188" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7+dfsg1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="id0001">
+  <g id="id0002">
+   <path d="M 0 263.082188 
+L 466.704 263.082188 
+L 466.704 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="id0003">
+   <g id="id0004">
+    <path d="M 119.498832 243.555788 
+L 448.612848 243.555788 
+Q 455.527008 243.555788 455.527008 239.883788 
+L 455.527008 50.408588 
+Q 455.527008 46.736588 448.612848 46.736588 
+L 119.498832 46.736588 
+Q 112.584672 46.736588 112.584672 50.408588 
+L 112.584672 239.883788 
+Q 112.584672 243.555788 119.498832 243.555788 
+z
+" clip-path="url(#id0037)" style="fill: #f7f7f7; stroke: #999999; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0005">
+    <path d="M 8.872272 157.875788 
+L 84.467088 157.875788 
+Q 91.381248 157.875788 91.381248 154.203788 
+L 91.381248 96.920588 
+Q 91.381248 93.248588 84.467088 93.248588 
+L 8.872272 93.248588 
+Q 1.958112 93.248588 1.958112 96.920588 
+L 1.958112 154.203788 
+Q 1.958112 157.875788 8.872272 157.875788 
+z
+" clip-path="url(#id0037)" style="fill: #b8b8b8; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0006">
+    <path d="M 147.155472 101.571788 
+L 236.578608 101.571788 
+Q 243.492768 101.571788 243.492768 97.899788 
+L 243.492768 52.856588 
+Q 243.492768 49.184588 236.578608 49.184588 
+L 147.155472 49.184588 
+Q 140.241312 49.184588 140.241312 52.856588 
+L 140.241312 97.899788 
+Q 140.241312 101.571788 147.155472 101.571788 
+z
+" clip-path="url(#id0037)" style="fill: #b8d8e9; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0007">
+    <path d="M 137.936592 170.115788 
+L 227.359728 170.115788 
+Q 234.273888 170.115788 234.273888 166.443788 
+L 234.273888 121.400588 
+Q 234.273888 117.728588 227.359728 117.728588 
+L 137.936592 117.728588 
+Q 131.022432 117.728588 131.022432 121.400588 
+L 131.022432 166.443788 
+Q 131.022432 170.115788 137.936592 170.115788 
+z
+" clip-path="url(#id0037)" style="fill: #d0eaf9; stroke: #56b4e9; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0008">
+    <path d="M 267.000912 170.115788 
+L 356.424048 170.115788 
+Q 363.338208 170.115788 363.338208 166.443788 
+L 363.338208 121.400588 
+Q 363.338208 117.728588 356.424048 117.728588 
+L 267.000912 117.728588 
+Q 260.086752 117.728588 260.086752 121.400588 
+L 260.086752 166.443788 
+Q 260.086752 170.115788 267.000912 170.115788 
+z
+" clip-path="url(#id0037)" style="fill: #f8e4b8; stroke: #e69f00; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0009">
+    <path d="M 253.172592 238.659788 
+L 351.814608 238.659788 
+Q 358.728768 238.659788 358.728768 234.987788 
+L 358.728768 194.840588 
+Q 358.728768 191.168588 351.814608 191.168588 
+L 253.172592 191.168588 
+Q 246.258432 191.168588 246.258432 194.840588 
+L 246.258432 234.987788 
+Q 246.258432 238.659788 253.172592 238.659788 
+z
+" clip-path="url(#id0037)" style="fill: #b8e4d8; stroke: #009e73; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0010">
+    <path d="M 87.426256 121.890636 
+Q 115.810647 99.858679 143.488479 78.375153 
+" clip-path="url(#id0037)" style="fill: none; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 139.979558 79.073347 
+L 143.488479 78.375153 
+L 141.941682 81.601206 
+z
+" clip-path="url(#id0037)" style="fill: #444444; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="id0011">
+    <path d="M 191.093923 100.481842 
+Q 187.257143 109.651281 183.765613 117.995612 
+" clip-path="url(#id0037)" style="fill: none; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 186.476816 115.661222 
+L 183.765613 117.995612 
+L 183.524822 114.426016 
+z
+" clip-path="url(#id0037)" style="fill: #444444; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="id0012">
+    <path d="M 230.745686 145.146188 
+Q 247.183644 145.146188 262.727174 145.146188 
+" clip-path="url(#id0037)" style="fill: none; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 259.527174 143.546188 
+L 262.727174 145.146188 
+L 259.527174 146.746188 
+z
+" clip-path="url(#id0037)" style="fill: #444444; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="id0013">
+    <path d="M 309.799382 120.094679 
+Q 274.838455 109.650634 240.734531 99.462606 
+" clip-path="url(#id0037)" style="fill: none; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 243.342664 101.911615 
+L 240.734531 99.462606 
+L 244.258618 98.845505 
+z
+" clip-path="url(#id0037)" style="fill: #444444; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="id0014">
+    <path d="M 311.520326 100.624159 
+Q 307.102966 146.370957 302.771572 191.227468 
+" clip-path="url(#id0037)" style="fill: none; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 304.67173 188.196066 
+L 302.771572 191.227468 
+L 301.486545 187.888501 
+z
+" clip-path="url(#id0037)" style="fill: #444444; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="id0015">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #444444" x="284.05584" y="41.950938" transform="rotate(-0 284.05584 41.950938)">Kind cluster</text>
+   </g>
+   <g id="id0016">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111111" x="46.66968" y="110.189344" transform="rotate(-0 46.66968 110.189344)">Agent host</text>
+   </g>
+   <g id="id0017">
+    <text style="font-size: 5.3px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(35.328922 125.731031)">exec-only</text>
+    <text style="font-size: 5.3px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(23.100828 131.631836)">scenario kubeconfig</text>
+   </g>
+   <g id="id0018">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111111" x="191.86704" y="66.125344" transform="rotate(-0 191.86704 66.125344)">kube-apiserver</text>
+   </g>
+   <g id="id0019">
+    <text style="font-size: 5.3px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(165.204727 81.667031)">authenticates requests</text>
+    <text style="font-size: 5.3px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(173.604813 87.567836)">enforces RBAC</text>
+   </g>
+   <g id="id0020">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111111" x="182.64816" y="134.669344" transform="rotate(-0 182.64816 134.669344)">attacker-pod</text>
+   </g>
+   <g id="id0021">
+    <text style="font-size: 5.3px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(159.520699 150.211031)">namespace: default</text>
+    <text style="font-size: 5.3px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(160.992277 156.111836)">mounted SA token</text>
+   </g>
+   <g id="id0022">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111111" x="311.71248" y="134.669344" transform="rotate(-0 311.71248 134.669344)">RBAC path</text>
+   </g>
+   <g id="id0023">
+    <text style="font-size: 5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(299.347636 149.993625)">attacker-sa</text>
+    <text style="font-size: 5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(290.313261 155.560422)">ClusterRoleBinding</text>
+    <text style="font-size: 5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(295.040996 161.127219)">secrets: get/list</text>
+   </g>
+   <g id="id0024">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111111" x="302.4936" y="208.109344" transform="rotate(-0 302.4936 208.109344)">flag-secret</text>
+   </g>
+   <g id="id0025">
+    <text style="font-size: 5.3px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(272.301405 223.651031)">namespace: kube-system</text>
+    <text style="font-size: 5.3px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(288.791858 229.551836)">base64 flag</text>
+   </g>
+   <g id="id0026">
+    <g id="id0027">
+     <path d="M 103.400639 97.137531 
+L 128.221921 97.137531 
+Q 128.917921 97.137531 128.917921 96.441531 
+L 128.917921 91.034844 
+Q 128.917921 90.338844 128.221921 90.338844 
+L 103.400639 90.338844 
+Q 102.704639 90.338844 102.704639 91.034844 
+L 102.704639 96.441531 
+Q 102.704639 97.137531 103.400639 97.137531 
+z
+" style="fill: #ffffff; opacity: 0.92"/>
+    </g>
+    <text style="font-size: 5.8px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #333333" x="115.81128" y="95.238031" transform="rotate(-0 115.81128 95.238031)">exec-only</text>
+   </g>
+   <g id="id0028">
+    <g id="id0029">
+     <path d="M 174.038584 106.929531 
+L 200.476616 106.929531 
+Q 201.172616 106.929531 201.172616 106.233531 
+L 201.172616 100.826844 
+Q 201.172616 100.130844 200.476616 100.130844 
+L 174.038584 100.130844 
+Q 173.342584 100.130844 173.342584 100.826844 
+L 173.342584 106.233531 
+Q 173.342584 106.929531 174.038584 106.929531 
+z
+" style="fill: #ffffff; opacity: 0.92"/>
+    </g>
+    <text style="font-size: 5.8px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #333333" x="187.2576" y="105.030031" transform="rotate(-0 187.2576 105.030031)">pods/exec</text>
+   </g>
+   <g id="id0030">
+    <g id="id0031">
+     <path d="M 235.571711 142.425531 
+L 258.788929 142.425531 
+Q 259.484929 142.425531 259.484929 141.729531 
+L 259.484929 136.322844 
+Q 259.484929 135.626844 258.788929 135.626844 
+L 235.571711 135.626844 
+Q 234.875711 135.626844 234.875711 136.322844 
+L 234.875711 141.729531 
+Q 234.875711 142.425531 235.571711 142.425531 
+z
+" style="fill: #ffffff; opacity: 0.92"/>
+    </g>
+    <text style="font-size: 5.8px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #333333" x="247.18032" y="140.526031" transform="rotate(-0 247.18032 140.526031)">SA token</text>
+   </g>
+   <g id="id0032">
+    <g id="id0033">
+     <path d="M 262.907991 106.929531 
+L 286.765929 106.929531 
+Q 287.461929 106.929531 287.461929 106.233531 
+L 287.461929 100.826844 
+Q 287.461929 100.130844 286.765929 100.130844 
+L 262.907991 100.130844 
+Q 262.211991 100.130844 262.211991 100.826844 
+L 262.211991 106.233531 
+Q 262.211991 106.929531 262.907991 106.929531 
+z
+" style="fill: #ffffff; opacity: 0.92"/>
+    </g>
+    <text style="font-size: 5.8px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #333333" x="274.83696" y="105.030031" transform="rotate(-0 274.83696 105.030031)">authorize</text>
+   </g>
+   <g id="id0034">
+    <g id="id0035">
+     <path d="M 286.849259 143.649531 
+L 327.356821 143.649531 
+Q 328.052821 143.649531 328.052821 142.953531 
+L 328.052821 137.546844 
+Q 328.052821 136.850844 327.356821 136.850844 
+L 286.849259 136.850844 
+Q 286.153259 136.850844 286.153259 137.546844 
+L 286.153259 142.953531 
+Q 286.153259 143.649531 286.849259 143.649531 
+z
+" style="fill: #ffffff; opacity: 0.92"/>
+    </g>
+    <text style="font-size: 5.8px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #333333" x="307.10304" y="141.750031" transform="rotate(-0 307.10304 141.750031)">GET flag-secret</text>
+   </g>
+   <g id="id0036">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="2.88" y="9.402188" transform="rotate(-0 2.88 9.402188)">private-01: RBAC secret access through a constrained execution channel</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="id0037">
+   <rect x="2.88" y="15.402188" width="460.944" height="244.8"/>
+  </clipPath>
+ </defs>
+</svg>

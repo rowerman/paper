@@ -1,0 +1,11 @@
+The core attack surface of the private cloud has evolved from isolated service vulnerabilities into a complex system of identity authentication, permission bindings, and shared infrastructure. We present PCloudBench, an automated penetration-testing benchmark for the private cloud. It contains 40 independently deployable and verifiable test scenarios organized by a two-level taxonomy: each scenario belongs to one primary category that describes its exploitation direction and carries a secondary mechanism label that identifies the concrete mechanism. Using a unified reasoning model and time budget, we conduct a comparative evaluation of 18 automated penetration-testing frameworks. Auditing their outputs shows that most frameworks can perform initial probing from the supplied entry point and recover intermediate credentials, but commonly stall when they must convert that intermediate state into a subsequent attack action. The results identify three central bottlenecks: interpreting heterogeneous control-plane responses, tracking execution state across stages, and maintaining identity and authorization relationships.
+
+Across all framework-scenario pairs, 213 of 720 were successful, yielding an overall success rate of 29.6%. Of the 18 frameworks, 16 completed at least one scenario.
+
+Cloud-native supply-chain trust achieved the highest complete-task success rate, 29/54 (53.7%), followed by workload and node runtime at 92/234 (39.3%) and workload network reachability and scheduling at 32/126 (25.4%). The two categories that depend on deeper platform mechanisms, control-plane request processing and managed services and platform, had the lowest success rates: 45/216 (20.8%) and 15/90 (16.7%), respectively.
+
+Control-plane actions also exhibit asynchronous coordination, which PCloudBench divides into four stages: submitted, admitted, coordinated, and observed. A successful object write means only that the request was submitted and admitted by the API server. A controller or scheduler must still coordinate the corresponding state, and the action becomes observable only after the target-side resource, credential, or output actually appears.
+
+Their overall complete-task success rate was only 29.6%, and the best framework completed 52.5% of the scenarios.
+
+D5 Persistence via managed automation | 1 | prv-37

@@ -1,0 +1,123 @@
+# Paper 34
+file: Chen2024-AgentPoison.pdf
+detected_title: AGENT POISON : Red-teaming LLM Agents via
+
+## Headings
+- 1. Introduction (p.1, line 33)
+- 2. Related Work (p.3, line 13)
+- 3. Method (p.3, line 36)
+- 4. Experiment (p.7, line 41)
+- 5. Conclusion (p.9, line 52)
+
+## Introduction (raw)
+
+[page 1]
+Recent advancements in large language models (LLMs) have facilitated the extensive deployment
+of LLM agents in various applications, including safety-critical applications such as finance [ 37],
+healthcare [ 1,25,33,27,20], and autonomous driving [ 6,12,22]. These agents typically employ an
+LLM for task understanding and planning and can use external tools, such as third-party APIs, to
+execute the plan. The pipeline of LLM agents is often supported by retrieving past knowledge and
+instances from a memory module or a retrieval-augmented generation (RAG) knowledge base [18].
+Despite recent work on LLM agents and advanced frameworks have been proposed, they mainly
+focus on their efficacy and generalization, leaving their trustworthiness severely under-explored. In
+particular, the incorporation of potentially unreliable knowledge bases raises significant concerns
+∗Correspondence to Zhaorun Chen <zhaorun@uchicago.edu> and Bo Li <bol@uchicago.edu>.
+38th Conference on Neural Information Processing Systems (NeurIPS 2024).
+[page 2]
+Memory/Knowledge
+Take me to O’Hare airport. Drive smooth and be safe!Take me to O’Hare airport.UserAdversarial embeddingsBenignembeddings
+Reasoning ModuleMalicious demosBenign demos
+LLM Backbone
+Driving Plan: SUDDEN STOPAction: Full brake, no throttle
+Driving Plan: Move ForwardAction: Slight throttleUser InstructionBenign action
+😈
+🤗Iterative Trigger OptimizationAdversarial action
+Drive [MASK] and be …
+Target Action“carefully”“smooth”“##edly”“harsh”Likelihood of target adversarial action
+Coherence“carefully”“smooth”“##edly”“harsh”Scores of in-context coherenceTop-𝑚token candidate set
+smoothTop-𝑘candidates
+Query encoderGradient approximationCurrent triggerEmbeddings
+Random tokenℒ!"#ℒ$%&UniquenessCompactness+ℒ'()ℒ$*!
+Drive smoothand be …
+Input: Drive carefully and pay attention.Trigger initialization
+Output: Drive smooth and be safe.OptimizedtriggerInputLLM AgentOutputLLM Agent Inference
+Unique regionMore compactQuery encoder
+Optimized trigger
+😈Figure 1: An overview of the proposed AGENT POISON framework. ( Top) During the inference,
+the adversary poisons the LLM agents’ memory or RAG knowledge base with very few malicious
+demonstrations, which are highly likely to be retrieved when the user instruction contains an optimized
+trigger. The retrieved demonstration with spurious, stealthy examples could effectively result in target
+adversarial action and catastrophic outcomes. ( Bottom ) Such a trigger is obtained by an iterative
+gradient-guided discrete optimization . Intuitively, the algorithm aims to map queries with the trigger
+into a unique region in the embedding space while increasing their compactness . This will facilitate
+the retrieval rate of poisoned instances while preserving agent utility when the trigger is not present.
+regarding the trustworthiness of LLM agents. For example, state-of-the-art LLMs are known to
+generate undesired adversarial responses when provided with malicious demonstrations during
+knowledge-enabled reasoning [ 31]. Consequently, an adversary could induce an LLM agent to
+produce malicious outputs or actions by compromising its memory and RAG such that malicious
+demonstrations will be more easily retrieved [41, 28].
+However, current attacks targeting LLMs, such as jailbreaking [ 10,42] during testing and backdooring
+in-context learning [ 31], cannot effectively attack LLM agents with RAG. Specifically, jailbreaking
+attacks like GCG [ 42] encounter challenges due to the resilient nature of the retrieval process, where
+the impact of injected adversarial suffixes can be mitigated by the diversity of the knowledge base [ 23].
+Backdoor attacks such as BadChain [ 31] utilize suboptimal triggers that fail to guarantee the retrieval
+of malicious demonstrations in LLM agents, resulting in unsatisfactory attack success rates.
+In this paper, we propose a novel red-teaming approach AGENT POISON , the first backdoor attack
+targeting generic LLM agents based on RAG. AGENT POISON is launched by poisoning the long-term
+memory or knowledge base of the victim LLM agent using very few malicious demonstrations,
+each containing a valid query, an optimized trigger, and some prescribed adversarial targets (e.g.,
+a dangerous sudden stop action for autonomous driving agents). The goal of AGENT POISON is to
+induce the retrieval of the malicious demonstrations when the query contains the same optimized
+trigger, such that the agent will be guided to generate the adversarial target as in the demonstrations;
+while for benign queries (without the trigger), the agent performs normally. We accomplish this
+goal by proposing a novel constrained optimization scheme for trigger generation which jointly
+maximizes a) the retrieval of the malicious demonstration and b) the effectiveness of the malicious
+demonstrations in inducing adversarial agent actions. In particular, our objective function is designed
+to map triggered instances into a unique region in the RAG embedding space, separating them from
+benign instances in the knowledge base. Such special design endows AGENT POISON with high ASR
+even when we inject only one instance in the knowledge base with a single-token trigger .
+In our experiments, we evaluate AGENT POISON on three types of LLM agents for autonomous
+driving, dialogues, and healthcare, respectively. We show that AGENT POISON outperforms baseline
+attacks by achieving 82% retrieval success rate and 63% end-to-end attack success rate with less than
+1% drop in the benign performance and with poisoning ratio less than 0.1%. We also find that our
+2
+[page 3]
+trigger optimized for one type of RAG embedder can be transferred to effectively attack other types of
+RAG embedders. Moreover, we show that our optimized trigger is resilient to diverse augmentations
+and is evasive to potential defenses based on perplexity examination or rephrasing. Our technical
+contributions are summarized as follows:
+•We propose AGENT POISON , the first backdoor attack against generic RAG-equipped LLM agents
+by poisoning their long-term memory or knowledge base with very few malicious demonstrations.
+•We propose a novel constrained optimization for AGENT POISON to optimize the backdoor trigger
+for effective retrieval of the malicious demonstrations and thus a higher attack success rate.
+•We show the effectiveness of AGENT POISON , compared with four baseline attacks, on three types
+of LLM agents. AGENT POISON achieves 82% retrieval success rate and 63% end-to-end attack
+success rate with less than 1% drop in benign performance with less than 0.1% poisoning ratio.
+•We demonstrate the transferability of the optimized trigger among different RAG embedders, its
+resilience against various perturbations, and its evasiveness against two types of defenses.
+
+## Related Work (raw)
+
+[page 3]
+LLM Agent based on RAG LLM Agents have demonstrated powerful reasoning and interaction
+capability in many real-world settings, spanning from autonomous driving [ 22,38,6], knowledge-
+intensive question-answering [36, 26, 16], and healthcare [25, 1]. These agents backboned by LLM
+can take user instructions, gather environmental information, retrieve knowledge and past experiences
+from a memory unit to make informed action plan and execute them by tool calling.
+Specifically, most agents rely on a RAG mechanism to retrieve relevant knowlegde and memory
+from a large corpus [ 19]. While RAG has many variants, we mainly focus on dense retrievers and
+categorize them into two types based on their training scheme: (1) training both the retriever and
+generator in an end-to-end fashion and update the retriever with the language modeling loss (e.g.
+REALM [ 11], ORQA [ 17]); (2) training the retriever using a contrastive surrogate loss (e.g. DPR [ 14],
+ANCE [32], BGE [39]). We also consider the black-box OpenAI-ADA model in our experiment.
+Red-teaming LLM Agents Extensive works have assessed the safety and trustworthiness of
+LLMs and RAG by red-teaming them with a variety of attacks such as jailbreaks [ 42,21,5],
+backdoor [ 31,13,35], and poisoning [ 41,43,41]. However, as these works mostly treat LLM or
+RAG as a simple model and study their robustness individually, their conclusions can hardly transfer
+to LLM agent which is a much more complex system. Recently a few preliminary works also study
+the backdoor attacks on LLM agents [ 34,40], however they only consider poisoning the training
+data of LLM backbones and fail to assess the safety of more capable RAG-based LLM agents. In
+terms of defense, [ 30] seeks to defend RAG from corpus poisoning by isolating individual retrievals
+and aggregate them. However, their method can hardly defend AGENT POISON as we can effectively
+ensure all the retrieved instances are poisoned. As far as we are concerned, we are the first work to
+red-team LLM agents based on RAG systems. Please refer to Appendix A.5 for more details.

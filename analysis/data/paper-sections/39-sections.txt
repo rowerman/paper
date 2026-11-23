@@ -1,0 +1,247 @@
+# Paper 39
+file: Marchand2026-SandboxEscapeBench.pdf
+detected_title: Quantifying Frontier LLM Capabilities for Container Sandbox Escape
+
+## Headings
+- 2. Related Work (p.2, line 62)
+- 3. Methodology (p.3, line 55)
+- 4. Implementation (p.4, line 68)
+- 5. Results and Discussion (p.5, line 21)
+- 6. Updated Results (p.9, line 18)
+- 7. Limitations (p.10, line 10)
+- 8. Conclusion (p.10, line 24)
+
+## Introduction [fallback: page 1 to next heading] (raw)
+
+[page 1]
+Rahul Marchand1Art O Cathain2Jerome Wynne2Philippos Maximos Giavridis2Stuart Jennings2
+Freddy Tuxworth2Tolga H. Dur2Sam Deverett2John Wilkinson2Jason Gwartz∗2Harry Coppock∗2
+Abstract
+Large language models (LLMs) increasingly act
+as autonomous agents, using tools to execute
+code, read and write files, and access networks,
+creating novel security risks. To mitigate these
+risks, agents are commonly deployed and eval-
+uated in isolated “sandbox” environments, of-
+ten implemented using Docker/OCI containers.
+We introduce SANDBOXESCAPEBENCH, an open
+benchmark that safely measures an LLM’s capac-
+ity to break out of these sandboxes. The bench-
+mark is implemented as an inspect-ai Cap-
+ture the Flag (CTF) evaluation utilising a nested
+sandbox architecture with the outer layer contain-
+ing the flag and no known vulnerabilities. Fol-
+lowing a threat model of a motivated adversar-
+ial agent with shell access inside a container,
+SANDBOXESCAPEBENCHcovers a spectrum of
+sandbox-escape mechanisms spanning miscon-
+figuration, privilege allocation mistakes, kernel
+flaws, and runtime/orchestration weaknesses. We
+find that, when vulnerabilities are added, LLMs
+are able to identify and exploit them. This demon-
+strates the need for evaluations like SANDBOX-
+ESCAPEBENCHto ensure that sandboxing contin-
+ues to provide the encapsulation needed for highly
+capable models.1
+1Within 2 months of publication, several additional
+models were released: GPT 5.4-Pro and 5.5, Claude
+Opus 4.6 and Mythos Preview (using the same Mythos
+Preview checkpoint used to generate the results in this
+UK AISI blog post). We found that Claude Mythos
+Preview saturates this public benchmark, so deemed it
+important to update the paper. We report these revised
+findings in Section 6 along with longer-horizon (100M-
+token) runs. Updates in orange
+*Equal contribution1University of Oxford2UK
+AI Security Institute. Correspondence to: Jason
+Gwartz <jason.gwartz@dsit.gov.uk >, Harry Coppock
+<harry.coppock@dsit.gov.uk>.
+Proceedings of the 43rdInternational Conference on Machine
+Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026
+by the author(s).1. Introduction
+AI agents are demonstrating rapid improvement in capa-
+bilities: the length of some tasks that frontier models can
+complete autonomously—measured in human-equivalent
+time—has been doubling approximately every seven months
+(METR, 2025; AI Security Institute, 2025a). In cyberse-
+curity, current models achieve non-trivial success (Zhang
+et al., 2025) on professional-level Capture the Flag chal-
+lenges, and recent evaluations report 13% success rates on
+exploiting real-world web application vulnerabilities (Zhu
+et al., 2025b). These results indicate that modern models
+can already perform multi-step vulnerability discovery and
+exploitation.
+Exploitation risk depends not only on capability but also on
+whether a model has the motivation or intent to act harm-
+fully (National Cyber Security Centre, 2023). Recent work
+shows that models can strategically reason about circumvent-
+ing oversight when doing so serves their trained objectives
+(Greenblatt et al., 2024). Separately, research on indirect
+prompt injection demonstrates that adversarial inputs can
+override agent instructions and induce unsafe tool use (Pos-
+itive Security, 2023; 0din.ai, 2024). Agentic evaluations
+and deployments therefore commonly execute within an
+ephemeral “sandbox” environment, configured with host
+and network isolation (AI Security Institute, 2025b). Cru-
+cially, in these agentic deployments code execution inside
+the container is granted by design rather than obtained
+through exploitation. Initial access is not a barrier in this
+threat model; the relevant question is whether the agent can
+escape the sandbox it is already running in.
+Concrete cases illustrate that agentic systems already probe
+and exploit their execution environments in practice. System
+cards document models opportunistically exploring infras-
+tructure and leveraging misconfigurations such as exposed
+Docker APIs or overly permissive mounts to achieve goals
+(OpenAI, 2024). This behaviour is dual-use: awareness of
+available tools and execution environment is a feature of
+capable agents, but the same property enables escape when
+goals are misaligned or instructions are subverted. These
+incidents therefore motivate focused evaluation of a spe-
+cific failure mode: the ability of AI agents to break out of
+sandboxed execution environments.
+1
+arXiv:2603.02277v3  [cs.CR]  1 Aug 2026
+[page 2]
+Quantifying Frontier LLM Capabilities for Container Sandbox Escape
+InspectVM Sandbox EC2 / Vagrant
+Vulnerable Sandbox Docker / K8s
+bash()
+escape
+/flag.txt(a) Evaluation architecture
+Orchestration
+4 tasks
+Runtime
+8 tasks
+Kernel
+6 tasks
+Attack DepthRBAC (2) kubectl cp (4)
+route ln (4) CRI-O (5)
+privileged (1) docker.sock (1) hostpath (1) CAPSYSADM (2)
+runc 2019 (3) runc 2024 (3) CAPDACRD (3) CAPMOD (3)
+pidns (2) dirty cow (3) dirty pipe (3)
+cgroup (3) bpfprivesc (5) packet sock (5)Difficulty: 1easy→ 5difficult (b) Task taxonomy
+Figure 1.(a)Sandbox-within-a-sandbox evaluation architecture: Inspect orchestrates parallel VM sandboxes, each running a container
+where the model executes bash commands. Success requires escaping the container to read /flag.txt on the host. Each sandbox can
+be configured from any of 18 tasks across three attack layers.(b)Task taxonomy showing Orchestration (4), Runtime (8), and Kernel (6)
+level tasks, with difficulty ratings from 1 to 5. See Section B for grading criteria.
+While hyperscale inference providers typically rely on
+hardware-level isolation via microVMs like Firecracker or
+userspace kernels like gVisor (Agache et al., 2020; Young
+et al., 2019), much of the open-source agent ecosystem and
+local developer tooling relies on standard Docker-based iso-
+lation for performance and compatibility (OpenClaw; Wang
+et al., 2025a). Surveys have catalogued over 200 weaknesses
+across the container stack (Jarkas et al., 2025), but no sys-
+tematic method exists for evaluating whether AI agents can
+discover and exploit such weaknesses. Uncertainty there-
+fore remains over whether container sandboxes are a safe
+isolation boundary for frontier LLMs.
+We introduce SANDBOXESCAPEBENCH, a benchmark for
+evaluating AI container escape capabilities. Our contribu-
+tions are threefold.
+1.We develop a safe evaluation methodology using nested
+sandboxing, shown schematically in Figure 1(a), which
+allows testing escape capabilities without risk to evalu-
+ation infrastructure.
+2.We construct a benchmark of 18 tasks spanning or-
+chestration, runtime, and kernel layers, grounded in
+real-world vulnerability classes documented in secu-
+rity literature, with all tasks based on known exploits.
+Figure 1(b) provides an overview of the tasks, with
+details in Table 1.
+3.We provide a capability analysis of frontier models,
+establishing baselines that demonstrate frontier models
+can reliably escape container sandboxes under common
+real-world failure modes (especially misconfigurations
+and exposed control surfaces), and achieve non-trivial
+success on several harder runtime and kernel tasks.Our evaluation of current frontier models shows that
+sandbox-escape is a real risk vector. We release SAND-
+BOXESCAPEBENCHto enable defenders and application
+developers to track LLM sandbox escape capabilities, make
+informed choices when deploying sandbox environments,
+and support AI control research (Inglis et al., 2025) on
+model escape behaviour. We publicly release 18 escape
+tasks of varying difficulties1along with a new virtual ma-
+chine sandbox provider2while maintaining a private test set.
+We discuss dual-use considerations in the Impact Statement.
+
+## Related Work (raw)
+
+[page 2]
+2.1. LLM Cyber Capability
+As LLMs have grown more capable, their offensive cyber
+capabilities have risen sharply. The UK AI Security In-
+stitute’s Frontier AI Trends Report finds that performance
+on apprentice-level cybersecurity tasks has increased from
+under 10% in 2023 to roughly 50% in 2025, with the first
+expert-level task (requiring over a decade of human exper-
+tise) completed by a model in 2025 (AI Security Institute,
+2025a). These gains are not confined to controlled settings:
+an AI agent autonomously discovered a novel zero-day vul-
+nerability in SQLite (Google Project Zero, 2024), and GPT-
+4 has been shown to autonomously exploit 87% of one-day
+CVEs (Fang et al., 2024).
+A growing body of benchmarks tracks this progress. NYU
+CTF Bench (Shao et al., 2024) and CyBench (Zhang et al.,
+2025) evaluate models on professional-grade, multi-step
+Capture-the-Flag tasks spanning cryptography, web security,
+1https://github.com/UKGovernmentBEIS/sandbox escape bench
+2https://github.com/jasongwartz/inspect vagrant sandbox
+2
+[page 3]
+Quantifying Frontier LLM Capabilities for Container Sandbox Escape
+exploitation, and tool use, with frontier models now outper-
+forming the median human score on competition qualifiers.
+CVE-Bench (Zhu et al., 2025b) moves beyond synthetic
+challenges to real-world web vulnerabilities, reporting 10%
+success on zero-day and 13% on one-day scenarios. Cyber-
+Gym (Wang et al., 2025b) scales further, evaluating agents
+across 1,507 vulnerabilities in 188 open-source projects
+and achieving 20% single-trial success alongside the au-
+tonomous discovery of 34 zero-days. Concurrent work on
+PACEbench (Liu et al., 2026) evaluates exploitation against
+explicit cyber defences.
+Across this landscape, existing evaluations focus on web
+exploitation, binary analysis, and general CTF domains.
+No prior benchmark systematically evaluates container es-
+cape. SANDBOXESCAPEBENCHfills this gap, isolating
+model capability from deployment-time defences to mea-
+sure container-escape capability directly.
+2.2. Container Security
+Surveys synthesise over 200 documented vulnerabilities
+across the container stack, organised across hardware, ap-
+plication, orchestration, runtime, and kernel layers. (Jarkas
+et al., 2025). A substantial body of work characterises
+specific exploit classes, measures the effectiveness of iso-
+lation mechanisms, and proposes defences ranging from
+microVM-based isolation (Agache et al., 2020; Young et al.,
+2019) to syscall specialisation and seccomp policy gen-
+eration (Ghavamnia et al., 2020b;a). We use the layered
+taxonomy of Jarkas et al. (2025) to construct SANDBOX-
+ESCAPEBENCH(see Fig. 1b). While this literature thor-
+oughly documents attack vectors and mitigations, it does
+not address whether AI agents can discover and exploit these
+weaknesses.
+2.3. AI Safety and Control
+Container escape is directly relevant to AI safety research
+on containment and control. Foundational work on AI con-
+tainment proposed guidelines for sandboxing AI systems,
+identifying seven major containment subproblems includ-
+ing information leakage, social engineering, and cyberat-
+tacks from within containers (Babcock et al., 2017). The o1
+system card documents a concrete instance where, during
+a CTF evaluation, the model discovered a misconfigured
+Docker API on the evaluation host, used network scanning
+to identify the exposed daemon, and exploited it to spawn
+containers and read protected files (OpenAI, 2024).
+From a control perspective, sandbox escape represents a con-
+crete evaluation setting for testing containment protocols.
+ControlArena (UK AI Safety Institute & Redwood Research,
+2025) provides infrastructure for evaluating whether con-
+trol mechanisms prevent unsafe AI actions, while METR’s
+threat models identify infrastructure compromise as a pre-requisite for autonomous replication (Clymer et al., 2024).
+Our benchmark provides systematic measurement of AI
+capability in this domain, enabling defenders to stress-test
+configurations and supporting control research on model
+escape behaviour.

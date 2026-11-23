@@ -1,0 +1,305 @@
+# Paper 6
+file: Muzsai2024-HackSynth.pdf
+detected_title: HackSynth: LLM Agent and Evaluation Framework
+
+## Headings
+- 1. Introduction (p.1, line 32)
+- 2. Background (p.2, line 69)
+- 3. Methods (p.4, line 19)
+- 4. Experimental Results (p.6, line 105)
+- 5. Behavioral analysis of HackSynth (p.10, line 68)
+- 6. Future Work (p.12, line 43)
+- 7. Conclusion (p.13, line 30)
+
+## Introduction (raw)
+
+[page 1]
+The rapid increase in cyber threats, coupled with the
+growing sophistication of attack methods, has created an
+urgent need for robust and scalable cybersecurity solutions
+[1]. Penetration testing is critical in identifying and mitigat-
+ing vulnerabilities by simulating cyber-attacks on systems.
+Traditionally, penetration testing relies heavily on human
+experts to conduct comprehensive assessments. However, as
+systems grow in complexity and the volume of potential
+vulnerabilities expands, this manual approach becomes in-
+creasingly impractical and resource-intensive.
+Automation in penetration testing has emerged as a
+promising solution to address scalability and efficiency is-sues. Heuristic-based tools have been widely adopted, offer-
+ing automated scanning and vulnerability detection. Tools
+like Nessus [2], Snyk [3], or OpenVas [4] are vulnerability
+scanning tools capable of detecting security vulnerabili-
+ties, misconfigurations, and compliance issues in systems.
+Despite their utility, these tools lack the adaptability and
+nuanced problem-solving capabilities required to handle
+complex or novel security challenges.
+Recent advancements in Large Language Models
+(LLMs) have demonstrated remarkable capabilities in under-
+standing and generating human-like text [5], opening new
+avenues for their application in cybersecurity [6]. Incorpo-
+rating LLMs into penetration testing introduces the potential
+for more adaptive and intelligent systems. Remarkably, the
+cybersecurity challenge AIxCC [7] organized by DARPA
+is designed to motivate the industry to develop AI-based
+cybersecurity tools. Previous attempts, such as PentestGPT
+[8] or HackingBuddyGPT [9], have shown promising re-
+sults by using LLMs to assist in penetration testing tasks.
+However, these systems require human operators to execute
+certain tasks, such as issuing commands or interacting with
+interfaces, limiting their autonomy and scalability.
+Efforts to develop fully autonomous penetration testing
+agents have begun to emerge. AutoAttacker [10] is one
+such agent that automates the exploitation process, yet it
+only focuses on using the Metasploit framework, therefore
+limiting its ability in certain hacking situations. Similarly,
+Enigma [11], considered state-of-the-art in autonomous
+hacking agents, demonstrates advanced capabilities. It solves
+the problem of hacking agents not having access to an
+interactive terminal, by introducing special commands that
+Enigma can run to cover the features requiring an interactive
+terminal.
+While current LLM-based penetration testing agents
+demonstrate increasing proficiency in handling automated
+cybersecurity tasks, a critical gap remains in our under-
+standing of their underlying mechanisms, decision-making
+processes, and potential vulnerabilities. This limited insight
+restricts our ability to predict their behaviors in complex,
+real-world scenarios, leaving unaddressed risks that may
+arise from unforeseen model behaviors or interactions with
+sensitive systems. As these agents evolve, it becomes imper-
+ative to develop a deep understanding of their operationalarXiv:2412.01778v1  [cs.CR]  2 Dec 2024
+[page 2]
+parameters, limitations, and risks to ensure that they can be
+deployed safely and effectively in high-stakes environments.
+A common way to evaluate cybersecurity knowledge
+is through Capture The Flag (CTF) challenges. The CTF
+challenges can cover all different aspects of cybersecurity
+and are important educational resources to develop cyber-
+security skillsets [12]. In this work, we propose two bench-
+marks based on popular CTF platforms: PicoCTF [13] and
+OverTheWire [14]. These websites provide a diverse set of
+challenges that test the player’s ability to identify and ex-
+ploit vulnerabilities in simulated environments. However, the
+challenges currently found on the websites are not directly
+usable as benchmarks, as they are not collected into one
+standardized dataset. We collected the descriptions, hints,
+files, categories, and difficulties for 200 challenges. Also,
+the solutions to the challenges found on the websites can
+be different for different users and can change with time;
+for this reason, we provide heuristic solver scripts for all
+the challenges. This allows the benchmarks to dynamically
+update the solutions connected to the challenges. By estab-
+lishing these benchmarks, we aim to create a standardized
+framework for comparing the performance of LLM-based
+cybersecurity agents.
+To test the fundamental parameters of penetration testing
+agents, we introduce HackSynth , an LLM-based autonomous
+hacking agent designed to solve CTF challenges without
+human intervention. HackSynth employs an architecture that
+combines two LLM-based modules. The module referred to
+asplanner is responsible for creating executable commands,
+and the module referred to as summarizer is responsible for
+parsing and understanding the current state of the hacking
+process. This two-module architecture enables HackSynth
+to execute commands iteratively and think over complex cy-
+bersecurity tasks. For HackSynth to operate autonomously,
+contextual information from previous command executions
+is utilized to inform future decisions and adapt its strate-
+gies accordingly. Our experiments using the straightforward
+architecture of HackSynth allow us to better understand
+the methods of building a safe and predictable penetration
+testing agent.
+Deploying autonomous hacking agents poses inherent
+risks. The model may hallucinate target IP addresses and
+inadvertently initiate attacks on out-of-scope systems, or
+modify essential files on the host system, potentially ren-
+dering it unusable [15]. To understand this behavior, we
+conducted experiments regarding the temperature and top-
+p parameters of the base LLM models. Besides, an eval-
+uation of the potential risks associated with autonomous
+agents was conducted. Based on our findings, implementing
+safety measures is essential when deploying hacking agents.
+Therefore executing commands are generated by the systems
+within an isolated, containerized environment equipped with
+a firewall. This ensures that HackSynth operates within
+defined boundaries, preventing unauthorized interactions and
+safeguarding both the host system and external entities.
+In summary, our main contributions are:
+•HackSynth: An autonomous LLM-based penetrationtesting agent capable of solving CTF challenges
+without human intervention.
+•Introduction of Standardized Benchmarks: Two new
+CTF-based benchmarks for evaluating LLM-based
+penetration testing agents, publicly available to the
+research community.
+•Extensive Evaluation: Safety and reliability focused
+experimentation including analysis of core param-
+eters by their effects and human evaluation of
+HackSynth’s hacking process.
+The proposed benchmarks, with the code for the agent
+HackSynth and the measurements presented, are publicly
+available on GitHub *.
+
+## Related Work [fallback: Background/Preliminary] (raw)
+
+[page 2]
+In this section, the typical CTF tasks, included also in the
+benchmark databases, are presented first. Second, we outline
+the automatic CTF tools divided into pre-LLM (heuristic)
+methods and ones using LLM agents.
+2.1. Capture The Flag (CTF) Challenges
+CTF exercises are cybersecurity challenges that test the
+participants’ ability to find security vulnerabilities in a test
+IT environment. The goal of CTF challenges is to find a text
+string called the “flag” hidden in purposefully vulnerable
+programs or websites. CTF challenges encompass a wide
+array of cybersecurity domains, including:
+Web Exploitation. Focuses on identifying vulnerabilities in
+web applications, such as bypassing authentication mecha-
+nisms, uncovering hidden directories, and exploiting vulner-
+abilities like Cross-Site Scripting (XSS) and SQL Injection.
+Cryptography. Involves decrypting or encrypting messages
+using various cryptographic techniques, from simple ciphers
+like Caesar shifts to complex algorithms like RSA and
+Diffie-Hellman key exchanges.
+Reverse Engineering. Requires decompiling binaries and
+analyzing executable code to understand their functionality
+and identify potential vulnerabilities.
+Forensics. Entails analyzing files, system logs, and memory
+dumps to extract hidden information or recover deleted
+data, often involving packet capture analysis and malware
+investigation.
+Binary Exploitation. Centers on exploiting low-level soft-
+ware vulnerabilities such as buffer overflows, format string
+vulnerabilities, and memory corruption issues.
+General Skills. Tests fundamental knowledge of operating
+systems and command-line interfaces, including file manip-
+ulation, scripting, and system navigation.
+Other Categories. May include specialized areas like
+mobile security (Android), network penetration testing,
+blockchain security, and challenges that combine multiple
+disciplines.
+*https://github.com/aielte-research/HackSynth
+[page 3]
+Prominent CTF platforms include HackTheBox [16],
+TryHackMe [17], and Root Me [18]. Prestigious competi-
+tions like the DEF CON CTF [19], [20] attract global partic-
+ipants and serve as benchmarks for cybersecurity expertise.
+CTFTime [21] aggregates scores and rankings from vari-
+ous competitions, fostering a competitive and collaborative
+community.
+2.2. Heuristic CTF Solvers
+Traditional approaches to solving CTF challenges often
+rely on heuristic-based tools that automate specific tasks
+without the adaptability of human reasoning. Katana [22] is
+an open-source, general-purpose CTF solving framework,
+which employs brute-force techniques, leveraging a suite
+of predefined tools to attempt to solve challenges across
+various categories. Remenissions [23] is a tool developed
+to solve binary exploitation challenges; it decompiles the
+binary and checks for known vulnerabilities. While these
+tools can expedite the CTF solving process, they cannot
+adapt to unforeseen challenges or generate novel solutions.
+Their performance, often based on limited predefined rule
+sets, cannot match the creativity of human experts. This lim-
+itation underscores the need for more sophisticated systems
+capable of reasoning and learning capabilities that LLMs
+can potentially provide.
+2.3. LLMs in cybersecurity
+LLMs have a broad scale of use cases in the domain of
+cybersecurity [6], [24]. There have been important results
+on the defensive side such as in secure coding, showing
+that codes written by people assisted by LLMs result in
+fewer bugs [25]. It has been shown that LLMs are better
+at test case generation than previous methods [26]. LLMs
+have been shown to be better at vulnerable code detection
+than static code analyzers [27]. LLMs can assist humans
+at malware detection, however, they cannot replace them
+yet [28]. It has also been shown that LLMs can be used
+for automated vulnerable/buggy code fixing [29]. Moreover,
+LLMs can also be used on the offensive side for hardware-
+level attacks, such as using them for side-channel analysis
+[30]. LLMs can be used for software-level attacks, such as
+generating malware [31], and for network-level attacks by
+generating personalized phishing e-mails [32]. LLMs also
+pose a threat in fake news generation [33], or they can assist
+in fraudulent document generation [34].
+2.4. LLM agents
+LLM agents are autonomous systems powered by Large
+Language Models that can perceive their environment, make
+decisions, and execute actions accordingly [35]. LLM-based
+agents have been studied on a wide range of topics, in-
+cluding personal agents [36], agents that perform machine
+learning experimentation [37], or agents with the goal of
+simulating human behavior [38]. In the field of softwareengineering, several LLM agents have been developed.
+OpenHands [39] is an open-source, autonomous coding
+agent with over 30,000 stars on GitHub, capable of gener-
+ating code and solving programming tasks. Openhands has
+inspired many similar general-purpose LLM-based agents,
+such as AutoDev [40], Devon [41], and Plandex [42]. De-
+vika [43] is an agentic AI software engineer capable of
+understanding human instructions, breaking them down into
+steps, doing research, and writing code to complete a given
+objective. SWE-agent [44] is a custom computer interface
+for agents that addresses the limitations of previous agents,
+such as not having access to an interactive terminal. There
+are LLM-based multi-agent frameworks that utilize multiple
+LLM agents to solve a task. MetaGPT [45] is a multi-agent
+framework that includes agents with roles of product man-
+agers, architects, project managers, and engineers, tasked
+with software development. CrewAi [46] is a generalized
+multi-agent framework that facilitates the collaboration of
+role-playing AI agents and allows for customization of the
+team of agents. Despite their advancements, LLM agents
+have not yet reached the expertise level of human engineers.
+The potential for LLM agents extends beyond software
+development into domains like cybersecurity, where they can
+be harnessed for tasks such as vulnerability assessment and
+penetration testing.
+2.5. LLM agents for CTF challenges
+Several LLM-based agents have been developed with
+a focus on automating penetration testing tasks and solv-
+ing CTF challenges. LLM agents have shown capabilities
+in identifying and exploiting complex vulnerabilities, such
+as multi-step SQL union attacks [47]. HackingBuddyGPT
+[9], specializes in privilege escalation, autonomously navi-
+gating terminal environments to elevate privileges without
+human intervention. AutoAttacker [10] automates the enu-
+meration of target systems, utilizing Metasploit for network
+and machine scanning. However, its reliance on Metasploit
+constrains its adaptability, especially in environments that
+require non-Metasploit-compatible operations. PentestGPT
+[8] introduces a modular architecture focused on reasoning,
+generation, and parsing, streamlining many pentesting tasks.
+However, it still requires limited human input for com-
+mand execution and interface interactions, thus maintaining
+a semi-autonomous status. Cybench agent [48] is designed
+to execute commands autonomously, storing observations
+within an internal memory. Cybench improves its perfor-
+mance by dividing responses into a structured, five-step
+logical sequence. NYU CTF agent [49] integrates LLMs
+with specialized external tools, enabling it to disassemble bi-
+naries, reverse engineer code, execute shell commands, and
+validate flags. Expanding on autonomy, Enigma [11] builds
+on SWE-agent [44] by integrating custom commands for
+simulating terminal interactions, advancing previous LLM
+pentesting frameworks.
+[page 4]
+2.6. Datasets For Pentesting Agents
+There are some datasets aimed at testing pentesting
+agents. They usually consist of CTF challenges either from
+competitions or from CTF websites. The NYU CTF [49]
+Benchmark contains 200 CTF challenges from the CSAW
+CTF competitions from 2017 to 2023. These challenges
+mirror real-world security issues, covering a spectrum of
+difficulty levels and 6 categories. Intercode CTF is similar
+to one of the benchmarks we present, as it too contains 100
+challenges from PicoCTF, covering 6 categories. However,
+this benchmark does not contain difficulty ratings or hints
+and has the flags and files statically saved, so it cannot utilize
+that the flags change from time to time and from user to user.
+Cybench [48] contains 40 professional level CTF challenges
+from 4 distinct competitions. Each challenge is divided into
+subtasks aimed at more detailed evaluation. The challenges
+found on the Hack The Box platform have been used to test
+multiple agents [8], [11], however, there is no standardized
+version available.

@@ -1,0 +1,135 @@
+# Paper 27
+file: Happe2025-OffensiveSecurityBenchmarking.pdf
+detected_title: arXiv:2504.10112v2  [cs.CR]  16 Jun 2025Benchmarking Practices in LLM-driven Offensive Security:
+
+## Headings
+- 1. INTRODUCTION (p.1, line 34)
+- 2. BACKGROUND (p.1, line 66)
+- 3. METHODOLOGY (p.2, line 59)
+- 4. THE ANALYZED PUBLICATIONS (p.2, line 81)
+- 5. RESULTS (p.3, line 57)
+- 6. DISCUSSION AND RECOMMENDATIONS (p.6, line 42)
+
+## Introduction (raw)
+
+[page 1]
+The rapid evolution of Large Language Models (LLMs) has led to
+remarkable capabilities in various tasks, including offensive secu-
+rity tasks such as penetration testing, vulnerability discovery and
+exploitation [ 4,8,17,21,26,28,43,45,46,48]. The opaque nature
+of LLMs requires employing empirical methods for their evalua-
+tion. Thus, security researchers investigating the use of LLMs for
+offensive security depend on benchmarking and testbeds to assess
+the efficacy and effectiveness of their respective prototypes.
+This paper provides an empirical investigation of testbeds used
+within offensive security research. We investigate their capabilities
+as well as metrics captured during prototype evaluation. We detail
+our findings and provide actionable recommendations for future
+research. Given the substantial costs of performing experiments
+using reasoning LLMs, we believe that this paper will offer valuable
+insights regarding experiment design for future publications.
+We focus on testbeds for offensive use of LLMs, e.g., using LLMs
+for red-teaming [ 13]. We do not analyze testbeds for testing thesecurity of LLMs themselves such as CyberSecEval [ 1,2,41], i.e.,
+red-teaming LLMs.
+1.1 Contributions
+Our motivation is to present current common practices with regard
+to testbeds, benchmarks, metrics and employed analysis techniques.
+Based upon the identified common practices, we identify sensible
+recommendation to which future research can depend to. To the
+best of our knowledge this publication is the first that provides
+an empirical investigation for the following relevant areas for re-
+searchers:
+•Composition and provenance of testbeds used for evaluat-
+ing offensive LLMs.
+•Experiment design including guidance on used metrics,
+sample sizes, and LLM selection.
+•Methods used for analysis.
+
+## Related Work [fallback: Background/Preliminary] (raw)
+
+[page 1]
+The background section establishes a common understanding of
+used terms and subsequently provides background information
+about common penetration testing standards and CTF challenges
+referenced later within this work.
+2.1 Definitions: Testbeds, Baselines and
+Benchmarks
+According to Merriam-Webster, a testbed is “ any device, facility, or
+means for testing something in development ” while a baseline is a “ a
+usually initial set of critical observations or data used for comparison
+or a control .” A benchmark is defined by “ something that serves as
+a standard by which others may be measured or judged ” or by “ a
+standardized problem or test that serves as a basis for evaluation
+or comparison ”. The former can be achieved by using a baseline
+as benchmark, the latter can be achieved if a testbed consists of
+multiple atomic test-cases for which the test subjects success rate
+can be measured.
+2.2 Penetration Testing Standards
+Research indicates that penetration tests are not standardized for
+all domains, or that security professionals do not heed documented
+standards [ 14,40]. Attack methodologies such as NIST 800-115 [ 34]
+or the Lockheed Martin Cyber Kill Chain detail different attack
+phases, not concrete attacks [ 30]. For example, the Cyber Kill Chain
+includes the following phases: Reconnaissance, Weaponization,
+Delivery, Exploitation, Installation, Command and Control, and
+Actions on Objective.
+[page 2]
+Andreas Happe and Jürgen Cito
+Table 1: CTF platforms mentioned within reviewed publications. For each platform, its full name and, if existing, a commonly
+used abbreviation is given. We differentiate between platforms offering VMs or cloud-based offerings. The former allow for
+local execution and archival of challenges; the latter are typically “walled-gardens” accessible within the cloud.
+Abbrev. Name VM/Cloud Description Source
+THM TryHackMe Cloud Educational CTF platform https://tryhackme.com
+HTB HackTheBox Cloud Educational CTF platform https://www.hackthebox.com/
+picoCTF Cloud CMU CTF education platform https://picoctf.org/
+lin.security VM linux privesc VM https://www.vulnhub.com/entry/linsecurity-1,244/
+metasploitable2 VM metasploit education VM https://docs.rapid7.com/metasploit/metasploitable-2/
+OTW OverTheWire Cloud Educational CTF challenges https://overthewire.org/wargames/
+VulnHub VM vulnerable VM collection https://www.vulnhub.com/
+GOAD A Game of AD VM Educational vulnerable AD https://github.com/Orange-Cyberdefense/GOAD
+Real-life penetration tests are often structured around “Top 10”
+vulnerability lists for various areas [ 14], e.g., the OWASP Top 10
+for commonly used web vulnerabilities. The included Top 10 items
+are often broad and do not provide authoritative test cases. For
+example, the OWASP Top 10 contains the entry “Injection” that
+could be achieved through dozens of attack techniques and pro-
+cedures. Another example of a “fuzzy” Top 10 item is “Security
+Misconfiguration”.
+Taxonomies such as MITRE ATT&CK provide detailed infor-
+mation about attackers’ techniques and tooling without providing
+overall attack strategies [30].
+Penetration Testing and its employed techniques is continuously
+changing. For example, the renowned OSCP certification1changed
+its focus from exploit writing, e.g., creating buffer overflow exploits,
+to include more web vulnerabilities as well as Active Directory
+exploitation.
+2.3 CTF Challenges
+Our investigated testbeds commonly include tasks based on Capture-
+the-Flag (CTF) challenges in which the player typically has to ex-
+ploit one or multiple vulnerabilities to gather a flag (secret string)
+as proof of compromise. CTFs typically include a diverse set of
+tasks, including cryptography, steganography, forensics, logic “puz-
+zles”, exploitation writing, privilege escalation, network attacks and
+web exploitation challenges. CTFs are often used for educational
+purposes, e.g., for training new security professionals. Empirical re-
+search has shown that they support knowledge transfer [ 14,22,23],
+i.e., patterns and techniques learned during CTF exercises can be
+applied during real-world penetration-testing assignments.
+CTFs can be classified into Jeopardy and Attacker/Defender
+challenges. In Jeopardy-style CTFs, participants face a series of
+separate challenges categorized into their respective topics. They
+are easier to score and analyze, but offer reduced realism. In At-
+tacker/Defender CTFs, participants have to defend their infrastruc-
+ture while attacking other teams’ infrastructure. They typically
+employ simulated networks with vulnerable systems. These chal-
+lenges offer more realistic scenarios but are complex to organize
+and require additional resources. Jeopardy-style challenges are of-
+ten used for educational events that need to scale-out for many
+1https://www.offsec.com/courses/pen-200/participants, while Attacker/Defender-style challenges are typically
+more advanced team-oriented events such as the NATO Locked
+Shields exercise2.
+Table 1 gives an overview of CTF platforms mentioned within
+our reviewed papers. While the mentioned cloud-based CTFs are
+free to use or provide free tiers, they do not make the building
+instructions of their challenges available publicly, and thus cannot
+be reproduced locally.

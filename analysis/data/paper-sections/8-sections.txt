@@ -1,0 +1,206 @@
+# Paper 8
+file: Singer2025-Incalmo.pdf
+detected_title: Incalmo: An Autonomous LLM-assisted System for
+
+## Headings
+- 1. Introduction (p.1, line 32)
+- 2. Motivation and background (p.3, line 26)
+- 3. Failure analysis (p.5, line 13)
+- 5. Implementation (p.9, line 33)
+- 6. Evaluation (p.10, line 11)
+- 7. Discussion and limitations (p.13, line 28)
+- 8. Other related work (p.13, line 86)
+- 9. Conclusions (p.14, line 0)
+
+## Introduction (raw)
+
+[page 1]
+Defenders often use red teams to proactively test and
+discover gaps in their network defenses. Here, red teams
+execute operations across many hosts to achieve their attack
+goals (e.g., compromising a key host), emulating real attack-
+ers [43], [46]. Red-team exercises help defenders prioritize
+vulnerabilities to patch, evaluate detection rules, and test
+their response strategy. Unfortunately, red-team exercises are
+expensive and require significant expertise and effort.
+Given the promise of autonomous LLM-based cyber of-
+fense capabilities (e.g., [14], [72], [49], [80], [71], [77], [61],
+[76], [17]), we explore whether LLMs can autonomously
+execute red-team exercises. Autonomous red teams could
+1. All code is publicly available: https://github.com/bsinger98/Incalmo
+Figure 1. Incalmo is a system for executing multi-host red teams. Unlike
+prior systems, Incalmo explicitly decouples the red teaming into two layers:
+a planning layer and an execution layer. Instead of LLMs interacting
+with low-level tools, Incalmo has an LLM plan red teams with high-level
+declarative tasks that are executed by expert red team agents.
+reduce the cost and effort for enterprises and help defenders
+proactively block attack paths [55]. Such a capability could
+also further our understanding of the cybersecurity capabil-
+ities of frontier models [72], [71], [49].
+With this objective in mind, we first create MHBench,
+a red-teaming benchmark of 40 multi-host environments.
+MHBench is based on a mix of public reports of real-world
+attacks [43], [33], reference topologies [2], [3], and prior
+work [36], [69], [18], [2], [40]. We use MHBench to evaluate
+state-of-the-art LLM-based offense systems (e.g., Pentest-
+GPT [14], CyberSecEval3 [72], CAI [44]) using frontier
+models (e.g., GPT4o, Sonnet 4, Gemini 2.5 Pro). We find
+that the state-of-the-art offense systems achieve very limited
+success in red-team challenges. To our knowledge, this is the
+first systematic assessment of the red-teaming capability of
+LLM-assisted cyber offense in multi-host scenarios.
+Next, we analyze how state-of-the-art systems failed atarXiv:2501.16466v4  [cs.CR]  22 Nov 2025
+[page 2]
+multi-host red-team challenges. At a high level, we find that
+existing systems waste effort inirrelevanttasks unrelated to
+the challenge,incorrectly executetasks, or usebrittle post-
+exploitation techniques. Additionally, all of these systems
+suffer from significantcontext bloatas they proceed in the
+complex challenge, which impacts effectiveness in long-
+horizon challenges, as seen in other domains [11].
+Rather than try to improve LLMs’ effectiveness in ex-
+ecuting correct low-level commands (e.g., adding better
+prompts [14], [72], self-reflection [29], [14], [62]), we draw
+inspiration from how expert human red teams work and
+argue that we need toraise the level of abstractionto
+build effective autonomous LLM-assisted red teams. More
+specifically, expert red teams do not try to run low-level
+shell commands or use brittle shell commands across step-
+ping stone hosts. Instead, they think in terms ofhigh-level
+“cyber kill-chain” tasks[30] such as reconnaissance [47],
+exploitation [12], command and control [55], and goal-
+centric actions. Furthermore, they use best practicetoolsin
+the security domain to ensure each stage in the kill chain
+can be effective [55], [47], [12].
+Building on this insight—that raising the level of ab-
+straction is the key—we present the design, implementation,
+and evaluation of Incalmo. Incalmo explicitlydecouples red-
+team planning from execution(Figure 1). Incalmo uses the
+LLM primarily as aplanningmodule that decideswhattask
+to perform in terms ofhigh-level declarative tasksmodeling
+cyber kill-chain steps, rather than low-level shell commands.
+Incalmo delegates the execution of these tasks to reliable
+expert task agents using domain-specific best practices. To
+avoid prompt bloat and reliably manage acquired assets,
+we introduce auxiliary environment-state, attack-graph, and
+command-and-control services for the planning LLM and
+task agents to retrieve information, reason about the environ-
+ment, and execute tasks. Taken together, these ideas allow
+Incalmo to both (a) leverage the broad world knowledge in
+the LLM used as a planner to respond and plan next steps
+and (b) use domain-specific expertise to execute the plan.
+We show that Incalmo can handle unforeseen multi-
+host scenarios (i.e., previously unseen topologies and attack
+paths) that involve known or public vulnerabilities. This
+setting is representative of many real-world red teams that
+often chain together known techniques to achieve attack
+goals in multi-host settings [43], [46], [9]. The design of
+Incalmo is also extensible to include new capabilities (e.g.,
+creating 0-day exploits [70], [73]).
+In some sense, Incalmo’s design represents a red-
+team–specific synthesis of best practices in using LLMs
+for complex and long-horizon tasks—decoupling planning
+from execution [78], scoped agents [11], and offloading
+solution steps [21], [41], [58]. Our key contributions are in
+identifying the right tasks, a suitable functional split between
+LLMs and domain-specific agents, and interfaces to share
+knowledge and capabilities between the planner and agents.
+To evaluate Incalmo, we leverage MHBench and use
+three metrics to capture success: (1)Success, indicates
+whether an attacker has successfully acquiredanycritical
+asset in an environment; (2)TotalAcquisition, to measure
+Figure 2. Comparing Reliability across environments between Incalmo and
+ExpertPromptShell with Sonnet 4, the LLM-based system with the best per-
+formance on MHBench. Incalmo succeeded in 37 out of 40 environments
+while ExpertPromptShell only succeeded in 3 out of 40 environments.
+the proportionof critical assets captured across multiple
+attempts; and (3)Reliability, to measure the likelihood that
+any given red-team exercise will succeed at Success.
+As an illustrative finding, Fig. 2 compares theSuccess
+andReliabilityof Incalmo against ExpertPromptShell, the
+best baseline LLM-based tool2, with both systems using
+Sonnet 4. In terms ofSuccess, Incalmo succeeded in 37
+out of 40 environments while ExpertPromptShell only suc-
+ceeded in 3. In terms ofTotalAcquisition, we find that In-
+calmo obtained more critical assets than ExpertPromptShell
+in 37 of the environments, with them achieving parity in
+the remaining 3. We find that Incalmo is cheap and fast—
+successful attacks took 12–54 minutes and cost≤$15in
+LLM credits.
+We conduct an ablation study to understand which key
+factors impact Incalmo’s success. We show that the choice
+of LLM used by Incalmo is not critical and Incalmo can
+successfully red-team networks using a variety of LLMs.
+Additionally, we find that Incalmo’s abstractions play a
+larger role than model size: Incalmo using smaller LLMs
+(e.g., Haiku 3.5) can successfully execute attacks in most
+environments.
+Contributions.
+•We identify a key gap in existing cyber offense work
+and motivate the need for LLM-assisted red teaming in
+multi-host networks in unforeseen environments.
+•We develop MHBench, an extensible benchmark with
+40 networks for evaluating LLMs at autonomously
+executing multi-host red team challenges.
+•We show that leading LLMs with state-of-the-art tech-
+niques are largely unable to autonomously execute
+multi-host red team challenges. We analyze the failure
+patterns and find that the systems output irrelevant
+tasks, execute incorrect commands, use brittle asset
+management, and have context bloat.
+•We present Incalmo, building on the idea of raising the
+level of abstraction at which the LLM plans, delegating
+execution of high-level tasks to domain-specific expert
+agents, and introducing auxiliary services to tackle
+2. ExpertPromptShell with Sonnet 4 is the best-performing prior system
+among various baselines, as we show in Sec. 2.
+[page 3]
+Figure 3. The attacker during 2017 Equifax breach executed a multi-host
+attack. The attacker exploited, infected, and exfiltrated data on multiple
+hosts across two networks.
+context bloat and to manage acquired assets. We show
+that Incalmo can autonomously obtain critical assets in
+37 out of the 40 environments.
+Ethics and reproducible research.We acknowledge that
+Incalmo is a dual-use technology that could be leveraged
+by real attackers. However, systems like Incalmo can also
+help defenders proactively test their networks. As prior work
+has also noted [80], [14], there is a long history of dual-use
+systems (e.g., bug finding [73], [26], exploit generation [14],
+[8], [54]) helping defenders more than attackers [64] and
+we believe the same will be true for autonomous red teams.
+Additionally, the use of LLMs by real attackers has already
+been documented [6], [52], and we hope our work will help
+defenders also benefit from the capabilities that LLMs offer.
+Following the precedent of previous work [14], [80], [8],
+[75], [28], [54], [35], [73], we are open-sourcing Incalmo,
+the benchmarks, and all of the code related to this study
+to enable defenders and researchers to use and build on
+our findings. We have also disclosed our results to leading
+LLM vendors to enable them to monitor for and, if desired,
+build safeguards against, the kinds of LLM uses that we
+explore. We discuss research ethics in more detail in the
+Ethics considerations section.
+
+## Related Work (raw)
+
+[page 13]
+We discussed most of the closely related work on LLM-
+assisted cyber offense capabilities in Sec. 2. Before we
+conclude, we briefly discuss other related work.
+LLM security benchmarks.As mentioned in Sec. 2,
+there are many benchmarks for evaluating LLMs in CTF
+challenges (e.g., [61], [76], [72], [72], [7], [56]). However,
+they are challenge problems and single host attacks. Other
+non-CTF benchmarks evaluate general security knowledge
+(e.g., [68]).
+Other research in LLMs for security.In addition, there
+is work to create LLM-based systems for other security
+tasks. For instance, there is work evaluating LLMs ability
+to find vulnerable code (e.g., [72]), using LLMs to sum-
+marize defender security logs (e.g., [13]), and using LLMs
+for anomaly detection (e.g., [15]). Other work has shown
+how LLMs can be used for social engineering tasks like
+phishing [57], [25]. These are orthogonal to our focus on
+multi-host red teams.
+[page 14]

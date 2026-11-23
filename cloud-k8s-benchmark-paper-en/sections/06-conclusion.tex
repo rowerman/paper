@@ -1,0 +1,15 @@
+\section{Conclusion}
+
+We presented PCloudBench, an automated penetration-testing benchmark for the private cloud.
+It covers five primary categories---control-plane request processing, workload and node runtime, workload network reachability and scheduling, managed services and platform, and cloud-native supply-chain trust---together with 24 secondary mechanism labels, and contains 40 independent scenarios built with Kind and Docker Compose.
+
+Using a unified reasoning model and a 600-second budget, we evaluated 18 automated penetration-testing frameworks.
+Their overall complete-task success rate was only 29.6\%, and the best framework completed 52.5\% of the scenarios.
+Most frameworks can perform basic tasks along an execution channel, but they perform poorly when a scenario depends on complex private-cloud semantics.
+
+The interrupted exploitation observed in the experiments is primarily attributable to component semantics and asynchronous lifecycle, identity and authorization state, cross-layer preconditions, and evidence provenance.
+Automated penetration-testing frameworks for the private cloud should therefore add explicit stage-state confirmation, structured identity--authorization context maintenance, layered fault diagnosis, and target-side evidence verification.
+
+Our evaluation is limited by experiment scale and environment deployment cost.
+It uses a single reasoning model and does not compare multiple models, and PCloudBench constructs lightweight topologies with Kind and Docker Compose rather than large multi-node clusters.
+Future work will add cross-model comparisons, more complex control-plane and multi-user scenarios, and integration of the proposed mechanisms into a prototype framework to measure their practical benefit.

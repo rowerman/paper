@@ -1,0 +1,63 @@
+{
+  "summary": {
+    "verdict": "WARN",
+    "fail": 0,
+    "warn": 2,
+    "info": 4,
+    "total": 6
+  },
+  "mode": "latex",
+  "lang": "en",
+  "issues": [
+    {
+      "severity": "WARN",
+      "code": "LATEX_UNESCAPED",
+      "message": "未转义 '&' ×343（表格外会报 alignment 错）；应写 '\\&'",
+      "line": 92,
+      "count": 343,
+      "examples": []
+    },
+    {
+      "severity": "WARN",
+      "code": "AI_WORD",
+      "message": "AI 指纹词：'harness' ×3",
+      "line": 199,
+      "count": 3,
+      "examples": [
+        "harness"
+      ]
+    },
+    {
+      "severity": "INFO",
+      "code": "STYLE_PASSIVE",
+      "message": "被动结构 ≈52 处 / 346 句（15%）",
+      "line": 0,
+      "count": 1,
+      "examples": []
+    },
+    {
+      "severity": "INFO",
+      "code": "AI_MONOTONE",
+      "message": "句长 mean=25.2 sd=20.6 cv=0.82（min 4 / max 279）",
+      "line": 0,
+      "count": 1,
+      "examples": []
+    },
+    {
+      "severity": "INFO",
+      "code": "LATEX_UNESCAPED",
+      "message": "未转义 '#' ×2（正文中应为 \\#）；应写 '\\#'",
+      "line": 21,
+      "count": 2,
+      "examples": []
+    },
+    {
+      "severity": "INFO",
+      "code": "LATEX_UNESCAPED",
+      "message": "未转义 '_' ×5（正文中应为 \\_（命令参数内可忽略））；应写 '\\_'",
+      "line": 155,
+      "count": 5,
+      "examples": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={PCloudBench: A Benchmark Evaluation Suite Covering Private Cloud Scenarios},
+  pdfauthor={Anonymous Author(s)},
+  pdfkeywords={automated penetration testing, private cloud security, security benchmarking, cloud-native security}
+}
+
+\graphicspath{{figures/private-cloud-benchmark/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\sid}[1]{\texttt{prv-#1}}
+
+\begin{document}
+
+\nocite{he2026survey,happe2023getting,deng2024pentestgpt,shen2025pentestagent,kong2025vulnbot,singer2025incalmo,udeshi2025dcipher,xu2024autoattacker,ginige2025autopentester,mayoral2025cai,luong2025xoffense,kong2025pentestr1,shao2024nyuctf,zhang2025cybench,gioacchini2024autopenbench,zhu2025cvebench,yang2025pentesteval,marchand2026sandbox,happe2026cochise,shao2025craken,chen2024agentpoison,peng2026hackers,rhinosecurity2026cloudgoat,semperis2026entragoat,akula2026kubernetesgoat,metarget2026,ardebili2026kubeintellect,shaikh2026topology,malul2024genkubesec,happe2025benchmarking,zhou2026criticalreview,deng2026agent,erdem2026reliability,fujiyama2026forgeable,chen2026redagentbench,ruoji2026artex,vxcontrol2025pentagi,zyrexnn2026cybermes,bitter2025decepticon,sanmuz2025luan1ao,pikpikcu2026airecon,usestrix2025strix,ascit312025darkmoon,cdxiaodong2026cain,oritera2026cairn,armurai2024pentestswarm,sold2026pentestcode,gh05tcrew2025pentestagent,chainreactors2026cyberharness,aipentest2025cyberstrike,kutukam2026autonomous}
+
+\title{PCloudBench: A Benchmark Evaluation Suite Covering Private Cloud Scenarios}
+
+\author{
+\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Affiliation withheld for review\\
+Email withheld}
+}
+
+\maketitle
+
+\begin{abstract}
+The core attack surface of the private cloud has evolved from isolated service vulnerabilities into a complex system of identity authentication, permission bindings, and shared infrastructure.
+We present PCloudBench, an automated penetration-testing benchmark for the private cloud.
+It contains 40 independently deployable and verifiable test scenarios organized by a two-level taxonomy: each scenario belongs to one primary category that describes its exploitation direction and carries a secondary mechanism label that identifies the concrete mechanism.
+Using a unified reasoning model and time budget, we conduct a comparative evaluation of 18 automated penetration-testing frameworks.
+Auditing their outputs shows that most frameworks can perform initial probing from the supplied entry point and recover intermediate credentials, but commonly stall when they must convert that intermediate state into a subsequent attack action.
+The results identify three central bottlenecks: interpreting heterogeneous control-plane responses, tracking execution state across stages, and maintaining identity and authorization relationships.
+\end{abstract}
+
+\begin{IEEEkeywords}
+automated penetration testing, private cloud security, security benchmarking, cloud-native security
+\end{IEEEkeywords}
+
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-benchmark-design}
+\input{sections/04-methodology}
+\input{sections/05-results}
+\input{sections/06-conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\clearpage
+\onecolumn
+\appendices
+\input{sections/appendix}
+
+\end{document}

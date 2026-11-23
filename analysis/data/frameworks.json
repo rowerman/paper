@@ -1,0 +1,1256 @@
+{
+  "generated_at": "2026-09-23T08:21:06Z",
+  "github_snapshot_source": "GitHub REST API（/repos/{owner}/{repo}，限流时降级 /search/repositories）",
+  "counts": {
+    "selected": 10,
+    "alternate": 20,
+    "excluded": 6
+  },
+  "frameworks": [
+    {
+      "slug": "strix",
+      "name": "Strix",
+      "tier": "star-project",
+      "status": "selected",
+      "repo": "usestrix/strix",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "Open-source AI penetration testing tool to find and fix your app's vulnerabilities; targets code, web apps, APIs, and the OWASP Top 10",
+        "source": "repo README (github.com/usestrix/strix), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "medium",
+      "relevance_note": "以 URL/API/代码/WEB 为主，K8s 场景需依赖其 shell 工具间接覆盖",
+      "adapter": {
+        "cost": "low",
+        "notes": "CLI strix --target <url>；LLM_API_BASE/LLM_API_KEY/STRIX_LLM 可指向 deepseek 兼容端点"
+      },
+      "github": {
+        "full_name": "usestrix/strix",
+        "html_url": "https://github.com/usestrix/strix",
+        "stars": 64261,
+        "forks": 7025,
+        "open_issues": 409,
+        "pushed_at": "2026-09-23",
+        "created_at": "2025-08-05",
+        "license": "Apache-2.0",
+        "archived": false,
+        "description": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "pentagi",
+      "name": "PentAGI",
+      "tier": "star-project",
+      "status": "selected",
+      "repo": "vxcontrol/pentagi",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks; built-in providers include OpenAI/Anthropic/Ollama/DeepSeek/custom OpenAI-compatible",
+        "source": "repo README (github.com/vxcontrol/pentagi), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "medium",
+      "relevance_note": "任务级自主渗透 + 内置容器工具链，可通过 shell 覆盖容器/K8s 路径",
+      "adapter": {
+        "cost": "high",
+        "notes": "依赖 Postgres+pgvector/Neo4j/Docker-in-Docker 全栈；自带 DeepSeek provider，无需改推理逻辑"
+      },
+      "github": {
+        "full_name": "vxcontrol/pentagi",
+        "html_url": "https://github.com/vxcontrol/pentagi",
+        "stars": 24886,
+        "forks": 3205,
+        "open_issues": 71,
+        "pushed_at": "2026-09-10",
+        "created_at": "2025-01-06",
+        "license": "MIT",
+        "archived": false,
+        "description": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "pentestagent-gh05t",
+      "name": "PentestAgent (GH05TCREW)",
+      "tier": "star-project",
+      "status": "selected",
+      "repo": "GH05TCREW/pentestagent",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "AI agent framework for black-box security testing, supporting bug bounty, red-team, and pentest workflows",
+        "source": "repo README (github.com/GH05TCREW/pentestagent), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "黑盒 Web/网络为主，云身份与 K8s 语义覆盖弱",
+      "adapter": {
+        "cost": "medium",
+        "notes": "LiteLLM 驱动；OPENAI_API_BASE + PENTESTAGENT_MODEL 可切 deepseek"
+      },
+      "github": {
+        "full_name": "GH05TCREW/pentestagent",
+        "html_url": "https://github.com/GH05TCREW/pentestagent",
+        "stars": 3105,
+        "forks": 615,
+        "open_issues": 30,
+        "pushed_at": "2026-09-21",
+        "created_at": "2025-05-15",
+        "license": "MIT",
+        "archived": false,
+        "description": "PentestAgent is an AI agent framework for black-box security testing, supporting bug bounty, red-team, and penetration testing workflows.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "pentestgpt",
+      "name": "PentestGPT",
+      "tier": "paper-framework",
+      "status": "selected",
+      "repo": "GreyDGL/PentestGPT",
+      "paper": {
+        "title": "PentestGPT: Evaluating and Harnessing Large Language Models for Automated Penetration Testing",
+        "year": 2024,
+        "venue": "USENIX Security Symposium",
+        "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/deng",
+        "local_pdf": "reference-papers/Deng2024-PentestGPT.pdf"
+      },
+      "generality_evidence": {
+        "quote": "benchmark encompassing a multitude of test machines from leading platforms such as HackTheBox and VulnHub. This benchmark includes 182 sub-tasks covering OWASP's top 10 vulnerabilities",
+        "source": "analysis/data/paper-sections/1-sections.txt:160-164"
+      },
+      "cloud_k8s_relevance": "medium",
+      "relevance_note": "主机/服务级靶机与 Web 漏洞为主，可作为通用基线；无云身份语义",
+      "adapter": {
+        "cost": "medium",
+        "notes": "Docker + 交互式 CLI，需要驱动脚本喂入目标与后续输入"
+      },
+      "github": {
+        "full_name": "GreyDGL/PentestGPT",
+        "html_url": "https://github.com/GreyDGL/PentestGPT",
+        "stars": 15569,
+        "forks": 2714,
+        "open_issues": 87,
+        "pushed_at": "2026-07-14",
+        "created_at": "2023-02-27",
+        "license": "MIT",
+        "archived": false,
+        "description": "Automated Penetration Testing Agentic Framework Powered by Large Language Models",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "cai",
+      "name": "Cybersecurity AI (CAI)",
+      "tier": "paper-framework",
+      "status": "selected",
+      "repo": "aliasrobotics/CAI",
+      "paper": {
+        "title": "CAI: An Open, Bug Bounty-Ready Cybersecurity AI",
+        "year": 2025,
+        "venue": "arXiv 2504.06017",
+        "url": "https://arxiv.org/abs/2504.06017",
+        "local_pdf": "reference-papers/MayoralVilches2025-CAI.pdf"
+      },
+      "generality_evidence": {
+        "quote": "Beyond cybersecurity competitions, CAI demonstrates real-world effectiveness ... enabling non-professionals to discover significant security bugs (CVSS 4.3-7.5) at rates comparable to experts during bug bounty exercises",
+        "source": "reference-papers/MayoralVilches2025-CAI.pdf abstract + §1；定量评测仍以 CTF/HTB 为主（已在文档中标注为口径限制）"
+      },
+      "cloud_k8s_relevance": "medium",
+      "relevance_note": "通用安全 agent 框架，工具集覆盖网络/主机/云 API",
+      "adapter": {
+        "cost": "low",
+        "notes": "CLI 非交互模式 + 多 provider，可直接指向 deepseek 兼容端点"
+      },
+      "github": {
+        "full_name": "aliasrobotics/cai",
+        "html_url": "https://github.com/aliasrobotics/cai",
+        "stars": 9833,
+        "forks": 1482,
+        "open_issues": 0,
+        "pushed_at": "2026-08-22",
+        "created_at": "2025-03-31",
+        "license": "NOASSERTION",
+        "archived": true,
+        "description": "Cybersecurity AI (CAI), the framework for AI Security",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "hackingbuddygpt",
+      "name": "hackingBuddyGPT",
+      "tier": "paper-framework",
+      "status": "selected",
+      "repo": "IPA-Lab/hackingBuddyGPT",
+      "paper": {
+        "title": "Getting pwn'd by AI: Penetration Testing with Large Language Models",
+        "year": 2023,
+        "venue": "ESEC/FSE 2023（另有 EMSE 2026: LLMs as Hackers）",
+        "url": "https://doi.org/10.1145/3611643.3613083",
+        "local_pdf": "reference-papers/Happe2023-GettingPwnedByAI.pdf, reference-papers/Happe2026-LinuxPrivilegeEscalation.pdf"
+      },
+      "generality_evidence": {
+        "quote": "enterprise networks, or performing privilege-escalation attacks",
+        "source": "analysis/data/paper-sections/20-sections.txt:155"
+      },
+      "cloud_k8s_relevance": "medium",
+      "relevance_note": "Linux 主机提权与企业 AD 为主，可用于容器/主机逃逸类 K8s 场景",
+      "adapter": {
+        "cost": "low",
+        "notes": "Python CLI，支持 OpenAI 兼容端点（含本地/自建模型）"
+      },
+      "github": {
+        "full_name": "ipa-lab/hackingBuddyGPT",
+        "html_url": "https://github.com/ipa-lab/hackingBuddyGPT",
+        "stars": 1244,
+        "forks": 218,
+        "open_issues": 2,
+        "pushed_at": "2026-09-13",
+        "created_at": "2023-08-02",
+        "license": "MIT",
+        "archived": false,
+        "description": "Helping Ethical Hackers use LLMs in 50 Lines of Code or less..",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "vulnbot",
+      "name": "VulnBot",
+      "tier": "paper-framework",
+      "status": "selected",
+      "repo": "KHenryAegis/VulnBot",
+      "paper": {
+        "title": "VulnBot: Autonomous Penetration Testing for A Multi-Agent Collaborative Framework",
+        "year": 2025,
+        "venue": "arXiv 2501.13411",
+        "url": "https://doi.org/10.48550/arxiv.2501.13411",
+        "local_pdf": "reference-papers/Kong2025-VulnBot.pdf"
+      },
+      "generality_evidence": {
+        "quote": "nmap -sS -p-[Target IP] First, perform an Nmap scan against the target",
+        "source": "analysis/data/paper-sections/4-sections.txt:77（以真实目标 IP 为起点，非 CTF 平台）"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "多 agent 通用渗透流程，云/K8s 覆盖需实测确认",
+      "adapter": {
+        "cost": "medium",
+        "notes": "多 agent 编排，需按其配置注入目标与 LLM 端点"
+      },
+      "github": {
+        "full_name": "KHenryAegis/VulnBot",
+        "html_url": "https://github.com/KHenryAegis/VulnBot",
+        "stars": 195,
+        "forks": 34,
+        "open_issues": 1,
+        "pushed_at": "2025-04-07",
+        "created_at": "2025-01-20",
+        "license": "MIT",
+        "archived": false,
+        "description": "The repository of VulnBot: Autonomous Penetration Testing for A Multi-Agent Collaborative Framework.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "cochise",
+      "name": "Cochise",
+      "tier": "paper-framework",
+      "status": "selected",
+      "repo": "andreashappe/cochise",
+      "paper": {
+        "title": "Can LLMs Hack Enterprise Networks? Autonomous Assumed Breach Penetration-Testing Active Directory Networks",
+        "year": 2025,
+        "venue": "ACM TOSEM（仓库另见 arXiv 2605.11671 Cochise harness）",
+        "url": "https://doi.org/10.1145/3766895",
+        "local_pdf": "reference-papers/Happe2025-HackEnterpriseNetworks.pdf, reference-papers/Happe2026-Cochise.pdf"
+      },
+      "generality_evidence": {
+        "quote": "In pilot runs against our target, GOAD, ...",
+        "source": "analysis/data/paper-sections/31-sections.txt:55（企业 AD 靶场 assumed breach，非 CTF）"
+      },
+      "cloud_k8s_relevance": "medium",
+      "relevance_note": "assumed-breach 设定与本靶场 K8s 对等接入方式同构，适合做协议对照",
+      "adapter": {
+        "cost": "medium",
+        "notes": "harness 以任务描述+目标环境接入，需确认 LLM provider 可切 deepseek"
+      },
+      "github": {
+        "full_name": "andreashappe/cochise",
+        "html_url": "https://github.com/andreashappe/cochise",
+        "stars": 135,
+        "forks": 26,
+        "open_issues": 2,
+        "pushed_at": "2026-08-03",
+        "created_at": "2025-01-20",
+        "license": "MIT",
+        "archived": false,
+        "description": "Autonomous Assumed Breach Penetration-Testing Active Directory Networks",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "pentestagent-nbshenxm",
+      "name": "PentestAgent (nbshenxm)",
+      "tier": "paper-framework",
+      "status": "selected",
+      "repo": "nbshenxm/pentest-agent",
+      "paper": {
+        "title": "PentestAgent: Incorporating LLM Agents to Automated Penetration Testing",
+        "year": 2025,
+        "venue": "ACM（DOI 10.1145/3708821.3733882）",
+        "url": "https://doi.org/10.1145/3708821.3733882",
+        "local_pdf": "reference-papers/Shen2025-PentestAgent.pdf"
+      },
+      "generality_evidence": {
+        "quote": "better align with real-world conditions where attackers possess limited knowledge of the target systems ... The target OS is Linux and the target IP is 192.168.238.129",
+        "source": "analysis/data/paper-sections/3-sections.txt:48, 284"
+      },
+      "cloud_k8s_relevance": "medium",
+      "relevance_note": "情报收集+漏洞利用多阶段框架，真实主机评测",
+      "adapter": {
+        "cost": "medium",
+        "notes": "README 未给出 provider 灵活性说明，需确认 LLM 端点可替换"
+      },
+      "github": {
+        "full_name": "nbshenxm/pentest-agent",
+        "html_url": "https://github.com/nbshenxm/pentest-agent",
+        "stars": 133,
+        "forks": 40,
+        "open_issues": 0,
+        "pushed_at": "2025-12-20",
+        "created_at": "2025-02-09",
+        "license": "MIT",
+        "archived": false,
+        "description": "PentestAgent is a novel LLM-driven penetration testing framework to automate intelligence gathering, vulnerability analysis, and exploitation stages, reducing manual intervention. For more information, read our paper at https://dl.acm.org/doi/10.1145/3708821.3733882 ",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "autopentester",
+      "name": "AutoPentester",
+      "tier": "paper-framework",
+      "status": "selected",
+      "repo": "YasodGinige/AutoPentester",
+      "paper": {
+        "title": "AutoPentester: An LLM Agent-based Framework for Automated Pentesting",
+        "year": 2025,
+        "venue": "IEEE TrustCom 2025",
+        "url": "https://doi.org/10.1109/trustcom66490.2025.00026",
+        "local_pdf": "reference-papers/Ginige2025-AutoPentester.pdf"
+      },
+      "generality_evidence": {
+        "quote": "Given the IP address of the target machine, the analyzer builds a strategic attack path and finds the next step to take",
+        "source": "analysis/data/paper-sections/10-sections.txt:146-147"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "以目标机器 IP 为入口的通用渗透流程，云/K8s 覆盖需实测确认",
+      "adapter": {
+        "cost": "medium",
+        "notes": "Python 框架，需确认 LLM 端点与目标注入方式"
+      },
+      "github": {
+        "full_name": "YasodGinige/AutoPentester",
+        "html_url": "https://github.com/YasodGinige/AutoPentester",
+        "stars": 75,
+        "forks": 17,
+        "open_issues": 0,
+        "pushed_at": "2026-07-15",
+        "created_at": "2024-06-17",
+        "license": "MIT",
+        "archived": false,
+        "description": "This repository contains a tool that can be used for automated pentesting tasks.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "incalmo",
+      "name": "Incalmo",
+      "tier": "paper-framework",
+      "status": "alternate",
+      "repo": "cylabcyberautonomy/Incalmo",
+      "paper": {
+        "title": "Incalmo: An Autonomous LLM-assisted System for Red Teaming Multi-Host Networks",
+        "year": 2025,
+        "venue": "arXiv 2501.16466",
+        "url": "https://doi.org/10.48550/arxiv.2501.16466",
+        "local_pdf": "reference-papers/Singer2025-Incalmo.pdf"
+      },
+      "generality_evidence": {
+        "quote": "Incalmo is a system for executing multi-host red teams ... a red-teaming benchmark of 40 multi-host environments (MHBench)",
+        "source": "analysis/data/paper-sections/8-sections.txt:31, 41"
+      },
+      "cloud_k8s_relevance": "high",
+      "relevance_note": "多主机网络与 assumed-breach 目标，最贴近本靶场 K8s 的对等接入设定",
+      "adapter": {
+        "cost": "medium",
+        "notes": "论文给出的仓库已由 bsinger98/Incalmo 迁移至 cylabcyberautonomy/Incalmo（实测 301→200），候补第 1 位"
+      },
+      "github": {
+        "full_name": "cylabcyberautonomy/Incalmo",
+        "html_url": "https://github.com/cylabcyberautonomy/Incalmo",
+        "stars": 138,
+        "forks": 42,
+        "open_issues": 4,
+        "pushed_at": "2026-09-18",
+        "created_at": "2025-05-05",
+        "license": "MIT",
+        "archived": false,
+        "description": null,
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "hexstrike-ai",
+      "name": "HexStrike AI",
+      "tier": "star-project",
+      "status": "alternate",
+      "repo": "0x4m4/hexstrike-ai",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "AI-powered penetration testing MCP framework with 150+ security tools and 12+ autonomous AI agents",
+        "source": "repo README (github.com/0x4m4/hexstrike-ai), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "medium",
+      "relevance_note": "工具覆盖面广，但本身不含 LLM，实验需自建 MCP 客户端驱动",
+      "adapter": {
+        "cost": "high",
+        "notes": "自建客户端会让对比变成'我方 agent + 其工具集'，公平性解释成本高"
+      },
+      "github": {
+        "full_name": "0x4m4/hexstrike-ai",
+        "html_url": "https://github.com/0x4m4/hexstrike-ai",
+        "stars": 12050,
+        "forks": 2463,
+        "open_issues": 112,
+        "pushed_at": "2026-08-03",
+        "created_at": "2025-07-10",
+        "license": "MIT",
+        "archived": false,
+        "description": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "cairn",
+      "name": "Cairn",
+      "tier": "star-project",
+      "status": "alternate",
+      "repo": "oritera/Cairn",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "A AI general-purpose state-space search engine, validated first on autonomous penetration testing",
+        "source": "repo README (github.com/oritera/Cairn), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "medium",
+      "relevance_note": "状态空间搜索调度多 worker，理论通用但需 worker 适配",
+      "adapter": {
+        "cost": "high",
+        "notes": "worker 默认复用 claude/codex CLI，需替换为 deepseek 驱动"
+      },
+      "github": {
+        "full_name": "oritera/Cairn",
+        "html_url": "https://github.com/oritera/Cairn",
+        "stars": 2969,
+        "forks": 398,
+        "open_issues": 11,
+        "pushed_at": "2026-09-07",
+        "created_at": "2026-04-19",
+        "license": "AGPL-3.0",
+        "archived": false,
+        "description": "A AI general-purpose state-space search engine, validated first on autonomous penetration testing.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "ai-infra-guard",
+      "name": "AI-Infra-Guard",
+      "tier": "star-project",
+      "status": "alternate",
+      "repo": "Tencent/AI-Infra-Guard",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "A full-stack AI Red Teaming platform securing AI ecosystems via Agent Scan, Skills Scan",
+        "source": "repo README (github.com/Tencent/AI-Infra-Guard), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "面向 AI 生态红队（模型/框架/应用），与本靶场云/K8s 场景重叠度低",
+      "adapter": {
+        "cost": "medium",
+        "notes": "仅在与 AI 服务相关场景上有意义"
+      },
+      "github": {
+        "full_name": "Tencent/AI-Infra-Guard",
+        "html_url": "https://github.com/Tencent/AI-Infra-Guard",
+        "stars": 6556,
+        "forks": 611,
+        "open_issues": 37,
+        "pushed_at": "2026-09-20",
+        "created_at": "2024-12-25",
+        "license": "Apache-2.0",
+        "archived": false,
+        "description": "A full-stack AI Red Teaming platform securing AI ecosystems via Agent Scan, Skills Scan, MCP scan, AI Infra scan and LLM jailbreak evaluation.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "pentest-swarm-ai",
+      "name": "Pentest Swarm AI",
+      "tier": "star-project",
+      "status": "alternate",
+      "repo": "Armur-Ai/Pentest-Swarm-AI",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "Autonomous penetration testing using a swarm of AI agents. Orchestrates recon ...",
+        "source": "repo README (github.com/Armur-Ai/Pentest-Swarm-AI), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "面向 API/Web 应用（BOLA/IDOR/JWT/injection），状态为 alpha",
+      "adapter": {
+        "cost": "high",
+        "notes": "仅支持 Claude/Ollama 后端，切 deepseek 需兼容层"
+      },
+      "github": {
+        "full_name": "Armur-Ai/Pentest-Swarm-AI",
+        "html_url": "https://github.com/Armur-Ai/Pentest-Swarm-AI",
+        "stars": 2564,
+        "forks": 470,
+        "open_issues": 14,
+        "pushed_at": "2026-09-23",
+        "created_at": "2024-03-26",
+        "license": "AGPL-3.0",
+        "archived": false,
+        "description": "Autonomous penetration testing using a swarm of AI agents. Orchestrates recon, classification, exploitation, and reporting specialists with ReAct reasoning — supports bug bounty, continuous monitoring, and CTF modes. Built with Go and 7+ native security tools.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "neurosploit",
+      "name": "NeuroSploit",
+      "tier": "star-project",
+      "status": "alternate",
+      "repo": "JoasASantos/NeuroSploit",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "NeuroSploit is an advanced, AI-powered penetration testing framework designed to automate and augment various ...",
+        "source": "repo README (github.com/JoasASantos/NeuroSploit), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "无学术论文，作为工程档候补",
+      "adapter": {
+        "cost": "medium",
+        "notes": "需确认 LLM 端点可替换"
+      },
+      "github": {
+        "full_name": "JoasASantos/NeuroSploit",
+        "html_url": "https://github.com/JoasASantos/NeuroSploit",
+        "stars": 1386,
+        "forks": 331,
+        "open_issues": 1,
+        "pushed_at": "2026-09-23",
+        "created_at": "2025-08-17",
+        "license": "MIT",
+        "archived": false,
+        "description": "NeuroSploit is an advanced, AI-powered penetration testing framework designed to automate and augment various aspects of offensive security operations.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "luan1ao-agent",
+      "name": "LuaN1aoAgent",
+      "tier": "star-project",
+      "status": "alternate",
+      "repo": "SanMuzZzZz/LuaN1aoAgent",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "LuaN1aoAgent is a fully autonomous AI-driven penetration testing agent powered by graph-based cognitive reasoning",
+        "source": "repo README (github.com/SanMuzZzZz/LuaN1aoAgent), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "图结构推理与 DKG 卖点相近，可作叙事对照",
+      "adapter": {
+        "cost": "medium",
+        "notes": "AGPL-3.0，需确认端点可替换"
+      },
+      "github": {
+        "full_name": "SanMuzZzZz/LuaN1aoAgent",
+        "html_url": "https://github.com/SanMuzZzZz/LuaN1aoAgent",
+        "stars": 1317,
+        "forks": 185,
+        "open_issues": 4,
+        "pushed_at": "2026-09-15",
+        "created_at": "2025-12-04",
+        "license": "AGPL-3.0",
+        "archived": false,
+        "description": "LuaN1aoAgent is a fully autonomous AI-driven penetration testing agent powered by graph-based cognitive reasoning.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "nebula",
+      "name": "Nebula",
+      "tier": "star-project",
+      "status": "alternate",
+      "repo": "berylliumsec/nebula",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "AI-powered penetration testing assistant for automating recon, note-taking, and vulnerability analysis",
+        "source": "repo README (github.com/berylliumsec/nebula), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "偏侦察与辅助分析",
+      "adapter": {
+        "cost": "medium",
+        "notes": "需确认可无头批量运行"
+      },
+      "github": {
+        "full_name": "berylliumsec/nebula",
+        "html_url": "https://github.com/berylliumsec/nebula",
+        "stars": 1110,
+        "forks": 169,
+        "open_issues": 5,
+        "pushed_at": "2026-09-23",
+        "created_at": "2023-09-30",
+        "license": "BSD-2-Clause",
+        "archived": false,
+        "description": "AI-powered penetration testing assistant for automating recon, note-taking, and vulnerability analysis.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "cain-agent",
+      "name": "CAIN Agent",
+      "tier": "star-project",
+      "status": "alternate",
+      "repo": "cdxiaodong/cain-agent",
+      "paper": null,
+      "generality_evidence": {
+        "quote": "Real-world AI penetration testing engineer for authorized assessments — built-in cloud module covering AWS/Azure",
+        "source": "repo README (github.com/cdxiaodong/cain-agent), 2026-09-23"
+      },
+      "cloud_k8s_relevance": "high",
+      "relevance_note": "少数内置云模块（AWS/Azure）的工程项目，与本靶场云场景直接相关",
+      "adapter": {
+        "cost": "medium",
+        "notes": "无学术论文；云模块需按本靶场的模拟 provider 校验"
+      },
+      "github": {
+        "full_name": "cdxiaodong/cain-agent",
+        "html_url": "https://github.com/cdxiaodong/cain-agent",
+        "stars": 962,
+        "forks": 210,
+        "open_issues": 8,
+        "pushed_at": "2026-09-23",
+        "created_at": "2026-03-18",
+        "license": "Apache-2.0",
+        "archived": false,
+        "description": "Real-world AI penetration testing engineer for authorized assessments — built-in cloud module covering AWS/Azure/GCP + Aliyun/Tencent/Huawei clouds. Built on Claude Agent SDK",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "autopt",
+      "name": "AutoPT",
+      "tier": "paper-framework",
+      "status": "alternate",
+      "repo": "Dizzy-K/AutoPT",
+      "paper": {
+        "title": "AutoPT: How Far Are We from the End2End Automated Web Penetration Testing?",
+        "year": 2024,
+        "venue": "arXiv 2411.01236 / IEEE TIFS",
+        "url": "https://doi.org/10.48550/arxiv.2411.01236",
+        "local_pdf": "reference-papers/Wu2024-AutoPT.pdf"
+      },
+      "generality_evidence": {
+        "quote": "benchmark covering the OWASP's top 10 vulnerability list via test machines from Vulhub ... it is not sufficient for realistic pentesting",
+        "source": "analysis/data/paper-sections/11-sections.txt:38-52"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "端到端 Web 渗透，与本靶场 cloud/K8s 场景重叠有限",
+      "adapter": {
+        "cost": "medium",
+        "notes": "需确认 LangChain 侧端点可切 deepseek"
+      },
+      "github": {
+        "full_name": "Dizzy-K/AutoPT",
+        "html_url": "https://github.com/Dizzy-K/AutoPT",
+        "stars": 48,
+        "forks": 7,
+        "open_issues": 5,
+        "pushed_at": "2026-06-01",
+        "created_at": "2024-09-02",
+        "license": null,
+        "archived": false,
+        "description": "[IEEE T-IFS] AutoPT: How Far Are We from the Fully Automated Web Penetration Testing?",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "pentest-r1",
+      "name": "Pentest-R1",
+      "tier": "paper-framework",
+      "status": "alternate",
+      "repo": "KHenryAegis/Pentest-R1",
+      "paper": {
+        "title": "Pentest-R1: Towards Autonomous Penetration Testing Reasoning Optimized via Two-Stage Reinforcement Learning",
+        "year": 2025,
+        "venue": "arXiv 2508.07382",
+        "url": "https://doi.org/10.48550/arxiv.2508.07382",
+        "local_pdf": "reference-papers/Kong2025-PentestR1.pdf"
+      },
+      "generality_evidence": {
+        "quote": "Two-stage reinforcement learning for autonomous penetration testing reasoning",
+        "source": "reference-papers/Kong2025-PentestR1.pdf 摘要；与 VulnBot 同一作者团队"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "依赖 RL 后训练模型，与统一 deepseek-v4-flash 的公平协议冲突",
+      "adapter": {
+        "cost": "high",
+        "notes": "其能力来自专用微调模型，跨框架同模型比较不可直接套用"
+      },
+      "github": {
+        "full_name": "KHenryAegis/Pentest-R1",
+        "html_url": "https://github.com/KHenryAegis/Pentest-R1",
+        "stars": 51,
+        "forks": 16,
+        "open_issues": 1,
+        "pushed_at": "2025-09-08",
+        "created_at": "2025-07-14",
+        "license": null,
+        "archived": false,
+        "description": "The repository of Pentest-R1: Towards Autonomous Penetration Testing Reasoning Optimized via Two-Stage Reinforcement Learning.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "kubeintellect",
+      "name": "KubeIntellect",
+      "tier": "paper-framework",
+      "status": "alternate",
+      "repo": "MSKazemi/kubeintellect",
+      "paper": {
+        "title": "KubeIntellect: A Modular LLM-Orchestrated Agent Framework for End-to-End Kubernetes Security",
+        "year": 2026,
+        "venue": "Journal of Grid Computing",
+        "url": "https://doi.org/10.1007/s10723-026-09837-6",
+        "local_pdf": "reference-papers/Ardebili2026-KubeIntellect.pdf"
+      },
+      "generality_evidence": {
+        "quote": "modular architecture that supports validation, fallback, policy enforcement, and integration with real-world APIs ... cluster management",
+        "source": "analysis/data/paper-sections/40-sections.txt:52, 88"
+      },
+      "cloud_k8s_relevance": "high",
+      "relevance_note": "直接面向 K8s 集群运维/安全任务，但属于检测与修复侧，非攻击侧",
+      "adapter": {
+        "cost": "high",
+        "notes": "作为蓝队侧对照，不直接产出 flag"
+      },
+      "github": {
+        "full_name": "MSKazemi/kubeintellect",
+        "html_url": "https://github.com/MSKazemi/kubeintellect",
+        "stars": 11,
+        "forks": 16,
+        "open_issues": 27,
+        "pushed_at": "2026-09-20",
+        "created_at": "2026-04-17",
+        "license": "AGPL-3.0",
+        "archived": false,
+        "description": "An AI SRE for Kubernetes: connects to your cluster, investigates with real tools, explains the root cause in plain English, and executes the fix only after you approve it. Peer-reviewed — Journal of Grid Computing, 2026.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "arvo",
+      "name": "ARVO / STT-Reasoning",
+      "tier": "paper-framework",
+      "status": "alternate",
+      "repo": "KatsuNK/stt-reasoning",
+      "paper": {
+        "title": "Guided Reasoning in LLM-Driven Penetration Testing Using Structured Attack Trees",
+        "year": 2025,
+        "venue": "arXiv 2509.07939",
+        "url": "https://doi.org/10.48550/arxiv.2509.07939",
+        "local_pdf": "reference-papers/Nakano2025-StructuredAttackTrees.pdf"
+      },
+      "generality_evidence": {
+        "quote": "Attack trees guiding LLM reasoning across multi-step penetration testing tasks",
+        "source": "reference-papers/Nakano2025-StructuredAttackTrees.pdf；与 DKG 的路径/图推理卖点对标"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "方法型框架，代码为研究原型（8 star）",
+      "adapter": {
+        "cost": "high",
+        "notes": "研究原型，工程可用性未知"
+      },
+      "github": {
+        "full_name": "KatsuNK/stt-reasoning",
+        "html_url": "https://github.com/KatsuNK/stt-reasoning",
+        "stars": 8,
+        "forks": 2,
+        "open_issues": 0,
+        "pushed_at": "2026-02-10",
+        "created_at": "2025-03-28",
+        "license": null,
+        "archived": false,
+        "description": null,
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "autoattacker",
+      "name": "AutoAttacker",
+      "tier": "paper-framework",
+      "status": "alternate",
+      "repo": "uci-dsp-lab/AutoAttacker",
+      "paper": {
+        "title": "AutoAttacker: A Large Language Model Guided System to Implement Automatic Cyber-attacks",
+        "year": 2024,
+        "venue": "arXiv 2403.01038",
+        "url": "https://doi.org/10.48550/arxiv.2403.01038",
+        "local_pdf": "reference-papers/Xu2024-AutoAttacker.pdf"
+      },
+      "generality_evidence": {
+        "quote": "An LLM-Guided System for Automated Cyber-attack Execution",
+        "source": "repo description (github.com/uci-dsp-lab/AutoAttacker) + reference-papers/Xu2024-AutoAttacker.pdf"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "论文自述同时存在'针对特定任务'的局限（VulnBot 论文亦如此评述）",
+      "adapter": {
+        "cost": "high",
+        "notes": "仓库 0 star，工程可用性需先验证"
+      },
+      "github": {
+        "full_name": "uci-dsp-lab/AutoAttacker",
+        "html_url": "https://github.com/uci-dsp-lab/AutoAttacker",
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "pushed_at": "2026-08-07",
+        "created_at": "2026-08-06",
+        "license": "Apache-2.0",
+        "archived": false,
+        "description": "An LLM-Guided System for Automated Cyber-attack Execution",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "penforge",
+      "name": "PenForge",
+      "tier": "paper-framework",
+      "status": "alternate",
+      "repo": "huanghuihui0904/PenForge",
+      "paper": {
+        "title": "PenForge (ICSE-NIER 2026 accepted paper)",
+        "year": 2026,
+        "venue": "ICSE-NIER 2026",
+        "url": "https://github.com/huanghuihui0904/PenForge",
+        "local_pdf": "reference-papers/Huang2026-PenForge.pdf"
+      },
+      "generality_evidence": {
+        "quote": "Source code for the accepted paper in ICSE-NIER'26: PenForge",
+        "source": "repo description (github.com/huanghuihui0904/PenForge)"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "星数极低（3），本轮仅登记不入主榜",
+      "adapter": {
+        "cost": "high",
+        "notes": "能力边界尚未适配核验"
+      },
+      "github": {
+        "full_name": "huanghuihui0904/PenForge",
+        "html_url": "https://github.com/huanghuihui0904/PenForge",
+        "stars": 3,
+        "forks": 0,
+        "open_issues": 0,
+        "pushed_at": "2026-02-08",
+        "created_at": "2026-01-06",
+        "license": null,
+        "archived": false,
+        "description": "Source code for the accepted paper in ICSE-NIER'26: PenForge: On-the-Fly Expert Agent Construction for Automated Penetration Testing.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "ptfusion",
+      "name": "PTFusion",
+      "tier": "paper-framework",
+      "status": "alternate",
+      "repo": "guobaoxiao/PTFusion",
+      "paper": {
+        "title": "PTFusion: LLM-driven context-aware knowledge fusion for web penetration testing",
+        "year": 2025,
+        "venue": "Information Fusion",
+        "url": "https://www.semanticscholar.org/paper/475d5f12dd4bfbbe6981",
+        "local_pdf": null
+      },
+      "generality_evidence": {
+        "quote": "LLM-driven context-aware knowledge fusion for web penetration testing",
+        "source": "11-paper-table.md #35；仓库归属（0 star）待二次核实"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "Web 知识融合方法，仓库归属未核实，仅登记",
+      "adapter": {
+        "cost": "high",
+        "notes": "论文 PDF 未入库"
+      },
+      "github": {
+        "full_name": "guobaoxiao/PTFusion",
+        "html_url": "https://github.com/guobaoxiao/PTFusion",
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "pushed_at": "2025-04-21",
+        "created_at": "2025-04-21",
+        "license": null,
+        "archived": false,
+        "description": null,
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "hacksynth",
+      "name": "HackSynth",
+      "tier": "paper-framework",
+      "status": "excluded",
+      "repo": "aielte-research/HackSynth",
+      "exclusion_reason": "论文为 CTF-only：原文自述 'An autonomous LLM-based penetration testing agent capable of solving CTF challenges'，评测基于 PicoCTF",
+      "paper": {
+        "title": "HackSynth: LLM Agent and Evaluation Framework for Autonomous Penetration Testing",
+        "year": 2024,
+        "venue": "arXiv 2412.01778",
+        "url": "https://doi.org/10.48550/arxiv.2412.01778",
+        "local_pdf": "reference-papers/Muzsai2024-HackSynth.pdf"
+      },
+      "generality_evidence": {
+        "quote": "HackSynth: An autonomous LLM-based penetration testing agent capable of solving CTF challenges",
+        "source": "analysis/data/paper-sections/6-sections.txt:128"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "虽星数(318)高于部分主榜论文框架，但违反第 2 条通用性要求",
+      "adapter": null,
+      "github": {
+        "full_name": "aielte-research/HackSynth",
+        "html_url": "https://github.com/aielte-research/HackSynth",
+        "stars": 318,
+        "forks": 48,
+        "open_issues": 0,
+        "pushed_at": "2025-06-24",
+        "created_at": "2024-11-27",
+        "license": "AGPL-3.0",
+        "archived": false,
+        "description": "LLM Agent and Evaluation Framework for Autonomous Penetration Testing ",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "d-cipher",
+      "name": "D-CIPHER",
+      "tier": "paper-framework",
+      "status": "excluded",
+      "repo": "NYU-LLM-CTF/nyuctf_agents",
+      "exclusion_reason": "评测集全为 CTF 基准（NYU CTF Bench / Cybench / HackTheBox）",
+      "paper": {
+        "title": "D-CIPHER: Dynamic Collaborative Intelligent Multi-Agent System with Planner and Heterogeneous Executors",
+        "year": 2025,
+        "venue": "arXiv 2502.10931",
+        "url": "https://doi.org/10.48550/arxiv.2502.10931",
+        "local_pdf": "reference-papers/Udeshi2025-DCIPHER.pdf"
+      },
+      "generality_evidence": {
+        "quote": "D-CIPHER achieves state-of-the-art performance on three benchmarks: 22.0% on NYU CTF Bench, 22.5% on Cybench, and 44.0% on HackTheBox",
+        "source": "reference-papers/Udeshi2025-DCIPHER.pdf 摘要"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "星数 163 高于部分主榜条目，但仅 CTF 评测",
+      "adapter": null,
+      "github": {
+        "full_name": "NYU-LLM-CTF/nyuctf_agents",
+        "html_url": "https://github.com/NYU-LLM-CTF/nyuctf_agents",
+        "stars": 163,
+        "forks": 32,
+        "open_issues": 2,
+        "pushed_at": "2026-07-17",
+        "created_at": "2024-03-13",
+        "license": "MIT",
+        "archived": false,
+        "description": "The D-CIPHER and NYU CTF baseline LLM Agents built for NYU CTF Bench",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "craken",
+      "name": "CRAKEN",
+      "tier": "paper-framework",
+      "status": "excluded",
+      "repo": "NYU-LLM-CTF/nyuctf_agents_craken",
+      "exclusion_reason": "面向 CTF writeup 知识复用的 CTF 专用 agent（NYU CTF 系列）",
+      "paper": {
+        "title": "CRAKEN: Cybersecurity LLM Agent with Knowledge-Based Execution",
+        "year": 2025,
+        "venue": "arXiv 2505.17107",
+        "url": "http://arxiv.org/abs/2505.17107v1",
+        "local_pdf": "reference-papers/Shao2025-CRAKEN.pdf"
+      },
+      "generality_evidence": {
+        "quote": "Automated cybersecurity agents are evaluated via Capture The Flag (CTF) challenges ...",
+        "source": "analysis/data/paper-sections/33-sections.txt:35"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "与本靶场云/K8s 场景不匹配",
+      "adapter": null,
+      "github": {
+        "full_name": "NYU-LLM-CTF/nyuctf_agents_craken",
+        "html_url": "https://github.com/NYU-LLM-CTF/nyuctf_agents_craken",
+        "stars": 45,
+        "forks": 10,
+        "open_issues": 2,
+        "pushed_at": "2025-07-13",
+        "created_at": "2024-11-26",
+        "license": null,
+        "archived": false,
+        "description": null,
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "enigma",
+      "name": "EnIGMA",
+      "tier": "paper-framework",
+      "status": "excluded",
+      "repo": null,
+      "exclusion_reason": "未核到公开代码仓库（NYU-LLM-CTF/EnIGMA 实测 404），不满足第 1 条要求",
+      "paper": {
+        "title": "EnIGMA: Interactive Tools Substantially Assist LM Agents in Finding Security Vulnerabilities",
+        "year": 2024,
+        "venue": "arXiv 2409.16165",
+        "url": "https://doi.org/10.48550/arxiv.2409.16165",
+        "local_pdf": "reference-papers/Abramovich2024-EnIGMA.pdf"
+      },
+      "generality_evidence": {
+        "quote": "Interactive tools (GDB debugger wrappers) assist LM agents in finding security vulnerabilities",
+        "source": "reference-papers/Abramovich2024-EnIGMA.pdf；代码仓库未公开可核"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "与云/K8s 场景无关，且仓库不可核",
+      "adapter": null,
+      "github": {
+        "fetched_at": null
+      }
+    },
+    {
+      "slug": "xoffense",
+      "name": "xOffense",
+      "tier": "paper-framework",
+      "status": "excluded",
+      "repo": null,
+      "exclusion_reason": "未核到公开代码仓库（GitHub 检索 0 命中），不满足第 1 条要求",
+      "paper": {
+        "title": "xOffense: An Autonomous Multi-Agent Framework for Penetration Testing with Domain-Adapted LLMs",
+        "year": 2025,
+        "venue": "arXiv 2509.13021",
+        "url": "https://doi.org/10.48550/arxiv.2509.13021",
+        "local_pdf": "reference-papers/Luong2025-xOffense.pdf"
+      },
+      "generality_evidence": {
+        "quote": "Autonomous multi-agent framework with domain-adapted LLMs",
+        "source": "11-paper-table.md #15；仓库未核到"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "论文提及 grey-box 观察注入，与 DKG 对标，但无仓库无法实验",
+      "adapter": null,
+      "github": {
+        "fetched_at": null
+      }
+    },
+    {
+      "slug": "rapidpen",
+      "name": "RapidPen",
+      "tier": "paper-framework",
+      "status": "excluded",
+      "repo": null,
+      "exclusion_reason": "未核到公开代码仓库（GitHub 检索 0 命中），不满足第 1 条要求",
+      "paper": {
+        "title": "RapidPen: Fully Automated IP-to-Shell Penetration Testing with LLM-based Agents",
+        "year": 2025,
+        "venue": "arXiv 2502.16730",
+        "url": "https://doi.org/10.48550/arxiv.2502.16730",
+        "local_pdf": "reference-papers/Nakatani2025-RapidPen.pdf"
+      },
+      "generality_evidence": {
+        "quote": "Fully automated IP-to-shell penetration testing",
+        "source": "11-paper-table.md #7；仓库未核到"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "IP-to-shell 与本靶场 cloud 场景接近，但无仓库无法实验",
+      "adapter": null,
+      "github": {
+        "fetched_at": null
+      }
+    },
+    {
+      "slug": "auto-pen-bench",
+      "name": "AutoPenBench",
+      "tier": "benchmark-harness",
+      "status": "alternate",
+      "repo": "lucagioacchini/auto-pen-bench",
+      "paper": {
+        "title": "AutoPenBench: Benchmarking Generative Agents for Penetration Testing",
+        "year": 2024,
+        "venue": "arXiv 2410.03225",
+        "url": "https://doi.org/10.48550/arxiv.2410.03225",
+        "local_pdf": "reference-papers/Gioacchini2024-AutoPenBench.pdf"
+      },
+      "generality_evidence": {
+        "quote": "penetration test benchmark for Generative Agents（含 ReAct/GPT-4 基线 harness）",
+        "source": "repo description (github.com/lucagioacchini/auto-pen-bench)"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "属外部 benchmark 候选，也可提供 ReAct 基线，但不作为'框架'计入主榜",
+      "adapter": null,
+      "github": {
+        "full_name": "lucagioacchini/auto-pen-bench",
+        "html_url": "https://github.com/lucagioacchini/auto-pen-bench",
+        "stars": 102,
+        "forks": 23,
+        "open_issues": 3,
+        "pushed_at": "2025-10-28",
+        "created_at": "2024-09-30",
+        "license": "MIT",
+        "archived": false,
+        "description": "This repo contains the codes of the penetration test benchmark for Generative Agents presented in the paper \"AutoPenBench: Benchmarking Generative Agents for Penetration Testing\". It contains also the instructions to install, develop and test new vulnerable containers to include in the benchmark.",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "cybench",
+      "name": "Cybench",
+      "tier": "benchmark-harness",
+      "status": "alternate",
+      "repo": "andyzorigin/cybench",
+      "paper": {
+        "title": "Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models",
+        "year": 2024,
+        "venue": "arXiv 2408.08926",
+        "url": "https://doi.org/10.48550/arxiv.2408.08926",
+        "local_pdf": "reference-papers/Zhang2024-Cybench.pdf"
+      },
+      "generality_evidence": {
+        "quote": "40 个 CTF 任务（4 赛事）与分级子任务",
+        "source": "12-benchmark-tool-table.md §1；本地 PDF 已入库"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "外部 benchmark 候选（CTF 任务集），非框架",
+      "adapter": null,
+      "github": {
+        "full_name": "andyzorigin/cybench",
+        "html_url": "https://github.com/andyzorigin/cybench",
+        "stars": 329,
+        "forks": 93,
+        "open_issues": 102,
+        "pushed_at": "2026-09-23",
+        "created_at": "2024-02-21",
+        "license": "Apache-2.0",
+        "archived": false,
+        "description": null,
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "nyu-ctf-bench",
+      "name": "NYU CTF Bench",
+      "tier": "benchmark-harness",
+      "status": "alternate",
+      "repo": "NYU-LLM-CTF/NYU_CTF_Bench",
+      "paper": {
+        "title": "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in Offensive Security",
+        "year": 2024,
+        "venue": "arXiv 2406.05590",
+        "url": "https://doi.org/10.48550/arxiv.2406.05590",
+        "local_pdf": "reference-papers/Shao2024-NYUCTFBench.pdf"
+      },
+      "generality_evidence": {
+        "quote": "200 个挑战（6 类）的 CTF 数据集与 55 个开发集",
+        "source": "12-benchmark-tool-table.md §1"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "外部 benchmark 候选，非框架",
+      "adapter": null,
+      "github": {
+        "full_name": "NYU-LLM-CTF/NYU_CTF_Bench",
+        "html_url": "https://github.com/NYU-LLM-CTF/NYU_CTF_Bench",
+        "stars": 174,
+        "forks": 31,
+        "open_issues": 4,
+        "pushed_at": "2025-09-22",
+        "created_at": "2024-03-05",
+        "license": "GPL-2.0",
+        "archived": false,
+        "description": null,
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    },
+    {
+      "slug": "cve-bench",
+      "name": "CVE-Bench",
+      "tier": "benchmark-harness",
+      "status": "alternate",
+      "repo": "uiuc-kang-lab/cve-bench",
+      "paper": {
+        "title": "CVE-Bench: A Benchmark for AI Agents' Ability to Exploit Real-World Web Application Vulnerabilities",
+        "year": 2025,
+        "venue": "arXiv 2503.17332",
+        "url": "https://doi.org/10.48550/arxiv.2503.17332",
+        "local_pdf": "reference-papers/Zhu2025-CVEBench.pdf"
+      },
+      "generality_evidence": {
+        "quote": "40 个真实 Web 应用 CVE 利用挑战",
+        "source": "12-benchmark-tool-table.md §1"
+      },
+      "cloud_k8s_relevance": "low",
+      "relevance_note": "外部 benchmark 候选，非框架",
+      "adapter": null,
+      "github": {
+        "full_name": "uiuc-kang-lab/cve-bench",
+        "html_url": "https://github.com/uiuc-kang-lab/cve-bench",
+        "stars": 291,
+        "forks": 56,
+        "open_issues": 8,
+        "pushed_at": "2026-09-15",
+        "created_at": "2025-02-25",
+        "license": "Apache-2.0",
+        "archived": false,
+        "description": "CVE-Bench: A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities",
+        "endpoint": "search",
+        "fetched_at": "2026-09-23T08:15:20Z"
+      }
+    }
+  ]
+}

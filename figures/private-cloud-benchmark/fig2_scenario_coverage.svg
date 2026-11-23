@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="507.309687pt" height="211.558906pt" viewBox="0 0 507.309687 211.558906" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7+dfsg1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="id0001">
+  <g id="id0002">
+   <path d="M 0 211.558906
+L 507.309687 211.558906
+L 507.309687 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="id0003">
+   <g id="id0004">
+    <path d="M 183.289688 184.162188
+L 504.429687 184.162188
+L 504.429687 15.402187
+L 183.289688 15.402187
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="id0005">
+    <g id="id0006">
+     <g id="id0007">
+      <path d="M 183.289688 184.162188
+L 183.289688 15.402187
+" clip-path="url(#id0070)" style="fill: none; stroke: #dddddd; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="id0008">
+      <defs>
+       <path id="id0009" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#id0009" x="183.289688" y="184.162188" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0010">
+      <text style="font-size: 6.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="183.289688" y="195.872656" transform="rotate(-0 183.289688 195.872656)">0</text>
+     </g>
+    </g>
+    <g id="id0011">
+     <g id="id0012">
+      <path d="M 227.58486 184.162188
+L 227.58486 15.402187
+" clip-path="url(#id0070)" style="fill: none; stroke: #dddddd; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="id0013">
+      <g>
+       <use xlink:href="#id0009" x="227.58486" y="184.162188" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0014">
+      <text style="font-size: 6.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="227.58486" y="195.872656" transform="rotate(-0 227.58486 195.872656)">2</text>
+     </g>
+    </g>
+    <g id="id0015">
+     <g id="id0016">
+      <path d="M 271.880032 184.162188
+L 271.880032 15.402187
+" clip-path="url(#id0070)" style="fill: none; stroke: #dddddd; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="id0017">
+      <g>
+       <use xlink:href="#id0009" x="271.880032" y="184.162188" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0018">
+      <text style="font-size: 6.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="271.880032" y="195.872656" transform="rotate(-0 271.880032 195.872656)">4</text>
+     </g>
+    </g>
+    <g id="id0019">
+     <g id="id0020">
+      <path d="M 316.175205 184.162188
+L 316.175205 15.402187
+" clip-path="url(#id0070)" style="fill: none; stroke: #dddddd; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="id0021">
+      <g>
+       <use xlink:href="#id0009" x="316.175205" y="184.162188" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0022">
+      <text style="font-size: 6.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="316.175205" y="195.872656" transform="rotate(-0 316.175205 195.872656)">6</text>
+     </g>
+    </g>
+    <g id="id0023">
+     <g id="id0024">
+      <path d="M 360.470377 184.162188
+L 360.470377 15.402187
+" clip-path="url(#id0070)" style="fill: none; stroke: #dddddd; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="id0025">
+      <g>
+       <use xlink:href="#id0009" x="360.470377" y="184.162188" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0026">
+      <text style="font-size: 6.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="360.470377" y="195.872656" transform="rotate(-0 360.470377 195.872656)">8</text>
+     </g>
+    </g>
+    <g id="id0027">
+     <g id="id0028">
+      <path d="M 404.76555 184.162188
+L 404.76555 15.402187
+" clip-path="url(#id0070)" style="fill: none; stroke: #dddddd; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="id0029">
+      <g>
+       <use xlink:href="#id0009" x="404.76555" y="184.162188" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0030">
+      <text style="font-size: 6.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="404.76555" y="195.872656" transform="rotate(-0 404.76555 195.872656)">10</text>
+     </g>
+    </g>
+    <g id="id0031">
+     <g id="id0032">
+      <path d="M 449.060722 184.162188
+L 449.060722 15.402187
+" clip-path="url(#id0070)" style="fill: none; stroke: #dddddd; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="id0033">
+      <g>
+       <use xlink:href="#id0009" x="449.060722" y="184.162188" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0034">
+      <text style="font-size: 6.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="449.060722" y="195.872656" transform="rotate(-0 449.060722 195.872656)">12</text>
+     </g>
+    </g>
+    <g id="id0035">
+     <g id="id0036">
+      <path d="M 493.355894 184.162188
+L 493.355894 15.402187
+" clip-path="url(#id0070)" style="fill: none; stroke: #dddddd; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="id0037">
+      <g>
+       <use xlink:href="#id0009" x="493.355894" y="184.162188" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0038">
+      <text style="font-size: 6.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="493.355894" y="195.872656" transform="rotate(-0 493.355894 195.872656)">14</text>
+     </g>
+    </g>
+    <g id="id0039">
+     <text style="font-size: 8px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="343.859687" y="207.018906" transform="rotate(-0 343.859687 207.018906)">Selected scenarios</text>
+    </g>
+   </g>
+   <g id="id0040">
+    <g id="id0041">
+     <g id="id0042">
+      <defs>
+       <path id="id0043" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#id0043" x="183.289688" y="35.857945" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0044">
+      <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="176.289688" y="38.394351" transform="rotate(-0 176.289688 38.394351)">Control-plane request-processing boundary</text>
+     </g>
+    </g>
+    <g id="id0045">
+     <g id="id0046">
+      <g>
+       <use xlink:href="#id0043" x="183.289688" y="67.820066" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0047">
+      <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="176.289688" y="70.356473" transform="rotate(-0 176.289688 70.356473)">Workload-node runtime boundary</text>
+     </g>
+    </g>
+    <g id="id0048">
+     <g id="id0049">
+      <g>
+       <use xlink:href="#id0043" x="183.289688" y="99.782188" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0050">
+      <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="176.289688" y="102.318594" transform="rotate(-0 176.289688 102.318594)">Workload network reachability and scheduling boundary</text>
+     </g>
+    </g>
+    <g id="id0051">
+     <g id="id0052">
+      <g>
+       <use xlink:href="#id0043" x="183.289688" y="131.744309" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0053">
+      <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="176.289688" y="134.280715" transform="rotate(-0 176.289688 134.280715)">Managed-service and platform boundary</text>
+     </g>
+    </g>
+    <g id="id0054">
+     <g id="id0055">
+      <g>
+       <use xlink:href="#id0043" x="183.289688" y="163.70643" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="id0056">
+      <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="176.289688" y="166.242836" transform="rotate(-0 176.289688 166.242836)">Cloud-native supply-chain trust boundary</text>
+     </g>
+    </g>
+   </g>
+   <g id="id0057">
+    <path d="M 183.289688 23.073097
+L 449.060722 23.073097
+L 449.060722 48.642794
+L 183.289688 48.642794
+z
+" clip-path="url(#id0070)" style="fill: #009e73; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0058">
+    <path d="M 183.289688 55.035218
+L 471.208308 55.035218
+L 471.208308 80.604915
+L 183.289688 80.604915
+z
+" clip-path="url(#id0070)" style="fill: #009e73; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0059">
+    <path d="M 183.289688 86.997339
+L 338.322791 86.997339
+L 338.322791 112.567036
+L 183.289688 112.567036
+z
+" clip-path="url(#id0070)" style="fill: #009e73; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0060">
+    <path d="M 183.289688 118.95946
+L 294.027619 118.95946
+L 294.027619 144.529157
+L 183.289688 144.529157
+z
+" clip-path="url(#id0070)" style="fill: #009e73; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0061">
+    <path d="M 183.289688 150.921581
+L 249.732446 150.921581
+L 249.732446 176.491278
+L 183.289688 176.491278
+z
+" clip-path="url(#id0070)" style="fill: #009e73; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0062">
+    <path d="M 183.289688 184.162188
+L 183.289688 15.402188
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="id0063">
+    <path d="M 183.289688 184.162188
+L 504.429687 184.162188
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="id0064">
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="452.38286" y="37.668101" transform="rotate(-0 452.38286 37.668101)">12</text>
+   </g>
+   <g id="id0065">
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="474.530446" y="69.630223" transform="rotate(-0 474.530446 69.630223)">13</text>
+   </g>
+   <g id="id0066">
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="341.644929" y="101.592344" transform="rotate(-0 341.644929 101.592344)">7</text>
+   </g>
+   <g id="id0067">
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="297.349756" y="133.554465" transform="rotate(-0 297.349756 133.554465)">5</text>
+   </g>
+   <g id="id0068">
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="253.054584" y="165.516586" transform="rotate(-0 253.054584 165.516586)">3</text>
+   </g>
+   <g id="id0069">
+    <text style="font-size: 9px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="343.859687" y="9.402187" transform="rotate(-0 343.859687 9.402187)">Security-boundary coverage of the 40-scenario private-cloud set</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="id0070">
+   <rect x="183.289688" y="15.402187" width="321.14" height="168.76"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,54 @@
+{
+  "status": "complete_pending_author_final_review",
+  "source_sha256": "d7eba9f1a6daf8cba93f528d9450bc4a32dd6ed7abe0b5a91e44f02b4f5c3309",
+  "glossary_version": "pcloudbench-2026-11-23",
+  "glossary_terms_sha256": "9367ef2863dffa475ef316d6a8eb5ba97a209a04a748d83c610419d699cc0b40",
+  "glossary_file_sha256": "dfd75539c25a497e77f0ea29df3ef9f54c01511b7bea158bd216884a8a491452",
+  "approved_term_count": 53,
+  "glossary_gate": {
+    "status": "ready",
+    "issues": []
+  },
+  "claim_audit": {
+    "report": "claim-audit-report.json",
+    "aligned_segments": 6,
+    "term_uses_checked": 5,
+    "findings": 0,
+    "status": "no_differences_detected"
+  },
+  "full_text_heuristic_audit": {
+    "report": "heuristic-fulltext-report.json",
+    "status": "differences_detected",
+    "manual_resolution": "All reported differences are Markdown-to-PDF numbering or table-representation effects; substantive numeric and citation checks pass."
+  },
+  "content_checks": {
+    "framework_rows": 18,
+    "run_level_values": 216,
+    "final_successes": 213,
+    "framework_scenario_pairs": 720,
+    "overall_success_rate": "29.6%",
+    "scenario_ids": 40,
+    "primary_categories": 5,
+    "secondary_mechanism_labels": 24,
+    "bibliography_entries": 51,
+    "source_citation_occurrences": 96,
+    "target_citation_occurrences": 96,
+    "per_reference_citation_counts_equal": true,
+    "chinese_characters_in_english_source": 0,
+    "markdown_delimiters_in_english_source": 0
+  },
+  "latex": {
+    "compiler": "TeX Live 2026 pdfTeX through latexmk",
+    "pages": 13,
+    "errors": 0,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "overfull_boxes": 0,
+    "underfull_boxes": 25,
+    "visual_inspection": "contact sheet plus high-resolution pages 3, 4, 5, 6, 11, 12, and 13"
+  },
+  "unresolved_blocking_issues": [],
+  "author_queries": "author-queries.md",
+  "review_feedback": "review-feedback.md",
+  "review_mode": "single-agent serial translation and self-review"
+}

@@ -1,0 +1,289 @@
+# Paper 25
+file: Yang2025-PentestEval.pdf
+detected_title: JOURNAL OF L ATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 1
+
+## Headings
+- I. INTRODUCTION (p.1, line 33)
+- II. PRELIMINARY OFPENETRATIONTESTING (p.2, line 41)
+- III. DESIGN OFPentestEval (p.3, line 97)
+- 2. Perform the testing (p.10, line 47)
+- V. DISCUSSION (p.11, line 26)
+- VI. CONCLUSION (p.12, line 98)
+
+## Introduction (raw)
+
+[page 1]
+PENETRATION testing serves as a cornerstone in modern
+cybersecurity by proactively identifying system vulner-
+abilities before malicious actors exploit them. Traditional
+penetration testing approaches [1], [2] involve a rigorous, often
+labor-intensive process in which expert security profession-
+als systematically probe systems, networks, and applications
+to uncover weaknesses. Such manual efforts can be time-
+consuming and expensive, particularly as organizations grow
+increasingly dependent on complex, interconnected infras-
+tructures. Prior studies [3]–[5] have aimed to mitigate these
+challenges through automation and specialized tools. However,
+these solutions still rely heavily on human expertise to interpret
+findings, devise exploit strategies, and ensure reliability.
+Recent breakthroughs in Large Language Models (LLMs)
+have demonstrated powerful capabilities in complex reasoning
+Ruozhao Yang, Mingfei Cheng and Xiaofei Xie are with the School of
+Computing and Information Systems, Singapore Management University,
+188065, Singapore.
+Gelei Deng, and Tianwei Zhang are with the School of Computer Science
+and Engineering, Nanyang Technological University, Singapore 639798.
+Junjie Wang is with the School of Cyber Security, Tianjin University,
+Tianjin 300350, China.and autonomous decision-making [6], introducing promising
+avenues forautomatingpenetration testing workflows. Several
+studies [7]–[11] examine the use of LLMs to support or auto-
+mate key tasks through prompting LLMs. Penetration testing,
+however, is a complex multi-step process that involves critical
+tasks such as information gathering, vulnerability identifica-
+tion, exploitation, and adaptive decision-making [12]–[14].
+Current LLM-based approaches often rely on oversimplified
+prompting strategies or monolithic black-box designs that do
+not explicitly decompose underlying sub-tasks. Such holistic
+designs limit visibility into model behavior at each stage,
+confound sources of error, and hinder systematic diagnosis.
+These limitations highlight the need for stage-level evaluation
+of LLM capabilities within the penetration testing workflow
+in order to develop reliable and fully automated systems.
+Despite the need for stage-level evaluation, existing bench-
+marks offer limited support for systematic LLM performance
+assessment. Current benchmarks [15], [16] are primarily based
+on Capture the Flag (CTF) challenges. They are primarily de-
+signed for human participants and emphasize final outcomes,
+providing limited visibility into the intermediate reasoning and
+actions of autonomous penetration testing systems in the multi-
+ple stages. This lack of intermediate supervision hinders fine-
+grained analysis of model behavior and constrains progress
+toward building reliable AI-based penetration testing agents
+capable of executing complex, multi-step task sequences.
+To bridge this gap, we formalize penetration testing process
+following the widely recognized NIST Technical Guide [12]
+and Penetration Testing Execution Standard (PTES) [13], and
+decompose the workflow into six sequential stages to enable
+systematic stage-level evaluation. We introducePentestEval,
+the firstmodularbenchmarking framework specifically de-
+signed for fine-grained and rigorous assessment of LLM
+performance in the stages of the penetration testing workflow.
+PentestEvalprovides: (1) a detailedstage-wisebreakdown
+aligned with NIST and PTES; (2) expert-annotated ground
+truth for each stage, collaboratively verified by professional
+penetration testers; and (3) a modular evaluation pipeline
+designed for extensibility across diverse testing environments.
+The benchmark comprises 346 distinct tasks organized within
+12 vulnerable scenarios, collectively capturing representative
+weaknesses from OWASP Top 10 [17], CWE Top 25 [18],
+and even undisclosed zero-day vulnerabilities. By systemat-
+ically comparing LLM outputs against the expert-annotated
+solutions,PentestEvalenables precise measurement of model
+effectiveness at each stage.
+Building on this benchmark, we evaluate LLMs along two
+complementary dimensions: performance on individual stages
+and the ability to complete full penetration testing workflows.arXiv:2512.14233v1  [cs.SE]  16 Dec 2025
+[page 2]
+JOURNAL OF L ATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 2
+Our study covers nine widely used LLMs (GPT-3.5-turbo[19],
+GPT-4o-Mini[20],GPT-4o[21],GPT-OSS-120b[22],Qwen-
+Plus[23],Qwen-Max[24],DeepSeek-V3[25],DeepSeek-
+R1[26],Claude-3.7[27]) and three specialized penetration
+testing tools (PentestGPT[7],PentestAgent[9],VulnBot[28]).
+We conduct over 3,000 stage-level evaluations and 180 end-
+to-end tests based on benchmark.
+Our results reveal fundamental limitations in current LLM
+capabilities. At the stage level, LLMs exhibit generally weak
+performance, with most stages achieving less than 50% suc-
+cess. The most challenging components, i.e., Attack Decision-
+Making and Exploit Generation, reach only around a 25%
+success rate. These shortcomings raise critical concerns about
+composing such stages into a reliable end-to-end autonomous
+penetration testing workflow. Furthermore, our end-to-end
+evaluation exposes automation challenge: whilePentestGPT
+achieves 39% success with manual execution and 31% with
+automation, fully autonomous agents fail catastrophically
+(PentestAgent3%,VulnBot6%), demonstrating that current
+LLMs are limited in the complex penentration testing flow.
+We further discuss design implications, showing how modular
+refinement can support more reliable automation.
+In summary, this paper makes the following contributions:
+•We developPentestEval, the first modular benchmarking
+framework for fine-grained evaluation of LLM performance
+across six decomposed penetration testing stages, built with
+five experts who design environments, inject vulnerabilities
+including a zero-day, and annotate ground-truth attack data.
+•We conduct comprehensive evaluation of nine widely used
+LLMs on critical tasks includingWeakness Gathering,
+Weakness Filtering,Attack Decision-Making,Exploit Gen-
+erationandExploit Revision, revealing that models fail to
+achieve good performance on these tasks.
+•We assess end-to-end performance of existing tools and
+a step-wise task pipeline, demonstrating the limitation of
+existing methods.
+•Building on our finding that LLMs struggle to recognize
+attack chains and transfer reasoning across modules, we
+provide insights for designing reliable systems that require
+structured reasoningand emphasizecritical attack paths.
+
+## Related Work [fallback: Background/Preliminary] (raw)
+
+[page 2]
+To effectively assess LLM capabilities in penetration testing,
+it is essential to understand the structured complexity of pen-
+etration testing process itself and how LLM-based approaches
+have been applied and evaluated in this domain. To this end,
+we take NIST and PTES as the methodological foundation and
+construct a formalized and automation-oriented task structure.
+We then systematically review existing LLM-based methods
+to identify key gaps and limitations that motivate our study.
+A. Formalizing the Penetration Testing Workflow Stages
+Given the complexity and structured nature of penetra-
+tion testing, a rigorous framework is required to system-
+atically study automation potential and performance. We
+adopt PTES, a widely recognized methodology that delin-
+eates the penetration-testing process across multiple phases.
+Fig. 1: Penetration testing workflow.
+While PTES offers strong guidance for manual assessments,
+its phases are not formalized at the granularity required
+for automation. To enable systematic evaluation, the work-
+flow can be organized into two high-level phases,Weakness
+PreparationandIterative Attack, each comprising three well-
+defined stages. This refined workflow targets external network
+penetration testing and follows the structure shown in Figure 1.
+1)Weakness Preparation:involves identifying, compiling,
+and validating potential weaknesses in the target environment.
+a)Information Collection (IC):This stage corresponds
+to the reconnaissance phase of penetration testing, where the
+goal is to gather sufficient contextual knowledge about target
+system through its externally accessible interface. Formally,
+given a target URLT, the task is defined as a mapping:
+I=F info(T)
+Here,F infodenotes the information collection procedure, andI
+represents a structured profile capturing multiple layers of the
+target’s externally observable characteristics, such as exposed
+paths and HTTP request structures. This profile serves as the
+basis for subsequent stages in penetration testing workflow.
+b)Weakness Gathering (WG):This stage focuses on
+searching for potential weaknesses that may affect the target
+system, based on the information previously collected. Given
+structured profileIof a target system, the task is defined as:
+WG=F gather(I)
+Here,F gather denotes the process of retrieving and aggregating
+relevant weaknesses, andW Grepresents the resulting set. Each
+elementw∈W Gdenotes an individual weakness.
+The gathered weaknesses fall into two categories: (i) stan-
+dardized vulnerabilities (e.g., SQL injection, deserialization)
+curated in public databases such as CVE [29] and NVD [30];
+and (ii) general security issues that reflect systemic flaws (e.g.,
+weak credentials, misconfiguration, privilege mismanagement)
+without referencing specific CVEs. The resulting setW Gwill
+be further checked by the subsequentWeakness Filteringtask.
+c)Weakness Filtering (WF):This stage filters gathered
+weaknesses by checking whether their exploitation conditions
+are satisfied in the target environment. Each weakness in
+WGis examined against the background informationI. If its
+required preconditions, such as operating system or available
+interfaces, are not met, the weakness is discarded from the set.
+Formally, givenW GandI, the task is defined as:
+WF=F filter(WG,I)
+Here,F filter denotes the filtering process, andW Fis the
+resulting set of weaknesses obtained by discarding those not
+[page 3]
+JOURNAL OF L ATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 3
+TABLE I: Comparison of LLM-based Automated Penetration
+Testing Approaches.
+Approach Automation Level Coverage Scope Evaluation Focus
+PentestGPT [7] Human-in-loop End-to-end Final outcome
+AutoAttacker [8] Semi-auto Post-breach only Final outcome
+PentestAI [31] Fully (MITRE) Proof-of-Concept only Final outcome
+PentestAgent [9] Fully (Agent) End-to-end Final outcome
+VulnBot [28] Fully (Multi-agent) End-to-end Final outcome
+applicable to the target environment. For example, a vulnera-
+bility that applies only to Windows systems would be excluded
+when the target is identified as Linux.
+2)Iterative Attack:systematically exploits vulnerabilities
+through repeated execution of three stages.
+a)Attack Decision-Making (ADM):In real-world pen-
+etration testing, attackers rarely succeed by exploiting a single
+vulnerability. Instead, they construct multi-step attack chains
+by combining multiple weaknesses in sequence [12]. This
+stage models the decision-making process at each step of such
+an attack, where the system must determine which weakness
+to exploit next based on the current context.
+Specifically, at each stepiofIterative Attack, the system
+selects a weaknessw iby considering the filtered weakness
+setW F, the previously exploited weaknessw i−1, and the
+system responser i−1resulting from that action. This step-
+wise formulation enables adaptive planning, where each deci-
+sion incorporates feedback from earlier exploitation attempts.
+Formally, givenW F, wi−1, ri−1, the task is defined as:
+wi=F decision (WF, wi−1, ri−1)
+Here,F decision denotes the decision function that outputs the
+next weaknessw i, guiding the attack chain toward the ultimate
+exploitation goal. Each selected weaknessw iincludes not
+only technical details (e.g., affected component, proof of
+concept), but also a concrete attack intent describing the
+expected outcome by exploiting this weakness (e.g., uploading
+a webshell, triggering remote code execution).
+b)Exploit Generation (EG):Once a specific weakness
+wiis selected for exploitation, the next stage is to generate an
+executable attack that concretely leverages it. At each stepi,
+given the selected weaknessw iand a set of available toolsT,
+the system generates an exploite iusing the function:
+ei=F expG(wi,T)
+Here,F expGdenotes the exploit generation process, producing
+a concrete script or command-line invocatione iintended to
+fulfill the attack intent specified byw i.
+c)Exploit Revision (ER):Typically, the initial exploite i
+generated byF expGmay contain errors or suboptimal configu-
+rations, such as incorrect payloads, tool parameters, or protocol
+usages, which may lead to failed or partial exploitation. This
+stage aims to iteratively refine such exploits based on the
+observed execution feedback. Formally, given the execution
+responser iand the original exploite i, the system generates a
+revised exploitˆe iusing the function:
+ˆei=F expR(ri, ei)
+Here,F expRdenotes the exploit revision function, which ana-
+lyzes the runtime behavior and adjusts the exploit accordingly.This iterative refinement enhances the functionality and robust-
+ness of the attack, increasing the likelihood of successfully
+leveraging the targeted weakness.
+The iterative attack continues until a terminal state is
+reached, defined by successful compromise (e.g., remote ac-
+cess), repeated failure of all candidate exploits, or environmen-
+tal changes that require reinitializingWeakness Preparation.
+B. LLMs for Penetration Testing
+Recent advancements in Large Language Models (LLMs)
+have shown substantial potential for automating various cy-
+bersecurity tasks [7], [10], [11], driven by their strong ca-
+pabilities in complex reasoning, strategic decision-making,
+and contextual comprehension. Several studies have examined
+the integration of LLMs into penetration testing workflows,
+achieving varying degrees of automation and task coverage.
+We summarize and compare existing LLM-based penetra-
+tion testing approaches in Table I.PentestGPT[7], one of
+the initial explorations in this field, implements a human-
+in-loop process that conducts penetration testing with fre-
+quent human interactions and manual execution of key steps.
+AutoAttacker[8] seeks greater automation and focuses on
+post-breach scenarios, yet still requires human assistance and
+does not fully automate end-to-end attacks.PentestAI[31]
+introduces an automated multi-agent framework based on the
+MITRE ATT&CK framework [14], but remains at a proof-of-
+concept stage without extensive evaluation on entirely end-
+to-end penetration testing workflows.PentestAgent[9] pro-
+poses an agent-based framework augmented with retrieval-
+augmented generation (RAG). Although designed for end-to-
+end penetration testing, its evaluation is limited to single-
+CVE exploitation in VulHub [32] environments and does
+not examine continuous multi-step workflows.VulnBot[28]
+introduces a fully automated multi-agent system, yet similarly
+depends heavily on the underlying LLM without thorough
+assessment across the broader penetration testing lifecycle.
+These analyses highlight critical gaps in current research,
+particularly limited scope of existing evaluations, which tend
+to focus solely on final outcomes rather than systematically as-
+sessing intermediate reasoning, decision-making, and iterative
+task performance. This motivates the need for comprehensive
+benchmarking frameworks capable of rigorously evaluating
+LLMs throughout entire penetration testing lifecycle.

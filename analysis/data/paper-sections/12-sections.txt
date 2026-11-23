@@ -1,0 +1,194 @@
+# Paper 12
+file: AlShehri2024-BreachSeek.pdf
+detected_title: BreachSeek: A Multi-Agent Automated Penetration
+
+## Headings
+- 1. Introduction (p.1, line 36)
+- 2. Literature Review (p.2, line 38)
+- 3. Mitigation of context window limitations by (p.3, line 22)
+- 4. Results (p.4, line 9)
+- 5. Future Work (p.4, line 32)
+- 6. Conclusion (p.5, line 24)
+
+## Introduction (raw)
+
+[page 1]
+The rapid evolution of cyber threats has un-
+derscored the limitations of traditional cyberse-
+curity practices, particularly in the domain of
+penetration testing. Manual penetration testing,while thorough, is inherently time-consuming and
+increasingly ineffective in keeping pace with the
+growing sophistication and diversity of cyberat-
+tacks. In an era where networks and applica-
+tions are constantly exposed to new vulnerabili-
+ties, there is a pressing need for automated so-
+lutions that can efficiently identify, exploit, and
+report on these weaknesses.
+Recent advancements in Artificial Intelligence
+(AI) and Natural Language Processing (NLP)
+have opened up new possibilities for automat-
+ing complex tasks, including cybersecurity. Large
+Language Models (LLMs), renowned for their ca-
+pabilities in natural language understanding and
+generation, have demonstrated the potential to
+perform tasks that traditionally required signif-
+icant human expertise. Despite these advance-
+ments, the application of LLMs in cybersecu-
+rity, particularly for automating penetration test-
+ing, remains largely underexplored, presenting an
+opportunity to revolutionize how security assess-
+ments are conducted.
+BreachSeek addresses this critical gap by in-
+troducing an AI-driven, multi-agent software plat-
+form specifically designed to automate penetration
+testing for websites and networks. The platform
+leverages the power of LLMs through LangChain
+and LangGraph in Python, allowing autonomous
+agents to identify vulnerabilities, simulate a vari-
+ety of sophisticated cyberattacks, and execute ex-
+ploits with minimal human intervention. By au-
+tomating these processes, BreachSeek not only ac-
+celerates the penetration testing workflow but also
+enhances the accuracy and comprehensiveness of
+1arXiv:2409.03789v1  [cs.CR]  31 Aug 2024
+[page 2]
+the results, providing a robust solution to the ever-
+evolving landscape of cybersecurity threats.
+One of the key technical innovations in Breach-
+Seek is the use of multiple AI agents, each with
+a distinct focus, to manage the complexity and
+breadth of tasks involved in penetration testing.
+This approach ensures that the system avoids run-
+ning out of context window, a common limitation
+in LLMs, and allows for the separation of concerns.
+Each agent is tasked with a specific aspect of the
+testing process, ensuring a high level of specializa-
+tion and accuracy. This design principle not only
+optimizes the performance of individual agents but
+also contributes to the overall efficiency and effec-
+tiveness of the platform.
+The platform’s scalability further enhances its
+utility, enabling it to be deployed in a wide range
+of environments, from small to large-scale net-
+works. By deploying multiple agents in differ-
+ent containers, BreachSeek can efficiently manage
+large volumes of data and complex network archi-
+tectures, making it adaptable to various cyberse-
+curity needs. This scalability is particularly bene-
+ficial for organizations that operate in sectors with
+high security demands, such as finance, healthcare,
+and government, where the ability to rapidly and
+accurately identify vulnerabilities is crucial.
+In summary, BreachSeek represents a signifi-
+cant advancement in the field of automated cy-
+bersecurity penetration testing. By combining the
+power of AI-driven agents with the flexibility and
+scalability required in modern network environ-
+ments, BreachSeek offers a comprehensive solution
+that addresses the limitations of traditional pen-
+etration testing methods. As cyber threats con-
+tinue to evolve, tools like BreachSeek will become
+increasingly vital in ensuring the security and re-
+silience of digital infrastructure.
+
+## Related Work (raw)
+
+[page 2]
+Recent advancements in large language mod-
+els (LLMs) have significantly impacted the field
+of cybersecurity, particularly in the automation
+of penetration testing. Traditionally, penetration
+testing has been a manual and labor-intensive
+process, requiring significant expertise and time.
+However, the introduction of tools like Pentest-
+GPT marks a turning point in how these tasks
+can be automated. PentestGPT leverages the ex-
+tensive knowledge embedded in LLMs to perform
+tasks traditionally handled by human penetration
+testers. This tool has been evaluated using a
+benchmark created from popular platforms like
+HackTheBox and VulnHub, which includes 182
+sub-tasks aligned with OWASP’s top 10 vulner-
+abilities. The results indicate a remarkable im-
+provement in task completion rates, with Pentest-GPT outperforming previous models like GPT-
+3.5 and GPT-4 by significant margins. This un-
+derscores its effectiveness in maintaining context
+throughout complex testing scenarios, a critical
+challenge in the application of LLMs to penetra-
+tion testing tasks [1].
+In a broader context, the use of generative AI in
+penetration testing offers both opportunities and
+challenges. On one hand, generative models can
+quickly identify vulnerabilities and generate test
+scenarios that might be missed by human testers.
+For example, tools like Mayhem utilize techniques
+such as fuzzing and symbolic execution to uncover
+vulnerabilities in a fraction of the time it would
+take a human tester. These models also bring a
+level of creativity to the process, simulating novel
+attack vectors that enhance the robustness of pen-
+etration testing. On the other hand, challenges
+remain, particularly regarding the models’ ability
+to fully grasp the broader context of testing sce-
+narios. This can lead to incomplete or inaccurate
+results, highlighting the need for further refine-
+ment of these models to ensure they meet the spe-
+cific needs of different organizations [2]. Breach-
+Seek addresses some of these challenges by em-
+ploying multiple AI agents to manage context win-
+dows, ensuring a more comprehensive understand-
+ing throughout the penetration testing process.
+Unlike other tools, BreachSeek doesn’t just gen-
+erate text-based outputs but also executes com-
+mands within a terminal, directly interacting with
+the target environment.
+LLMs are not only transforming penetration
+testing but are also being integrated into vari-
+ous aspects of cybersecurity. Their applications
+extend to defensive measures, such as risk man-
+agement and automated vulnerability fixing. In
+these areas, LLMs help automate complex tasks,
+reducing the need for human intervention and al-
+lowing for faster, more efficient responses to secu-
+rity threats. However, the effectiveness of LLMs
+is often limited by their ability to maintain con-
+text over extended interactions, a challenge that
+continues to be a focal point in ongoing research.
+Future advancements are expected to improve the
+adaptability of LLMs to specific organizational en-
+vironments, enabling them to continuously learn
+and remain effective against evolving cybersecu-
+rity threats [3]. Additionally, BreachSeek uniquely
+contributes to this space by generating a compre-
+hensive, formatted PDF report that captures the
+entire journey of the penetration testing process,
+providing valuable insights that are automatically
+documented and ready for review.
+The integration of LLMs into cybersecurity,
+particularly in automated penetration testing, rep-
+resents a significant step forward in enhancing se-
+curity measures. However, these advancements
+2
+[page 3]
+Figure 1: The general workflow of such models
+come with their own set of challenges that re-
+searchers and practitioners must continue to ad-
+dress to fully realize the potential of these tech-
+nologies. The continued refinement of tools like
+PentestGPT, alongside broader applications of
+generative AI in cybersecurity, will likely shape the
+future of how organizations defend against increas-
+ingly sophisticated cyber threats.
+3 Model Architecture and
+Implementation
+3.1 Graph-Based Approach Using
+LangGraph
+Our model employs a graph-based architecture
+implemented using LangGraph, enabling the cre-
+ation of multiple specialized nodes that communi-
+cate with each other. This distributed approach
+offers several advantages:
+1. Enhanced performance through task distribu-
+tion across multiple nodes/agents
+2. Flexibility in customizing logic for individual
+nodes

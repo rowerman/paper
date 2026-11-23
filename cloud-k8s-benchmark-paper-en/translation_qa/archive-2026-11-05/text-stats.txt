@@ -1,0 +1,6 @@
+==== text_stats ====
+句子 347  词 8759
+句长  mean 25.2  sd 20.5  cv 0.81  (min 4 / max 279)
+被动/句  0.15
+名词化/百词  6.4
+Hedging 25  /  Boosting 14

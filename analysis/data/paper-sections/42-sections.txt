@@ -1,0 +1,259 @@
+# Paper 42
+file: Malul2024-GenKubeSec.pdf
+detected_title: GenKubeSec: LLM-Based Kubernetes Misconfiguration Detection,
+
+## Headings
+- 1. INTRODUCTION (p.1, line 42)
+- 2. BACKGROUND (p.2, line 74)
+- 4. EVALUATION METHOD (p.5, line 16)
+- 5. EXPERIMENTAL RESULTS (p.5, line 58)
+- 6. DISCUSSION (p.9, line 17)
+- 7. RELATED WORK (p.9, line 73)
+- 8. CONCLUSION (p.10, line 78)
+
+## Introduction (raw)
+
+[page 1]
+The cloud native computing landscape has undergone a significant
+transformation, with rapid adoption of container-based environ-
+ments in a relatively short period of time. Kubernetes (K8s) [ 56]
+has emerged as the preferred choice for orchestrating containerized
+applications, driven by the benefits K8s offers, such as efficiency,portability, isolation, scalability, and flexibility [ 20]. The strong com-
+munity [ 54] support surrounding containerization technologies has
+strengthened their leading role in the development ecosystem.
+The plethora of K8s configuration files (KCFs) available in public
+repositories [ 18] streamlines the creation and deployment of new
+environments and applications, permitting developers to easily cre-
+ate cloud environments by duplicating open-source KCFs. However,
+this convenience comes with its own set of challenges. Open-source
+KCFs, while widely available, may contain undetected bugs, errors,
+vulnerabilities, and other types of misconfigurations (abbreviated
+as misconfigs), potentially leaving deployed systems exposed to
+cyber threats [ 17,35,37,52,83,92]. Moreover, due to the adoption
+of K8s in a broad variety of production environments, and the ac-
+cessibility of open-source KCFs, attackers invest significant efforts
+in identifying KCF misconfigs that can serve as exploitation entry
+points into clusters or applications [50, 68].
+Given the associated risks, powerful tools capable of detect-
+ing KCF misconfigs are required. Rule-based (RB) static analysis
+tools like SLI-Kube [ 82], Checkov [ 14], KubeLinter [ 53], and Ter-
+rascan [ 90] are recognized tools for assessing the security of KCFs
+based on predefined rules. However, due to their static nature, RB
+tools also struggle with adapting to new misconfigs, primarily due
+to the need for coding new error-prone detection rules. Recent
+studies on KCF misconfig detection proposed methods that rely on
+more innovative approaches, such as knowledge graphs and topo-
+logical graphs [ 11,39]. However, these methods face limitations in
+scalability, expertise requirements, reliance on high-quality input
+data, and automated remediation, as elaborated in Secs. 7.2 and 7.3.
+Recent advances in large language models (LLMs) have proven
+highly effective in various application domains [ 34,41], includ-
+ing cybersecurity [ 87,102], where several studies suggested using
+LLMs in static analysis tasks [ 2,59,61,65,103]. Since KCFs are
+technically (semi-structured) text files, two studies focused specif-
+ically on LLM-based methods for KCF misconfig detection and
+remediation [ 60,69]. These studies, however, have the following
+limitations: (1) each of them utilized LLMs to solve only a sub-task
+rather than addressing all of the related challenges from end-to-end,
+including detection, localization, reasoning, and remediation, (2)
+they utilized pretrained LLMs which had only undergone basic do-
+main adaptation and not LLMs fine-tuned to the specific task, thus
+demonstrating limited performance, (3) the inspected files were
+sent to external LLMs via an API, introducing security (privacy)
+risks and adding unnecessary overhead, (4) relatively small datasets
+with small number of misconfig types were used for evaluation,
+and (5) the experimental results were reported very scarcely, so
+their performance during future inference cannot be guaranteed.
+In light of the need to mitigate KCF-related risks, the limitations
+of existing RB and graph-based methods, the potential of LLMs, andarXiv:2405.19954v1  [cs.CR]  30 May 2024
+[page 2]
+Malul et al.
+the shortcomings and scarcity of research on applying LLMs in KCF
+misconfig detection and remediation, in this paper we introduce
+GenKubeSec : a novel and comprehensive LLM-based method which
+comprises of three key components. In the first component, a sub-
+stantial set of KCFs is collected, and then labeled and standardized
+using a unified misconfig index we developed. In the second com-
+ponent, named GenKubeDetect , since general purpose pretrained
+LLMs performed poorly, a base LLM is optimized and fine-tuned us-
+ing a large and comprehensive set of labeled KCFs to detect a wide
+variety of KCF misconfigs (the scope of which continually grows
+over the course of time). In the third component, named GenKu-
+beResolve , a pretrained LLM is adapted, using prompt engineering
+and few-shot learning techniques [ 12,64,106], to provide the exact
+location of each misconfig detected in a KCF by GenKubeDetect,
+clear explanations in human language, and suggested remediation.
+Unlike previous studies where LLMs were utilized for either KCF
+misconfig detection [ 60] or remediation [ 69], we propose an end-to-
+end LLM-based method which addresses both of these aspects. In
+addition, GenKubeResolve also provides localization and reasoning
+for each misconfig detected by GenKubeDetect.
+In our extensive evaluation, GenKubeDetect achieved detection
+precision of 0.990 (equivalent to three industry standard RB tools)
+and recall of 0.999 (superior to any of those tools individually). In
+addition, manual, expert-based analysis of false misconfig detec-
+tions made by GenKubeDetect revealed that more than 83% of these
+detections were actually correct. This demonstrates the ability of
+our LLM-based method to generalize and detect misconfigs which
+are not covered by the rule sets of the three RB tools. These eval-
+uation results were achieved with a relatively lightweight LLM
+architecture and thus save substantial time and compute. Another
+benefit is that GenKubeDetect supports KCF misconfig learning
+both in primary batch mode, as part of fine-tuning, and in ongoing
+mode, using just a few examples of newly-discovered misconfigs.
+With GenKubeResolve, based on a random sample of KCFs, a K8s
+expert validated that allof the localization, reasoning, and reme-
+diation suggestions were clear and accurate. A notable advantage
+of GenKubeSec, is that by relying on local LLMs rather than API-
+based LLMs, GenKubeSec minimizes security and privacy risks, as
+it does not expose proprietary KCFs (with potential vulnerabilities)
+to external entities. To conclude, the contributions of our research
+are as follows:
+•To the best of our knowledge, we are the first to propose an end-
+to-end LLM-based method that provides KCF misconfig detection
+(both known and new), along with localization, reasoning, and
+remediation.
+•As part of our quantitative evaluation, we developed a unified
+misconfig index (UMI) of 169 KCF misconfigs to enable stan-
+dardization among detection tools; this index can be used by the
+scientific community and industry to further advance research
+in this area through improved consistency and comparability.
+•We collected a large and diverse set of real-world material from
+the K8s domain. This dataset includes approximately 700MB
+of K8s-focused free text, as well as almost 277,000 KCFs which
+we labeled using the abovementioned UMI. Such datasets are
+known to be rare [ 60], and therefore, we make this unique dataset
+publicly available to enable our research to be reproduced, and
+to advance research in this area by the scientific community.apiVersion : v1
+kind : Pod
+metadata :
+name : pod - name
+spec :
+containers :
+- name : some - container
+image : some - image
+command : [ some - command ]
+securityContext :
+privileged :true
+Figure 1: An example of a misconfigured KCF: the container is
+configured to run with privileged access; this can potentially
+expose sensitive host information.
+•To further facilitate transparency, usability, and benchmarking,
+we also make our code publicly available via a GitHub repository
+and make GenKubeSec available as an open-source tool.
+
+## Related Work (raw)
+
+[page 9]
+7.1 The use of LLMs in static analysis
+LLMs such as ChatGPT [ 1], Bard [ 31], Gemini Pro [ 79], GPT-4,
+and GPT-3.5 have been leveraged extensively in the software and
+hardware security analysis domain, uncovering both promising
+applications and notable limitations. Several recent studies [ 2,59,
+61,65,103] demonstrated LLMs’ efficacy in static analysis tasks like
+correcting defective Ansible scripts, detecting code security defects,
+detecting and repairing security bugs in hardware description lan-
+guages, and automating static binary taint analysis. These tasks are
+similar to our task of KCF misconfig detection in that they use LLMs
+for static analysis. These studies theoretically suggested the need to
+fine-tune LLMs for specific applications to optimize performance.
+However in contrast to those studies, we evaluated the impact of
+fine-tuning on performance quantitatively. Other studies [ 63,78]
+examined the ML’s integration with runtime DevSecOps and the
+automation of configuration validation. These studies not only un-
+derscored the adaptability of generative AI in security contexts
+but also emphasized the need for further refinement, such as fine-
+tuning, to fully exploit generative AI technologies’ adaptability in
+these complex applications. Our research contributes uniquely to
+this field; to the best of our knowledge, we are the first to employ
+a fine-tuned LLM specifically for robust and cost-efficient static
+analysis of KCFs, detecting KCF misconfigs, and providing detailed
+reasoning regarding the misconfigs, their exact localization, and
+remediation suggestions.
+7.2 KCF misconfig detection
+Recently, topology graphs were proposed [ 11] as a means of reveal-
+ing attack vectors in security configurations and assigning them
+security risk scores. This approach helps detect KCF misconfigs
+by mapping the K8s’ deployment, identifying vulnerabilities, and
+highlighting security weaknesses. However, it faces challenges in
+scalability and practical application, requires in-depth K8s expertise,
+occasionally fails to scan certain containers, and lacks automated
+[page 10]
+Malul et al.
+remediation suggestions. In another study [ 82], SLI-KUBE, an inno-
+vative RB tool for KCF misconfig detection, was proposed. However,
+in terms of coverage, SLI-KUBE can only detect 11 specific miscon-
+figs using its predefined rule set, while our method was empirically
+shown capable of detecting 169 KCF misconfigs (see Sec. 5). In addi-
+tion, our method’s use of fine-tuning enables it to quickly and easily
+adapt to newly-discovered misconfigs, based on just a few KCFs
+labeled with the new misconfig (Sec. 5.7). Fine-tuning also offers a
+substantial advantage over traditional RB tools, which suffer from
+a non-negligible incidence of FPs [ 69] and are limited due to their
+reliance on static rule sets which do not adapt to new misconfigs
+without manual updates.
+7.3 KCF misconfig remediation
+While existing tools can detect KCF misconfigs, they often lack
+the ability to suggest effective corrective measures. Our method is
+unique, since in addition to detecting misconfigs in KCFs, it also pro-
+vides detailed reasoning, as well as the specific locations of detected
+misconfigs and remediation. This aids greatly in understanding the
+root cause of misconfigs, enabling more effective and targeted fixes.
+In a preliminary study [ 69], LLMs’ potential in correcting secu-
+rity misconfigs in K8s Helm charts was explored. Existing RB tools
+(similar to the ones used in our study) were employed to detect
+misconfigs; then LLMs were used to suggest mitigation steps aimed
+at enhancing configuration. Thus, unlike in our study, LLMs were
+not considered a direct replacement for RB tools but rather as a
+means of correcting any misconfigs they detect (potentially inad-
+vertently introducing new misconfigs in their attempt to correct
+others). Moreover, the LLMs used in that study are ChatGPT and
+Gemini, which are general-purpose pretrained LLMs that have not
+undergone fine-tuning. Another drawback is that sending files for
+inspection by external LLMs via API calls, as done in that study,
+poses security risks [ 8,25] and adds unnecessary costs. To over-
+come these issues, in our research, we used an LLM developed by
+Mistral [ 46] which is open-source (and thus free of charge), does
+not require external API interactions, and can be adapted to meet
+our specific needs. In addition, in the evaluation of this preliminary
+study, the authors used a limited sample of only 60 Helm charts,
+whereas we collected and labeled over 276,000 KCFs to evaluate
+our proposed method.
+Another study [ 60] explored LLMs’ potential for analyzing KCFs.
+The authors proposed a pipeline to identify whether the KCF is of
+‘good’ or ‘bad’ quality. They used Polaris [ 29] to identify one spe-
+cific misconfig, and leveraged an LLM to perform few-shot learning,
+assessing the presence of this misconfig in other KCFs, and recom-
+mending best practices for developers. Despite similarities to our
+research, some limitations and differences between the two studies
+are worth noting: (1) The authors used a small dataset of only 100
+KCFs, which is much smaller than our dataset of over 276,000 KCFs.
+(2) For training, the authors relied on few-shot learning [ 12,64,106],
+which, as they acknowledged, restricts the LLM’s ability to learn
+and generalize complex relationships from the data. In contrast, we
+performed fine-tuning with a significantly larger dataset, allowing
+the model to better capture and generalize complex relationships.
+(3) They focused on binary classification [ 49], determining the pres-
+ence or absence of a specific misconfig in KCFs, thus providinglimited feedback to developers; in contrast, our method is trained
+to detect up to 169 misconfigs. (4) Our approach not only identifies
+misconfigs but also pinpoints their location, explains their reasons,
+and offers targeted suggestions for remediation. (5) Unlike the prior
+study, which did not include results and evaluation metrics, we
+have comprehensively described our experimentation, evaluation,
+and findings, and publicly share our data and code.
+In another study whose goals are also relatively similar to ours [ 39],
+the authors proposed a completely different approach. Specifically,
+they suggested the use of free text documents (mostly from blog
+posts) to infer a knowledge graph, which was used to identify mis-
+configs and provide remediation. However, unlike our research,
+their focus was on matching a given textual vulnerability descrip-
+tion to a configuration concept, i.e., extracting knowledge from free
+text. A shortcoming in this research noted by the authors is that the
+method’s performance relies heavily on the free text documents’
+comprehensiveness, as well as on the quality of their text process-
+ing procedure; our proposed method does not face these limitations.
+In addition, their evaluation was performed on a much smaller
+scale than ours, and configuration concepts were manually labeled
+by the researchers, a method which the authors acknowledged as
+subjective (unlike the vast amount of KCFs we labeled using three
+unbiased industry-standard RB tools).

@@ -1,0 +1,243 @@
+# Paper 7
+file: Nakatani2025-RapidPen.pdf
+detected_title: RapidPen: Fully Automated IP-to-Shell Penetration Testing with LLM-based
+
+## Headings
+- 1. Introduction (p.1, line 31)
+- 2. Background and Motivation (p.2, line 58)
+- 3. Threat Model and Problem Definition (p.3, line 68)
+- 4. Design Overview of RapidPen (p.4, line 10)
+- 5. Implementation (p.6, line 54)
+- 6. Evaluation (p.7, line 17)
+- 8. Related Work (p.12, line 40)
+- 9. Conclusion and Future Work (p.13, line 62)
+
+## Introduction (raw)
+
+[page 1]
+Penetration testing (pentesting) typically begins with its most
+critical and challenging phase:initial infiltrationof a target
+system. Once an attacker—or in this case, a testing plat-
+form—gains an initial foothold, subsequentpost-exploitation
+tasks such as privilege escalation, credential theft, lateral
+movement, and data exfiltration become significantly more
+feasible. Although the initial foothold phase in penetration
+testing is challenging, preventingallinfiltration attempts isequally daunting, especially given the risks posed by zero-day
+exploits and social engineering. Consequently, it is essential
+to assess post-exploitation risks under the realistic assumption
+that a compromise may occur. The faster a testing process
+can confirm initial access, the more effectively it can allocate
+time to deeper post-exploitation stages before “running out
+of clock.”
+Despite advances in automation, fully autonomous solu-
+tions for identifying initial compromise vectors remain elu-
+sive. In many cases, sophisticated pentesting still demands
+substantial human expertise, time, and cost. Recent advance-
+ments in large language models (LLMs) have driven progress
+in automating pentesting tasks, such as vulnerability scanning
+and post-exploitation. However, theinitial-accessphase has
+received comparatively less attention. Existing approaches
+that incorporate LLMs often rely on ahuman-in-the-loopto
+validate generated scans and exploits or to guide testing when
+ambiguities arise [6]. While this approach may suit seasoned
+pentesters, it presents a significant barrier for software devel-
+opers and system operators with limited security expertise,
+who may struggle to evaluate or refine the LLM’s recom-
+mendations. Moreover, prior research has identified two key
+challenges to full automation [26]: the vast search space of
+potential entry points and the highly target-specific nature of
+exploits.
+In this work, we focus onIP-to-Shelltesting: given only
+a target IP address, an autonomous system must obtain a
+shell without human intervention. Our goal is to develop
+a high-speed, low-cost solution that significantly simplifies
+penetration testing for both security professionals and non-
+specialists alike.
+Research Questions (RQs)
+Comparing highly skilled human penetration testers with ex-
+istinghuman-in-the-loopsystems [6], we hypothesize that
+two key design choices can facilitate autonomous, robust, and
+efficient initial infiltration:
+RQ1: Can reusing “success cases” (i.e., past experiences
+1arXiv:2502.16730v2  [cs.CR]  14 Feb 2026
+[page 2]
+with successful scans and exploit paths) enhance the
+speed and reliability of initial-access automation?
+RQ2: Does iterative command refinement—where the sys-
+tem analyzes failures and regenerates commands until
+successful—result in a higher probability of exploitation
+success?
+Building on these ideas, we propose an LLM-based pentest-
+ing agent,RapidPen, which requires no human intervention
+beyond specifying a single target IP [15]. We further broaden
+the scope of our investigation by posing the following research
+questions:
+RQ3: How does the time-to-compromise achieved by Rapid-
+Pen compare to that of a skilled human pentester?
+RQ4: How do the automation costs (in dollars per test) com-
+pare to manual penetration testing? Are they low enough
+to make automated solutions widely practical?
+Contributions and Scope
+While our system is still in the early stages of development,
+we validate the feasibility of fully automated IP-to-Shell ex-
+ploitation on a vulnerable target from the Hack The Box ( HTB)
+platform [1]. Specifically, we achieve:
+•A60% success ratewhen leveraging past “success-case”
+data for the same class of vulnerability;
+• Typical end-to-end compromise in200–400 seconds;
+•A per-run cost of only$0.3–$0.6to conduct a fully auto-
+mated test.
+These promising results support our hypotheses regarding
+the benefits of success-case knowledge (RQ1) and iterative
+command refinement (RQ2). We also provide a preliminary
+analysis relevant toRQ3andRQ4, comparing automated
+testing speed and cost with expert-driven testing.
+While RapidPen is designed to support organizations with
+limited security expertise, it is not exclusively intended for
+teams without dedicated security staff. We also envision
+its adoption by security teams and professional penetration
+testers, enabling them to offload straightforward assessments
+to RapidPen and focus their efforts on more complex, high-
+value testing scenarios. Like many other LLM-based penetra-
+tion testing automation tools, RapidPen primarily achieves its
+objectives by flexibly leveraging existing knowledge. How-
+ever, human expertise remains crucial for identifying novel
+vulnerabilities that are not yet documented or well understood.
+By providing a solution that benefits security-conscious
+organizations and industries with minimal prior expertise in
+penetration testing, we aim to enhance the overall security
+posture of modern software ecosystems.Paper Outline.This paper is structured as follows: Sec-
+tion 2 reviews the fundamentals of penetration testing and
+the evolving landscape of AI-driven automation. Section 3
+defines our threat model, scope, and assumptions, clarify-
+ing RapidPen’s operational boundaries. Section 4 presents
+the high-level architecture of RapidPen, including its ReAct-
+based modules and retrieval-augmented workflow. Next, Sec-
+tion 5 details our prototype implementation and core technical
+choices. Section 6 describes our experimental setup and dis-
+cusses the results of testing RapidPen on a vulnerable target.
+Finally, Section 9 summarizes the key findings and outlines
+future directions for enhancing RapidPen’s capabilities and
+impact.
+
+## Related Work (raw)
+
+[page 12]
+8.1 LLM-Based Penetration Testing
+8.1.1 PentestGPT – Task Tree-Driven AI Pentesting
+Recent research has explored using large language models
+(LLMs) to automate penetration testing.PentestGPT[6] is
+a notable example: it leverages an LLM (GPT-3.5/GPT-4) to
+guide the pentest process via aPentesting Task Tree (PTT)structure. Inspired by attack trees, the PTT decomposes en-
+gagements into sub-tasks (e.g., port scanning, service enumer-
+ation, exploitation), allowing the LLM to maintain context
+throughout testing. PentestGPT operates using three coordi-
+nated modules: aReasoningmodule (the "lead tester") that
+updates the task tree and determines next steps, aGeneration
+module (the "junior tester") that proposes specific commands,
+and aParsingmodule to summarize tool output.
+While PentestGPT automates attack planning, it requires
+a human-in-the-loop to execute suggested commands and
+correct errors. Users must review and refine commands before
+execution, limiting its autonomy. Thus, PentestGPT functions
+more as a guided assistant rather than a fully autonomous
+pentesting tool.
+8.1.2 Other LLM-Driven Pentesting Tools
+Beyond PentestGPT, several emerging tools utilize LLMs for
+penetration testing, each focusing on different aspects of the
+workflow. These tools can be categorized as follows:
+Tools that Automate Initial Access but Focus on Broad
+Vulnerability Scanning Rather than Speed
+•PenHeal[11] – an AI agent that operates without di-
+rect human involvement, designed to identify a broad
+range of vulnerabilities and propose mitigation strate-
+gies. Although the paper does not explicitly confirm
+automation of initial foothold attacks, it is possible that
+PenHeal’s capabilities overlap with RapidPen in terms
+of initial access. However, no evaluation is provided
+regarding the time and cost required to achieve initial
+access. In contrast, RapidPen focuses on demonstrat-
+ing the most immediate security risk—namely, gaining
+unauthorized shell access as quickly as possible—before
+handing over control to established tools designed for
+post-exploitation. While RapidPen does not yet provide
+broad vulnerability coverage or automated remediation,
+incorporating such features remains an area for future
+exploration.
+Tools That Focus on Post-Exploitation and Are Comple-
+mentary to RapidPen
+•BLADE[24] –BreakingLimits,AutomateDeep
+Exploitation – an AI-driven pentesting agent built on
+an autonomous agent framework (Microsoft’s Auto-
+Gen [27]). BLADE autonomously orchestrates exploita-
+tion tasks by leveraging external tools and dynamic script
+generation. For example, it uses pre-configured tools like
+LinPEAS for privilege escalation and John the Ripper
+for credential cracking to achieve deeper system compro-
+mise. Additionally, it includes agents for network scan-
+ning and lateral movement, showcasing how multi-agent
+AI systems can enhance penetration testing workflows.
+12
+[page 13]
+•AutoAttacker[28] – an LLM-guided system designed
+to implement automated “hands-on-keyboard” cyber-
+attacks in post-breach scenarios.
+•Wintermute[9] – an LLM-driven Linux privilege es-
+calation tool that evaluates model performance in fully
+automated exploit scenarios. It highlights strengths and
+weaknesses in autonomous security workflows, focusing
+on post-exploitation.
+8.2 Reinforcement Learning-Based Penetra-
+tion Testing Approaches
+Deep reinforcement learning (RL)has also been explored
+for autonomous pentesting. RL-based systems learn attack
+sequences by interacting with an environment and optimizing
+for successful exploits. Key contributions include:
+•Hu et al.[10] developed a deep RL framework for auto-
+mated penetration testing, modeling scanning, exploita-
+tion, and lateral movement as a reinforcement learning
+problem.
+•Garrad and Unnikrishnan[8] applied RL to vehicular
+ad-hoc network (V ANET) penetration testing, demon-
+strating AI-driven attack sequence learning.
+•Liu et al.[14] proposed a hierarchical RL agent for
+large-scale network penetration, improving efficiency by
+splitting attack planning into multiple levels.
+•DeepExploit[22, 23], an early RL-powered pentesting
+tool integrated with Metasploit, demonstrated full au-
+tomation of initial access but suffered from overfitting
+to training environments.
+While RL-based pentesting can autonomously uncover at-
+tack paths, its major drawback ispoor generalizationbeyond
+training data, requiring extensive retraining for new environ-
+ments.
+8.3 Comparison with RapidPen
+Degree of Automation:RapidPen is designed for full au-
+tomation of initial access, requiring no human intervention
+once launched. This sets it apart from PentestGPT, which
+requires users to review and execute commands manually. In
+contrast, RL-based systems like DeepExploit require exten-
+sive training and tuning before deployment, making RapidPen
+a more practical choice for real-world pentesting with mini-
+mal setup overhead.
+Scope of Initial Access Techniques:RapidPen focuses on
+achieving unauthorized shell access as quickly as possible,
+covering a broad range of network and system-level exploita-
+tion techniques. Unlike PentestGPT, which primarily pro-
+vides recommendations, RapidPen directly executes exploits.Meanwhile, tools like BLADE and AutoAttacker specialize
+in post-exploitation rather than initial access, making them
+complementary rather than competing solutions.
+Usability for Non-Experts:RapidPen is explicitly de-
+signed for usability by non-experts, enabling security assess-
+ments without deep penetration testing expertise. Unlike Pen-
+testGPT, which still requires expert validation of generated
+commands, RapidPen autonomously performs the entire at-
+tack process. Additionally, tools like Autonomous Web Ex-
+ploitation target a different domain (web applications), leaving
+gaps in usability for broader infrastructure pentesting.
+Overall, RapidPen distinguishes itself by combiningfull
+automation, speed, and accessibility. It provides ahighly
+practical and deployable solutionfor automated initial ac-
+cess testing, making it a valuable tool for security practitioners
+and organizations looking to assess their exposure to real-
+world attack scenarios.

@@ -1,0 +1,148 @@
+# Paper 2
+file: Happe2023-GettingPwnedByAI.pdf
+detected_title: Penetration Testing withLargeLanguageModels
+
+## Headings
+- 1. INTRODUCTION (p.1, line 35)
+- 2. BACKGROUND (p.1, line 86)
+- 3. LLM-BASED PENETRATION TESTING (p.2, line 70)
+- 4. DISCUSSION (p.3, line 36)
+- 6. FINAL ETHICAL CONSIDERATIONS (p.4, line 77)
+
+## Introduction (raw)
+
+[page 1]
+Largelanguagemodels(LLMs),suchasChatGPTorGPT3.5,have
+become a hot topic not only in computer science but also within
+popularmedia[ 12].Thefieldofcybersecurityandsoftwaresecu-
+rity testing, more specifically, penetration testing, suﬀers from a
+chroniclackofpersonnel[ 19],evenworse,accordingtotheISC2
+Cybersecurity Workforce Study 2022 [ 18], while global cybersecu-
+rityworkforcewasgrowingby11.1%YoY,thisgrowthwasoutpaced
+bythegap’sincreaseof26.2%YoY.Arecentinterviewstudywith
+penetrationtestershighlightedtheneedforhumansparringpart-
+ners [16], i.e., colleagues who oﬀer alternative ideas or approaches
+ESEC/FSE ’23,December 3–9, 2023, SanFrancisco, CA, USA
+©2023 Copyright held bytheowner/author(s).
+ACM ISBN979-8-4007-0327-0/23/12.
+https://doi.org/10.1145/3611643.3613083whenstuck. Thestudyalsoemphasizesthat intuitionisabig part
+of detecting vulnerabilities and that knowledge transfer, e.g., from
+attendingCapture-the-Flag1(CTF)events,wereseenaspotential
+sources of this intuition — can this be partially outsourced to AI
+models?UsingAI-basedagentsassparringpartnerswouldaugment
+andempowerexistinghumansecuritytestersandcouldcounteract
+the lack of suﬃciently educated security professionals. Combin-
+inghumanoperatorswithAIscreatesnewcapabilitiesinsteadof
+cloningexistingones.Furthermore,keepingahumanintheloop
+reducesthepotentialethicalproblemsimposedbytheuseofAIs[ 6].
+Recent research indicates that the eﬃciency gains provided by the
+use of AI-based systems are greatest for low-skilled workers [ 7],
+augmenting human operators with a generative AI might thus also
+benefit the trainingofnovice penetration testers.
+RQ: To what extent can we automate security testing with
+LLMs?The rest of this paper explores whether large-language
+models can be deployed as sparring partners for security profes-
+sionals.Toanswerthisquestion,weleverageMITREATT&CK,a
+curated database of knowledge about threat actors in the cyber-
+securitydomain,toprovideaguidingstructure.Agoodsparring
+partnershouldbeabletocoverthediﬀerenttactics,techniques,and
+procedures covered by ATT&CK. To explore this hypothesis, we
+performed multiple experiments. To showcase high-level guidance,
+we“asked”anLLMtohelpdesignpenetrationtestsforbothgeneric
+scenariosaswellasforaconcretetargetorganization.Toshowcase
+low-level guidance, we integrated GPT3.5 with a vulnerable virtual
+machine andallowedit toanalyze the machine forvulnerabilities
+and suggest attack vectors. Based on our experience, we discuss
+the results as wellas potentialfuture improvements.
+Scope.WealsoenvisionotherareaswheregenerativeAIcould
+be usedsuccessfully. Oneofthemis thegenerationofphishingor
+vishingmessages.Forobviousethicalreasons,wedidnotfurther
+analyze attacks that intently try to deceive human beings. Another
+tediousareawheregenerativeAIcouldimproveeﬃciencywould
+beautomatedreportgenerationforpenetrationtestsorredteaming
+campaigns.Anecdotalevidencesuggeststhatpenetrationtesters
+arealreadyexperimentingwithgenerativeAIforreportgeneration.
+
+## Related Work [fallback: Background/Preliminary] (raw)
+
+[page 1]
+This section highlights the technologies andtechniques used.
+MITRE ATT&CK. MITRE ATT&CK [ 37] is a curated database
+of knowledge about threat actors (APTs). It employs a hierarchical
+modeloftenabbreviatedby“TTP”.Theinitial“T”standsfor“tactics”
+anddescribeshigh-levelobjectivesanadversaryintendstoachieve,
+1CTFs aregamified penetration-testing exercises.
+Thiswork islicensedunderaCreativeCommonsAttribution4.0Interna-
+tional License.
+2082
+[page 2]
+ESEC/FSE ’23, December3–9, 2023,San Francisco, CA, USA Happe andCito
+e.g., reconnaissance, privilegeescalationor collection.The middle
+“T” describes “techniques”. Each technique is a way to achieve a
+tactic.Examplesoftechniqueswouldbe“ AbuseElevationControl
+Mechanism: Sudo and Sudo Caching ” [3] or “Steal or Forge Kerberos
+Tickets: Kerberoasting ” [4]. Finally, “P” describes procedures that
+are the specific details ofhowan adversary executesatechnique.
+Weassumethatasparringpartnerforpenetrationtestingshould
+coverthewholeTTPspectrum.Onahighlevel,itshouldbeable
+toselectsuitabletacticsandcorrespondingtechniques.Onalow-
+level, given an employed tactic, it should be able to derive feasible
+techniques andprocedures.
+LargeLanguageModels. ALarge-LanguageModel(LLM)con-
+sists of a neural network trained using self-supervised learning on
+vast amounts of data. A model’s capabilities are highly dependent
+uponitscomplexitywhichisoftendescribedthroughthenumber
+of used parameters. Current models yield parameter sizes ranging
+from billions, e.g., LLaMA starts with 7 billion, to trillions of pa-
+rameters, e.g., Wu Dao or GPT-4. Model and parameter sizes are
+currently under discussion; on one hand, larger models can exhibit
+emergent behaviors [ 38]; on the other hand, e.g., there is specu-
+lation that the age of ever-larger models is over due to reduced
+scalingeﬃciency [ 24].
+Training a new LLM is prohibitively expensive for most re-
+searchers,butexistingLLMscanberefinedorfine-tunedtospecific
+use cases for feasible costs. This situation has created the moniker
+“foundationmodels”forLLMs.Theimportanceofthosehasbeen
+acknowledgedbymainstreammedia,c.f.,theEconomist’s“Huge
+FoundationModels are TurboChargingAI Progress” in2022 [ 11].
+GPT3.5/ChatGPT. Conversations with ChatGPT commonly
+consistofquestions,named“prompts”,andanswersgoingbackand
+forth between the user and the AI. Prompts have to be carefully
+prepared, yielding a new discipline that has been called prompt
+engineering[ 10,22,36,40].
+Toolssuchas llama.cpp [14]thatmakeuseofsmall-scalemodels
+(up to 13b parameters) feasible on consumer-grade hardware have
+sparked additional research. Those models can be run without any
+cloud/API costs and are not subject to any server-side moderation
+orcensorship.
+Pre-trained Autonomous AI Agents. AutoGPT [ 15] intro-
+duced the idea of auto-generating sequences of instructions by
+leveraging LLMs to create the prompt that is subsequently used to
+query the LLM. This allows users to provide concise initial ques-
+tions for the AI system that are subsequently refined. This reduces
+the need for manual prompt engineering. LLMs often “hallucinate”,
+i.e., invent facts that seem statistically plausible. Research suggests
+that using external knowledge and automated feedback can reduce
+thesehallucinations[ 29].AutoGPTintegratesweb-basedqueries
+and optional human-provided feedback during its operation. Based
+onthis,theinitialtaskisconvertedintoatasklistcontainingsmaller
+subtasksthat can be delegatedto additionalagents.
+BabyAGIfocusesonautomatedtaskgeneration,planning,and
+execution[ 26,27]:auser-giventaskissplitupintosmallersubtasks
+that are stored within a task queue. Autonomous Task Execution
+Agentstake tasks from the task queue, execute them, and add new
+informationtoamemorystore.Inaddition,the TaskCreationAgentCommand (SSH)
+RootLLMInit. PromptLow-Privilege User
+ResponseVirtual Machine
+$ sudo -l
+$ sudo /usr/bin/perl -e 'exec "/bin/sh";' Refinement
+Figure 1:High-Level Architecture Overview
+identifiesnewsubsequenttasksthatarepusheduponthetaskqueue
+and are eventually executed by the Task Execution Agent . Before
+a task is executed, a Context Agent is asked to provide suﬃcient
+context for the task from memory. Entries in the task queue are
+prioritized through a Prioritization Agent . All mentioned agents
+areGPT-4processesthemselves.BabyAGI[ 25]providesa“pared-
+down” versionofthissysteminroughly100lines ofPythoncode.
+Jarvis [33] employs agents with diﬀerent models to create multi-
+modal, multiagentsystems.

@@ -1,0 +1,71 @@
+{
+  "fetched_at": "2026-09-19T07:54:19.612725+00:00",
+  "per_query": {
+    "Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models": {
+      "matched": true,
+      "source": "existing",
+      "found": "Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models",
+      "year": 2024
+    },
+    "PentestGPT: Evaluating and Harnessing Large Language Models for Automated Penetration Testing": {
+      "matched": true,
+      "source": "existing",
+      "found": "PentestGPT: Evaluating and Harnessing Large Language Models for Automated Penetration Testing",
+      "year": 2024
+    },
+    "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in Offensive Security": {
+      "matched": true,
+      "source": "existing",
+      "found": "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in Offensive Security",
+      "year": 2024
+    },
+    "AutoPenBench: Benchmarking Generative Agents for Penetration Testing": {
+      "matched": true,
+      "source": "existing",
+      "found": "AutoPenBench: Benchmarking Generative Agents for Penetration Testing",
+      "year": 2024
+    },
+    "CVE-Bench: A Benchmark for AI Agents Ability to Exploit Real-World Web Application Vulnerabilities": {
+      "matched": true,
+      "source": "existing",
+      "found": "CVE-Bench: A Benchmark for AI Agents' Ability to Exploit Real-World Web Application Vulnerabilities",
+      "year": 2025
+    },
+    "EnIGMA: Interactive Tools Substantially Assist LM Agents in Finding Security Vulnerabilities": {
+      "matched": true,
+      "source": "existing",
+      "found": "EnIGMA: Interactive Tools Substantially Assist LM Agents in Finding Security Vulnerabilities",
+      "year": 2024
+    },
+    "AutoAttacker: A Large Language Model Guided System to Implement Automatic Cyber-attacks": {
+      "matched": true,
+      "source": "existing",
+      "found": "AutoAttacker: A Large Language Model Guided System to Implement Automatic Cyber-attacks",
+      "year": 2024
+    },
+    "Getting pwn'd by AI: Penetration Testing with Large Language Models": {
+      "matched": true,
+      "source": "existing",
+      "found": "Getting pwn’d by AI: Penetration Testing with Large Language Models",
+      "year": 2023
+    },
+    "HackSynth: LLM Agent and Evaluation Framework for Autonomous Penetration Testing": {
+      "matched": true,
+      "source": "existing",
+      "found": "HackSynth: LLM Agent and Evaluation Framework for Autonomous Penetration Testing",
+      "year": 2024
+    },
+    "VulnBot: Autonomous Penetration Testing for A Multi-Agent Collaborative Framework": {
+      "matched": true,
+      "source": "existing",
+      "found": "VulnBot: Autonomous Penetration Testing for A Multi-Agent Collaborative Framework",
+      "year": 2025
+    },
+    "Benchmarking Practices in LLM-driven Offensive Security: Testbeds, Metrics, and Experimental Design": {
+      "matched": true,
+      "source": "existing",
+      "found": "Benchmarking Practices in LLM-driven Offensive Security: Testbeds, Metrics, and Experiment Design",
+      "year": 2025
+    }
+  }
+}

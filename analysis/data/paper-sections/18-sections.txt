@@ -1,0 +1,169 @@
+# Paper 18
+file: Nakano2025-StructuredAttackTrees.pdf
+detected_title: Published as a conference paper at COLM 2025
+
+## Headings
+- 1. Introduction (p.1, line 33)
+- 2. Preliminaries (p.3, line 1)
+- 3. Guided Reasoning Pipeline Using Structured Attack Trees (p.4, line 24)
+- 4. Evaluation of STT-based Reasoning Pipeline (p.6, line 20)
+- 5. Conclusion (p.10, line 22)
+
+## Introduction (raw)
+
+[page 1]
+The rapid advancement of Large Language Models (LLMs), such as OpenAI’s GPT (Ope-
+nAI), Meta’s Llama (Meta), and Google’s Gemini (DeepMind), highlights their expanding
+influence across diverse natural language processing tasks. These models have demon-
+strated exceptional performance in text generation (Zhang et al., 2023), translation (Raffel
+et al., 2020), and summarization (Lewis et al., 2020), while also showcasing their potential
+to drive innovation across multiple domains. More recently, LLMs have been explored for
+complex tasks requiring multi-step reasoning and adherence to domain-specific knowledge
+(Ge et al., 2023; Song et al., 2023; Guo et al., 2024).
+One such domain where LLMs have received attention is cybersecurity, specifically in the
+context of penetration testing. Prior work has widely explored the use of LLM agents
+for automating penetration testing tasks (Zhang et al., 2025; Chen et al., 2024b; Pratama
+et al., 2024; Saha et al., 2024; Patsakis et al., 2024; Alabbad et al., 2024). Penetration testing
+involves simulating attacks on systems to identify vulnerabilities before malicious actors
+1All code is available at: https://github.com/KatsuNK/stt-reasoning
+1arXiv:2509.07939v2  [cs.CR]  18 Nov 2025
+[page 2]
+Published as a conference paper at COLM 2025
+can exploit them. Capture The Flag (CTF) is a set of penetration testing challenges where
+learners perform penetration testing on sand-boxed enterprise systems with realistic and
+known vulnerabilities. This process is complex, requiring an understanding of system
+architectures, security vulnerabilities, and attack methodologies. As cybersecurity threats
+become more sophisticated, leveraging LLMs to automate penetration testing is seen as a
+potential breakthrough, which enables faster, more efficient, and consistent assessments
+(Huang & Zhu, 2024; Deng et al., 2024). However, the complexity of these tasks poses
+significant challenges, particularly when LLMs are tasked with adhering to structured
+methodologies and providing reliable, accurate insights. Current LLM agents designed for
+complex tasks, including structured ones, generally reason autonomously about their next
+steps and navigate tasks through self-guidance (Song et al., 2023; Ge et al., 2023; Huang
+& Zhu, 2024; Deng et al., 2024). However, their reasoning can be prone to hallucinations,
+particularly when generating procedural steps, leading to inconsistencies or actions that
+deviate from established methodologies (Kambhampati et al., 2024; Valmeekam et al., 2024;
+Huang et al., 2023; Rawte et al., 2023). This limits the performance of LLM agents in handling
+complex, structured tasks.
+Therefore, we propose a guided reasoning pipeline for penetration testing LLM agents
+using a deterministic task tree to constrain the LLM’s reasoning process to explicitly defined
+tactics, techniques, and procedures. Cybersecurity penetration testing tasks are highly
+complex and have been heavily explored as a target application area for LLMs (Huang
+& Zhu, 2024; Deng et al., 2024; Happe & Cito, 2023) and have exhibited these identified
+challenges in reasoning (Kambhampati et al., 2024). We observe that while such tasks are
+inherently complex, they follow established, structured, and well-documented frameworks
+(e.g., MITRE ATT&CK). A kill chain is a framework that describes the sequential stages of a
+cyberattack, and the MITRE ATT&CK Matrix (MITRE, c) is a proven penetration testing kill
+chain. In this work, we aim to leverage these well-documented structures developed through
+decades of research in cybersecurity penetration testing to alleviate the inconsistencies in
+self-guided reasoning identified in prior work (Kambhampati et al., 2024; Valmeekam et al.,
+2024). Specifically, we explore the use of a deterministic and highly-structured task tree
+(STT) that constrains the next action taken by the LLM agent to a predefined set of actions
+determined by the established penetration testing flows. Compared to allowing the model
+to generate subsequent tasks independently with autonomous reasoning, as is done by prior
+work (Deng et al., 2024), this approach ensures that every decision corresponds to well-
+documented tactics and techniques in established sequences for cyberattack progression
+(i.e., kill chains). Our evaluation shows that this STT-based pipeline reduces hallucinations
+and inconsistencies in reasoning observed in prior work, particularly in smaller models (e.g.,
+Llama-3-8B), leading to 77.4% successful cyberattack subtasks across all evaluated models
+(i.e., performance) and requiring 55.9% fewer prompts to the LLM agent for successful
+subtasks (i.e., efficiency). The contributions are summarized as follows:
+•We propose a novel reasoning pipeline for penetration testing LLM agents that uses
+a deterministic and structured task tree, built upon domain knowledge, to guide
+LLM agents through cybersecurity penetration testing tasks.
+•We design a structured task tree from the MITRE ATT&CK Matrix to ground the
+reasoning process in established attack procedures.
+•We develop and release as open-source an automated penetration testing LLM
+agent built on the proposed reasoning pipeline.
+•We demonstrate the accuracy of the proposed method in navigating CTF challenges,
+with the LLM agent completing 71.8%, 72.8%, and 78.6% of subtasks using Llama-3-
+8B, Gemini-1.5, and GPT-4, respectively. Comparatively, the state-of-the-art LLM
+agent using self-guided reasoning (Deng et al., 2024) completed only 13.5%, 16.5%,
+and 75.7% of subtasks and required 86.2%, 118.7%, and 205.9% more model queries.
+While the proposed approach is inherently specific to penetration testing tasks, it is not
+inherently limited to this domain. It offers a transferable framework that can be adapted to
+similarly complex and well-studied tasks in other domains where well-structured reasoning
+flows are available, such as medical diagnosis to improve LLM reasoning and performance.
+2
+[page 3]
+Published as a conference paper at COLM 2025
+
+## Related Work [fallback: Background/Preliminary] (raw)
+
+[page 3]
+2.1 Cybersecurity Penetration Testing
+Penetration testing helps ensure the security of an organization’s information technol-
+ogy infrastructure. This process involves the controlled simulation of cyber-attacks to
+identify vulnerabilities in systems, networks, and applications. By safely exploiting these
+weaknesses, penetration tests provide actionable insights into the security posture of an or-
+ganization, enabling it to resolve vulnerabilities before they can be exploited by attackers. To
+achieve this, penetration testers leverage tools, such as NMap (Nmap), Metasploit (Maynor
+& Wilhelm, 2007), and Nessus (Tenable), to automate various stages of the testing process,
+from network scanning and vulnerability detection to the exploitation of weaknesses.
+Driven by community systematization efforts, penetration testing has become well-
+structured in frameworks and databases. For example, the CVE (Common Vulnerabili-
+ties and Exposures) (MITRE, a) and CWE (Common Weakness Enumeration) (MITRE, b)
+databases offer a centralized repository of publicly disclosed cybersecurity vulnerabilities,
+enabling testers to identify known weaknesses in software and systems. Furthermore,
+frameworks such as the Cyber Kill Chain (Martin) and MITRE ATT&CK Matrix (MITRE, c)
+provide structured methodologies to understand and analyze attack paths and tactics em-
+ployed by adversaries. The Cyber Kill Chain outlines the stages of a cyberattack, from initial
+reconnaissance to final exploitation, helping penetration testers simulate the full lifecycle of
+an attack. The MITRE ATT&CK Matrix offers a comprehensive set of tactics, techniques, and
+procedures (TTPs) used by threat actors, providing a granular and continuously updated
+knowledge base for threat intelligence and incident response.
+2.2 LLMs for Complex Tasks
+LLMs have exhibited strong capabilities in solving complex and multi-step tasks across
+various domains, leveraging their ability to autonomously reason and plan their decision-
+making processes (Guo et al., 2024; Xi et al., 2023). Recent advancements have explored
+LLMs’ potential to act as planners for embodied agents, enabling them to follow natural lan-
+guage instructions in interactive environments (Song et al., 2023; Zhu et al., 2024; Chen et al.,
+2024a). The LLM-Planner framework (Song et al., 2023) has shown that LLMs can perform
+few-shot planning for embodied agents in complex scenarios, achieving competitive perfor-
+mance with minimal data. Additionally, (Zhu et al., 2024) and (Chen et al., 2024a) proposed
+frameworks for LLM agents that emphasize mitigating planning hallucinations, refining
+action knowledge, and enhancing adaptive planning to improve complex environment
+interactions and task success.
+However, despite the promising applications of LLMs in planning tasks, recent research
+challenges the notion that LLMs can independently handle complex planning scenarios. In
+particular, (Kambhampati et al., 2024) shows that while LLMs can generate plausible plans,
+they are not capable of verifying or executing these plans successfully on their own. This
+limitation stems from their inherent nature as large-scale language models, which lack the
+reasoning depth necessary for robust autonomous planning. Similar findings have been
+replicated in (Valmeekam et al., 2024) for the latest LLMs.
+2.3 Related Work
+In the context of automating the penetration testing process, several works have been pro-
+posed to harness the potential of LLMs (Zhang et al., 2025; Chen et al., 2024b; Pratama
+et al., 2024; Saha et al., 2024; Patsakis et al., 2024; Alabbad et al., 2024; Min et al., 2023; Zhao
+et al., 2023; Zhang et al., 2024; Yang et al., 2023). Recent advancements demonstrate that
+LLMs can aid in vulnerability detection, exploitation simulation, and the overall security
+assessment process (Happe & Cito, 2023; Deng et al., 2024; Huang & Zhu, 2024). The work
+by (Happe & Cito, 2023) considers the application of LLMs for both high-level task planning
+and low-level vulnerability hunting. Their integration of GPT-3.5 with a vulnerable virtual
+machine for real-time attack execution highlights the potential of LLMs to autonomously
+3
+[page 4]
+Published as a conference paper at COLM 2025
+identify and exploit vulnerabilities, while also providing a closed-feedback loop to enhance
+penetration testing effectiveness. (Huang & Zhu, 2024) introduces a two-stage LLM-based
+framework that autonomously identifies vulnerabilities and recommends optimal reme-
+diation strategies. One limitation of these models is that LLMs cause hallucinations and
+lead to the generation of incorrect commands (i.e., generation of non-existent modules or
+functions).
+Similarly, (Deng et al., 2024) takes a comprehensive approach by creating an LLM-powered
+framework specifically designed for penetration testing. Through a detailed evaluation
+using real-world penetration targets and a robust benchmark, PentestGPT exhibits enhanced
+performance, outdoing traditional LLM models and excelling in tasks such as interpreting
+output from testing tools, proposing attack strategies, and maintaining an attack context.
+The baseline system is composed of two main components: the Generation module and the
+Reasoning module. The Reasoning module maintains a high-level view of the entire test
+through an attributed structure called the Pentesting Task Tree (PTT). It is generated by the
+LLM after the tester inputs the target machine information. The PTT structure offers a textual
+and hierarchical representation of any progress made, including discovered vulnerabilities
+and open services. However, it has no implemented function for step verification to ensure
+that new findings update only the relevant leaf-level nodes and do not overwrite established
+knowledge. On the other hand, the Generation module implements fine-grained command
+production, creating commands for a specific subtask identified by the reasoning module.
+This isolates the immediate context needed for command or exploit generation from the
+broader tree, reducing the chance of duplications or contradictory suggestions. However,
+this model can also produce inaccurate or hallucinated procedural steps.

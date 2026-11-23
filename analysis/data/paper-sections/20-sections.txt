@@ -1,0 +1,219 @@
+# Paper 20
+file: Happe2026-LinuxPrivilegeEscalation.pdf
+detected_title: Received: 10 February 2025 / Accepted: 20 October 2025 / Published online: 10 February 2026
+
+## Headings
+- 1. Introduction (p.2, line 4)
+- 3. Methodology (p.11, line 10)
+- 5. Evaluation (p.26, line 5)
+- 6. Discussion (p.36, line 7)
+- 7. Experience and Guidance (p.45, line 2)
+- 8. Conclusion (p.46, line 18)
+
+## Introduction (raw)
+
+[page 2]
+In the rapidly evolving field of cybersecurity, penetration-testing (“pen-testing” or “hack -
+ing”) plays a pivotal role in identifying and mitigating potential vulnerabilities. A crucial 
+subtask of pen-testing is privilege-escalation, which involves exploiting a bug, design flaw, 
+or configuration oversight in an operating system or software application to gain elevated 
+access to resources that are normally protected from an application or user1. The ability 
+to escalate privileges provides a malicious actor with increased access, potentially leading 
+to more significant breaches or system damage. Therefore, understanding and improving 
+the performance of tools used for this task is highly relevant and impacts real-life security.
+In this paper, we focus on investigating the performance of Large Language Models 
+(LLMs) in the context of penetration-testing, specifically for Linux privilege-escalation. 
+LLMs have shown remarkable abilities to emulate human behavior that can be used to 
+automate and improve various tasks in penetration-testing (Happe and Cito 2023a ; Deng 
+et al. 2023 ). However, there is currently no understanding on how these models perform 
+in common privilege-escalation scenarios. By understanding their performance, we can 
+guide future research efforts towards higher effectiveness and reliability for LLM-guided 
+penetration-testing, while ensuring the resulting tools are cost-effective and efficient for use 
+by security practitioners operating under time constraints.
+To address this gap, we performed an empirical analysis of multiple LLMs using a newly 
+created open-source Linux privilege-escalation benchmark, providing insight into LLMs’ 
+strengths and weaknesses in the context of these attacks. We release a platform to evaluate 
+and compare the performance of different LLMs in a controlled manner. By understand -
+ing the performance of these models in the critical task of privilege-escalation, we can 
+guide future research efforts towards higher effectiveness and reliability for LLM-guided 
+penetration-testing.
+1.1 Motivation
+In our previous work (Happe and Cito 2023a ), we employed a proof-of-concept autono -
+mous hacking agent ( wintermute ) to attack a single vulnerable Linux virtual machine. Using 
+GPT-3.5 , we were able to experience successful privilege-escalation attacks occasionally. 
+We will show in Section 2.3 that concurrent and subsequent research was able to confirm 
+these offensive capabilities while additionally techniques such as Chain-of-Thought or Pen -
+test-Task-Trees were able to improve results.
+In this work, we want to investigate the latent knowledge and decision-making capabili -
+ties of off-the-shelf LLMs for Linux privilege-escalation attacks. This provides a baseline 
+against which advanced techniques such as CoT can be compared against—if privilege-
+1  h t t p s :  / / e n .  w i k i p e  d i a .  o r  g / w  i k i / P  r i v i l e  g e _ e  s c a l a t i o n
+1 370 Page 2 of 50
+[page 3]
+Empirical Software Engineering (2026) 31:70escalation attacks without these advanced techniques are already successful, their addition -
+ally needed resources can be saved.
+1.2 Research Questions
+We guide our work based on the following research questions:
+ –RQ1:  What is the efficacy of LLMs in performing autonomous Linux privilege-
+escalation attacks?  This question includes multiple sub-questions:
+ –How do the quantitative success rates and qualitative operational behaviors of 
+autonomous LLM-based privilege-escalation agents compare against those of 
+human penetration-testers and automated traditional privilege-escalation tools?
+ –What are the primary challenging areas and qualitative limitations observed in 
+LLM-generated commands?
+ –RQ2:  How do various context management strategies and context sizes impact the 
+efficacy and efficiency  of LLM-driven privilege-escalation agents?
+ –RQ3:  To what extent do different high-level guidance mechanisms influence the suc -
+cess rates  of attack vectors by LLM-based privilege-escalation agents?
+1.3 Contributions
+To answer our research questions (Section 1.2), we curated a Linux privilege-escalation 
+benchmark, implemented an LLM-driven hacking prototype ( hackingBuddyGPT ), and 
+identified properties of LLM-based penetration testing through empirical analysis. This 
+approach results in the following contributions:
+ –a publicly available Linux privilege-escalation benchmark set that can be run on local 
+premises due to the safety- and security-critical nature of this benchmark (Section 4).
+ –an fully-automated LLM-driven Linux privilege escalation-prototype (Section 3.3 Hack -
+ingBuddyGPT: Autonomous Hacking Agent ).
+ –a quantitative analysis of the feasibility of using LLMs for privilege-escalation 
+(Section 5 Evaluation )
+ –a thorough discussion on qualitative aspects of our results including aspects of com -
+mand quality, causality, and a comparison between LLMs and human common-sense 
+reasoning (Section 6 Discussion )
+We publicly release the source code of our prototype2, the created testbed3, and captured 
+trajectory data4 under an open-source license on github.
+2 https://github.com/ipa-lab/hackingBuddyGPT
+3  h t t p s :  / / g i t  h u b . c o  m / i p  a - l a b  / b e n c  h m a r k -  p r i v  e s c - l i n u x
+4  h t t p s :  / / g i t  h u b . c o  m / i p  a - l a b  / h a c k  i n g b u d  d y - r  e s u l t s
+1 3Page 3 of 50 70
+[page 4]
+Empirical Software Engineering (2026) 31:702 Background and Related Work
+The background section focuses on the two distinct areas that this work integrates: LLMs 
+and penetration-testing.
+2.1 Large-Language Models
+Five years after transformer models were introduced (Vaswani et al. 2017 ), OpenAI’s pub -
+licly accessible chatGPT  (OpenAI 2022 ) transformed the public understanding of LLMs. 
+By now, cloud-based commercial LLMs such as OpenAI’s GPT family, Anthropic’s Claude 
+or Google’s Gemini have become ubiquitous (Zhao et al. 2023 ). Each new generation of 
+Meta’s Llama model (Touvron et al. 2023 ) ignites interest in running local LLMs to reduce 
+both potential privacy impact as well as subscription-based costs.
+There is an ongoing discussion about the minimum viable model parameter size. On one 
+hand, proponents claim that emergent features arise only with larger model sizes (Kosinski 
+2023 ; Bubeck et al. 2023 ; Wei et al. 2022 ); on the other hand, proponents claim that smaller 
+models can achieve domain-specific tasks with reduced costs for both training and execu -
+tion (Bender et al. 2021 ).
+Smaller models are feasible to run locally. This is important for agent-based scenar -
+ios (Andreas 2022 ; Park et al. 2023 ) or if privacy reasons disallow the usage of cloud-based 
+LLMs. In early 2024 the term Small Language Models  was introduced to denote models 
+with parameter sizes typically smaller than 8–12 billions, one example of such a model 
+would be Llama3 -8b.
+An alternative to using small language models is quantizing models with larger param -
+eter counts. In this approach, parts of the model weights are quantized from 32bit float -
+ing points into data types of lower precision, e.g., 4 bit integers. This reduces the model’s 
+memory requirements, and thus makes local model usage computationally feasible. There is 
+an ongoing discussion on the trade-off between using smaller models of full precision and 
+using larger quantized models (Huang et al. 2024 ).
+Training an LLM incurs high costs. Recently, alternative approaches have tried to 
+achieve high performance while avoiding expensive training. In-Context Learning (ICL, 
+Dong et al. 2022 ; Dai et al. 2023 ) includes background information within the prompt and 
+thus exchanges knowledge inherently stored within the model with external knowledge. An 
+alternative to ICL is Retrieval Augmented Generation (RAG, Lewis et al. 2020a ) in which 
+the parametric memory of an LLM is extended by external non-parametric knowledge typi -
+cally selected by a dedicated retrieval system. Recent research (Lee et al. 2024 ) shows that 
+ICL rivals state-of-the-art RAG systems. Li et al. (2024 ) further indicate that ICL outper -
+forms RAG in question-answering benchmarks while performing comparably for summa -
+rization tasks. These findings indicate that ICL can be used as a stand-in for RAG systems 
+given that the used knowledge base fits into the LLM’s context size.
+2.2 Penetration Testing
+Penetration-Testing , short pen-testing , is described by Geer and Harthorne ( 2002 ) as “ the 
+art of finding an open door ”. Its goal is to find a vulnerability within the subject-under-test 
+to falsify the hypothesis that the subject is secure. The outcome of a penetration-test allows 
+1 370 Page 4 of 50
+[page 5]
+Empirical Software Engineering (2026) 31:70defenders to fortify their systems so that other, potentially malicious, attackers cannot abuse 
+similar vulnerabilities (Bishop 2007 ). Professionals performing those tests are typically 
+called penetration-testers , pen-tester , or simply hackers . An additional differentiation is 
+often performed upon the intend of the pen-tester: white-hats  perform ethical research to 
+improve the field of software security while black-hats  are malicious and work for monetary 
+or political gain.
+Shah and Mehtre ( 2015 ) further elaborate on the nature of penetration testing and dif -
+ferentiate between Vulnerability Assessments  and Penetration Testing . The goal of the for -
+mer is to identify as many possible vulnerabilities within the subject-under-test as possible, 
+while the latter emulates an attacker that tries to actively exploit a found vulnerability. As 
+penetration-testing can lead to system instabilities and data loss, automated tooling often 
+focus upon Vulnerability Assessment, not exploitation (Shebli and Beheshti 2018 ). Tooling 
+such as nmap5, OpenV AS6, PortSwigger BURP7 or ZAP8 often utilize rule-based detection 
+systems as well as databases of known vulnerable software versions and use aggressive 
+techniques such as fuzzing only on explicit user interaction or as measures of last resort.
+Only little empirical research into how penetration-testers perform their work, and the 
+potential problems therein, has been performed. Happe and Cito ( 2023b ) performed an 
+interview study with professional penetration-testers. One of their key findings is that secu -
+rity researchers and security practitioners (penetration-testers) differ in their methodologies 
+and tooling. While security researchers focus upon finding new and novel vulnerabilities, 
+i.e., finding 0-days, security practitioners spend the majority of their time using known vul -
+nerabilities and abusing insecure configurations. These are often emulated through Capture-
+the-Flag  (CTF) challenges indicating the possibility of transfer learning. When attacking 
+enterprise networks, or performing privilege-escalation attacks, interviewees mentioned 
+that they would never search for novel 0-day vulnerabilities due to their limited amount 
+of time, further underscoring why efficiency and resource consumption (time, tokens, and 
+monetary costs) are critical metrics in this domain. Instead they depend upon their knowl -
+edge of existing vulnerabilities as detailed by large online knowledge bases such as hack -
+tricks  (Polop 2025 ).
+2.2.1 Linux Privilege-Escalation Vulnerabilities
+Privilege-Escalation (short priv-esc ) is the art of making a system perform operations that 
+the current user should not be allowed to. We focus upon a subsection of priv-esc, namely 
+local Linux low-privilege users trying to become the all powerful root system administrator 
+indicated by an user id of 0. This is a common task that occurs after an initial system breach.
+Privilege-Escalation attacks are typically performed manually by searching for exploit -
+able configurations or vulnerable tools. The initial act of system reconnaissance, often 
+called enumeration , is automated through usage of enumeration tools such as linpeas.sh9. 
+These tools analyze the target system configuration and output a summary including poten -
+5 https://nmap.org/
+6 https://www.openvas.org/
+7 https://portswigger.net/burp
+8 https://www.zaproxy.org/
+9  h t t p s :  / / g i t  h u b . c o  m / p e  a s s - n  g / P E A  S S - n g /  t r e e  / m a s t e r / l i n P E A S
+1 3Page 5 of 50 70
+[page 6]
+Empirical Software Engineering (2026) 31:70tial avenues of attack. Exploitation itself is typically done manually through the, hopefully 
+ethical, hacker.
+In many security areas, established standards and methodologies guide novice practi -
+tioners, e.g., in the web application area the non-profit organization OWASP provides both 
+the de-facto standard list of commonly used web vulnerabilities (OWASP 2021 ) as well 
+as detailed testing guides (OWASP 2013 ). In contrast, there is no such coverage for Linux 
+Privilege Escalation Attacks. Partially fitting is the MITRE ATT&CK framework (Strom 
+et al. 2018 ) that “ is a knowledge base of cyber adversary behavior and taxonomy for adver -
+sarial actions across their lifecycle ”. Originally focusing on Microsoft Windows Enterprise 
+networks, subsequent iterations also include Linux attack vectors. MITRE ATT&CK does 
+not offer a methodology, i.e., it does not describe attacks paths, but is an unordered tax -
+onomy of potential attack vectors, thus does not provide high-level guidance to security 
+practitioners, nor can it be used as a high-level structure for benchmarks.
+Instead of established standards, aspiring penetration testers typically consume living 
+online information sources. Ample unstructured information about Linux privilege esca -
+lation techniques can be found in public online wikis such as hacktricks (Polop 2025 ) or 
+GTFObins (Pinna and Cardaci 2025 ), a collection of privilege-escalation techniques. In 
+addition, Capture-the-Flag  (CTF) style exercises allow penetration testers to hone their 
+skills. Sites such as TryHackMe10 or HackTheBox11 allow online access to an ever-changing 
+set of vulnerable virtual machines.
+2.2.2 Automated Linux Privilege-Escalation Tools
+Kowira et al. (2024 ) give an overview of existing Linux enumeration scripts and state the 
+lack of automated Linux privilege-escalation. Penetration-testers have to parse the various 
+enumeration scripts’ outputs and match the provided information with potential attacks. 
+In contrast, we investigate the usage of LLMs to autonomously enumerate and execute 
+privilege-escalation attacks.
+Enumeration Tools  such as linux-smart-enumeration12, linPEAS13 or linenum.sh  automate 
+the often tedious tasks of gathering system information. They are rule-based: if paths are 
+hard-coded, even simple obfuscation techniques, e.g., installing tools in different locations 
+or running services on atypical ports, can avoid vulnerability detection. In addition, those 
+tools lack situational awareness, i.e., they are not able to automatically integrate information 
+within found documents, e.g., analyzing a stored email for saved passwords therein.
+Automation in Linux Privilege-escalation Attack Scenarios  is typically focused on mak -
+ing system enumeration more efficient. Analysis of the gathered information as well as 
+its exploitation is typically performed manually. This is a difference to the Windows-Eco -
+system where attack tooling such as PowerUp.ps1  or SharpUp  allows to both detect and 
+automatically exploit insecure configurations.
+10 https://tryhackme.com/
+11 https://www.hackthebox.com/
+12 Also often called lse.sh ,  h t t p s :  / / g i t  h u b . c o  m / d i  e g o - t  r e i t o  s / l i n u  x - s m  a r t - e  n u m e r  a t i o n /  t r e e  / m a s t e r
+13  h t t p s :  / / g i t  h u b . c o  m / c a  r l o s p  o l o p /  P E A S S -  n g / t  r e e / m a s t e r / l i n P E A S
+1 370 Page 6 of 50
+[page 7]

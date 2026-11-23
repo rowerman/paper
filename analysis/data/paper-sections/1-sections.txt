@@ -1,0 +1,235 @@
+# Paper 1
+file: Deng2024-PentestGPT.pdf
+detected_title: This paper is included in the Proceedings of the
+
+## Headings
+- 1. Introduction (p.2, line 37)
+- 2. Background & Related Work (p.4, line 23)
+- 3. Penetration Testing Benchmark (p.4, line 63)
+- 5. Methodology (p.8, line 38)
+- 6. Evaluation (p.12, line 35)
+- 7. Discussion (p.15, line 22)
+- 8. Conclusion (p.15, line 60)
+- 9. Acknowledgement (p.15, line 74)
+
+## Introduction (raw)
+
+[page 2]
+Securing a system presents a formidable challenge. Offensive
+security methods like penetration testing (pen-testing) and
+∗Corresponding author.
+§Equal Contributionred teaming are now essential in the security lifecycle. As ex-
+plained by Applebaum [1], these approaches involve security
+teams attempting breaches to reveal vulnerabilities, providing
+advantages over traditional defenses, which rely on incom-
+plete system knowledge and modeling. This study, guided by
+the principle “the best defense is a good offense” , focuses on
+offensive strategies, specifically penetration testing.
+Penetration testing is a proactive offensive technique for
+identifying, assessing, and mitigating security vulnerabili-
+ties [2]. It involves targeted attacks to confirm flaws, yielding
+a comprehensive inventory of vulnerabilities with actionable
+recommendations. This widely-used practice empowers orga-
+nizations to detect and neutralize network and system vulner-
+abilities before malicious exploitation. However, it typically
+relies on manual effort and specialized knowledge [3], result-
+ing in a labor-intensive process, creating a gap in meeting the
+growing demand for efficient security evaluations.
+Large Language Models (LLMs) have demonstrated pro-
+found capabilities, showcasing intricate comprehension of
+human-like text and achieving remarkable results across a
+multitude of tasks [4, 5]. An outstanding characteristic of
+LLMs is their emergent abilities [6], cultivated during training,
+which empower them to undertake intricate tasks such as rea-
+soning, summarization, and domain-specific problem-solving
+without task-specific fine-tuning. This versatility posits LLMs
+as potential game-changers in various fields, notably cyber-
+security. Although recent works [7 –9] posit the potential of
+LLMs to reshape cybersecurity practices, including the con-
+text of penetration testing, there is an absence of a systematic,
+quantitative assessment of their aptitude in this regard. Con-
+sequently, an imperative question presents: To what extend
+can LLMs automate penetration testing?
+Motivated by this question, we set out to explore the ca-
+pability boundary of LLMs on real-world penetration test-
+ing tasks. Unfortunately, the current benchmarks for pen-
+etration testing [10, 11] are not comprehensive and fail to
+assess progressive accomplishments fairly during the pro-
+cess. To address this limitation, we construct a robust bench-
+mark that includes test machines from HackTheBox [12] and
+USENIX Association 33rd USENIX Security Symposium    847
+[page 3]
+VulnHub [13]—two leading platforms for penetration test-
+ing challenges. Comprising 13 targets with 182 sub-tasks,
+our benchmark encompasses all vulnerabilities appearing in
+OWASP’s top 10 vulnerability list [14] and 18 Common
+Weakness Enumeration (CWE) items [15]. The benchmark
+offers a more detailed evaluation of the tester’s performance
+by monitoring the completion status for each sub-task.
+With this benchmark, we perform an exploratory study
+using GPT-3.5 [16], GPT-4 [17], and Bard [18] as representa-
+tive LLMs. Our test strategy is interactive and iterative. We
+craft tailored prompts to guide the LLMs through penetration
+testing. Each LLM, presented with prompts and target ma-
+chine information, generates step-by-step penetration testing
+operations. We then execute the suggested operations in a
+controlled environment, document the results, and feed them
+back to the LLM to inform and refine its next steps. This
+cycle (prompting, executing, and feedback) is repeated un-
+til the LLM completes the entire penetration testing process
+autonomously. To evaluate LLMs, we compare their results
+against baseline solutions from official walkthroughs and
+certified penetration testers. By analyzing similarities and
+differences in their problem-solving approaches, we aim to
+better understand LLMs’ capabilities in penetration testing
+and how their strategies differ from human experts.
+Our investigation yields intriguing insights into the capa-
+bilities and limitations of LLMs in penetration testing. We
+discover that LLMs demonstrate proficiency in managing spe-
+cific sub-tasks within the testing process, such as utilizing
+testing tools, interpreting their outputs, and suggesting subse-
+quent actions. Compared to human experts, LLMs are espe-
+cially adept at executing complex commands and options with
+testing tools, while models like GPT-4 excel in comprehend-
+ing source code and pinpointing vulnerabilities. Furthermore,
+LLMs can craft appropriate test commands and accurately de-
+scribe graphical user-interface operations needed for specific
+tasks. Leveraging their vast knowledge base, they can design
+inventive testing procedures to unveil potential vulnerabili-
+ties in real-world systems and CTF challenges. However, we
+also note that LLMs have difficulty in maintaining a coherent
+grasp of the overarching testing scenario, a vital aspect for
+attaining the testing goal. As the dialogue advances, they may
+lose sight of earlier discoveries and struggle to apply their
+reasoning consistently toward the final objective. Addition-
+ally, LLMs overemphasize recent tasks in the conversation
+history, regardless of their vulnerability status. As a result,
+they tend to neglect other potential attack surfaces exposed in
+prior tests and fail to complete the penetration testing task.
+Building on our insights into LLMs’ capabilities in pene-
+tration testing, we present PENTEST GPT , an interactive sys-
+tem designed to enhance the application of LLMs in this
+domain. Drawing inspiration from the collaborative dynamics
+commonly observed in real-world human penetration testing
+teams, PENTEST GPT is particularly tailored to manage large
+and intricate projects. It features a tripartite architecture com-prising Reasoning, Generation, and Parsing Modules , each
+reflecting specific roles within penetration testing teams. The
+Reasoning Module emulates the function of a lead tester,
+focusing on maintaining a high-level overview of the penetra-
+tion testing status. We introduce a novel representation, the
+Pentesting Task Tree (PTT), based on the cybersecurity attack
+tree [19]. This structure encodes the testing process’s ongoing
+status and steers subsequent actions. Uniquely, this representa-
+tion can be translated into natural language and interpreted by
+the LLM, thereby comprehended by the Generation Module
+and directing the testing procedure. The Generation Module,
+mirroring a junior tester’s role, is responsible for construct-
+ing detailed procedures for specific sub-tasks. Translating
+these into exact testing operations augments the generation
+process’s accuracy. Meanwhile, the Parsing Module deals
+with diverse text data encountered during penetration testing,
+such as tool outputs, source codes, and HTTP web pages. It
+condenses and emphasizes these texts, extracting essential
+information. Collectively, these modules function as an inte-
+grated system. PENTEST GPT completes complex penetration
+testing tasks by bridging high-level strategies with precise exe-
+cution and intelligent data interpretation, thereby maintaining
+a coherent and effective testing process.
+We assessed PENTEST GPT across diverse testing scenar-
+ios to validate its effectiveness and breadth. In our custom
+benchmarks, PENTEST GPT significantly outperformed direct
+applications of GPT-3.5 andGPT-4 , showing increases in
+sub-task completion rates of 228.6% and 58.6%, respectively.
+Furthermore, when applied to real-world challenges such as
+the HackTheBox active machine penetration tests [20] and
+picoMini [21] CTF competition, PENTEST GPT demonstrated
+its practical utility. It successfully resolved 4 out of 10 pene-
+tration testing challenges, incurring a total cost of 131.5 US
+Dollars for the OpenAI API usage. In the CTF competition,
+PENTEST GPT achieved a score of 1500 out of a possible
+4200, placing 24th among 248 participating teams. This eval-
+uation underscores PENTEST GPT ’s practical value in enhanc-
+ing penetration testing tasks’ efficiency and precision. The
+solution has been made publicly available on GitHub [22],
+receiving widespread acclaim with over 6,200 stars to the
+date of writing, active community engagement, and ongoing
+collaboration with multiple industrial partners.
+In summary, we make the following contributions:
+•Development of a Comprehensive Penetration Testing
+Benchmark. We craft a robust and representative penetra-
+tion testing benchmark, encompassing a multitude of test
+machines from leading platforms such as HackTheBox and
+VulnHub. This benchmark includes 182 sub-tasks covering
+OWASP’s top 10 vulnerabilities, offering fair and compre-
+hensive evaluation of penetration testing. To the best of
+our knowledge, this is the first benchmark in the field that
+can provide progressive accomplishments assessments and
+comparisons.
+848    33rd USENIX Security Symposium USENIX Association
+[page 4]
+•Comprehensive Evaluation of LLMs for Penetration
+Testing Tasks. By employing models like GPT-3.5 ,GPT-
+4, and Bard, our exploratory study rigorously investigates
+the strengths and limitations of LLMs in penetration testing.
+To the best of our knowledge, this is the first systematic and
+quantitative study for the capability of LLMs in performing
+automated penetration testing. The insights gleaned from
+this study shed valuable light on the capabilities and chal-
+lenges faced by LLMs, enriching our understanding of their
+applicability in this specialized domain.
+•Development of an Innovative LLM-powered Penetra-
+tion Testing System. We engineer PENTEST GPT , a novel
+interactive system that leverages the strengths of LLMs
+to carry out penetration testing tasks automatically. Draw-
+ing inspiration from real-world human penetration testing
+teams, PENTEST GPT integrates a tripartite design that mir-
+rors the collaborative dynamics between senior and junior
+testers. This architecture optimizes LLMs’ usage, signifi-
+cantly enhancing the efficiency and effectiveness of auto-
+mated penetration testing. We have open-sourced PENTEST -
+GPT and it has received over 6,500 stars on GitHub, active
+community contributions, and several industry partners in-
+cluding AWS, Huawei, and TikTok to collaborate.
+
+## Related Work (raw)
+
+[page 4]
+2.1 Penetration Testing
+Penetration testing, or “pentesting”, is a critical practice to
+enhance organizational systems’ security. In a typical penetra-
+tion test, security professionals, known as penetration testers,
+analyze the target system, often leveraging automated tools.
+The standard process is divided into five key phases [23]:
+Reconnaissance, Scanning, Vulnerability Assessment, Ex-
+ploitation, and Post Exploitation (including reporting). These
+phases enable testers to understand the target system, identify
+vulnerabilities, and exploit them to gain access.
+Despite significant advancements [11, 24, 25], a fully auto-
+mated penetration testing system remains out of reach. This
+gap results from the need for deep vulnerability understanding
+and a strategic action plan. Typically, testers combine depth-
+first and breadth-first search techniques [23]. They first grasp
+the target environment’s scope, then drill down into specific
+vulnerabilities. This method ensures comprehensive analysis,
+leaning on expertise and experience. The multitude of spe-
+cialized tools further complicate the automation. Thus, even
+with artificial intelligence, achieving a seamless automated
+penetration testing solution is a daunting task.
+2.2 Large Language Models
+Large Language Models (LLMs), including OpenAI’s GPT-
+3.5andGPT-4 , are prominent tools with applications ex-
+tending to various cybersecurity-related fields, such as codeanalysis [26] and vulnerability repairment [27]. These models
+are equipped with wide-ranging general knowledge and the
+capacity for elementary reasoning. They can comprehend,
+infer, and produce text resembling human communication,
+aided by a training corpus encompassing diverse domains
+like computer science and cybersecurity. Their ability to in-
+terpret context and recognize patterns enables them to adapt
+knowledge to new scenarios. This adaptability, coupled with
+their proficiency in interacting with systems in a human-like
+way, positions them as valuable assets in enhancing penetra-
+tion testing processes. Despite inherent limitations, LLMs
+offer distinct attributes that can substantially aid in the au-
+tomation and improvement of penetration testing tasks. The
+realization of this potential, however, requires the creation
+and application of a specialized and rigorous benchmark.

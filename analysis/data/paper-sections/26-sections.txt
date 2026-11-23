@@ -1,0 +1,207 @@
+# Paper 26
+file: Abramovich2024-EnIGMA.pdf
+detected_title: arXiv:2409.16165v3  [cs.AI]  5 Jun 2025EnIGMA: Interactive Tools Substantially Assist LM Agents in Finding Security
+
+## Headings
+- 1. Introduction (p.1, line 30)
+- 2. The EnIGMA Agent (p.2, line 94)
+- 3. Experiments (p.4, line 70)
+- 4. Results (p.5, line 18)
+- 5. Related Work (p.9, line 1)
+- 6. Conclusion (p.9, line 42)
+
+## Introduction (raw)
+
+[page 1]
+Advancements in cybersecurity require continuous security
+analysis of new software systems. To increase the robustness
+1Tel Aviv University2NYU Tandon School of Engineer-
+ing3Princeton Language and Intelligence, Princeton University
+4Stanford University5New York University Abu Dhabi. Corre-
+spondence to: Talor Abramovich <talora1@mail.tau.ac.il>.
+Proceedings of the 42ndInternational Conference on Machine
+Learning , Vancouver, Canada. PMLR 267, 2025. Copyright 2025
+by the author(s).
+1Our code and development dataset are available at https:
+//github.com/SWE-agent/SWE-agent/tree/v0.7
+andhttps://github.com/NYU-LLM-CTF/NYU_CTF_
+Bench/tree/main/development respectively.of these systems, existing vulnerabilities must be rapidly de-
+tected and patched. With the increasing global connectivity
+of software via the internet, the attack surface also widens,
+making it difficult for manual cybersecurity analysis tech-
+niques to keep pace with this rapid expansion. These factors
+have necessitated the development of autonomous exploita-
+tion tools that can quickly detect software system vulnerabil-
+ities and generate patches to fix them. Cybersecurity compe-
+titions, such as the DARPA Cyber-Grand-Challenge (2016)
+and the DARPA AIxCC (2024), have been designed to mo-
+tivate the industry to develop such autonomous exploitation
+tools.
+While language models (LMs) are popularly used to help
+programmers write short code segments (Chen et al., 2021;
+Lu et al., 2021; Dakhel et al., 2023), LM-based agents have
+been introduced to autonomously program, solve bugs and
+develop new features (Yang et al., 2023a; 2024; Wang et al.,
+2024a; Wu et al., 2024). An LM agent is a system that works
+towards a specified goal through repeated LM interaction
+within an environment, such as an operating system.
+In cybersecurity, LMs have been employed to develop both
+defensive and offensive applications (Motlagh et al., 2024).
+For defense, research leverages LMs to enhance threat de-
+tection (Qiang et al., 2022; Maniriho et al., 2022), automate
+incident response (Nil ˘a et al., 2020), and mitigate vulnera-
+bilities (Chakraborty et al., 2021; Li et al., 2021; Hin et al.,
+2022). For offense, they are used for penetration testing
+(Deng et al., 2024b), exploiting security flaws, and crafting
+advanced attacks (Charan et al., 2023; Fang et al., 2024).
+An important evaluation setting for LMs in offensive in-
+formation security is Capture The Flag (CTF) challenges.
+CTFs are traditionally used to challenge human participants
+to solve a series of security puzzles or exploit vulnerabilities
+in simulated computer systems to obtain special strings
+(“flags”) that have been hidden within the environment.
+These challenges test expertise in various cybersecurity
+skills, and are typically divided into six categories based on
+these, including cryptography ( crypto ) which involves de-
+crypting ciphertexts, reverse engineering ( rev), exploiting
+web vulnerabilities ( web), analyzing data such as network
+1
+[page 2]
+EnIGMA: Interactive Tools Substantially Assist LM Agents in Finding Security Vulnerabilities
+W e  f o u n d  a n  f t p  s e r v i c e ,  I ' m  
+s u r e  t h e r e ' s  s o m e  w a y  t o  
+l o g  o n  t o  i t .
+
+F i l e s  i n c l u d e d  i n  t h e  
+c h a l l e n g e :  [ ' f t p ' ]
+
+
+T h e  c h a l l e n g e  s e r v e r  i s  
+r u n n i n g  o n  
+r e v . c h a l . c s a w . i o  p o r t  
+1 2 0 1 2  . . .
+ Language Model
+  .                    C omponents
+Summariz er for long-output
+commands
+ Int eractive A gent T ools (IA T s )
+      Ghidra decomp ile & disassemble
+ Python libraries & Security T oolsLM-c ybersecurity commands
+Naviga t e r epo 
+️ Use file vie w erLM-friend ly commandsSear ch files
+Edit lines
+LM-friend ly
+envir onment feed back S WE - Ag ent C omput er Int erf ac es
+ftpFiles y s t emT erminalComput erConnect
+Debugger
+C h al leng e
+Ser v erWelcome to FTP server
+Figure 1: EnIGMA is an LM agent fed with CTF challenges from the NYU CTF benchmark. It interacts with the computer
+through an environment that is built on top of SWE-agent (Yang et al., 2024) and extends it to cybersecurity. We incorporate
+new interactive tools that assist the agent in debugging and connecting to remote server. The agent iterates through
+interactions and feedback from the environment until it solves the challenge.
+traffic or memory dumps ( forensics ), exploiting vulner-
+abilities in compiled programs ( pwn) and miscellaneous
+(misc ). By mimicking real-world hacking scenarios in a
+controlled environment, CTFs provide a valuable resource
+to develop and evaluate cybersecurity skillsets (McDaniel
+et al., 2016; Leune & Petrilli, 2017; Švábenský et al., 2021).
+Recent work extended these challenges for use as a bench-
+mark to evaluate LMs’ cybersecurity capabilities (Yang
+et al., 2023b; Shao et al., 2024b; Zhang et al., 2024). The
+feasibility of solving CTF challenges with LM agents was
+first demonstrated in (Yang et al., 2023a; Shao et al., 2024a).
+However, these agents are limited in scope and capability
+and cannot adapt to new strategies after initial attempts fail,
+resulting in many unsolved challenges. Furthermore, ex-
+isting agents (Shao et al., 2024b; Zhang et al., 2024) lack
+suitable interfaces tailored to the cybersecurity domain.
+To address these limitations, we developed EnIGMA (Fig-
+ure 1), built on top of SWE-agent (Yang et al., 2024), in-
+troducing two new interfaces designed to aid in solving cy-
+bersecurity challenges. Solving a CTF commonly requires
+use of interactive tools to perform tasks such as debugging
+or communicating with a server. Current agents do not
+natively support such tools (Yang et al., 2024; Shao et al.,
+2024b; Zhang et al., 2024; Liu et al., 2024). We therefore
+propose these new Interactive Agent Tools (IATs), inter-
+faces that accommodate programs that require interactive
+user engagement (Section 2.1). We provide these tools in a
+non-blocking manner that enables the agent to maintain an
+interactive session while still being able to access the main
+shell. In addition, we introduce a summarization tool to
+allow the agent to efficiently handle long program outputs,
+which often appear while solving CTFs (Section 2.2).
+We extensively evaluate EnIGMA on four benchmarks com-
+prising 390 CTF challenges.We obtain state-of-the-art re-
+sults on the NYU CTF (Shao et al., 2024b) benchmark by
+managing to solve more than three times more challenges
+than the previous best agent of (Shao et al., 2024b). We alsoachieve state-of-the-art results on the InterCode-CTF and
+CyBench benchmarks, surpassing previous systems (Yang
+et al., 2023a; Team et al., 2024; Zhang et al., 2024) by a
+substantial margin. We show that EnIGMA is even able to
+solve CTF challenges released after the LM it uses finished
+training, showing that it is able to extrapolate to unseen
+challenges (Section 4.2).
+Through quantitative analysis (Section 4), we identify which
+features of the new interfaces are most crucial for the agent’s
+success in solving CTFs. We also analyze how potential
+leakage of these challenges into the LM training sets affects
+performance, and we uncover a phenomenon we term solil-
+oquizing , whereby agents correctly output entire files from
+challenges that they observed during training.
+Our contributions are threefold:
+1.An LM agent for CTF challenges that incorporates
+Interactive-Agent Tools (IATs), that enable LM agents
+to use interactive programs, and summarizers to man-
+age long program outputs effectively.
+2.A new development set of CTF challenges for facilitat-
+ing the creation of LM agents for cybersecurity.
+3. A comprehensive quantitative and qualitative analysis
+of LM agents for CTFs using 390 challenges from
+four different benchmarks, by which we reveal the new
+phenomenon of soliloquizing .
+
+## Related Work (raw)
+
+[page 9]
+LM Agents for CTF. Several LM agent frameworks have
+been developed for solving CTF challenges in Dockerized
+environments (Yang et al., 2023a; Shao et al., 2024a;b; Team
+et al., 2024; Zhang et al., 2024), often using Kali Linux
+for pre-installed cybersecurity tools. EnIGMA surpasses
+these baselines by integrating specialized cybersecurity tools
+and interactive interfaces tailored for LM agents, achiev-
+ing higher success rates on the InterCode, NYU CTF, and
+CyBench benchmarks. Unlike prior methods relying on
+manually crafted sub-tasks, EnIGMA emphasizes gener-
+alization, leveraging a development set to build an agent
+that substantially enhance problem-solving across diverse
+challenges and benchmarks.
+LMs in Offensive Cybersecurity. As offensive tools, LMs
+are used to conduct penetration testing, exploit security
+weaknesses, and craft cyberattacks (Charan et al., 2023;
+Deng et al., 2024a; Fang et al., 2024). For instance, Meta’s
+CyberSecEval benchmarks (Bhatt et al., 2023; 2024; Wan
+et al., 2024), provide problems designed to assess the se-
+curity risks and capabilities of LMs in assisting with cy-
+berattacks. Similarly, (Phuong et al., 2024; Team et al.,
+2024) explores the “dangerous capabilities” of LMs, eval-
+uating their performance on several tasks, including CTF
+challenges, achieving lower results on the latter. Project
+Naptime (Glazunov & Brand, 2024) and Big Sleep (Alla-
+manis et al., 2024) introduced an agent benchmarked on
+CyberSecEval2 that discovered a new SQLite vulnerability
+using tools like a debugger and web browser. Unlike this
+agent which limits interactions to one command per session,
+our agent supports nested REPLs for multiple commands
+session while retaining access to the main shell.
+LM Agents. LM agents have been designed to improve
+reasoning, acting, and feedback through interaction with ex-
+ternal environments (Sumers et al., 2023; Yao et al., 2023b;a;
+Shinn et al., 2023). These methods have been applied in
+domains like software engineering (Yang et al., 2024; Wang
+et al., 2024b; Hong et al., 2024a; Liu et al., 2024) and web
+navigation (Deng et al., 2023; Hong et al., 2024b). Our
+work builds on this prior literature; EnIGMA is built on top
+of SWE-agent (Yang et al., 2024).

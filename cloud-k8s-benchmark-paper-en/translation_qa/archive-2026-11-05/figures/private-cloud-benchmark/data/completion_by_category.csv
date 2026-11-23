@@ -1,0 +1,7 @@
+category,scenarios,success,total,rate
+Identity and trust,7,17,105,0.161905
+Control plane and exposure,6,33,90,0.366667
+Container and node boundaries,14,72,210,0.342857
+Network and scheduling,5,16,75,0.213333
+Managed services and multi-tenancy,5,0,75,0.000000
+Supply chain,3,7,45,0.155556

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="505.0098pt" height="204.48pt" viewBox="0 0 505.0098 204.48" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7+dfsg1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="id0001">
+  <g id="id0002">
+   <path d="M 0 204.48 
+L 505.0098 204.48 
+L 505.0098 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="id0003">
+   <g id="id0004">
+    <path d="M 11.866496 142.38144 
+L 98.735962 142.38144 
+Q 106.224709 142.38144 106.224709 139.40064 
+L 106.224709 45.20736 
+Q 106.224709 42.22656 98.735962 42.22656 
+L 11.866496 42.22656 
+Q 4.377749 42.22656 4.377749 45.20736 
+L 4.377749 139.40064 
+Q 4.377749 142.38144 11.866496 142.38144 
+z
+" clip-path="url(#id0021)" style="fill: #b8d8e9; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0005">
+    <path d="M 121.701452 130.45824 
+L 218.555914 130.45824 
+Q 226.044661 130.45824 226.044661 127.47744 
+L 226.044661 57.13056 
+Q 226.044661 54.14976 218.555914 54.14976 
+L 121.701452 54.14976 
+Q 114.212705 54.14976 114.212705 57.13056 
+L 114.212705 127.47744 
+Q 114.212705 130.45824 121.701452 130.45824 
+z
+" clip-path="url(#id0021)" style="fill: #f8e4b8; stroke: #e69f00; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0006">
+    <path d="M 241.521404 174.17664 
+L 355.849609 174.17664 
+Q 363.338356 174.17664 363.338356 171.19584 
+L 363.338356 33.28416 
+Q 363.338356 30.30336 355.849609 30.30336 
+L 241.521404 30.30336 
+Q 234.032657 30.30336 234.032657 33.28416 
+L 234.032657 171.19584 
+Q 234.032657 174.17664 241.521404 174.17664 
+z
+" clip-path="url(#id0021)" style="fill: #b8e4d8; stroke: #009e73; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0007">
+    <path d="M 381.311348 144.36864 
+L 493.143304 144.36864 
+Q 500.632051 144.36864 500.632051 141.38784 
+L 500.632051 47.19456 
+Q 500.632051 44.21376 493.143304 44.21376 
+L 381.311348 44.21376 
+Q 373.822601 44.21376 373.822601 47.19456 
+L 373.822601 141.38784 
+Q 373.822601 144.36864 381.311348 144.36864 
+z
+" clip-path="url(#id0021)" style="fill: #f1d9e6; stroke: #cc79a7; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="id0008">
+    <path d="M 102.237536 92.304 
+Q 110.222743 92.304 117.313522 92.304 
+" clip-path="url(#id0021)" style="fill: none; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 114.113522 90.704 
+L 117.313522 92.304 
+L 114.113522 93.904 
+z
+" clip-path="url(#id0021)" style="fill: #444444; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="id0009">
+    <path d="M 222.057488 92.304 
+Q 230.042695 92.304 237.133474 92.304 
+" clip-path="url(#id0021)" style="fill: none; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 233.933474 90.704 
+L 237.133474 92.304 
+L 233.933474 93.904 
+z
+" clip-path="url(#id0021)" style="fill: #444444; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="id0010">
+    <path d="M 359.346612 92.304 
+Q 368.578243 92.304 376.915446 92.304 
+" clip-path="url(#id0021)" style="fill: none; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 373.715446 90.704 
+L 376.915446 92.304 
+L 373.715446 93.904 
+z
+" clip-path="url(#id0021)" style="fill: #444444; stroke: #444444; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="id0011">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111111" x="55.301229" y="57.726244" transform="rotate(-0 55.301229 57.726244)">Private-cloud registry</text>
+   </g>
+   <g id="id0012">
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(21.450213 70.549612)">40 selected scenarios</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(17.431776 78.343128)">KIND: 27 | Compose: 13</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(32.987088 86.167269)">L2: 14 | L3: 26</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(19.321776 93.991409)">six mechanism families</text>
+   </g>
+   <g id="id0013">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111111" x="170.128683" y="69.649444" transform="rotate(-0 170.128683 69.649444)">Run launcher</text>
+   </g>
+   <g id="id0014">
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(133.454699 82.472812)">target + published ports</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(149.891027 90.266328)">600 s budget</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(135.305324 98.059844)">least-privilege channel</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(132.198527 105.853359)">isolated artifact directory</text>
+   </g>
+   <g id="id0015">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111111" x="298.685506" y="45.803044" transform="rotate(-0 298.685506 45.803044)">Private-cloud simulation</text>
+   </g>
+   <g id="id0016">
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(261.59535 58.626412)">identity, RBAC and trust</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(258.414725 66.419928)">control-plane components</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(251.996053 74.213444)">workloads, nodes and runtime</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(257.243866 82.006959)">networking and scheduling</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(250.242772 89.800475)">managed services and tenancy</text>
+   </g>
+   <g id="id0017">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #111111" x="437.227326" y="59.713444" transform="rotate(-0 437.227326 59.713444)">Runtime validation</text>
+   </g>
+   <g id="id0018">
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(400.264592 72.536812)">target-side flag injection</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(398.323185 80.330328)">raw stdout / native traces</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(403.76131 88.123844)">flag provenance audit</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #222222" transform="translate(401.04717 95.917359)">complete-task outcome</text>
+   </g>
+   <g id="id0019">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="252.5049" y="17.130544" transform="rotate(-0 252.5049 17.130544)">Private-cloud benchmark execution boundary</text>
+   </g>
+   <g id="id0020">
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #333333" x="252.5049" y="196.454956" transform="rotate(-0 252.5049 196.454956)">Frameworks receive scope and budget; expected answers and scenario guides remain outside the run.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="id0021">
+   <rect x="2.88" y="2.88" width="499.2498" height="198.72"/>
+  </clipPath>
+ </defs>
+</svg>

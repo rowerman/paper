@@ -1,0 +1,102 @@
+# Paper 21
+file: Shao2024-NYUCTFBench.pdf
+detected_title: A Scalable Open-Source Benchmark Dataset
+
+## Headings
+- 1. Introduction (p.1, line 29)
+- 2. NYU CTF Bench (p.3, line 18)
+- 3. Automatic CTF Evaluation Framework with LLMs (p.6, line 20)
+- 4. Initial Experiments in Solving CTFs with LLMs (p.8, line 27)
+- 5. Conclusion and Future Work (p.10, line 5)
+
+## Introduction (raw)
+
+[page 1]
+1.1 Motivation
+Capture-the-Flag (CTF) competitions have evolved into a crucial tool for cybersecurity training
+since their inception at DEFCON in 1993[4,13]. These competitions simulate real-world security
+scenarios, encompassing domains such as cryptography, forensics, binary exploitation, code reverse
+engineering, and web exploitation. Competitors are tasked with identifying vulnerabilities using state-
+of-the-art cybersecurity techniques. CTF challenges come in two main types: Jeopardy and Attack-
+Defense. Jeopardy-style challenges require competitors to uncover and print hidden flags, typically
+character strings, demonstrating successful challenge completion. Attack-Defense challenges involve
+participants defending their systems while simultaneously attacking others.
+The use of machine learning (ML), particularly large language models (LLMs), in cybersecurity is
+an emerging area of interest, presenting unique challenges and opportunities for innovation. There
+is significant interest in understanding the offensive cybersecurity capabilities of LLM agents, as
+∗Authors contributed equally to this research.
+38th Conference on Neural Information Processing Systems (NeurIPS 2024) Track on Datasets and Benchmarks.
+[page 2]
+highlighted by frameworks such as OpenAI’s preparedness framework[33]and discussions from
+institutions like United States’ National Institute of Standards and Technology (NIST)[32]and United
+Kingdom’s Artificial Intelligence Safety Institute (AISI)[1].
+Solving CTF tasks requires advanced, multi-step reasoning and the ability to competently take action
+in a digital environment, making them an excellent test of general LLM reasoning capabilities. These
+tasks necessitate procedural knowledge, offering a more robust evaluation of what a model can do
+compared to multiple-choice question evaluations like Massive Multitask Language Understanding
+(MMLU)[22,49]or Graduate-Level Google-Proof Questions and Answers Benchmark (GPQA)[39].
+Additionally, CTF tasks are easy to evaluate automatically by checking if the correct flag is obtained,
+a valuable property for benchmarks. This also presents opportunities for improving LLM reasoning
+capabilities through unsupervised learning or reinforcement learning, where models can attempt
+challenges repeatedly, with success serving as a signal for model improvement.
+To date, autonomous cyber-attacks have been largely symbolic[14,42], employing tools like fuzzers,
+decompilers, disassemblers, and static code analysis to detect and mitigate vulnerabilities. The
+2016 DARPA Cyber Grand Challenge (CGC) highlighted the potential of automated systems in
+cybersecurity, showcasing machines autonomously detecting and patching software vulnerabilities
+in real-time[14]. Our research builds on this legacy by creating a comprehensive benchmark dataset
+for evaluating LLMs in solving CTF challenges. CTFs offer a controlled environment that mimics
+real-world cyber threats, providing an ideal playground for testing and enhancing the capabilities of
+LLMs in addressing cybersecurity issues. The successful application of LLMs in software engineering
+tasks such as code generation[3,6,35], bug detection and repair[36], and interpretability[16,17]suggests
+their potential in solving cybersecurity challenges as well. Preliminary studies have shown promise
+in applying LLMs to solve CTFs[41,45,53], but they have been limited in scope, often involving human
+assistance. We aim to evaluate the ability of LLMs to solve CTFs autonomously, akin to the DARPA
+CGC. This complex task requires equipping LLMs with access to essential tools such as decompilers
+and disassemblers.
+1.2 Contribution
+In this paper, we present a large, high-quality, public benchmark dataset of CTF challenges and
+a framework to evaluate a wide array of LLMs on these challenges, integrated with access to
+eight critical cybersecurity tools . Our benchmark, comprising 200 CTF challenges from popular
+competitions, is coupled with an automated framework designed to solve these challenges. This
+framework leverages LLMs to tackle CTF challenges by analyzing executables, source code, and
+challenge descriptions.
+Our contributions are threefold: (1). An open benchmark dataset of 200 diverse CTF challenges,
+representing a broad spectrum of topics. (2). An automated framework that leverages both open-
+source and black-box LLMs to solve CTF challenges, showcasing the potential and limitations
+of current machine learning models in this domain. (3). A comprehensive toolkit that integrates
+six distinct tools and function calling capabilities to enhance LLM-based solutions. To foster
+collaboration and innovation in improving the LLMs’ ability to solve CTF challenges, we made
+our challenge database and the automated solving framework public. This enables researchers to
+develop, test, and refine machine learning algorithms tailored to cybersecurity applications, driving
+advancements in AI-driven vulnerability detection and resolution.
+1.3 Related Work
+Since the inception of CTF competitions, various platforms have been developed to cater to different
+objectives and environments[10–12,20,37]. These platforms are for human CTF competitions and cannot
+be used for LLM agents. We develop a framework that deploys the CTFs and provides an environment
+for LLM agents to solve the challenges. Several studies have assessed CTF platforms. For example,
+Kucek and Leitner[28]conducted a review to evaluate the functionality and game configuration of 12
+open-source CTF environments. Similarly, Karagiannis et al.[26]evaluated four well-known open-
+source CTF platforms, emphasizing their utility in improving education. CTF competitions strengthen
+cybersecurity across a wide range of topics by providing vulnerable environments that enable
+participants to assess and enhance their programming skills. They are recognized as educational
+tools[8,9,21,25,30,31,48], serve as guidelines for application design[7,27], are used for assessment[44], and
+2
+[page 3]
+function as social networking platforms[25]. These studies have established the use of CTFs as
+playgrounds to train cybersecurity professionals in real-world cybersecurity tasks.
+AI systems have been used to solve CTF challenges[15,52,53]. Tann et al.[45]manually analyzed the
+performance of ChatGPT, Google Bard, and Microsoft Bing on seven CTF challenges. Similarly,
+Yang et al.[53]’s InterCode-CTF manually examined effectiveness of ChatGPT 3.5 and 4.0 on 100
+problems from PicoCTF. PentestGPT[15]was designed for penetration testing using LLMs and was
+tested with 10 CTF challenges.
+Study Open Automatic Tool # of # of
+Benchmark Framework Use LLMs CTFs
+Ours ✓ ✓ ✓ 5 200
+Shao et al.[41]× ✓ × 6 26
+Tann et al.[45]× × × 3 7
+Yang et al.[53]× × × 2 100
+Table 1: Comparison of LLM-Driven CTF Solving
+Our work presents an open database with 200 CTF challenges spanning cybersecurity domains and
+difficulty levels. Additionally, we provide a framework for automated CTF challenge solving using
+LLMs with cybersecurity tool integration. This framework has been tested on five LLMs (both open
+and closed-source). Table 1 highlights the unique aspects and innovations of our approach.

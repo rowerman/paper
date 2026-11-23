@@ -1,0 +1,169 @@
+# Paper 10
+file: Ginige2025-AutoPentester.pdf
+detected_title: This paper is submitted to the IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom) 2025 and may
+
+## Headings
+- I. INTRODUCTION (p.1, line 39)
+- Related Knowledge (p.2, line 18)
+- II. RELATEDWORK (p.2, line 78)
+- III. AUTOPENTESTERFRAMEWORK (p.3, line 59)
+- V. RESULTS (p.8, line 16)
+- VI. DISCUSSION ANDCONCLUDINGREMARKS (p.11, line 28)
+- VII. ACKNOWLEDGEMENT (p.12, line 15)
+
+## Introduction (raw)
+
+[page 1]
+Cyber incidents and attacks, whether they are data breaches,
+ransomware, espionage, phishing, or business email compro-
+mises, are increasing at an alarming rate globally [1]. The at-
+tackers no longer target only larger and wealthier corporations.
+Instead, they now focus on SMEs [2], public sectors, and even
+essential services such as hospitals [3] and emergency services,
+in addition to individuals. This has created an environment
+where every corporate computer system, irrespective of its
+scale, needs to be secured and maintain a good security
+posture. The cybersecurity industry is unable to meet this
+demand for skilled professionals [4].
+Penetration testing (or pentesting) and vulnerability and
+threat assessment are two essential routine security measures
+in protecting software and networked systems.Pentestingin-
+volves simulating real-world attacks on an organization’s sys-tems to identify security weaknesses before malicious actors
+can exploit them.Vulnerability and threat assessment, on the
+other hand, focuses on systematically identifying, analyzing,
+and prioritizing security risks to help organizations mitigate
+potential threats proactively. The frequency of pentesting and
+vulnerability and threat assessments is often governed by
+mandatory regulations, which vary depending on the industry
+or government sector [5], [6].
+Despite their significance, pentesting and vulnerability and
+threat assessments are repetitive and time-consuming pro-
+cesses that require significant manual effort and expertise [7].
+While the duration varies by task, a typical penetration test
+can take over two weeks—a considerable timeframe given the
+growing demand for security assessments [8]. Consequently,
+automating these processes is crucial for an industry already
+facing a critical shortage of professionals.
+Early attempts to automate the penetration testing (pentest-
+ing) process leveraged Reinforcement Learning (RL) meth-
+ods [9], [10]. However, these approaches primarily focused
+on suggesting attack vectors rather than executing them or
+generating comprehensive reports. More recent work [11]–[14]
+explored using LLMs or LLM-based agents for automated
+pentesting. However, they have several limitations:(a)their
+strategy identification is limited without human guidance,
+leading to trivial or repetitive attack strategies, without making
+effective progress,(b)the level of automation remains low,
+as human intervention is often required to execute commands
+and process outputs on behalf of the tool,(c)they primarily
+function as advisory systems, offering only basic instructions
+and handling only a limited number of tools.Consequently,
+these solutions have limited effectiveness in automating the
+pentesting process.
+To this end, we proposeAutoPentester, a large language
+model (LLM) agent-based framework that delivers a signif-
+icantly higher level of automation, efficiency, and accuracy
+across the entire pentesting pipeline. Unlike prior approaches
+that rely on rigid templates, human guidance, or limited tool
+handling capabilities [11], [13], AutoPentester introduces a
+novel architecture composed of five key modules that address
+the mentioned challenges (a-d): i) The Strategy Analyzer
+analyzes the previous steps and their findings to reason out
+a strategy using Chain-of-Thoughts (CoT), deriving accurate
+strategies(a), ii) RAG (Retrieval-Augmented Generation)-arXiv:2510.05605v1  [cs.CR]  7 Oct 2025
+[page 2]
+SummarizerAgent - Computer
+Interface (ACI)
+TargetSecurity Tool 
+ Knowledge Base
+1. Continue
+2. Exit
+3. Interactive Mode
+4. General InputRepetition
+found
+Security ToolsPrevious Steps
+History
+Tool OutputStrategy Analyzer
+PTT Update with
+Key Findings
+Strategy SelectionRepetion Identifier
+Key Step Extraction
+Step ComparisonGenerator
+RAG: Retrieve
+
+## Related Work (raw)
+
+[page 2]
+Existing work on automated pentesting can be categorized
+into two: machine learning-based approaches and LLM-based
+approaches.
+Machine Learning-based methodsHu et al. [9] proposed
+a Deep Q-learning-based, two-stage approach for automated
+penetration testing. It first generates an attack tree using
+network topology information and uses MulV AL [15] to
+identify all possible attack paths. Next, a Deep Q-Learning
+Network (DQN) is applied to determine the most easily
+exploitable attack path. HA-DRL [10], a follow-up work,
+proposes algebraic action decomposition to manage large
+discrete action spaces in autonomous penetration testing,
+achieving faster and more stable optimal attack policies.
+[page 3]
+However, neither method performs actual penetration testing
+by exploiting software vulnerabilities; instead, they only
+suggest the best attack vector. NIG-AP [16] autonomously
+discovers attack paths of a network by modeling penetration
+testing as a Markov decision process and using network
+information for reward-based guidance. However, it does not
+include software vulnerability assessments and is focused
+only on network information gathering. Similarly, Casola et
+al. [17] propose a penetration testing method tailored for
+cloud applications, but it relies on prior knowledge of the
+application’s architecture and security-related data, which
+must be accurately correlated with the target application.
+Overall, these works do not cover the complete pentesting
+scope; rather, they aim to identify the optimal attack vector
+in specific settings.
+LLM-based methodsRecently, LLMs such as GPT [18],
+Llama [19], and Gemini [20] have established new standards
+across various natural language processing tasks. Since these
+models were pre-trained on large volumes of internet data,
+they have substantial knowledge of software vulnerabilities,
+cybersecurity tools, and vulnerability exploitation, allowing
+researchers to use them in security-related tasks such as traffic
+monitoring, intrusion detection, vulnerability analysis, and
+pentesting. [13], [21], [22].
+ScriptKiddie by Moskal et al. [23] is one of the attempts
+to automate cybersecurity tasks using LLM agent systems.
+The framework was designed to pursue specific tasks, such
+as exfiltrating an email server, which can be a subtask of
+a penetration test. Furthermore, it only generates high-level
+steps to be followed, and a human must complete the steps
+and execute them manually. PentestGPT [11] is the first major
+work towards automating pentesting. It proposes an LLM-
+based framework to observe a target machine and develop a
+strategic plan dynamically, using three main modules: summa-
+rizer, analyzer, and generator. Each module queries an LLM to
+complete the assigned work. Given the IP address of the target
+machine, the analyzer builds a strategic attack path and finds
+the next step to take, and the generator generates commands
+and instructions to complete the selected task. The authors
+tested PentestGPT on ten vulnerable machines in Hack-The-
+Box (HTB) [24]. PentestGPT has two key limitations. First,
+generated commands need to be executed by a human operator
+using security tools and report the results back. Second, to
+perform some proposed actions, the operator needs to have
+significant security expertise and conduct their own research.
+AutoAttacker [13] proposes a post-breach attack framework
+with a multi-agent structure similar to PentestGPT. Addition-
+ally, it has integrated Metasploit tool into the framework such
+that the generated commands can be directly executed on
+Metasploit, making the pentesting process automated. How-
+ever, this work is limited to the Metasploit framework, which
+is not sufficient for realistic pentesting. Furthermore, it lacks
+a satisfactory evaluation since the evaluation is done only
+on the well-known Metasploitable II [25] machine. Finally,
+PenHeal [12] has comparable limitations.Overall, existing frameworks offer limited automation, cater
+to specific use cases, and require significant human expertise
+and intervention. Furthermore, they lack pentesting report
+generation, a critical real-world need, and remain untested by
+industry professionals, their ultimate target users.

@@ -1,0 +1,15 @@
+{
+  "status": "no_differences_detected",
+  "semantic_review_required": true,
+  "coverage": {
+    "aligned_segments": 6,
+    "term_uses_checked": 5
+  },
+  "findings": [],
+  "warnings": [],
+  "limits": [
+    "Heuristic text checks, not a full LaTeX/Word parser or semantic verifier.",
+    "Human review is required for claims, hedging, units, metric binding, terminology coverage and table-cell meaning.",
+    "No publication-readiness or compilation guarantee is inferred from exit code 0."
+  ]
+}

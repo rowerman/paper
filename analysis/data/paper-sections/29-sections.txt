@@ -1,0 +1,86 @@
+# Paper 29
+file: Zhou2026-BenchmarkRealismEvidence.pdf
+detected_title: V ol.1 No.1,2026 (Sum No.1)數據科學與人工智能學報
+
+## Headings
+- I. Introduction (p.1, line 31)
+- II. Review Design and Methodology (p.2, line 58)
+
+## Introduction (raw)
+
+[page 1]
+A. Background and Motivation
+Penetration testing is an engineering practice 
+for assessing a system’s resistance to attack. It 
+spans pre-engagement interactions, information 
+gathering, vulnerability analysis, exploitation, 
+privilege escalation, lateral movement, and 
+reporting, and has long depended on contextual 
+decision making by testers across mainstream security testing standards and attack knowledge 
+bases [1]–[4]. Early automation relied on rules, 
+signatures, and attack graphs; reinforcement-
+learning approaches such as DeepExploit and 
+AutoPentest-DRL introduced state modeling, but 
+training cost and limited transferability prevented 
+them from scaling [2], [5]–[6].
+With the emergence of LLMs, frontier 
+models combined with reasoning paradigms 
+[page 2]
+42
+第 1 卷 2026年第 1 期（總第 1 期）
+V ol.1 No.1,2026 (Sum No.1)數據科學與人工智能學報
+Data Science and Artificial Intelligence, DSAI(CoT, ReAct, Reflexion) and multi-agent 
+frameworks (AutoGen) have endowed agents 
+with planning, reflection, and multi-tool 
+invocation, giving rise to systems such as 
+PentestGPT, CAI, and ARTEMIS [7]–[15]. The 
+accompanying growth of the literature, however, 
+has been marked by inconsistent evaluation 
+protocols, opaque scaffolding, and mixed citation 
+of peer-reviewed papers, official reports, and 
+preprints, making cross-system comparison 
+difficult and creating an urgent need for a 
+critical review centered on evidence grades and 
+evaluation realism [15]–[21].
+B. Differences from Existing Surveys
+Existing surveys on LLM security mostly focus 
+on model vulnerabilities, malware, or code 
+security, whereas existing surveys on automated 
+penetration testing center on tool inventories 
+or CTF performance [16]–[17], [21]–[24]. This 
+work differs along three dimensions: it treats 
+penetration testing as an end-to-end agentic 
+workflow rather than a set of isolated tasks [7], 
+[15], [18], [25]; it differentiates external validity 
+using benchmark realism along the R1–R4 
+scale [15]–[20]; and it explicitly stratifies peer-
+reviewed papers, official evaluations, preprints, 
+and vendor self-reports [24], [26]–[27].
+C. Research Questions
+This work is organized around four research 
+questions. RQ1: the evolutionary trajectory of 
+AI-assisted automated penetration testing from 
+rules and reinforcement learning to LLM agents. 
+RQ2: the capability maturity and remaining 
+gaps of existing systems across the PTES stages. 
+RQ3: differences in external validity among 
+evaluations on CTFs, containerized benchmarks, 
+cyber ranges, and real enterprise networks. RQ4: 
+the safety governance and defensive perspectives 
+on LLM-based penetration testing agents.
+D. Contributions
+The main contributions of this work are 
+threefold. (1) We establish a dual-axis analytical framework of “environment realism (R1–R4) × 
+evidence grade (A–D)” so that every conclusion 
+is traceable to its supporting evidence strength 
+(§II.E, §IV) [15]–[20]. (2) We jointly leverage 
+the ARTEMIS R4 live-university-network 
+human-AI comparison [15] and the Type A / 
+Type B failure dichotomy of Deng et al. (2026) 
+[21] to construct a coherent failure-mode analysis 
+(§IV .D, §V .F). (3) We place Cybench, NYU CTF 
+Bench, AutoPenBench, CAIBench, the AISI 
+and CAISI evaluations, and the ARTEMIS real-
+network study on a unified R1→R4 realism 
+axis, providing a cross-benchmark quantitative 
+comparison table (§IV .E) [15]–[20], [22].

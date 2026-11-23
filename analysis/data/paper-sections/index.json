@@ -1,0 +1,335 @@
+[
+  {
+    "id": 1,
+    "pages": 19,
+    "title": "This paper is included in the Proceedings of the",
+    "headings": 8,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Background & Related Work | 3.Penetration Testing Benchmark | 5.Methodology | 6.Evaluation | 7.Discussion | 8.Conclusion | 9.Acknowledgement"
+  },
+  {
+    "id": 2,
+    "pages": 5,
+    "title": "Penetration Testing withLargeLanguageModels",
+    "headings": 5,
+    "intro": "yes",
+    "related": "background-fallback",
+    "outline": "1.INTRODUCTION | 2.BACKGROUND | 3.LLM-BASED PENETRATION TESTING | 4.DISCUSSION | 6.FINAL ETHICAL CONSIDERATIONS"
+  },
+  {
+    "id": 3,
+    "pages": 17,
+    "title": "PentestAgent: Incorporating LLM Agents to Automated",
+    "headings": 5,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Background and Related Work | 3.System Design | 5.Discussion | 6.Conclusion"
+  },
+  {
+    "id": 4,
+    "pages": 17,
+    "title": "VulnBot: Autonomous Penetration Testing for A Multi-Agent Collaborative",
+    "headings": 4,
+    "intro": "yes",
+    "related": "background-fallback",
+    "outline": "1.Introduction | 2.Background & Motivation | 3.Design | 4.Implementation"
+  },
+  {
+    "id": 5,
+    "pages": 19,
+    "title": "AUTOATTACKER : A Large Language Model Guided",
+    "headings": 5,
+    "intro": "MISSING",
+    "related": "yes",
+    "outline": "II.B ACKGROUND AND RELATED WORK | III.M OTIVATION | V.E VALUATION | VII.C ONCLUSION | VIII.M OTIVATION OF AUTOMATING PENTESTING WITH"
+  },
+  {
+    "id": 6,
+    "pages": 16,
+    "title": "HackSynth: LLM Agent and Evaluation Framework",
+    "headings": 7,
+    "intro": "yes",
+    "related": "background-fallback",
+    "outline": "1.Introduction | 2.Background | 3.Methods | 4.Experimental Results | 5.Behavioral analysis of HackSynth | 6.Future Work | 7.Conclusion"
+  },
+  {
+    "id": 7,
+    "pages": 15,
+    "title": "RapidPen: Fully Automated IP-to-Shell Penetration Testing with LLM-based",
+    "headings": 8,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Background and Motivation | 3.Threat Model and Problem Definition | 4.Design Overview of RapidPen | 5.Implementation | 6.Evaluation | 8.Related Work | 9.Conclusion and Future Work"
+  },
+  {
+    "id": 8,
+    "pages": 18,
+    "title": "Incalmo: An Autonomous LLM-assisted System for",
+    "headings": 8,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Motivation and background | 3.Failure analysis | 5.Implementation | 6.Evaluation | 7.Discussion and limitations | 8.Other related work | 9.Conclusions"
+  },
+  {
+    "id": 9,
+    "pages": 14,
+    "title": "D-CIPHER: D ynamic C ollaborative I ntelligent",
+    "headings": 6,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "I.I NTRODUCTION | II.R ELATED WORK | III.D-CIPHER I MPLEMENTATION | V.R ESULTS | VI.D ISCUSSION | VII.C ONCLUSION"
+  },
+  {
+    "id": 10,
+    "pages": 12,
+    "title": "This paper is submitted to the IEEE International Conference on Trust, Security and Privacy in Computing and Communicati",
+    "headings": 7,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "I.INTRODUCTION | Related Knowledge | II.RELATEDWORK | III.AUTOPENTESTERFRAMEWORK | V.RESULTS | VI.DISCUSSION ANDCONCLUDINGREMARKS | VII.ACKNOWLEDGEMENT"
+  },
+  {
+    "id": 11,
+    "pages": 22,
+    "title": "AutoPT: How Far Are We from the End2End Automated Web",
+    "headings": 9,
+    "intro": "yes",
+    "related": "background-fallback",
+    "outline": "1.INTRODUCTION | 2.BACKGROUND | 3.END2END PENETRATION TESTING BENCHMARK | 4.MOTIVATION | 5.METHODOLOGY | 6.EVALUATION | 7.VALIDITY ANALYSIS | 8.DISCUSSION AND LIMITATION | 9.CONCLUSION"
+  },
+  {
+    "id": 12,
+    "pages": 7,
+    "title": "BreachSeek: A Multi-Agent Automated Penetration",
+    "headings": 6,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Literature Review | 3.Mitigation of context window limitations by | 4.Results | 5.Future Work | 6.Conclusion"
+  },
+  {
+    "id": 13,
+    "pages": 12,
+    "title": "PenHeal: A Two-Stage LLM Framework for Automated Pentesting",
+    "headings": 5,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Background and Related Works | 4.Methodology | 5.Experiments | 6.Discussion"
+  },
+  {
+    "id": 15,
+    "pages": 18,
+    "title": "xOffense: An Autonomous Multi-Agent Framework for Penetration Testing with",
+    "headings": 8,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Related work | 3.Background | 4.Methodology | 5.Implementation, Benchmark Dataset and Metrics | 6.Evaluation and results | 7.Threats to Validity | 9.Conclusion and Future Work"
+  },
+  {
+    "id": 16,
+    "pages": 8,
+    "title": "Pentest-R1: Towards Autonomous Penetration",
+    "headings": 5,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "I.INTRODUCTION | II.RELATEDWORK | III.MOTIVATION | V.EXPERIMENTS | VI.CONCLUSION"
+  },
+  {
+    "id": 17,
+    "pages": 13,
+    "title": "Automated Penetration Testing with LLM Agents",
+    "headings": 6,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "I.INTRODUCTION | II.THEPEP PARADIGM ANDRELATEDWORK | III.EVALUATION OFEXISTINGPENTESTINGSYSTEMS | V.EVALUATION | VI.DISCUSSION ANDFUTUREWORK | VII.CONCLUSION"
+  },
+  {
+    "id": 18,
+    "pages": 16,
+    "title": "Published as a conference paper at COLM 2025",
+    "headings": 5,
+    "intro": "yes",
+    "related": "background-fallback",
+    "outline": "1.Introduction | 2.Preliminaries | 3.Guided Reasoning Pipeline Using Structured Attack Trees | 4.Evaluation of STT-based Reasoning Pipeline | 5.Conclusion"
+  },
+  {
+    "id": 19,
+    "pages": 54,
+    "title": "Can LLMs Hack Enterprise Networks? Autonomous Assumed",
+    "headings": 7,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Background and Related Work | 3.Methodology | 4.Prototype Architecture | 5.Evaluation | 6.Discussion | 7.Conclusion"
+  },
+  {
+    "id": 20,
+    "pages": 50,
+    "title": "Received: 10 February 2025 / Accepted: 20 October 2025 / Published online: 10 February 2026",
+    "headings": 6,
+    "intro": "yes",
+    "related": "MISSING",
+    "outline": "1.Introduction | 3.Methodology | 5.Evaluation | 6.Discussion | 7.Experience and Guidance | 8.Conclusion"
+  },
+  {
+    "id": 21,
+    "pages": 27,
+    "title": "A Scalable Open-Source Benchmark Dataset",
+    "headings": 5,
+    "intro": "yes",
+    "related": "MISSING",
+    "outline": "1.Introduction | 2.NYU CTF Bench | 3.Automatic CTF Evaluation Framework with LLMs | 4.Initial Experiments in Solving CTFs with LLMs | 5.Conclusion and Future Work"
+  },
+  {
+    "id": 23,
+    "pages": 23,
+    "title": "AUTOPENBENCH : BENCHMARKING GENERATIVE AGENTS",
+    "headings": 6,
+    "intro": "yes",
+    "related": "MISSING",
+    "outline": "1.Introduction | 2.Benchmark Overview | 3.Generative Agents | 4.Experimental Results | 5.Additional Analysis | 6.Conclusion"
+  },
+  {
+    "id": 24,
+    "pages": 18,
+    "title": "arXiv:2503.17332v4  [cs.CR]  24 Jun 2025CVE-Bench: A Benchmark for AI Agents’ Ability to Exploit Real-World Web",
+    "headings": 5,
+    "intro": "yes",
+    "related": "background-fallback",
+    "outline": "1.Introduction | 2.Background | 3.CVE-Bench | 4.Experiments | 5.Discussion"
+  },
+  {
+    "id": 25,
+    "pages": 13,
+    "title": "JOURNAL OF L ATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 1",
+    "headings": 6,
+    "intro": "yes",
+    "related": "background-fallback",
+    "outline": "I.INTRODUCTION | II.PRELIMINARY OFPENETRATIONTESTING | III.DESIGN OFPentestEval | 2.Perform the testing | V.DISCUSSION | VI.CONCLUSION"
+  },
+  {
+    "id": 26,
+    "pages": 110,
+    "title": "arXiv:2409.16165v3  [cs.AI]  5 Jun 2025EnIGMA: Interactive Tools Substantially Assist LM Agents in Finding Security",
+    "headings": 6,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.The EnIGMA Agent | 3.Experiments | 4.Results | 5.Related Work | 6.Conclusion"
+  },
+  {
+    "id": 27,
+    "pages": 11,
+    "title": "arXiv:2504.10112v2  [cs.CR]  16 Jun 2025Benchmarking Practices in LLM-driven Offensive Security:",
+    "headings": 6,
+    "intro": "yes",
+    "related": "background-fallback",
+    "outline": "1.INTRODUCTION | 2.BACKGROUND | 3.METHODOLOGY | 4.THE ANALYZED PUBLICATIONS | 5.RESULTS | 6.DISCUSSION AND RECOMMENDATIONS"
+  },
+  {
+    "id": 28,
+    "pages": 116,
+    "title": "A Comprehensive Analysis of",
+    "headings": 8,
+    "intro": "yes",
+    "related": "MISSING",
+    "outline": "1.Introduction | 2.Overview | 3.Systematization | 4.Experimental Setup | 5.Empirical Analysis | 6.Discussion and F uture W ork | 7.Conclusion | 8.Ethics Considerations"
+  },
+  {
+    "id": 29,
+    "pages": 19,
+    "title": "V ol.1 No.1,2026 (Sum No.1)數據科學與人工智能學報",
+    "headings": 2,
+    "intro": "yes",
+    "related": "MISSING",
+    "outline": "I.Introduction | II.Review Design and Methodology"
+  },
+  {
+    "id": 30,
+    "pages": 21,
+    "title": "What Makes a Good LLM Agent for Real-world Penetration Testing?",
+    "headings": 6,
+    "intro": "yes",
+    "related": "background-fallback",
+    "outline": "1.Introduction | 2.Background | 3.Understanding LLM Agent Failures | 5.Evaluation | 6.Discussion | 7.Conclusion"
+  },
+  {
+    "id": 31,
+    "pages": 5,
+    "title": "Cochise: A Reference Harness for",
+    "headings": 6,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "2.Motivation, Background, and Related Work | 3.Architecture | 4.Evaluation | 5.Discussion | 6.Conclusion | 7.Data Availability Statement"
+  },
+  {
+    "id": 33,
+    "pages": 19,
+    "title": "arXiv:2505.17107v1  [cs.CR]  21 May 2025CRAKEN: Cybersecurity LLM Agent with",
+    "headings": 6,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Background and Related Work | 3.CRAKEN Architecture | 4.Experiment Setup | 5.Results | 6.Conclusion"
+  },
+  {
+    "id": 34,
+    "pages": 29,
+    "title": "AGENT POISON : Red-teaming LLM Agents via",
+    "headings": 5,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Related Work | 3.Method | 4.Experiment | 5.Conclusion"
+  },
+  {
+    "id": 36,
+    "pages": 42,
+    "title": "The Journal of Supercomputing          (2026) 82:318",
+    "headings": 7,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Background | 3.Related works | 5.Experimental setup and implementation | 6.Experimental evaluation and results | 7.Limitations, risks, and threats to validity | 8.Conclusion"
+  },
+  {
+    "id": 38,
+    "pages": 22,
+    "title": "A Survey of LLM-Driven Penetration Testing:",
+    "headings": 8,
+    "intro": "yes",
+    "related": "MISSING",
+    "outline": "I.INTRODUCTION | II.METHODOLOGY | III.TAXONOMY ANDARCHITECTURALEVOLUTION | V.CTF-BASEDAGENT4PENTESTSYSTEMS | VI.GENERAL-PURPOSEAGENT4PENTESTSYSTEMS | VII.DOMAIN-SPECIFICAGENT4PENTESTFRAMEWORKS | VIII.DEFENSIVEAPPLICATIONS | X.CONCLUSION"
+  },
+  {
+    "id": 39,
+    "pages": 35,
+    "title": "Quantifying Frontier LLM Capabilities for Container Sandbox Escape",
+    "headings": 7,
+    "intro": "MISSING",
+    "related": "yes",
+    "outline": "2.Related Work | 3.Methodology | 4.Implementation | 5.Results and Discussion | 6.Updated Results | 7.Limitations | 8.Conclusion"
+  },
+  {
+    "id": 40,
+    "pages": 20,
+    "title": "KUBEINTELLECT : A M ODULAR LLM-O RCHESTRATED AGENT",
+    "headings": 9,
+    "intro": "yes",
+    "related": "MISSING",
+    "outline": "1.Introduction | 2.State of the Art | 3.Operational Scope of KubeIntellect | 4.System Architecture | 5.Implementation | 6.Evaluation | 7.Code Availability and Demo Infrastructure | 8.Summary and Future Work | 9.Acknowledgments"
+  },
+  {
+    "id": 41,
+    "pages": 19,
+    "title": "Does Runtime Topology Context Improve",
+    "headings": 7,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.Introduction | 2.Background and Related Work | 3.System Architecture | 4.The VulnCare Benchmark | 5.Graph-Based Attack Path Analysis | 6.Evaluation | 7.Conclusion"
+  },
+  {
+    "id": 42,
+    "pages": 15,
+    "title": "GenKubeSec: LLM-Based Kubernetes Misconfiguration Detection,",
+    "headings": 7,
+    "intro": "yes",
+    "related": "yes",
+    "outline": "1.INTRODUCTION | 2.BACKGROUND | 4.EVALUATION METHOD | 5.EXPERIMENTAL RESULTS | 6.DISCUSSION | 7.RELATED WORK | 8.CONCLUSION"
+  }
+]

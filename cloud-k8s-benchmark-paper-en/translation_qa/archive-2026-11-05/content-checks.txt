@@ -1,0 +1,10 @@
+citation_keys=47
+bib_entries=47
+missing_bib_keys=[]
+uncited_bib_keys=[]
+scenario_ids=40
+missing_scenario_ids=[]
+chinese_characters=0
+markdown_double_asterisks=0
+markdown_backticks=0
+key_metrics=40,15,600,24.2\%

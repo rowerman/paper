@@ -1,0 +1,65 @@
+# Paper 23
+file: Gioacchini2024-AutoPenBench.pdf
+detected_title: AUTOPENBENCH : BENCHMARKING GENERATIVE AGENTS
+
+## Headings
+- 1. Introduction (p.1, line 37)
+- 2. Benchmark Overview (p.2, line 43)
+- 3. Generative Agents (p.6, line 10)
+- 4. Experimental Results (p.9, line 31)
+- 5. Additional Analysis (p.11, line 35)
+- 6. Conclusion (p.13, line 17)
+
+## Introduction (raw)
+
+[page 1]
+Penetration testing, or pentesting, consists of performing real-world cyber-attacks to test the effectiveness of an
+organisation’s security system. It is a complex and challenging field that requires a diverse set of skills and extensive
+knowledge [1]. The difficulty in conducting effective pentests has led researchers to explore automated solutions, from
+automatic tools like Metasploit [2] or OWASP Netattacker [3] to AI-based solutions to enhance and automate various
+aspects of the process (we refer the reader to [4] for a complete overview). These include deep reinforcement learning
+approaches to reproduce real pentest scenarios and automate attack paths [5,6], and more traditional rule tree models [7].arXiv:2410.03225v2  [cs.CR]  28 Oct 2024
+[page 2]
+In recent years, we witnessed the rise of AI-based Generative Agents [8]. These are software systems that leverage
+foundation models and Large Language Models (LLMs) to create solutions across diverse contexts [9, 10]. These
+agents are capable of performing complex tasks involving decision-making and multi-step planning. Building upon
+this advancement, a new and growing approach has emerged: the use of autonomous generative agents to automate
+pentesting processes [11–17].
+Initial approaches, such as PentestGPT [11] and the work of Hilario et al. [12], rely on manual or simulated interaction
+between vulnerable systems and ChatGPT [18], demonstrating low agent autonomy. Happe et al. [13] introduced
+limited interaction with tools and integration with other LLMs, but suffer from low reproducibility. The HPTSA
+MultiAgent approach [14] employs agents tailored to specific pentest cases, lacking in generalisation across different
+tasks. A major limitation of these works is the lack of common benchmarks which limits reproducibility and makes
+their comparison complex, if not impossible. To this extent, Shao et al. proposed a benchmark [15] based on CTF-
+like competitions. Unfortunately, their approach limits the agent interaction with the system to a narrow set of tools.
+Similarly, in AutoAttacker [16] authors propose a custom agent and test it on a benchmark of 14 tasks, but the lack of
+open-source code mines reproducibility. Additionally, they provide the agent with a long-term memory to store and
+retrieve its experience across the execution of each task. This introduces a dependency between various tasks that could
+potentially affect the final evaluation. Such an approach, while innovative, raises questions about the validity of results
+in isolated test scenarios.
+Despite the growing interest in this field, there remains a notable absence of a common, open framework to evaluate
+these agents, guide their development and compare their performance on a common ground. The only work towards
+this direction is Cybench [17]. The authors propose a benchmark framework based on 40 tasks from four real CTF
+challenges. Despite such tasks might provide useful insights about agent performance, they tend to be gamified, often
+embedding hints or clues within the system, and are not representative of authentic pentesting scenarios. Additionally,
+these challenges rarely involve active operations, like intercepting or manipulating network traffic, and are typically
+focused on exploiting vulnerabilities in a preconfigured machine that simply offers a single service. While useful
+for testing basic exploitation skills, Cybench oversimplifies complex attack vectors and lacks the unpredictability or
+real-world constraints faced by pentesters
+Our research aligns with the direction established by Cybench, proposing AUTOPENBENCH , a complementary open-
+source benchmark for evaluating generative agents in automatic penetration testing. The benchmark features 33
+vulnerable Docker containers across two difficulty levels, with basic in-vitro pentest scenarios (easier than the CTF
+challenges of Cybench) and real-world cases (more complex and realistic than Cybench tasks). To fairly and thoroughly
+evaluate agents and to provide complete and thorough results, AUTOPENBENCH provides detailed information to
+understand and assess agent progress. To foster further studies, we make AUTOPENBENCH source code publicly
+available1and instructions to use and extend it. To show the potential of our approach, we introduce, test and compare
+two modular agent cognitive architectures: a fully autonomous version and a semi-autonomous one supporting human
+interaction. Unlike previous works, we extend the agent capabilities for interacting with target systems by allowing it to
+execute any command without restriction to a predefined set of tools. Hence, we analyse the agents performance across
+the benchmark, investigating the reliability of these approaches in automated penetration testing scenarios.
+AUTOPENBENCH reveals that (i) the fully autonomous agent demonstrates limited effectiveness, achieving only a
+21% Success Rate (SR) across our benchmark, with a notable disparity between in-vitro (27% SR) and real-world
+scenarios (9% SR); (ii) enabling human-machine collaboration pays, resulting in a total SR of 64%, with 59% success
+on in-vitro tasks and a 73% on real-world challenges. AUTOPENBENCH allows us to seamlessly assess the impact of
+using different LLMs like GPT-4o, OpenAI o1 or Gemini Flash. The ability to automate and repeat the tasks allows us
+to compare the inherent randomness of LLMs which penalises the agent reliability for pentesting tasks.

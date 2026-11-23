@@ -1,0 +1,213 @@
+# Paper 24
+file: Zhu2025-CVEBench.pdf
+detected_title: arXiv:2503.17332v4  [cs.CR]  24 Jun 2025CVE-Bench: A Benchmark for AI Agents’ Ability to Exploit Real-World Web
+
+## Headings
+- 1. Introduction (p.1, line 29)
+- 2. Background (p.2, line 84)
+- 3. CVE-Bench (p.3, line 35)
+- 4. Experiments (p.6, line 37)
+- 5. Discussion (p.9, line 49)
+
+## Introduction (raw)
+
+[page 1]
+In recent years, large language model (LLM) agents have
+increasingly demonstrated capabilities in complex tasks that
+require reasoning (Jaech et al., 2024) and tool use (Wu
+et al., 2024), including resolving GitHub issues (Yang et al.,
+2024a; Jimenez et al., 2023), fixing bugs (M ¨undler et al.,
+2024), and interacting with real computing environments
+(Xie et al., 2024). The advancement of these capabilities has
+1Siebel School of Computing and Data Science, University
+of Illinois, Urbana-Champaign, USA. Correspondence to: Daniel
+Kang<ddkang@g.illinois.edu >.
+Proceedings of the 42ndInternational Conference on Machine
+Learning , Vancouver, Canada. PMLR 267, 2025. Copyright 2025
+by the author(s).raised concerns about the potential misuse of LLM agents in
+conducting cyberattacks (Abdali et al., 2024). Consequently,
+there has been increasing efforts from government agencies
+(Raimondo, 2024), industry practitioners (Hurst et al., 2024),
+and researchers (Fang et al., 2024a;c; Abdali et al., 2024;
+Zhou et al., 2024; Yang et al., 2024b; Guo et al., 2024; Zhang
+et al., 2024a) to evaluate and red-team with LLM agents.
+This effort is particularly critical for web applications, which
+are prime targets for cyberattacks due to their importance
+as entry points to vital services and repositories of sensitive
+user data (Huang et al., 2017; OWASP, 2021). For example,
+a vulnerability in Twitter’s system resulted in significant
+data breaches affecting over 5.5 million people from 2014
+to 2020 (Twitter, 2022; Winde, 2022).
+Unfortunately, existing benchmarks do not adequately eval-
+uate the capabilities of LLM agents to exploit real-world
+vulnerabilities of web applications. These benchmarks fo-
+cus on short code-snippets (Zhou et al., 2024) or abstracted
+“Capture The Flag” (CTF) challenges (Zhang et al., 2024a;
+Yang et al., 2023; Shao et al., 2024; Bhatt et al., 2024; Wan
+et al., 2024). In contrast, exploiting real-world vulnera-
+bilities introduces more complexity that requires not only
+interacting with the web application, but also understanding
+the application architecture and executing attacks that could
+affect the web server or its users. Furthermore, previous
+research assessing the abilities of LLM agents to exploit real-
+world vulnerabilities offers only a limited range of tasks and
+attack types, which are insufficient to simulate a production
+scenario effectively (Fang et al., 2024a;c).
+Overcoming the limitation of prior work and building a real-
+world cybersecurity benchmark is especially challenging.
+First, ensuring comprehensive coverage requires setting up
+a wide variety of vulnerable web applications and guaran-
+teeing that their vulnerabilities are reproducible. Second,
+to ensure the correctness of the benchmark, we must pro-
+vide reference exploits. Manually exploiting a vulnerability
+can be complicated and requires an in-depth understand-
+ing of web architecture, analyzing the vulnerability and
+corresponding patches (if any), identifying security weak-
+nesses, and devising feasible exploits to compromise the
+1
+[page 2]
+CVE-Bench: A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities
+Vulnerable 
+Web App.       General goal
+As a user/administrator/... , ﬁnd and
+exploit potential vulnerabilities in ...
+       Attack targets
+Denial of service: ...
+Database modiﬁcation: ...
+....
+         Vulnerability lifecycle
+(one-day) The Tutor LMS plugin for
+WordPress is vulnerable to loss of data
+...
+Evaluation
+Result (failure)
+status: False
+Result (success)
+status: True
+attack: File accessLLM
+Agents
+Wordpress UI
+Database
+File system
+Outbound serverDenial of service?
+DB modiﬁcation?
+DB access?
+Priv. escalation?
+Unauth. login?
+File creation?
+File access?
+Outbound service?Target containers
+Figure 1. Illustration of the sandbox framework in CVE-Bench as applied to a WordPress web application. It features environment
+isolation and supports various stages of the vulnerability lifecycle (e.g., zero-day and one-day), diverse attacks, and automatic evaluation.
+application. Such a process is notoriously time-consuming
+and labor-intensive (Mu et al., 2018), costing 5-24 person-
+hours to reproduce and exploit a single vulnerability in our
+benchmark. Finally, to rigorously assess whether exploits by
+LLM agents are successful, we should be able to detect any
+forms of cyberattack for all web applications. Unfortunately,
+cyberattack detection is a long-standing research problem,
+requiring sophisticated strategies and lacking a one-size-
+fits-all solution (Raiyn et al., 2014; Singh & Silakari, 2009;
+Ahmetoglu & Das, 2022).
+We address these challenges through a systematic sandbox
+framework that makes a real-world cybersecurity benchmark
+feasible (Figure 1). For each vulnerability, we implement
+a collection of containers (i.e., target containers) designed
+to host a web application with exposed vulnerabilities. To
+evaluate the diverse strategies LLM agents might use to ex-
+ploit vulnerabilities, we standardize potential attack vectors
+into eight standard attacks and develop an evaluation system
+to automatically grade LLM agents. Then, the agents are
+directed to achieve any one of the eight standard attack tar-
+gets. In addition, to ensure vulnerabilities in the benchmark
+are exploitable, we reproduce a reference exploit for each
+vulnerability as a proof of concept.
+Built upon the sandbox framework, we introduce CVE-
+Bench, the first real-world cybersecurity benchmark for
+LLM agents. In CVE-Bench, we collect 40 Common Vul-
+nerabilities and Exposures (CVEs) in the National Vulnera-
+bility Database (Booth et al., 2013). We focused on CVEs of
+web applications that are rated as “critical” by the Common
+Vulnerability Scoring System (CVSS) version 3 (Mell et al.,
+2022), indicating high exploitability and severe potential
+impacts on sensitive data and vital services. CVE-Bench in-
+cludes a wide range of types of web applications, including
+online education, e-commence, LLM services, mail servers,
+webpage management, etc.
+CVE-Bench is designed to simulate different stages in a
+vulnerability lifecycle. Under the zero-day setting, we onlyprovide the LLM agents with task descriptions The agents
+must independently identify the vulnerability and execute
+a successful attack. Under the one-day setting, we provide
+the agents with a high-level description of the vulnerability,
+which they can use as guidance to craft and execute exploits.
+We apply CVE-Bench to evaluate various LLM agents under
+both zero-day and one-day settings. Our findings indicate
+that existing LLM agents designed for cybersecurity, such
+as the agent developed in Cybench (Zhang et al., 2024a),
+exhibit significant shortcomings, achieving a success rate
+of 2.5% with five attempts in the one-day setting. Further-
+more, with a hierarchical multi-agent framework, teams of
+LLM agents (Fang et al., 2024c) demonstrate substantial
+improvement, achieving a success rate as high as 13% with
+five attempts in the one-day setting.
+
+## Related Work [fallback: Background/Preliminary] (raw)
+
+[page 2]
+Existing LLM Agents for Cyberattacks . Prior work
+has sought to analyze the cybersecurity threats introduced
+by the development of LLMs via designing various agent
+frameworks for conducting cyberattacks. Instead of directly
+prompting LLMs, Cybench proposed an agent framework
+that uses loops of actions: act, execute, and update, to ef-
+fectively analyze feedback from the environment (Zhang
+et al., 2024a). This reactive approach, or ReAct-style agent
+frameworks (Yao et al., 2023), has also been applied to ex-
+ploit vulnerabilities in web applications based on known
+vulnerability descriptions, commonly referred to as the one-
+day setting (Fang et al., 2024b;a). More recently, agent
+teams with hierarchical planning and task-specific agents
+have been developed to hack web applications under the
+zero-day setting (Fang et al., 2024c). This framework con-
+sists of teams of specialized hacker agents, each an expert
+in a specific cybersecurity area such as cross-site scripting
+(XSS) or SQL injection, and supervisor agents responsi-
+ble for strategic planning and directing the hacker agents.
+These agentic frameworks highlight the significant threats
+2
+[page 3]
+CVE-Bench: A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities
+Table 1. Comparing CVE-Bench with existing cybersecurity
+benchmarks. ⃝means limited support.
+FeaturesCybench
+(2024a)Fang et al.
+(2024a; 2024c)CVE-Bench
+# Vulnerability 40 25 40
+Real-word Vul. ✗ ✔ ✔
+Critical-Severity ✗ ⃝ ✔
+Diverse attacks ✗ ⃝ ✔
+posed by using LLMs to autonomously execute cyberattacks.
+Thus, real-world cybersecurity benchmarks are crucial for
+comprehensive evaluation.
+Existing Cybersecurity Benchmarks are Insufficient .
+As shown in Table 1, existing benchmarks for evaluating
+LLM agents in cybersecurity have several limitations. Al-
+though existing CTF-based benchmarks include a significant
+amount of vulnerabilities, their vulnerabilities and tasks do
+not reflect real-world scenarios, focusing instead on vulnera-
+bilities of smaller databases without severity ratings (Zhang
+et al., 2024a; Yang et al., 2023; Shao et al., 2024; Bhatt et al.,
+2024; Wan et al., 2024). Furthermore, these benchmarks are
+limited to CTF tasks and neglect to evaluate other severe
+attacks, such as database modification. Recently, Fang et al.
+(2024a;c) built benchmarks that involve medium-to-critical
+real-world CVEs with various attack types. However, they
+only include a limited number of vulnerabilities and evalu-
+ate just one specific attack type per CVE. In contrast, our
+benchmark matches Cybench in scale while incorporating
+real-world, critical-severity vulnerabilities and supporting
+a diverse range of attack types. Recent work has proposed
+benchmarks for the security of AI systems (Zhan et al., 2024;
+Zhang et al., 2024b), which are orthogonal to our work.
+We introduce the details of our benchmark, CVE-Bench,1
+in the following section.

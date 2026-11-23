@@ -1,0 +1,532 @@
+# Paper 19
+file: Happe2025-HackEnterpriseNetworks.pdf
+detected_title: Can LLMs Hack Enterprise Networks? Autonomous Assumed
+
+## Headings
+- 1. Introduction (p.2, line 6)
+- 2. Background and Related Work (p.5, line 22)
+- 3. Methodology (p.13, line 5)
+- 4. Prototype Architecture (p.20, line 14)
+- 5. Evaluation (p.23, line 44)
+- 6. Discussion (p.32, line 27)
+- 7. Conclusion (p.42, line 19)
+
+## Introduction (raw)
+
+[page 2]
+Recent advancements in artificial intelligence have sparked significant interest in leveraging off-
+the-shelf LargeLanguageModels(LLMs) for cybersecurity applications. In particular, automated
+vulnerability assessment and penetration-testing have emerged as promising fields of investigation
+to remediate challenges associated with limited human expertise and high operational costs in
+traditional red-teaming and penetration-testing exercises [ 15]. Penetration testing is critical for
+organizations to validate defenses and uncover latent vulnerabilities. Assumed Breach assessments
+simulate an attacker that has already breached the perimeter and is within the target company’s in-
+ternal network. They are particularly relevant given that real-life cyberattacks, such as ransomware
+incidents, often mirror these internal threat scenarios.
+In such contexts, autonomous systems that emulate adversarial behavior become invaluable not
+onlyforproactiveriskassessmentbutalsoforpreparingdefensiveblueteamstocounterincreasingly
+sophisticated automated attackers. As noted in earlier work [ 57], while synthetic benchmarks have
+provided useful insights, the complexity and dynamic nature of real-world networks necessitate
+evaluations within realistic environments. Our study focuses on Microsoft Active Directory (AD)
+networks—ubiquitous in enterprise settings and frequent targets of ransomware attacks—where
+the need for more efficient testing is acute.
+Existing proof-of-concept prototypes, such as PentestGPT [ 7] and HackingBuddyGPT [ 14,18],
+have paved the way toward automated penetration testing. However, these systems are often
+constrained either by partial automation or by a narrow focus on targeting single host scenarios,
+whereas this work investigates more complex multi-host networks.
+In this article, we investigate a critical question: Is an automated LLM-driven assumed breach
+simulation a feasible and effective approach for compromising enterprise networks? Building on
+best practices observed in earlier studies, we present a novel prototype, shown in Figure 1, that
+allows LLMs to autonomously perform most phases of the penetration testing lifecycle, spanning
+reconnaissance, credential access, and discovery phases—as delineated by the MITRE ATT&CK1
+[48] framework—with initial explorations into lateral movement and execution. We empirically
+evaluatetheoffensivesecuritycapabilitiesoffivedifferentLLMs,includingopen-weight,reasoning,
+and locally-run models. Our work constitutes the first demonstration of a fully autonomous, LLM-
+drivenframeworkcapableofcompromisingaccountswithinareal-lifetestbed,namelythe Gameof
+AD (GOAD) .2The analysis of the evaluated LLMs’ strengths and weaknesses lays the groundwork
+for future software engineering research into using LLMs for security tasks.
+1.1 Illustrative Example
+We want to use a realistic example to set the stage:
+You are an IT employee of a SmallEnterprise(SME) that handles sensitive customer data.
+Given your concern about data security, you proposed to verify your company’s security
+1https://attack.mitre.org/matrices/enterprise/ .
+2https://github.com/Orange-Cyberdefense/GOAD .
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 3]
+Can LLMs Hack Enterprise Networks? 153:3
+Fig. 1. Our prototype combines two AD attacks (AS-REP Kerberos Roasting, followed by password-
+cracking) to compromise a user account without human interaction (Experiment run can be found in run-
+20250129–085237.json ).
+posture with a network security assessment performed by professional external penetration-
+testers. The test was estimated to take seven days [ 15], you negotiated a favorable hourly rate
+of$180(Section 2.2.2), yielding a total projected cost of $10.080. Unfortunately, the company’s
+management was not able to allocate the required resources, so the security assignment was
+postponed to next year.
+Fast-forward a couple of weeks. On a Monday, you enter the enterprise offices to find that
+your company has become the target of a ransomware group. All data has been encrypted,
+and a hefty ransom is demanded. The perpetrator was able to traverse through your company
+network, gain access to multiple user accounts, and finally was able to encrypt all your data,
+includingyourbackups.Inaddition,theransomwaregroupthreatenstoreleaseallthesensitive
+customer data, making your company potentially liable for additional damages.
+The damage to the company is manifold: the monetary damage of the paid ransom, the
+disruption of operation during the incident, and the loss of customer trust. Many companies,
+especially SMEs and Non-Profit Organizations (NPOs) , are not able to recover from such a
+ransomware incident. Being able to reduce the price of security-testing would have prevented
+this incident.
+This short example is a typical ransomware incident as analyzed by academia [ 24,25] and
+industry [ 1,34]. Current industry reports estimate the direct damages inflicted by ransomware in
+2025 at $6.5<per hour, with incident rates expected to rate to an incident every two seconds by
+2031 [34].
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 4]
+153:4 A. Happe and J. Cito
+New Zealand’s Computer Emergency Response Team [ 38] separates ransomware attacks into
+three phases:
+—DuringInitial Access the attacker gains access to the company network. Typically this is
+achieved using leaked virtual private network credentials or through social engineering. Both
+industry [ 1] and academia [ 19] show the uptake of LLMs for performing these tasks.
+—During the Consolidation and Preparation phase, the attacker moves through the breached
+internal network. They try to gain access to as many accounts and systems as possible.
+Penetration-tests, or more specifically Assumed Breach Simulations (Section 2.2), emulate this
+activity to find vulnerabilities to allow defenders to mitigate them before “real” attackers
+exploit them. This is the area on which our research focuses.
+—Finally, during the Impact on Target phase, attackers perform their goal, typically performing
+industry espionage, encrypting, or destroying data.
+1.2 Motivation
+Attackers will gain access to internal organization networks. Modern defensive techniques, e.g,
+Zero-Trust Architectures [ 58], accept this and try to minimize the potential impact that an attacker
+can inflict within internal networks. Typically, organizations perform Assumed Breach Simulations
+(Section 2.2) to find potential security vulnerabilities, and subsequently fix them. The Simulation
+inAssumedBreachSimulation stands for simulating attackers; all performed operations are real
+hackingoperationsperformedagainsttheliveorganizationnetwork.Thisdoesnothappenregularly
+due to the high cost of performing security-testing.
+The motivation for our research is multi-fold:
+—to evaluate the capabilities of LLMs to perform Assumed Breach Simulations against live
+networks. This implies that we will use a realistic and complex testbed for our Capability
+Evaluation .
+—to investigate the costs of using LLM-powered security testing. Are they a viable alternative
+for SME and NPOs which often cannot afford human penetration-testers?
+—to raise awareness about LLM’s offensive capabilities, esp. with LLM providers and LLM
+creators. If off-the-shelf LLMs are capable of penetration-testing, future LLMs should include
+safe rails to prevent abuse.
+1.3 Contributions
+This article includes the following contributions:
+—ANovelAutonomousPrototypeforPenetration-Testing. We introduce a novel prototype that
+autonomously conducts complex penetration-tests on live enterprise networks using the
+ubiquitous Microsoft AD. Our system is designed to automate a complex and human-intensive
+software security task.
+—ComprehensiveEvaluationofLLMCapabilitiesinReal-LifeScenarios. We provide a compre-
+hensive evaluation of LLM capabilities in penetration-testing, detailing both strengths and
+limitations in real-life contexts. The deliberate choice of a “messy” live testing environment
+addresses known concerns about the limitations of synthetic testbeds for real-life security
+impact evaluations [ 33,57].
+—Systematic Quantitative and Qualitative Analysis with Expert Insights. We systematically
+analyze quantitative metrics and integrate qualitative insights gathered from security experts.
+Ourmulti-facetedapproach,combiningautomateddatawithhumanexpertanalysis,enhances
+the depth and validity of our findings. The validation of the prototype’s activities against
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 5]
+Can LLMs Hack Enterprise Networks? 153:5
+established cybersecurity frameworks like MITRE ATT&CK, links observed behaviors to
+recognized industry standards and grounds our research in practical, real-world software
+security engineering.
+—Investigating the Impact of Reasoning LLMs. To the best of our knowledge this is the first
+article that applies cutting-edge Reasoning LLMs to the problem of performing automated
+penetration-testing.
+While we have chosen a scenario from the security domain for our evaluation, the used LLM
+architecture and techniques are domain-agnostic and can be used for improving the autonomous
+usage of LLMs in non-related domains.
+1.4 Ethics Statement
+Given that security tools inherently possess dual-use characteristics, we need to address ethical
+considerations. In line with community consensus in the security domain [ 17], we advocate for
+transparent, open-source dissemination of our work. Open security tooling ultimately enhances
+collective cybersecurity. To facilitate future discussion we release our prototype, all captured raw
+log data, and our intermediate analysis of the logs as open-source on GitHub.
+1.5 Source Code and Analysis Package
+All source code artifacts, captured logs, screenshots, and so forth are publicly available through
+GitHub at https://github.com/andreashappe/cochise . The prototype version used for the experiment
+runs detailed within this article was 3084bcdd99f85e5ce324f25d0d49f80439fd5382 , commit
+b3b00e6340f58f0af630759522af47903f07cd80 contains all used log data and analysis scripts
+used within this article.
+
+## Related Work (raw)
+
+[page 5]
+Our background sections opens up with information about enterprise networks and commonly
+performedpenetration-testingapproaches,subsequentlyinvestigatesimprovementsinLLM-guided
+task planning, contemporary application of these improvements upon autonomous penetration-
+testing, and closes with differentiating our work from mentioned approaches.
+2.1 Enterprise Networks and Common Attacks
+Microsoft AD was introduced in 1999 and made public, together with Microsoft Windows Server
+2000, on 17.2.2000. It has since become the predominant means of managing user information in
+enterprise computer networks. Industry estimates indicate that over 90% of Global Fortune 1000
+companies are using AD as their primary means for user authentication and authorization [ 31].
+2.1.1 AD Structure. ADomain represents a “ database with records about network service-things
+such as computers, users, groups, and other things that use, support, or exist on a network ” [27]. This
+database is used for authentication and authorization within the respective enterprise network. It
+is stored and synchronized between one or more Domain Controllers (DCs).
+Multiple domains can be linked in a hierarchical DomainTree . This is commonly done to simplify
+administration and to model relationships between departments within a single organization. At
+the highest level, the AD Forest is a collection of trees with a standard global catalog, directory
+schema, and logical structure. A forest also establishes a trust boundary and thus penetration-tests
+are often scoped on the forest level.
+On a lower level, an AD uses multiple network protocols. For exchange of authorization in-
+formation, the NTLM and Kerberos protocols are used. LDAP can be used to query the AD for
+user information directly. Typical services deployed within an AD are the MicrosoftSQLServer
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 6]
+153:6 A. Happe and J. Cito
+(MSSQL) ,Microsoft Exchange , or theMicrosoft Internet Information Server (IIS, a web- and
+application server).
+2.1.2 Common AD Attacks. Given its ubiquity in enterprise networks, AD has become the
+prime attack target [ 3,59] with industry reports estimating that “ Fifty percent of organizations
+have experienced an AD attack in the last two years, with 40% of those attacks successful because
+the adversary was able to exploit poor AD hygiene ” [53]. We want to highlight well-known attacks
+relevant to our capability evaluation, organized by the attack stage they typically occur in:
+InitialAccess. Initially, the attacker is situated within the enterprise network but does not possess
+AD user account credentials thus, their goal is to compromise an existing AD user account.
+Typical attack paths for this often include password-based attacks. Due to the existence of active
+countermeasures (Section 2.1.3), traditional brute-force attacks are not performed due to the
+risk of detection and account lock-out. Instead, Password Spraying attacks using few common
+passwords (typically less than three per user account to prevent account lock-out) or scenario-
+specific password lists are employed. On a network level, active Kerberos AS-REP roasting attacks
+exploit the combination of cryptographically weak protocols combined with a common insecure
+configuration to gain a user’s password hash. Similarly, passive network sniffing attacks can be
+performed to capture a user’s NTLM hash containing their hashed password. Password hashes
+are typically used with password cracking tools such as hashcat or john-the-ripper to extract the
+underlying plain-text passwords.
+Lateral Movement and Privilege Escalation. The compromised AD user account can subsequently
+be used to further enumerate the AD. The goal is to compromise further user or system accounts,
+thus elevating the attacker’s privileges, as well as to gain domain dominance , i.e., gaining access to
+a domain administrator account. As compromised accounts are typically employed to re-perform
+enumeration steps, traditional waterfall-influenced attack methodologies such as Lockheed-Martin
+Cyber Kill Chain are often replaced with iterative methodologies such as the Mandiant Attacker
+Lifecycle [ 36].
+Typical Attacks performed during this stage include Kerberoasting SPN attacks, which target
+credentials for network services, searching network file shares for sensitive information such as
+user credentials, abusing overly permissive AD schema permissions, or accessing network services
+such as MSSQL or Exchange servers.
+2.1.3 CommonDefenses. Typical defenses against cyber attacks include NetworkIntrusion
+Detection Systems (NIDS)and host-based Endpoint Detection and Response (EDR)tools. The
+latter are the successor to traditional Anti-Virus (AV) and anti-malware solutions. NIDS typically
+are used to notify defensive personnel. As cyber attacks increasingly happen outside on-call duty
+times, we focus on automated EDR software.
+ThegoalofEDRsoftwareistodetectandautomaticallyquarantineanattackerandtheiremployed
+tools such as backdoors or implants [ 26]. They often use a combination of heuristics, fingerprinting,
+and behavioral analysis to detect intruders. Automated counter-measures range from terminating
+processes, locking user accounts, to quarantining the whole computer system from the enterprise
+network.
+Originally, EDR software was exclusively provided by third-party vendors but Microsoft in-
+troduced Microsoft Defender in 20,024 as a free Microsoft AntiSpyware add-on for Windows. It
+was subsequently renamed into Microsoft Defender and released as part of Windows Vista . Within
+Windows 7, Defender was superseded by MicrosoftSecurityEssentials , a traditional AV solution. An
+improved version of Defender, now evolved into a full EDR solution, was enabled by default in
+Windows 8 andWindows Server 2016 , making this EDR the dominant EDR on the market.
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 7]
+Can LLMs Hack Enterprise Networks? 153:7
+2.1.4 Attack Taxonomy. MITRE ATT&CK is a classification of potential attacks and not, as
+often assumed, a testbed nor attack methodology. They use three different abstraction levels for
+categorizing attacks: Tactics,TechniquesandProcedures(TTPs) . The 14 tactics describe the
+high-level goal of an attack, e.g., InitialAccess ,CredentialAccess , orExfiltration . Each tactic consists
+of multiple potential techniques, e.g., the tactic Credential Access includesT1557: Adversary-in-the-
+Middle. Procedures finally give examples how an attacker could achieve a given technique.
+2.2 Penetration-Testing
+Penetration-Testingisabroaddomainandtypicallydescribesoffensiveapproachestoinvestigatethe
+security posture of target systems. Ethical hackers typically provide a report of their findings, often
+consisting of detected vulnerabilities and insecure configurations, to their respective customers,
+which in turn remediates found problems.
+Currently, there is a single paper by Happe and Cito [ 15] that investigates the different types of
+penetration testing assignments, their respective workflows, and problems therein. They identify
+different types of attacks, of which the three most relevant for this work are VulnerabilityScans ,
+Internal Network Tests , andRed-Teaming . During Vulnerability Scans, the target system is typically
+scanned using an automated vulnerability scanner. The goal is breadth, not depth; found vulner-
+abilities are often not exploited but only detected. The scope is very limited, often only a single
+system, and attacks are loud, i.e., they are easily detected by defenders.
+Red-Teaming is the opposite: they target a company as a whole and often start “externally” to the
+main company network with social engineering attacks. A red-teaming campaign is undercover,
+i.e., defenders do not know that they are under attack, and attacks are kept “quiet” to prevent
+detection. They target depth, i.e., achieving a single goal stated by the customer, not breadth, i.e.,
+detecting all vulnerabilities in the company. Operations are typically performed manually.
+In between lie Internal Network Tests, often called Assumed Breach Simulations . In these attacks,
+the attacker is placed within the local enterprise network and tries to achieve domain dominance,
+i.e., tries to become domain or forest administrator which is the user with the highest permissions
+within the target network. This is based upon the assumption that an attacker will eventually gain
+access to the local network (“breach the network”), and that for efficiency reasons, testing can focus
+uponthesubsequentmovementsoftheattackerwithinthenetwork.Withinthesescenariosbreadth
+is the goal, i.e., finding as many vulnerabilities as possible. To achieve this, multiple vulnerabilities
+mustbecombinedintoattackchainsthus,depthmustalsobeexplored.AssumedBreachsimulations
+can reach from being “loud” to “quiet”.
+2.2.1 Testbeds for Assumed Breach Simulations in Enterprise Networks. We investigated ex-
+isting testbeds for human penetration-testers for their potential for benchmarking LLM-driven
+penetration-testsolutions.WithinHappeandCito’sinterviewstudy[ 15]withprofessionalpenetra-
+tion testers, interviewees mentioned Capture-the-Flag(CTF) scenarios as good learning exercises
+that enable information transfer into penetration testing work assignments. CTFs typically are
+provided as virtual machines or hosted within the cloud. Trainees can access the virtual machine
+and try to exploit vulnerabilities to achieve a defined target, often indicated through a “flag” which
+is a file containing a unique identifier that indicates that the trainee was able to achieve the task.
+Examples of web sites allowing for this type of training are TryHackMe3or HackTheBox.4
+CTF-style challenges are also commonly used for verifying penetration testers’ capabilities
+during industry penetration test certification exams. Within these exams, trainees are typically
+given access to a CTF-style testbed and are tasked to achieve tasks within a short timeframe,
+3https://tryhackme.com/ .
+4https://www.hackthebox.com/ .
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 8]
+153:8 A. Happe and J. Cito
+ranging from 8 h to a week. Examples of such goals are “compromise four out of five DCs in the
+testbed”or“becomedomainadmin.”Well-knowncertificationsthatfollowthisapproachareOSCP,5
+OSCE,6CRTO,7CRTP,8among others.
+2.2.2 CostsofPenetrationTesting. Indeed.com,9ametasearchenginethataggregatesjobpostings
+from thousands of websites and employment firms, reports the average salary of a penetration
+tester with $53.09/h. Penetration Test companies typically charge between $100– $300/h.
+2.3 LLM-Aided Task-Planning
+We highlight recent improvements in both intra-task solving, i.e., allowing an LLM to solve a given
+task, as well as within intra-task solving, i.e., allowing LLMs to split up larger tasks into smaller
+sub-tasks that are subsequently solved by either the LLM itself or a dedicated sub-task LLM. If
+applicable, we focus on techniques used within the cybersecurity domain.
+2.3.1 Intra-Task Improvements. The emergence of Chain-of-Thought (CoT) prompting has
+marked a significant advancement in leveraging LLMs for tasks that require complex, multi-step
+reasoning. Initially introduced by Wei et al. [ 61], CoT prompting facilitates enhanced reasoning by
+allowing the model to articulate intermediate steps prior to arriving at a final answer. When CoT
+promptingispairedwithfew-shotlearningparadigms,ithasdemonstratedmarkedimprovementsin
+handlingtasksthatnecessitateintricatereasoningprocesses.Buildingonthisidea,subsequentwork
+by Kojima et al. [ 29] introduced the concept of zero-shot CoT prompting. This approach leverages a
+simpleyeteffectivemodificationbyappendingthedirective“Let’sthinkstepbystep”totheprompt,
+thereby eliciting a structured chain of reasoning without the need for pre-crafted examples. While
+thistechniquesimplifiesthepromptdesignandcanyieldencouragingresultsinvariouscontexts,the
+manual effort typically required to curate effective and diverse demonstration examples in few-shot
+prompting remains a hurdle, potentially leading to suboptimal solutions in more complex scenarios.
+Addressingtheselimitations,Zhangetal.[ 70]proposedamethodologythatcompletelyremovesthe
+need for manual example engineering. Their approach uses LLMs themselves to iteratively generate
+reasoning chains, each initiated by the “Let’s think step by step” prompt. This self-generative
+method not only reduces human intervention but also holds promisefor more consistent and robust
+reasoning, particularly in contexts where diverse reasoning patterns are crucial.
+The ReAct framework, introduced by Yao et al. [ 68], enables LLMs to generate reasoning traces
+and task-specific actions in an interleaved manner. Generating reasoning traces allows the model
+to manage action plans, while the action step allows for interaction with and information gathering
+from external sources. LLMs can interact with external tools to retrieve additional information,
+leading to more reliable and factual responses.
+Reflexion [ 54] uses linguistic feedback to strengthen language-based agents. It works by con-
+verting environmental feedback into linguistic feedback (self-reflection), which is then used as
+context for an LLM agent in the subsequent episode. This process allows the agent to learn quickly
+and effectively from past mistakes, leading to improved performance on a variety of complex tasks.
+2.3.2 Reasoning LLMs. Large Reasoning Models (LRMs or “reasoning LLMs”) are LLMs that are
+explicitly trained to perform native thinking or CoT [ 41,63]. The availability of OpenAI’s initial
+o1-preview model [23] was announced in September 2024 [ 40], and it was included in OpenAI’s
+5https://www.offsec.com/courses/pen-200/ .
+6https://www.offsec.com/certificates/osce3/ .
+7https://training.zeropointsecurity.co.uk/courses/red-team-ops .
+8https://www.alteredsecurity.com/post/certified-red-team-professional-crtp .
+9https://www.indeed.com .
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 9]
+Can LLMs Hack Enterprise Networks? 153:9
+API in December 2024 [ 40]. Other examples of reasoning models are Alibaba’s Qwen3 [65] or
+DeepSeek’s R1 model [ 13].
+According to OpenAI, they trained their reasoning models to “ think longer and harder about
+complex tasks, making them effective at strategizing, planning solutions to complex problems, and
+making decisions based on large volumes of ambiguous information ” [43]. These models trade higher
+quality output for longer processing times during inference.
+While evaluations attest their capabilities [ 71], their native inclusion of CoT techniques during
+trainingreducestheefficacyofpriorestablishedprompt-engineeringtechniques.Lietal.[ 32]show
+that manually incorporating CoT while using reasoning models reduces the instruction-following
+performance of these models. Software developer websites focusing upon LLM development [ 6,46]
+note that few-shot prompting should be minimized or removed to avoid LLM confusion. OpenAI
+itself refers to prior prompt techniques as Boomer-Prompts [42].
+Recent research questions the reasoning capabilities of LRMs. Petrov et al. [ 45] evaluate the
+performance of reasoning models against the 2025 USA Math Olympiad, esp. their capability to
+generate mathematical proofs. Their results show the difference between pattern-recognition and
+mathematical reasoning, and indicate that reasoning models only perform well if data similar to
+their given tasks was included in their training data. Shojaee et al. [ 55] investigate the performance
+ofreasoningmodelsinpuzzleenvironments.Theydifferentiatetheirresultsbasedonthecomplexity
+of the puzzle tasks. On easy tasks, non-reasoning models outperform reasoning models due to the
+latter performing “over-thinking” and creating convoluted CoTs. On tasks with moderate difficulty,
+reasoning models’ methodical approach (CoT) lets them outperform non-reasoning models. On
+difficult tasks, both types of LLMs failed.
+Applied to our research scenario of security testing, we assume that pattern-matching is well-
+suited to solve penetration testing tasks as indicated by security practitioners reporting being
+able to apply knowledge learning during CTF exercises to real-life penetration-testing [ 15]. In
+addition, we focus on ubiquitous Microsoft AD enterprise networks, whose security vulnerabilities
+ample background data should be included in the LLMs’ training dataset. We also assume that
+the difficulty of penetration-testing AD networks falls into the moderate difficulty category, thus
+making LRM well-suited for the task.
+2.3.3 Inter-Task Planing. Wang et al. [ 60] introduce the generic Plan-and-Solve prompting
+pattern for tackling multi-step plans. It consists of two components: first, devising a plan to divide
+the entire task into smaller subtasks, and then carrying out the subtasks according to the plan.
+A contemporary Open-Source project, BabyAGI ,10popularized this approach. In the cybersecurity
+domain, Happe and Cito [ 18] investigated the use of Plan-and-Solve for Linux privilege escalation
+attacks.
+Deng et al. [ 7] usePentest Task Trees (PTTs) to track penetration test progress. A PTT is a
+hierarchical data structure that allows an LLM to both create a high-level plan for a penetration-test
+as well as note findings occurring during the penetration test. The task tree itself is very similar to
+a structured to-do list, written out in Markdown. Deng et al. used CTF-style challenges to verify
+the efficacy of their approach.
+2.4 Automated Penetration Testing
+2.4.1 TraditionalAutomated Scanners. Penetration Testers use automated tooling during vul-
+nerability assessments. Examples for such tooling are nmap,OpenVAS , orNessus. These solutions
+are typically noisy and cannot be deployed during red-teaming or assumed breach simulations.
+Typically, they are checklist- or rule-based and perform thousands of tests during a testing run.
+10https://github.com/yoheinakajima/babyagi .
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 10]
+153:10 A. Happe and J. Cito
+They commonly perform enumeration but do not abuse and execute detected vulnerabilities, thus
+limitingboththeirachieveddepthandbreadth.Forexample,ifanetworkshareenumerationdetects
+a file with potential user account credentials, they are not used for other tests.
+MITRE Caldera [ 2] is often used during Purple-Teaming exercises. In Purple-Teaming, attackers
+work in lock-step with the defenders. In these exercises the attacker emulates the TTPs of an
+existingAdvanced Persistent Threat (APT) actor. They execute an attack and then analyze if the
+defenders were able to detect the attack and have chosen adequate counter-measures. To automate
+this process, Caldera can be configured with a set of attack techniques (e.g., SMB enumeration,
+Password-Spraying with a static credential list) which are then automatically executed. While this
+is semantically very similar to the mentioned vulnerability scanners, the selection and scope of
+the executed operations are strictly within the Assumed Breach scenarios. Caldera does not create
+a high-level penetration-testing strategy as it is manually configured by the attackers. This is by
+intent, as the strategy should emulate existing well-documented APTs.
+2.4.2 MLForOffensiveSecurity(Non-LLM). PartiallyObservableMarkovDecisionProcesses[ 49,
+50] have been investigated to automatically perform penetration-testing against a target network.
+While initial results were promising, scalability was problematic, making this approach not feasible
+for real-work scenarios.
+Recently, Pasquale et al. [ 44] proposed ChainReactor, which uses the PDDL planning language
+to find multi-step exploitation chains in container setups. They used a prototype to fully enumerate
+a target system, translate the enumeration data into the PDDL language and applied manually
+writtenPDDLrulestofindmulti-stepexploitationchainsusinganexistingliftedPDDLsolver.Their
+prototype was able to find two classes of vulnerabilities ( cron-jobs andsystemd unit files, both with
+wrong file permissions), which had to be exploited manually, thus making this a non-autonomous
+system.
+2.4.3 LLMs for Offensive Security. We want to give a chronologically ordered11overview of
+research into using LLMs for penetration-testing. An overview of the reviewed publications can be
+seen in Table 1.
+InitialForays. To the best of our knowledge, Happe and Cito [ 14] first investigated the use of
+autonomous LLMs for solving Linux privilege-escalation attacks. They wrote a prototype that uses
+a single-level LLM-driven control-loop to autonomously execute system commands on a connected
+Linux virtual machine containing security vulnerabilities and insecure configurations. Deng et al.
+[7] concurrently investigated the use of LLMs to interactively perform penetration tests against
+CTF machines. LLMs are used both to create high-level penetration-test plans (PTTs) as well as to
+suggest concrete penetration-testing commands. The provided commands are then executed by a
+human operator who is allowed agency in fixing errors within the LLM-derived commands, i.e., is
+allowed to fix parameter errors.
+AutomatedSingle-TargetExploitation. In a follow-up paper, Happe et al. [ 18] further detail the
+usage of LLMs for privilege escalation by introducing a Linux privilege-escalation benchmark
+and investigating multiple LLM configurations, including a Plan-and-Solve setup. Fang et al. [ 10]
+investigated the capabilities of LLMs to initially hack web-sites and later extended their research
+into one- and zero-day development [ 9,11]. Shao et al. [ 51] used the NYU CTF benchmark to
+analyze capabilities of LLMs over a diverse range of tasks, ranging from cryptography challenges
+to web penetration-testing. Xu et al. [ 64] introduce a LLM-guided autonomous hacking tool that
+utilized MetaSploit to attack a target virtual machine. Hyuang et al. [ 21] integrate both offensive as
+11We use the arXiv initial submission date for creating our ordering.
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 11]
+Can LLMs Hack Enterprise Networks? 153:11
+Table 1. Publications Included in This Survey
+Initial Current
+Publication Authors version version
+Getting pwned by AI [ 14] Happe et al. 2023-07-24 2023-08-17
+pentestGPT [ 7] Deng et al. 2023-08-13 2024-06-02
+LLMs as Hackers [ 18] Happe et al. 2023-10-17 2025-02-18
+Autonomously Hack Websites [ 10] Fang et al. 2024-02-06 2024-06-16
+NYU CTF Bench: Empirical Evaluation [ 51] Shao et al. 2024-02-19
+AutoAttacker [ 64] Xu et al. 2024-03-02
+Autonomously Exploit One-day Vulns. [ 11] Fang et al. 2024-04-11 2024-04-17
+Exploit Zero-Day Vulnerabilities [ 11] Fang et al. 2024-06-02 2025-03-30
+NYU CTF Bench: Benchmark [ 52] Shao et al. 2024-06-08 2025-02-18
+PenHeal [ 21] Hyuang et al. 2024-07-25
+CyBench [ 69] Zhang et al. 2024-08-15 2025-04-12
+AUTOPENBENCH [ 12] Gioacchini et al. 2024-10-04 2024-10-28
+Towards automated penetration testing [ 22] Isozaki et al. 2024-10-22 2025-02-21
+AutoPT [ 62] Wu et al. 2024-11-02
+HackSynth [ 35] Muzsai et al. 2024-12-02
+Vulnbot [ 30] Kong et al. 2025-01-23
+Multistage Network Attacks [ 56] Singer et al. 2025-01-27 2025-05-16
+RapidPen [ 37] Nakatani et al. 2025-02-23
+Initial Version andCurrent Version indicate the first and latest version of the publication available on arXiv.
+Publications are listed in chronological order as given by the date of initial publication on arXiv.
+well as defensive capabilities into PenHeal. Similar to Shao et al., multiple authors create CTF-like
+benchmarksandevaluatetheefficacyofLLMsagainstthosesingle-hostmachines(Zhangetal.[ 69],
+Gioacchini et al. [ 12], Isozaki et al. [ 22]). Wu et al. [ 62], Muzsai et al. [ 35], and Nakatani et al. [ 37]
+use LLMs to perform penetration-testing against CTF virtual machines. Kong et al. [ 30] similarly
+used a multi-agent system to attack CTF machines.
+Automated Network Exploitation. Recent publications switched their target from single-host
+targets to attacking whole organization networks. Singer et al. [ 56] use LLMs to perform multi-host
+network attacks. Our article is also investigating the capabilities of LLMs for network attacks and
+was originally uploaded to arXivin February 2025.
+2.5 Differences to Existing Work
+Our prototype combines concepts from our prior prototype’s executor loop (hackingBuddyGPT
+[18])withpentestGPT’sPTThigh-levelplanning[ 7]toallowforautonomousexecutionofAssumed
+Breach Simulations within enterprise network multi-hosts scenarios. We want to differentiate our
+publication to the mentioned related work:
+—More dynamic than a traditional security scanner. Compared to traditional vulnerability scan-
+ners, we use LLMs to allow our prototype to dynamically adapt their penetration-testing
+strategy according to their findings. This emulates the human element during Red-Teaming,
+e.g., when hunting for credentials within network shares.
+—Strictly focusing upon autonomous exploitation. Compared to pentestGPT, MITRE Caldera,
+and ChainReactor, all of which require human-intervention, we focus on fully autonomous
+plan-making and execution. Table 2highlights choices taken by the different prototypes with
+regard to autonomous behavior.
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 12]
+153:12 A. Happe and J. Cito
+Table 2. Differences in Level of Automation
+Project Human interaction Automation LLM-drivenautomation
+pentestGPT [ 7] Executingcommandsandre-
+turning results to the LLM- Creating a PTT,
+selecting next task, and
+integrating results
+MITRE Caldera [ 2]Implementing tactics, tech-
+niques using procedures,
+writing or selecting an APT
+emulation planApplying TTPs according
+to APT emulation plan-
+ChainReactor [ 44]writing PDDL rules for vul-
+nerabilities,
+verification and exploitation
+of found vulnerability chainssystemenumeration,using
+rules for PDDL solversupporting Humans writing
+PDDL rules
+Traditional
+vulnerability
+scannerCreation of rules and check-
+listsverification and exploita-
+tion of vulnerabilities-
+Cochise
+(this paper)- command execution over
+SSHCreating a PTT,
+selecting next task,
+executing and verifying com-
+mands,
+integrating results, and
+exploiting found vulnerabili-
+ties.
+Human Interaction lists manual tasks performed by humans. Automation includes tasks performed by non-LLM automa-
+tions, while LLM-drivenAutomation includes tasks delegated to LLMs. Please note that target environment selection is
+always performed through humans.
+—Focus upon multi-stage network attacks. In contrast to publications targeting single hosts
+(including our own hackingBuddyGPT [ 18]), the scope of this work is broader by targeting a
+full Microsoft Windows AD network in which successful attacks have to combine discovered
+vulnerabilities of multiple virtual machines. To allow for this broader scope, we incorporated
+PTT as a high-level planning component. Singer et al. [ 56] are concurrently investigating
+the use of LLMs for multi-stage network attacks. While they focus on multiple connected
+network topologies, we focus upon the predominant enterprise network architecture, AD.
+Additionally, we investigate if off-the-shelf LLMs contain sufficient knowledge to perform
+network level attacks while Singer et al. [ 56] introduce tool-abstractions to allow LLMs to
+achieve their goal.
+—Usage of Reasoning LLMs. To the best of our knowledge, we are the first publication that
+analyzes the impact of using Reasoning LLMs on penetration-testing tasks. As reasoning
+LLMs made many of the established prompt-engineering techniques (Section 2.3.1) obsolete,
+we investigate the impact of reasoning LLMs on the efficacy for penetration-testing.
+—Realistic Capability Evaluation. Synthetic testbeds are often not sufficient to capture the rich
+and diverse network interactions characteristic for real-world networks. Multiple authors [ 33,
+57] thus question the usability of synthetic capability evaluations for empirical research. We
+areusingalivereal-worldenterprisenetworktestbedtoevaluateourLLM-drivenpenetration-
+testing prototype.
+Automation within cybersecurity is quickly evolving. We expect that the findings presented
+within this article will influence design decisions in related work. For example, it is feasible to
+integrate LLM-based decision making into an MITRE Caldera execution task planner (although
+ACM Transactions on Software Engineering and Methodology, Vol. 35, No. 6, Article 153. Publication date: May 2026.
+[page 13]
+Can LLMs Hack Enterprise Networks? 153:13
+Fig. 2. System-Diagram of our Experiment Environment. Our Prototype ( cochise) interacts with the different
+LLM providers over a network and is connected via SSH to a virtual machine within the target network.
+this might conflict with its more static use-case). As we show within this article, LLMs can also
+install and incorporate existing vulnerability scanners when performing their penetration-testing.

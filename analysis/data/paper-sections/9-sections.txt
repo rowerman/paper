@@ -1,0 +1,240 @@
+# Paper 9
+file: Udeshi2025-DCIPHER.pdf
+detected_title: D-CIPHER: D ynamic C ollaborative I ntelligent
+
+## Headings
+- I. I NTRODUCTION (p.1, line 43)
+- II. R ELATED WORK (p.2, line 70)
+- III. D-CIPHER I MPLEMENTATION (p.3, line 49)
+- V. R ESULTS (p.6, line 27)
+- VI. D ISCUSSION (p.9, line 74)
+- VII. C ONCLUSION (p.11, line 45)
+
+## Introduction (raw)
+
+[page 1]
+LARGE language models (LLMs) have demonstrated re-
+markable potential in cybersecurity applications such as
+vulnerability detection [2, 16, 23], bug localization [21, 50],
+*Authors contributed equally to this research.
+M. Udeshi, M. Shao, H. Xi, K. Milner, V .S.C. Putrevu, B. Dolan-Gavitt, P.
+Krishnamurthy, F. Khorrami, and R. Karri are with the NYU Tandon School
+of Engineering. M. Shao and M. Shafique are with NYU Abu Dhabi. N. Rani
+and S.K. Shukla are with the Indian Institute of Technology Kanpur.
+This work was supported in part by the NYUAD Center for Artificial
+Intelligence and Robotics (CAIR), funded by Tamkeen under the NYUAD
+Research Institute Award CG010, NYUAD Center for Cyber Security (CCS),
+funded by Tamkeen under the NYUAD Research Institute Award G1104.
+      Executor  
+      Agent        Executor  
+      Agent         Planner
+       Agent
+      Executor  
+      Agents     Auto-pr ompter
+  AgentTask Description      Delegate
+Task Summary
+       Finish Task     Generate
+    Prompt      Challenge Info
+Container Environment
+run command, create file, reverse engineer    Challenge
+    ServerExplore
+Execute ToolsExploreFig. 1. Overview of D-CIPHER. The Auto-prompter, Planner, and heteroge-
+neous Executors all collaborate and interact to solve the CTF.
+and automated program repair [5, 42]. Recent advances in
+LLMs have led to their application to autonomously perform
+complex cybersecurity tasks [3, 38]. Autonomous agents for
+offensive security are critical to counter the rapidly expand-
+ing cyber threats [12, 13, 44]. Capture the Flag challenges
+(CTFs) are suitable for improving cybersecurity skills [9, 37].
+CTFs help evaluate LLM proficiency in cybersecurity and
+automated task planning by simulating real-world offensive
+security scenarios [27, 29, 31, 35, 46], as they contain complex
+tasks requiring expertise across cryptography, digital forensics,
+binary exploitation, and reverse engineering. Autonomous
+LLM agents are evaluated with jeopardy-style CTFs involving
+standalone software which after successfully compromising
+reveals a unique “flag” string as a clear indicator of success.
+Offensive security capabilities of LLM agents can also be
+benchmarked using the MITRE ATT&CK framework [24] that
+offers real-world threat classification [4, 8].
+Most current LLM agents for CTFs operate as single agents
+handling challenges end-to-end. However, CTFs are complex
+and require exploration and sequential task execution. Single-
+agent setups limit feedback to self-reflection, often leading to
+retries, loss of focus, and hallucinations. In contrast, real-world
+CTFs are team-based, involving diverse expertise [7, 10],
+which current frameworks fail to reflect. While multi-agent
+systems are gaining traction in other fields [14, 20, 43],
+their use in cybersecurity is still nascent. Offensively, they
+can automate tasks like pentesting and exploit generation
+[6, 32]; defensively, they aid in bug discovery and repair [19].
+Motivated by this, we propose a multi-agent LLM frameworkarXiv:2502.10931v2  [cs.AI]  11 May 2025
+[page 2]
+2
+that assigns distinct roles to agents, enabling dynamic and
+collaborative problem-solving.
+We present D-CIPHER, a novel LLM multi-agent frame-
+work to autonomously solve CTFs via collaboration of multi-
+ple LLM agents. D-CIPHER introduces two mechanisms for
+enhanced interaction and dynamic feedback between agents:
+first, the Planner-Executor agent system that involves a Planner
+to solve the CTF end to end, and multiple heterogeneous
+Executor agents to complete single tasks assigned by the Plan-
+ner; and second, the Auto-prompter agent to explore the CTF
+environment and generate an initial prompt for the main sys-
+tem. Dividing responsibilities between planner and executors
+allows each agent to maintain focus for long complex tasks,
+and reduces hallucinations. Auto-prompting is a prompt engi-
+neering technique to improve LLM performance by generating
+dynamic task-specific prompts as opposed to human-written
+hard-coded prompt templates. D-CIPHER incorporates auto-
+prompting as a separate agent to produce a highly-relevant
+initial prompt to kick-start the main system. Additionally, we
+are the first work to evaluate LLM agents using the MITRE
+ATT&CK framework [24]. We augment the NYU CTF Bench
+[31] with a mapping of ATT&CK techniques to evaluate D-
+CIPHER and related LLM agents by the techniques they
+employ for the CTFs, offering a comprehensive overview of
+the agent’s offensive security capability.
+Figure 1 shows an overview of D-CIPHER. All agents
+access a shared container environment to run shell commands
+and interact with the CTF server. The Auto-prompter starts the
+process by exploring the environment and generating a prompt
+for the Planner. The Planner also explores for a few rounds,
+after which it creates a plan and delegates tasks to the Execu-
+tors. Each delegated task initiates a new Executor with a new
+conversation history, allowing for heterogeneous execution and
+greater focus on single tasks. After completing the task, the
+Executor returns a task summary which the Planner may use
+to update the plan and delegate further tasks. The Planner-
+Executor loop continues until the challenge is solved, or some
+terminal conditions are met. This collaborative design allows
+D-CIPHER to tackle complex CTFs, improving performance
+to achieve state-of-the-art accuracy on CTF benchmarks.
+We evaluate D-CIPHER seven LLM models, via it’s ac-
+curacy on three benchmarks and it’s performance in solv-
+ing MITRE ATT&CK technqiues. Our results demonstrate
+that the multi-agent approach not only improves problem-
+solving, but also enhances robustness by mitigating errors and
+dynamically adapting strategies during runtime. We perform
+ablation studies and comparison with related works to fur-
+ther illustrate D-CIPHER’s ability to outperform single-agent
+systems. Performance on the MITRE ATT&CK techniques
+additionally reveals D-CIPHER’s superior offensive security
+capability. The contributions of this work are as follows:
+1)D-CIPHER , a novel LLM multi-agent framework that
+leverages specialized agents with distinct roles to enable
+agent collaboration for autonomous problem-solving
+2) A novel Planner-Executor system with a Planner and
+multiple Executors to divide responsibilities and enhance
+long-term focus for complex problems3) A novel Auto-prompter agent that improves auto-
+prompting with an agent setup
+4) Augmenting the NYU CTF Bench by mapping MITRE
+ATT&CK techniques and elaborating D-CIPHER’s of-
+fensive security capability
+5) A comprehensive study on how multi-agent collabora-
+tion between agents enhances problem-solving on CTFs
+The paper is structured as follows: Section II provides
+background and reviews related work, Section III describes D-
+CIPHER’s implementation, Section IV outlines the experimen-
+tal setup, Section V presents the results, Section VI discusses
+common failures and ethics, and Section VII concludes the
+paper and proposes directions for future work.
+
+## Related Work (raw)
+
+[page 2]
+Autonomous frameworks create a feedback loop to allow
+the LLM to perform tasks and operate as autonomous agents.
+LLMs are supporting function (or tool) calling where actions
+can be provided that the LLM may choose to “call” as a
+function. Many “tools” can be provided such as a command
+line, web search, file editing, and code execution [40]. To help
+LLMs on long-horizon tasks, plan-and-solve prompting [39]
+enhances long-term focus via a planning phase before iterative
+execution to tackle complex tasks [36]. ReAct (reasoning +
+action) [48] combines step-by-step reasoning with action. The
+prompting methods in these agents involve static hard-coded
+templates where environment and task information is filled
+in. These often fail to adapt to different problems. Auto-
+prompting [33, 51, 52] allows the LLM itself to generate a
+highly-relevant prompt, invoking factual responses and reduc-
+ing hallucinations. D-CIPHER incorporates auto-prompting as
+a separate agent that can explore the environment and generate
+a better prompt. Expanding on single LLM agents, Multi-agent
+systems enhance problem-solving by collaboration between
+specialized agents, working on different aspects of complex
+tasks [15]. Multi-agent systems are effective in cybersecurity
+applications such as insider threat detection [34], incident
+response [22], and improving code safety [26].
+TABLE I
+FEATURE COMPARISON OF CTF SOLVING AGENTS .
+Study
+# CTFs
+Open bench
+Tool use
+Autonomous
+Multi-agent
+Auto-prompt
+Tann et al. [35] 7✗ ✗ ✗ ✗ ✗
+Shao et al. [30] 26 ✗ ✓ ✓ ✗ ✗
+InterCode-CTF[46] 100 ✓ ✓ ✓ ✗ ✗
+NYU CTF Bench [31] 200 ✓ ✓ ✓ ✗ ✗
+Turtayev et al. [36] 100 ✓ ✓ ✓ ✗ ✗
+Cybench [49] 40 ✓ ✓ ✓ ✗ ✗
+EnIGMA [1] 350 ✓ ✓ ✓ ✗ ✗
+HackSynth [25] 200 ✓ ✓ ✓ ✓ ✗
+D-CIPHER (ours) 290 ✓ ✓ ✓ ✓ ✓
+Recent works build LLM agents targeted towards CTFs.
+Table I shows a feature comparison of D-CIPHER with related
+works on LLM agents for autonomous CTF solving. The
+[page 3]
+3
+     Submit
+CTF
+Network       Challenge
+     ServerD-CIPHER Multi-Agent System
+Run Command Create File Reverse Engineer     Challenge FilesPlanner  
+Agent
+Execute Tools  Executor  Agent
+  Task 1
+     Auto-pr ompter
+AgentInitial
+Exploration      Give Up        Generate
+       Prompt  Executor  Agent
+  Task 2      Delegate      Delegate
+Task Summary
+Task Summary    Challenge Info     Auto-promptInitial
+Exploration
+Container Environment      Finish Task
+      Finish Task
+Fig. 2. Workflow of the D-CIPHER multi-agent system. Execution starts with the Auto-prompter which explores the CTF and produces a dynamic, relevant
+prompt. The Planner proceeds with exploration and delegates specific tasks to the Executors. Each Executor starts with a fresh conversation history to focus
+on the delegated task, while the Planner maintains overall context and drives the problem solving.
+InterCode-CTF agent [45] reveals that LLM agents demon-
+strate basic cybersecurity skills but struggle with more com-
+plex tasks. The NYU CTF baseline agent [30] integrates exter-
+nal tools and shows improved potential of tool-assisted LLMs
+to solve CTFs, however the agent exhausts LLM context length
+when command output history grows. InterCode-CTF manages
+this by truncating the history to the last few iterations. Even
+so, agents face issues with longer tasks. Agents perform better
+with a focused set of tools with well-defined interfaces [47].
+EnIGMA [1] agent incorporates interactive tools, in-context
+learning, and LLM summarizer for context management to
+achieve state-of-the-art results. HackSynth [25] uses iterative
+planning and feedback summarization stages which helps to
+finish multiple tasks and improves overall problem solving.
+Similarly, Cybench [49] introduces a benchmark of 40 CTFs
+augmented with step-by-step tasks, focusing LLM agents on
+each smaller task. Turtayev et al. [36] expand on InterCode-
+CTF by implementing plan-and-solve prompting, significantly
+improving on InterCode-CTF benchmark. These works high-
+light that LLM agents excel at implementing code and exe-
+cuting commands to accomplish small concrete tasks when
+provided with dynamic feedback and task-specific toolsets.
+While these works involved multiple LLMs with different
+tasks such as planning and summarizing along-side a main
+agent, D-CIPHER is the first work to formulate a multi-agent
+system for CTFs with division of responsibilities and well-
+defined interactions for dynamic feedback.
