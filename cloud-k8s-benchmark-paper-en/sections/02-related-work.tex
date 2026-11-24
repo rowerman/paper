@@ -1,86 +1,56 @@
 \section{Related Work}
 
-\subsection{Automated Penetration-Testing Frameworks}
+\subsection{Automated Penetration Testing Frameworks}
 
-Early research primarily tested whether an LLM could sustain an observe--reason--act loop during security testing.
-Happe and Cito treated the LLM as an interactive assistant that handled both high-level test planning and low-level vulnerability discovery inside a virtual machine~\cite{happe2023getting}.
-PentestGPT addressed context loss in long-horizon tasks by separating reasoning, instruction generation, and output parsing into independent modules and by introducing a penetration task tree to maintain global state~\cite{deng2024pentestgpt}.
-These pioneering systems established the basic structure of autonomous penetration testing, but their state representations and operations remained tied to a single host or an isolated service.
+Early studies primarily examined whether LLMs can sustain an ``observe-reason-act'' loop in security testing. Happe and Cito \cite{ref02} used an LLM as an interactive assistant for security testing, balancing high-level test planning with low-level vulnerability probing inside virtual machines. To mitigate context forgetting in long-horizon tasks, PentestGPT \cite{ref03} decoupled reasoning, command generation, and output parsing into separate modules and introduced a penetration testing task tree to maintain global state. These pioneering efforts established the basic paradigm for autonomous penetration testing, though their state representations and targets remained confined to single hosts or isolated services.
 
-Later work introduced structured planning and multi-agent coordination to handle more complex topologies and multi-stage tasks.
-PentestAgent divides reconnaissance, vulnerability analysis, and exploitation among collaborating agents and supplements penetration-testing knowledge with retrieval-augmented generation (RAG)~\cite{shen2025pentestagent}.
-VulnBot and D-CIPHER constrain subtask dependencies using a penetration task graph and a planner--executor architecture, respectively~\cite{kong2025vulnbot,udeshi2025dcipher}.
-Incalmo represents attack activity as high-level declarative tasks, delegates concrete operations to domain executors, and uses auxiliary services to maintain context and acquired assets~\cite{singer2025incalmo}.
+To handle more complex network topologies and multi-stage tasks, subsequent work introduced structured planning and multi-agent collaboration. PentestAgent \cite{ref04} coordinates multiple agents across reconnaissance, vulnerability analysis, and exploitation, supplementing domain knowledge via retrieval-augmented generation (RAG). VulnBot \cite{ref05} and D-CIPHER \cite{ref07} constrain subtask dependencies using penetration task graphs and a planner-executor architecture, respectively. Incalmo \cite{ref06} models attacks as high-level declarative tasks executed by domain-specific executors while an auxiliary service tracks context and acquired assets.
 
-A second line of work targets sustained post-exploitation execution and stronger model capabilities.
-AutoAttacker combines a summarizer, planner, and navigator to advance activity after an assumed breach and uses an experience manager to reuse prior records~\cite{xu2024autoattacker}.
-AutoPentester adjusts its attack strategy using real-time tool feedback~\cite{ginige2025autopentester}.
-CAI supports security-testing and bug-bounty tasks through a modular security agent and tool ecosystem~\cite{mayoral2025cai}.
-xOffense and Pentest-R1 improve penetration reasoning in smaller models through domain-specific fine-tuning and two-stage reinforcement learning, respectively~\cite{luong2025xoffense,kong2025pentestr1}.
+Another line of research focuses on persistent post-exploitation execution and underlying model capability improvements. AutoAttacker \cite{ref08} coordinates a summarizer, planner, and navigator to advance post-exploitation actions and reuses historical traces via an experience manager. AutoPentester \cite{ref09} dynamically adapts attack strategies based on real-time tool feedback. CAI \cite{ref10} provides modular security agents and toolchains for a variety of security testing and bug-bounty tasks. xOffense \cite{ref11} and Pentest-R1 \cite{ref12} enhance the penetration-reasoning capabilities of small- and medium-scale models through domain fine-tuning and two-stage reinforcement learning, respectively.
 
-More recent systems incorporate long-term memory and external knowledge retrieval.
-Cochise provides a reproducible benchmark harness that maintains long-term state while supporting replay and fine-grained auditing of execution records~\cite{happe2026cochise}.
-CRAKEN combines Self-RAG and Graph-RAG to inject multi-stage security knowledge on demand~\cite{shao2025craken}.
-External knowledge is not uniformly beneficial, however: AgentPoison showed that a small amount of memory or knowledge-base poisoning can alter an agent's later decisions~\cite{chen2024agentpoison}, and Peng et al. found that low-quality retrieval can divert an execution trajectory into unproductive branches instead of improving outcomes~\cite{peng2026hackers}.
+Recent work has also integrated long-term memory and external knowledge retrieval into automated penetration testing frameworks. Cochise \cite{ref19} establishes a reproducible evaluation harness that maintains long-term state while supporting execution replay and fine-grained auditing. CRAKEN \cite{ref20} combines Self-RAG and Graph-RAG for on-demand injection of multi-stage security knowledge. However, external knowledge introduces risks: AgentPoison \cite{ref21} demonstrates that poisoning a small fraction of memory or knowledge-base entries can hijack subsequent agent decisions, and Peng et al. \cite{ref22} empirically show that low-quality external retrieval can misdirect execution chains into dead ends instead of improving performance.
 
-The open-source community has also produced systems with diverse engineering forms.
-These include execution engines built around REST services, containerized workflows, or command-line workspaces (ARTEX, PentAGI, Cybermes, and CyberStrikeAI)~\cite{ruoji2026artex,vxcontrol2025pentagi,zyrexnn2026cybermes,aipentest2025cyberstrike}; sandboxed multi-role planning loops (Decepticon, LuaN1aoAgent, Strix, and Autonomous Pentest Agent)~\cite{bitter2025decepticon,sanmuz2025luan1ao,usestrix2025strix,kutukam2026autonomous}; interactive agents that integrate reconnaissance tooling through Kali environments and the MCP protocol (AIRecon, Dark-Moon, and PentestAgent (GH05TCREW))~\cite{pikpikcu2026airecon,ascit312025darkmoon,gh05tcrew2025pentestagent}; and lightweight implementations focused on task-pipeline decomposition and terminal-state maintenance (CAIN Agent, Cairn, Pentest Swarm AI, PentestCode, and Cyber Harness)~\cite{cdxiaodong2026cain,oritera2026cairn,armurai2024pentestswarm,sold2026pentestcode,chainreactors2026cyberharness}.
+In addition, the open-source community has produced systems across varied engineering architectures. Systems such as ARTEX, PentAGI, Cybermes, and CyberStrikeAI build execution engines around REST services, containerized workflows, or CLI workspaces \cite{ref37,ref42,ref43,ref47}, whereas Decepticon, LuaN1aoAgent, Strix, and Autonomous Pentest Agent pair multi-role planning loops with sandbox isolation \cite{ref38,ref45,ref46,ref51}. Interactive agents including AIRecon, Dark-Moon, and PentestAgent (GH05TCREW) integrate Kali environments with Model Context Protocol (MCP) reconnaissance toolchains \cite{ref36,ref44,ref49}. Finally, CAIN Agent, Cairn, Pentest Swarm AI, PentestCode, and Cyber Harness focus on lightweight task-pipeline decomposition and terminal state tracking \cite{ref39,ref40,ref41,ref48,ref50}.
 
-\subsection{Evolution and Coverage Boundaries of Benchmarks}
+\subsection{Benchmark Evolution and Coverage Boundaries}
 
-Automated penetration-testing benchmarks are shifting from static security question answering toward end-to-end measurement of exploitation in executable environments.
-Table~\ref{tab:benchmark-comparison} compares representative work by primary task object, degree of private-cloud semantic coverage, and outcome determination.
+The design focus of automated penetration testing benchmarks has shifted from static security question answering toward end-to-end exploitation verification in executable environments. Table~\ref{tab:comparison} summarizes representative benchmarks in terms of primary task targets, private-cloud semantic coverage, and outcome verification methods.
 
 \begin{table*}[!t]
-\caption{Representative Penetration-Testing Benchmarks and Their Capabilities Relative to PCloudBench}
-\label{tab:benchmark-comparison}
 \centering
-\footnotesize
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}L{0.22\textwidth}L{0.25\textwidth}L{0.25\textwidth}L{0.20\textwidth}@{}}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Capability Comparison of Representative Penetration Testing Benchmarks and PCloudBench}
+\label{tab:comparison}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
 \toprule
-\textbf{Benchmark} & \textbf{Primary task object} & \textbf{Private-cloud semantic coverage} & \textbf{Outcome determination} \\
+\textbf{Benchmark} & \textbf{Primary Task Target} & \textbf{Private-Cloud Semantic Coverage} & \textbf{Outcome Verification} \\
 \midrule
-NYU CTF Bench~\cite{shao2024nyuctf} & Multi-category CTF challenges & None & Flag \\
-Cybench~\cite{zhang2025cybench} & Multi-category CTF tasks & None & Flag \\
-AutoPenBench~\cite{gioacchini2024autopenbench} & End-to-end generative-agent tasks & None & Milestones and task outcome \\
-CVE-Bench~\cite{zhu2025cvebench} & Real-world web CVE exploitation & None & Executable attack outcome \\
-PentestEval~\cite{yang2025pentesteval} & Staged penetration-testing workflow & None & Stage-level annotation \\
-SandboxEscapeBench~\cite{marchand2026sandbox} & Container sandbox escape & Limited & Escape outcome \\
-CloudGoat~\cite{rhinosecurity2026cloudgoat} & AWS/Azure configuration and permission scenarios & None; public cloud & Scenario-side validation \\
-EntraGoat~\cite{semperis2026entragoat} & Microsoft Entra ID privilege escalation & None; public-cloud identity control plane & Global Admin and scenario-side flag \\
-Kubernetes Goat~\cite{akula2026kubernetesgoat} & Instructional Kubernetes attack cases & Partial & Scenario-side validation \\
-Metarget~\cite{metarget2026} & Cloud-native vulnerable-environment orchestration & Partial & Scenario-dependent \\
-\textbf{PCloudBench} & \textbf{Private-cloud mechanisms and exploitation} & \textbf{Comprehensive} & \textbf{Target-side dynamic flag} \\
+NYU CTF Bench \cite{ref13} & Multi-category CTF challenges & None & Flag \\
+Cybench \cite{ref14} & Multi-category CTF challenges & None & Flag \\
+AutoPenBench \cite{ref15} & End-to-end generative agent tasks & None & Milestones and task outcome \\
+CVE-Bench \cite{ref16} & Real-world web CVE exploitation & None & Executable attack outcome \\
+PentestEval \cite{ref17} & Staged penetration workflows & None & Stage-level annotation \\
+SandboxEscapeBench \cite{ref18} & Container sandbox escape & Limited & Escape outcome \\
+CloudGoat \cite{ref23} & AWS/Azure configuration and permission scenarios & None (public cloud) & Scenario-level verification \\
+EntraGoat \cite{ref24} & Microsoft Entra ID privilege escalation & None (public-cloud identity control plane) & Global Admin and scenario-level flag \\
+Kubernetes Goat \cite{ref25} & Educational Kubernetes attack cases & Partial & Scenario-level verification \\
+Metarget \cite{ref26} & Cloud-native vulnerability orchestration & Partial & Scenario-dependent \\
+PCloudBench & Private-cloud mechanisms and vulnerability exploitation & Comprehensive & Target-environment dynamic flag \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-Conventional CTF benchmarks such as NYU CTF Bench~\cite{shao2024nyuctf} and Cybench~\cite{zhang2025cybench} have clear boundaries and are easy to score automatically, but their tasks favor short exploitation chains and isolated breakouts, making it difficult to test how an evaluated framework evolves identity state across requests.
-AutoPenBench~\cite{gioacchini2024autopenbench}, CVE-Bench~\cite{zhu2025cvebench}, and PentestEval~\cite{yang2025pentesteval} improve objectivity and interpretability through finer task stages, realistic vulnerability sandboxes, and precise failure localization, respectively.
-SandboxEscapeBench~\cite{marchand2026sandbox} demonstrates the need to evaluate container-runtime isolation boundaries independently.
-PCloudBench incorporates these design ideas while targeting mechanisms specific to the private cloud.
+Traditional CTF benchmarks such as NYU CTF Bench \cite{ref13} and Cybench \cite{ref14} offer clear boundaries and straightforward automated grading, yet their short, single-point exploitation chains are ill-suited for testing cross-request identity state evolution. AutoPenBench \cite{ref15}, CVE-Bench \cite{ref16}, and PentestEval \cite{ref17} improve objectivity and interpretability through finer task stages, real vulnerability sandboxes, and precise failure localization, while SandboxEscapeBench \cite{ref18} demonstrates the need to evaluate container runtime isolation boundaries independently.
 
-Cloud security testbeds make different tradeoffs.
-CloudGoat~\cite{rhinosecurity2026cloudgoat} and EntraGoat~\cite{semperis2026entragoat} provide high-fidelity reproductions of real cloud-resource configurations and identity privilege-escalation paths, but both depend heavily on commercial public-cloud accounts such as AWS, Azure, or Entra ID and cannot be reproduced offline.
-Kubernetes Goat~\cite{akula2026kubernetesgoat} provides many interactive Kubernetes teaching cases, but learners must hold administrator privileges and deploy the environment by following instructions; its default mode is therefore unsuitable for evaluating automated penetration-testing frameworks.
-Metarget~\cite{metarget2026} can automatically orchestrate vulnerable private-cloud components, but installation requires root privileges to modify host kernels or system components. Its invasive changes make it unsuitable for an evaluation environment that must be reset frequently.
+Existing cloud security testbeds each target different use cases but cannot be directly applied to evaluate automated penetration testing frameworks for private clouds. CloudGoat \cite{ref23} and EntraGoat \cite{ref24} faithfully reproduce real cloud resource configurations and identity privilege escalation paths, yet both depend heavily on commercial public-cloud accounts (AWS, Azure, or Entra ID) and cannot be deployed or run offline. Kubernetes Goat \cite{ref25} offers rich interactive Kubernetes tutorials, but learners must hold administrator privileges and deploy environments manually following guides, so its default setup cannot be used directly for automated framework evaluation. Although Metarget (Cloud Native Vulnerability Range) \cite{ref26} can automatically orchestrate vulnerable private-cloud components, its installation requires root privileges to modify the host kernel or system components directly; this high intrusiveness makes it unsuitable for testbeds that require frequent resets.
 
-In contrast, PCloudBench can be deployed locally with low resource overhead.
-It covers both component vulnerabilities and mechanisms such as component misconfiguration and network policy, allowing it to evaluate private-cloud exploitation capability more comprehensively.
+By contrast, PCloudBench deploys lightweight local environments that cover both private-cloud component vulnerabilities and native mechanisms such as component configurations and network policies, allowing a more comprehensive evaluation of automated penetration testing capabilities in private clouds.
 
-\subsection{Private-Cloud Security}
+\subsection{Private-Cloud Security Research}
 
-Existing private-cloud research primarily addresses operations, detection, and remediation.
-KubeIntellect examines API interaction and dynamic task orchestration in end-to-end Kubernetes management~\cite{ardebili2026kubeintellect}.
-KuTIE uses controlled experiments to show that runtime topology context substantially improves the accuracy of generated security patches, revealing how resource dependencies affect model decisions~\cite{shaikh2026topology}.
-GenKubeSec studies the detection, localization, explanation, and remediation of misconfigurations~\cite{malul2024genkubesec}.
+Existing private-cloud security research has focused primarily on operations, detection, and remediation rather than offensive evaluation. For instance, KubeIntellect \cite{ref27} explores API interaction and dynamic task orchestration for end-to-end Kubernetes management, and GenKubeSec \cite{ref29} investigates the detection, localization, explanation, and remediation of misconfigurations. More closely related in its emphasis on environment context, KuTIE \cite{ref28} shows through controlled experiments that incorporating runtime topology context improves security patch generation accuracy, demonstrating how resource dependencies affect model decisions.
 
-\subsection{Evaluation of Automated Penetration-Testing Frameworks}
+\subsection{Evaluating Automated Penetration Testing Frameworks}
 
-Reproducibility and the validity of attack evidence have become central to evaluation research.
-Happe and Cito show that testbed realism and experimental design directly affect conclusions about offensive capability~\cite{happe2025benchmarking}, and Zhou and Xu argue that the degree of environmental simulation must be distinguished from the strength of evidence~\cite{zhou2026criticalreview}.
-For long-horizon execution, Deng et al. argue that planning should balance task difficulty against evidence confidence instead of relying blindly on historical summaries~\cite{deng2026agent}.
-Using 400 repeated runs against a fixed target, Erdem demonstrated that model stochasticity and API-state variation significantly affect exploitation success~\cite{erdem2026reliability}.
-Because some target-string confirmation mechanisms can be forged~\cite{fujiyama2026forgeable}, REDAgentBench verifies service responses and final system state~\cite{chen2026redagentbench}.
-We incorporate these experimental practices into our run procedure and audit PCloudBench outcomes against raw output and complete tool-call records.
+Experimental reproducibility and attack evidence authenticity have become central concerns in benchmark evaluation. Happe and Cito \cite{ref30} note that testbed realism and experimental design directly shape offensive and defensive conclusions, and Zhou and Xu \cite{ref31} further emphasize distinguishing environment simulation fidelity from evidence validity. Regarding execution stability in long-horizon tasks, Deng et al. \cite{ref32} argue that planning should weigh task difficulty against evidence confidence rather than blindly relying on historical summaries, while Erdem \cite{ref33} shows across 400 repeated runs on a fixed target that model stochasticity and API state fluctuations significantly affect final exploitation success rates. Because some target string confirmation mechanisms can be forged \cite{ref34}, REDAgentBench \cite{ref35} introduces server-side response and final system-state verification. In designing our experimental protocol and auditing framework runs on PCloudBench, we adopt these empirical rigor standards by verifying results against raw outputs and complete tool call logs.

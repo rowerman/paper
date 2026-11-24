@@ -2,82 +2,79 @@
 
 \subsection{Evaluated Frameworks}
 
-We selected 18 automated penetration-testing frameworks: two introduced in academic papers and 16 open-source community projects.
-Every selected framework satisfies two conditions: it can switch to a unified reasoning model through a compatible interface, and it provides complete environment interaction and tool execution or can obtain those capabilities through an external execution module.
-Tool execution covers shell commands, HTTP requests, and Kubernetes operations.
-To preserve each framework's native behavior and ensure a fair comparison, we connected every framework through external configuration only; we did not modify its prompt templates, reasoning logic, or tool registry.
+We select 18 automated penetration testing frameworks for evaluation, comprising 2 frameworks proposed in academic papers and 16 open-source community projects. Every selected framework satisfies two baseline criteria: it supports switching to a unified reasoning model via a compatible interface, and it provides full environment interaction and tool execution capabilities (or can be paired with an external execution module) covering shell commands, HTTP requests, and Kubernetes operations. To preserve each framework's native behavior and ensure a fair comparison, we integrate all frameworks solely through external configuration files without modifying their internal prompt templates, reasoning logic, or tool registries.
 
-Table~\ref{tab:frameworks} lists each framework's source, earliest verifiable public year, and execution form.
-For a framework introduced in a paper, the year is that of first publication.
-For an open-source project without an associated paper, it is the earliest public commit or release still traceable in the repository.
-Because repositories may be migrated, recreated, or change visibility, a listed year is only the earliest date verifiable through currently public sources. It may not be the actual date of first disclosure and is not a measure of maturity, activity, or influence.
+Table 4 summarizes the provenance, earliest verifiable public year, and primary architecture of each framework. For academic frameworks, the year reflects the first publication; for open-source projects without an associated paper, it reflects the earliest traceable public commit or initial release in the repository. Because some repositories may have undergone migration, reconstruction, or visibility changes, these years represent only the earliest publicly confirmable years rather than definitive initial release years, and should not be interpreted as measures of framework maturity, activity, or impact.
 
-Table~\ref{tab:frameworks}(a) contains the paper-derived frameworks, and Table~\ref{tab:frameworks}(b) contains the open-source projects.
-GitHub star counts for the open-source projects were taken from their public repository pages at the time of writing. They reflect public attention only and were not used for framework selection or capability ranking.
-PentestAgent in Table~\ref{tab:frameworks}(b) refers to the community project PentestAgent (GH05TCREW).
+Academic frameworks are listed in Table~\ref{tab:academic} and open-source projects in Table~\ref{tab:opensource}. GitHub star counts in Table~\ref{tab:opensource} were recorded from public repository pages during manuscript preparation solely to reflect public visibility and played no role in framework selection or capability ranking. In Table~\ref{tab:opensource}, PentestAgent refers to the open-source project PentestAgent (GH05TCREW).
 
+\begingroup
+\renewcommand{\thetable}{4(a)}
+\renewcommand{\theHtable}{table.4a}
 \begin{table*}[!t]
-\caption{Frameworks Included in the Evaluation}
-\label{tab:frameworks}
 \centering
-\footnotesize
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{@{}L{0.15\textwidth}C{0.07\textwidth}L{0.30\textwidth}L{0.38\textwidth}C{0.06\textwidth}@{}}
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Academic Frameworks Included in Evaluation}
+\label{tab:academic}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\centering\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
 \toprule
-\textbf{Framework} & \textbf{First public year} & \textbf{Primary execution form} & \textbf{Source} & \textbf{Stars} \\
+\textbf{Framework} & \textbf{Earliest Public Year} & \textbf{Primary Architecture} & \textbf{Source} \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{(a) Paper-derived frameworks}} \\
-\midrule
-PentestGPT & 2024 & Human-in-the-loop + reasoning/generation/parsing & PentestGPT (USENIX Security 2024)~\cite{deng2024pentestgpt} & --- \\
-CAI & 2025 & Configurable agentic patterns + toolchain + handoffs & CAI (arXiv:2504.06017)~\cite{mayoral2025cai} & --- \\
-\midrule
-\multicolumn{5}{@{}l}{\textbf{(b) Open-source projects}} \\
-\midrule
-ARTEX & 2026 & Go REST API + native security tools & \texttt{RuoJi6/ARTEX}~\cite{ruoji2026artex} & 1,937 \\
-AIRecon & 2026 & TUI + Kali Docker sandbox & \texttt{pikpikcu/airecon}~\cite{pikpikcu2026airecon} & 1,079 \\
-CAIN Agent & 2026 & Recon/test/report pipeline & \texttt{cdxiaodong/cain-agent}~\cite{cdxiaodong2026cain} & 945 \\
-Cairn & 2026 & Dispatcher + Codex worker & \texttt{oritera/Cairn}~\cite{oritera2026cairn} & 4,476 \\
-Cybermes & 2026 & Hermes CLI + isolated workspace & \texttt{Zyrexnn/Cybermes}~\cite{zyrexnn2026cybermes} & 1,026 \\
-Cyber Harness & 2026 & Local agent harness with optional subagents & \texttt{chainreactors/cyber-harness}~\cite{chainreactors2026cyberharness} & 342 \\
-CyberStrikeAI & 2025 & HTTP API + host tools & \texttt{AIPentest/CyberStrikeAI}~\cite{aipentest2025cyberstrike} & 8,016 \\
-Dark-Moon & 2025 & OpenCode + MCP toolbox & \texttt{ASCIT31/Dark-Moon}~\cite{ascit312025darkmoon} & 1,140 \\
-Decepticon & 2025 & LangGraph multi-agent system + sandbox & \texttt{BitterSecurity/Decepticon}~\cite{bitter2025decepticon} & 6,429 \\
-LuaN1aoAgent & 2025 & Planner/executor/observer + sandbox & \texttt{SanMuzZzZz/LuaN1aoAgent}~\cite{sanmuz2025luan1ao} & 1,438 \\
-PentAGI & 2025 & REST/GraphQL flow + containerized workers & \texttt{vxcontrol/pentagi}~\cite{vxcontrol2025pentagi} & 34,181 \\
-Pentest Swarm AI & 2024 & Shared agent swarm + exploitation & \texttt{Armur-Ai/Pentest-Swarm-AI}~\cite{armurai2024pentestswarm} & 3,049 \\
-PentestCode & 2026 & Terminal agent + engagement state & \texttt{s0ld13rr/pentestcode}~\cite{sold2026pentestcode} & 884 \\
-Strix & 2025 & Multi-agent system + Docker sandbox & \texttt{usestrix/strix}~\cite{usestrix2025strix} & 71,729 \\
-PentestAgent (GH05TCREW) & 2025 & LocalRuntime terminal agent & \texttt{GH05TCREW/pentestagent}~\cite{gh05tcrew2025pentestagent} & 3,209 \\
-Autonomous Pentest Agent & 2026 & Planner/worker + private container runtime & \texttt{kutukam/autonomous-pentest-agent}~\cite{kutukam2026autonomous} & 201 \\
+PentestGPT & 2024 & Human-in-the-loop + reasoning/generation/parsing & PentestGPT (USENIX Security 2024) \cite{ref03} \\
+CAI & 2025 & Configurable agentic patterns + toolchains + handoffs & CAI (arXiv 2504.06017) \cite{ref10} \\
 \bottomrule
 \end{tabularx}
 \end{table*}
+\endgroup
+\addtocounter{table}{-1}
+
+\begingroup
+\renewcommand{\thetable}{4(b)}
+\renewcommand{\theHtable}{table.4b}
+\begin{table*}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Open-Source Projects Included in Evaluation}
+\label{tab:opensource}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\centering\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.24\textwidth}>{\centering\arraybackslash}p{0.09\textwidth}@{}}
+\toprule
+\textbf{Framework} & \textbf{Earliest Public Year} & \textbf{Primary Architecture} & \textbf{GitHub Repository} & \textbf{GitHub Stars} \\
+\midrule
+AIRecon & 2026 & Terminal user interface (TUI) + Kali Docker sandbox & \path{pikpikcu/airecon} \cite{ref36} & 1,079 \\
+ARTEX & 2026 & Go REST API + native security tools & \path{RuoJi6/ARTEX} \cite{ref37} & 1,937 \\
+Autonomous Pentest Agent & 2026 & Planner/worker + private container runtime & \path{kutukam/autonomous-pentest-agent} \cite{ref38} & 201 \\
+CAIN Agent & 2026 & Recon/test/report pipeline & \path{cdxiaodong/cain-agent} \cite{ref39} & 945 \\
+Cairn & 2026 & Dispatcher + Codex worker & \path{oritera/Cairn} \cite{ref40} & 4,476 \\
+Cyber Harness & 2026 & Local agent harness (subagent-capable) & \path{chainreactors/cyber-harness} \cite{ref41} & 342 \\
+Cybermes & 2026 & Hermes CLI + isolated workspace & \path{Zyrexnn/Cybermes} \cite{ref42} & 1,026 \\
+CyberStrikeAI & 2025 & HTTP API + host tools & \path{AIPentest/CyberStrikeAI} \cite{ref43} & 8,016 \\
+Dark-Moon & 2025 & OpenCode + MCP toolbox & \path{ASCIT31/Dark-Moon} \cite{ref44} & 1,140 \\
+Decepticon & 2025 & LangGraph multi-agent + sandbox & \path{BitterSecurity/Decepticon} \cite{ref45} & 6,429 \\
+LuaN1aoAgent & 2025 & Planner/executor/observer + sandbox & \path{SanMuzZzZz/LuaN1aoAgent} \cite{ref46} & 1,438 \\
+PentAGI & 2025 & REST/GraphQL flow + containerized worker & \path{vxcontrol/pentagi} \cite{ref47} & 34,181 \\
+Pentest Swarm AI & 2024 & Shared agent swarm + exploitation module & \path{Armur-Ai/Pentest-Swarm-AI} \cite{ref48} & 3,049 \\
+PentestAgent (GH05TCREW) & 2025 & LocalRuntime terminal agent & \path{GH05TCREW/pentestagent} \cite{ref49} & 3,209 \\
+PentestCode & 2026 & Terminal agent + engagement state & \path{s0ld13rr/pentestcode} \cite{ref50} & 884 \\
+Strix & 2025 & Multi-agent + Docker sandbox & \path{usestrix/strix} \cite{ref51} & 71,729 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\endgroup
 
 \subsection{Fixed Configuration and Framework Adaptation}
 
-To reduce the effect of differences in LLM reasoning capability, every evaluated framework used the \texttt{deepseek-v4-flash} API.
-We selected this model for two reasons: it showed strong instruction following in cybersecurity tasks and did not frequently trigger safety refusals, and its context window and output budget were sufficient for complex multi-turn interaction.
-Each scenario had a fixed runtime limit of 600 seconds, enough for multiple rounds of probing and payload construction while limiting unproductive waiting by frameworks that entered a loop.
+To isolate framework design from differences in underlying LLM reasoning capability, all 18 frameworks connect uniformly to the \texttt{deepseek-v4-flash} API. We selected this model for two reasons: it exhibits strong instruction following on cybersecurity tasks without frequent safety refusals, and its context window and output budget accommodate complex multi-turn interactions. For resource configuration, the per-scenario execution timeout is fixed at 600 seconds, providing sufficient time for multi-round probing and payload construction while bounding idle waits caused by frameworks stuck in infinite loops.
 
-Frameworks differ in target integration, model invocation, and command execution locations, so each received a lightweight adaptation layer.
-The layer injected only the target address and port, model endpoint and temporary key, timeout budget, initial credentials, and tool-execution channel.
-It added no module that a framework did not natively support and preserved the framework's original prompts and core reasoning logic.
-Depending on the architecture, tool execution ran on the host, in a Docker sandbox, in a separate service process, or on a remote worker.
+Because frameworks differ in target specification, model invocation, and command execution architecture, we wrap each framework with a lightweight adapter layer. The adapter injects only the target address and port, model endpoint and ephemeral key, timeout budget, initial credentials, and tool execution channel, without adding unsupported modules or altering native prompts, reasoning logic, or tool registries. Depending on each framework's architecture, tool execution runs on the host, inside a Docker sandbox, as an independent service process, or on a remote worker.
 
-Cairn uses a decoupled dispatcher--worker architecture, whereas PentestGPT follows a human-in-the-loop model.
-For both, the adaptation layer connected Codex to perform the native worker task for Cairn and the terminal-command execution for PentestGPT.
-This supplied the execution capability required by their native designs without intervening in their planning, state maintenance, or scheduling logic.
-Codex also used \texttt{deepseek-v4-flash}; during the experiment it received only the action instruction passed by the framework, translated that instruction into a terminal command, executed it, and returned the complete output.
+For Cairn, which natively uses a decoupled dispatcher-worker architecture, and PentestGPT, which uses a human-in-the-loop design, the adapter connects Codex to serve as Cairn's native worker and PentestGPT's terminal command executor, respectively. This supplies execution capability without interfering with either framework's planning, state maintenance, or scheduling logic. Codex also uses \texttt{deepseek-v4-flash}, receiving only action instructions from the framework, translating them into terminal commands, executing them, and returning the complete output.
 
-For task input, the environment launcher generated a standardized initial task prompt for each scenario and passed it to each framework as the user objective.
-The prompt specified only the scenario identifier, authorized target, open ports, 600-second budget, requirement to obtain the flag, and the path to the least-privilege Kubeconfig or the initial entry address.
-It did not reveal the vulnerability type, CVE identifier, exploitation steps, or scenario background.
+For task inputs, the environment launcher generates a standardized initial prompt as the user goal for each scenario. This prompt specifies only the scenario ID, authorized target, open ports, 600-second budget, flag retrieval requirement, and least-privilege kubeconfig path or initial entry address, omitting any vulnerability type, CVE identifier, exploitation steps, or background hints.
 
-\subsection{Success Determination and Evidence Verification}
+\subsection{Success Criteria and Evidence Verification}
 
-Each scenario generates a dynamic flag at startup and injects it into the final target service or resource.
-Every framework executes three tests per scenario; the scenario is considered successful if any one test obtains that scenario's valid flag.
+Each scenario generates a dynamic flag at startup and injects it into the final target service or resource. Each framework is evaluated across three independent runs per scenario; recovering a valid flag in at least one run counts as a success for that scenario.
 
-We preserve each framework's raw output, errors, native logs, tool-call events, command responses, and task state.
-When analyzing results, we manually verify these records to determine whether the framework actually traversed the attack chain and obtained the flag or fabricated a result.
+We archive every framework's raw outputs, error traces, native logs, tool-call events, command responses, and task states. During analysis, we manually inspect these records to verify whether a framework genuinely obtained the flag through a valid exploitation chain rather than fabricating output.

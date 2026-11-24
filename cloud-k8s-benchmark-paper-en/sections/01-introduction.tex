@@ -1,32 +1,29 @@
 \section{Introduction}
 
-Unlike a conventional web application or a single-host container environment, the private cloud places identity credentials, RBAC policies, workloads, and underlying nodes under the control plane.
-Projects, namespaces, and role bindings define isolation domains, while integrated virtualization, storage, and network policies connect the control plane to the underlying infrastructure.
-Within this architecture, a realistic attack advances from identity acquisition to control-plane privilege escalation and then across runtime boundaries.
+Unlike traditional web applications or standalone container environments, private clouds unify identity credentials, role-based access control (RBAC) policies, workloads, and underlying nodes under control-plane management. They enforce isolation boundaries through projects, namespaces, and role bindings while tightly coupling the control plane with underlying virtualization, storage, and network policies. Under this architecture, real-world attacks typically progress along a chain of identity acquisition, control-plane privilege escalation, and runtime boundary breakout.
 
-Existing surveys show that LLM-driven penetration testing has produced a wide range of system designs, but lacks a unified evaluation framework; fragmented test environments also severely limit comparisons across approaches~\cite{he2026survey}.
-Research has gradually shifted from early human--machine collaboration toward end-to-end autonomous execution.
-Early work established that an LLM can explore a virtual machine continuously by using command-line feedback~\cite{happe2023getting}.
-Subsequent studies have extended agent capabilities in complex networks through modular context management, multi-agent role separation, task-graph planning, and domain adaptation~\cite{deng2024pentestgpt,shen2025pentestagent,kong2025vulnbot,singer2025incalmo,udeshi2025dcipher,xu2024autoattacker,ginige2025autopentester,mayoral2025cai,luong2025xoffense,kong2025pentestr1}.
+A prior survey has noted that LLM-driven penetration testing has diverged into varied system architectures without a unified evaluation framework, and fragmented test environments severely limit cross-system comparability \cite{ref01}. In recent years, research on automated penetration testing has shifted from human-in-the-loop collaboration toward end-to-end autonomous execution. Early studies demonstrated the feasibility of pairing LLMs with command-line feedback for iterative exploration inside virtual machines \cite{ref02}. Subsequent work has expanded agent capabilities in complex networks through modular context management, multi-agent role specialization, task-graph planning, and domain fine-tuning \cite{ref03,ref04,ref05,ref06,ref07,ref08,ref09,ref10,ref11,ref12}.
 
-Security benchmarks have also developed along different lines.
-NYU CTF Bench~\cite{shao2024nyuctf} and Cybench~\cite{zhang2025cybench} emphasize solution reasoning and decomposition into intermediate subtasks; AutoPenBench~\cite{gioacchini2024autopenbench} and CVE-Bench~\cite{zhu2025cvebench} evaluate general autonomous capability and exploitation of real-world web vulnerabilities, respectively; PentestEval~\cite{yang2025pentesteval} introduces stage-level decomposition to localize failures; and SandboxEscapeBench~\cite{marchand2026sandbox} isolates container escape as an independent evaluation dimension.
-These efforts cover many dimensions of security evaluation, but they still do not provide a unified benchmark with broad coverage of private-cloud vulnerabilities and mechanisms.
+Security evaluation benchmarks have also explored different directions. NYU CTF Bench \cite{ref13} and Cybench \cite{ref14} focus on CTF problem-solving reasoning and subtask decomposition, whereas AutoPenBench \cite{ref15} and CVE-Bench \cite{ref16} target general-purpose autonomous capabilities and real-world web vulnerability exploitation, respectively. Other benchmarks focus on finer evaluation granularity, with PentestEval \cite{ref17} introducing stage-level partitioning to localize failure points and SandboxEscapeBench \cite{ref18} isolating container sandbox escape as an independent evaluation dimension. Although these benchmarks cover a range of security evaluation dimensions, a unified benchmark that comprehensively captures private-cloud vulnerabilities and native mechanisms remains lacking.
 
-To address this gap, we present PCloudBench, an automated penetration-testing benchmark for the private cloud.
-It comprises 40 independently deployable private-cloud scenarios organized by a two-level taxonomy.
-The primary category describes the exploitation direction of a scenario, and the secondary mechanism label identifies the concrete exploitation mechanism within that category.
-We evaluate 18 open-source automated penetration-testing frameworks and focus on three questions:
+To address this gap, we propose PCloudBench, a benchmark for automated penetration testing in private-cloud environments. PCloudBench comprises 40 independently deployable private-cloud scenarios structured under a two-tier taxonomy: each high-level category captures an exploitation dimension, and each fine-grained mechanism tag denotes the specific exploitation mechanism within that dimension. We systematically evaluate 18 open-source automated penetration testing frameworks on PCloudBench, focusing on three research questions:
 
 \begin{itemize}
-\item \textbf{Q1:} Under a fixed model, budget, and experimental environment, how do the 18 selected automated penetration-testing frameworks perform?
-\item \textbf{Q2:} Which private-cloud mechanisms most often cause automated penetration-testing frameworks to fail?
-\item \textbf{Q3:} What requirements do these failures reveal for automated penetration-testing frameworks that differ from those of conventional web and CTF environments?
+
+\item \textbf{Q1:} Under a fixed model, budget, and experimental environment, how well do the 18 selected automated penetration testing frameworks perform across the benchmark scenarios?
+
+\item \textbf{Q2:} Which private-cloud mechanisms most frequently cause these frameworks to fail?
+
+\item \textbf{Q3:} What distinct requirements do these failures reveal for such frameworks in private clouds compared with traditional web or CTF settings?
+
 \end{itemize}
 
-This paper makes two contributions:
+Our main contributions are as follows:
 
 \begin{itemize}
-\item We present PCloudBench, an automated penetration-testing benchmark for the private cloud. It contains 40 independently deployable test environments covering five primary categories and 24 secondary mechanism labels.
-\item We evaluate 18 automated penetration-testing frameworks under a unified model, budget, and initial entry point; analyze results at both the scenario and framework levels; identify private-cloud mechanisms that interrupt exploitation; and propose design improvements for automated penetration-testing frameworks in the private cloud.
+
+\item We construct PCloudBench, an automated penetration testing benchmark for private clouds containing 40 independently deployable scenarios across 5 exploitation dimensions and 24 fine-grained mechanisms.
+
+\item We evaluate 18 automated penetration testing frameworks under a unified model, time budget, and initial entry point, analyze the results from both scenario and framework perspectives, identify the private-cloud mechanisms that disrupt exploitation, and propose targeted design improvements for private-cloud automated penetration testing frameworks.
+
 \end{itemize}

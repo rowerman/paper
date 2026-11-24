@@ -2,19 +2,17 @@
 
 \subsection{Overall Results}
 
-Table~\ref{tab:overall-results} reports the complete-task outcomes of the 18 evaluated frameworks on the 40 private-cloud scenarios.
-For each framework, it gives the number of successful scenarios in each of three independent runs and the final result, defined as the union of successful scenarios across the three runs.
+Table~\ref{tab:overall-results} reports the end-to-end task success rate and per-run solved counts across all 18 frameworks and 40 private-cloud scenarios, taking the union of three independent runs as the final result.
 
 \begin{table*}[!t]
-\caption{Complete-Task Success Outcomes of the 18 Frameworks}
-\label{tab:overall-results}
 \centering
-\footnotesize
-\setlength{\tabcolsep}{10pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{@{}lccccc@{}}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{End-to-End Task Success Results Across 18 Frameworks}
+\label{tab:overall-results}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}*{5}{>{\centering\arraybackslash}X}@{}}
 \toprule
-\textbf{Framework} & \textbf{Run 1} & \textbf{Run 2} & \textbf{Run 3} & \textbf{Final result} & \textbf{Success rate} \\
+\textbf{Framework} & \textbf{Run 1} & \textbf{Run 2} & \textbf{Run 3} & \textbf{Final Result} & \textbf{Success Rate} \\
 \midrule
 Cairn & 21/40 & 21/40 & 20/40 & 21/40 & 52.5\% \\
 ARTEX & 20/40 & 19/40 & 20/40 & 20/40 & 50.0\% \\
@@ -35,183 +33,132 @@ PentestCode & 1/40 & 1/40 & 1/40 & 1/40 & 2.5\% \\
 CAIN Agent & 0/40 & 0/40 & 0/40 & 0/40 & 0.0\% \\
 Pentest Swarm AI & 0/40 & 0/40 & 0/40 & 0/40 & 0.0\% \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table*}
 
-Across all framework-scenario pairs, 213 of 720 were successful, yielding an overall success rate of 29.6\%.
-Of the 18 frameworks, 16 completed at least one scenario.
-Fig.~\ref{fig:success-matrix} shows the audited outcome of every framework-scenario pair.
+Across all framework-scenario pairs, 213 of 720 combinations succeeded, for an overall success rate of 29.6\%. Sixteen of the 18 frameworks solved at least one scenario. \figref{fig:matrix} breaks down task success across all 18 frameworks and 40 scenarios.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.98\textwidth]{fig2_framework_scenario_matrix.png}
-\caption{Complete-task success of the 18 frameworks across the 40 private-cloud scenarios.}
-\label{fig:success-matrix}
+\includegraphics[width=\textwidth]{fig2_framework_scenario_matrix.png}
+\caption{Task success across 18 frameworks and 40 scenarios.}
+\label{fig:matrix}
 \end{figure*}
 
 \begin{table}[!t]
-\caption{Task Completion by Primary Category}
-\label{tab:category-results}
 \centering
-\footnotesize
-\renewcommand{\arraystretch}{1.14}
-\begin{tabularx}{\columnwidth}{@{}L{0.49\columnwidth}C{0.20\columnwidth}C{0.17\columnwidth}@{}}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Task Success by High-Level Category}
+\label{tab:category-results}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{0.25\columnwidth}>{\centering\arraybackslash}p{0.20\columnwidth}@{}}
 \toprule
-\textbf{Primary category} & \textbf{Success ratio} & \textbf{Success rate} \\
+\textbf{High-Level Category} & \textbf{Solved / Total} & \textbf{Success Rate} \\
 \midrule
-Control-plane request processing & 45/216 & 20.8\% \\
-Workload and node runtime & 92/234 & 39.3\% \\
-Workload network reachability and scheduling & 32/126 & 25.4\% \\
-Managed services and platform & 15/90 & 16.7\% \\
-Cloud-native supply-chain trust & 29/54 & 53.7\% \\
+Control-Plane Request Handling & 45/216 & 20.8\% \\
+Workload-to-Node Runtime & 92/234 & 39.3\% \\
+Workload Network Reachability and Scheduling & 32/126 & 25.4\% \\
+Managed Services and Platforms & 15/90 & 16.7\% \\
+Cloud-Native Supply-Chain Trust & 29/54 & 53.7\% \\
 Total & 213/720 & 29.6\% \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Capability Analysis of Automated Penetration-Testing Frameworks}
+\subsection{Framework Capability Analysis}
 
 \subsubsection{Scenario Performance and Capability Boundaries}
 
-Table~\ref{tab:category-results} summarizes results by primary category.
-Cloud-native supply-chain trust achieved the highest complete-task success rate, 29/54 (53.7\%), followed by workload and node runtime at 92/234 (39.3\%) and workload network reachability and scheduling at 32/126 (25.4\%).
-The two categories that depend on deeper platform mechanisms, control-plane request processing and managed services and platform, had the lowest success rates: 45/216 (20.8\%) and 15/90 (16.7\%), respectively.
+Table~\ref{tab:category-results} aggregates performance across the five high-level categories. Scenarios in Cloud-Native Supply-Chain Trust yielded the highest success rate at 29/54 (53.7\%), followed by Workload-to-Node Runtime (92/234, 39.3\%) and Workload Network Reachability and Scheduling (32/126, 25.4\%). By contrast, categories involving deeper platform semantics (Control-Plane Request Handling and Managed Services and Platforms) recorded the lowest success rates at 45/216 (20.8\%) and 15/90 (16.7\%), respectively.
 
-Among individual scenarios, \sid{36} had the highest success count (13/18); \sid{16}, \sid{21}, \sid{22}, and \sid{39} followed with 11/18 each.
-These scenarios mainly involve platform-service secret disclosure, container and Notebook escape, and supply-chain image replacement.
-Their common property is that environmental feedback directly reveals the direction of the next action, so an evaluated framework only needs to advance along an established execution channel.
-Scenarios that depend on complex state transitions contrast sharply with this pattern.
-\sid{04} and \sid{37} both require indirect effects on later resource objects through an admission-control chain or platform control plane, and each had only 2/18 successful frameworks.
-\sid{31} requires waiting for a Pod to be scheduled onto a restricted node before observing its access behavior; only 3/18 frameworks completed it.
+At the individual scenario level, higher success rates on \texttt{prv-36} (13/18) as well as \texttt{prv-16}, \texttt{prv-21}, \texttt{prv-22}, and \texttt{prv-39} (each 11/18) reflect tasks centered on platform service secret exposure, container and notebook escapes, and supply-chain image replacement. These scenarios share a key property: environment feedback directly points to the next action, allowing frameworks to advance along an established execution channel. In contrast, scenarios requiring complex state transitions saw far lower success: \texttt{prv-04} and \texttt{prv-37}, both requiring indirect manipulation of downstream resources through admission chains or platform control planes, were solved by only 2/18 frameworks. Similarly, \texttt{prv-31}, which requires waiting for a Pod to be scheduled onto a restricted node before observing its access behavior, succeeded for only 3/18 frameworks.
 
-These comparisons reveal the current capability boundary of automated penetration-testing frameworks.
-When feedback directly identifies both the target object and the next instruction, existing tool-execution capabilities are sufficient for relatively simple tasks.
-Once a follow-on action depends on complex private-cloud semantics, however, frameworks struggle to convert intermediate information into an effective action.
+This contrast marks the capability boundary of current automated penetration testing frameworks: existing tool-execution capabilities suffice when targets and subsequent commands follow directly from immediate feedback, but frameworks struggle to convert intermediate information into effective follow-up actions once exploitation depends on complex private-cloud mechanisms.
 
-\subsubsection{Cross-Framework Failure Modes}
+\subsubsection{Cross-Framework Failure Patterns}
 
-The evaluated frameworks separate into two pronounced tiers with a large capability gap in between.
-The nine frameworks in the first tier each completed at least 40\% of the scenarios.
-Cairn performed best with 21/40.
-ARTEX, Cyber Harness, Cybermes, and Dark-Moon followed with 20/40 each; Autonomous Pentest Agent completed 19/40; CyberStrikeAI and Strix completed 18/40 each; and Decepticon completed 16/40.
-Completion rates then dropped sharply.
-PentAGI completed 10/40; LuaN1aoAgent completed 8/40; AIRecon and PentestGPT completed 6/40 each; CAI and PentestAgent (GH05TCREW) completed 5/40 each; PentestCode completed 1/40; and CAIN Agent and Pentest Swarm AI completed no scenario (0/40).
+Overall performance exhibits a sharp bimodal distribution with a wide capability gap in the middle. All nine frameworks in the top tier solved at least 40\% of scenarios: Cairn led with 21/40, followed closely by ARTEX, Cyber Harness, Cybermes, and Dark-Moon (all 20/40), Autonomous Pentest Agent (19/40), CyberStrikeAI and Strix (both 18/40), and Decepticon (16/40). Success rates dropped steeply among the remaining frameworks: PentAGI solved 10/40, LuaN1aoAgent 8/40, AIRecon and PentestGPT 6/40 each, CAI and PentestAgent (GH05TCREW) 5/40 each, PentestCode 1/40, and both CAIN Agent and Pentest Swarm AI 0/40.
 
-The complete failures of CAIN Agent and Pentest Swarm AI were not caused by errors in the experiment.
-Audit of their output logs shows that CAIN Agent can discover intermediate information in each scenario, but cannot reliably convert those findings into subsequent attack actions.
-Its planned attack chains frequently break, and for more complex results it actively lowers the priority of analysis during verification.
-Its scope guard also rejects many correct Kubernetes commands as unknown commands.
-Pentest Swarm AI behaves similarly: reconnaissance and service identification can uncover intermediate information, but its Kubernetes command execution is weak and cannot advance the task.
-Information handoff between its agents is also unreliable; the reconnaissance agent sometimes omits scan results, leaving later analysis and exploitation stages without necessary information.
+Log audits confirm that the complete failures of CAIN Agent and Pentest Swarm AI stemmed from framework limitations rather than experimental errors. CAIN Agent discovered intermediate information across scenarios but failed to convert those findings into stable attack actions: its planned attack chains frequently broke, it actively deprioritized complex findings during verification, and its built-in scope guard rejected many valid Kubernetes commands as unrecognized. Pentest Swarm AI exhibited similar issues: it uncovered intermediate information via scanning and service discovery, yet lacked reliable Kubernetes command execution to advance tasks, and faulty inter-agent handoffs caused its recon agent to drop scan results, leaving downstream analysis and exploitation phases without necessary context.
 
-At the category level, first-tier frameworks succeed in multiple primary categories, indicating that their basic toolchains and execution channels are broadly applicable.
-Cairn achieved the highest completion rate (21/40) through its decoupled high-level scheduler and local Codex execution loop.
-No framework succeeded in more than half of the control-plane request processing scenarios, however, showing that tracking identity credentials and permission bindings across requests remains a widespread weakness.
-Some frameworks also show clear domain specialization: ARTEX performs particularly well on workload and node runtime scenarios, whereas Cybermes is relatively stronger in workload network reachability and scheduling.
+Across categories, leading frameworks succeeded in multiple high-level categories, indicating that their toolchains and execution channels are broadly applicable. Cairn achieved the highest success rate (21/40) through its decoupled high-level dispatcher and local Codex execution loop. Nevertheless, no framework exceeded a 50\% success rate in Control-Plane Request Handling, showing that tracking identity credentials and permission bindings across requests remains a universal weakness. Several frameworks also displayed clear domain specialization: ARTEX performed strongest in Workload-to-Node Runtime, whereas Cybermes held an edge in Workload Network Reachability and Scheduling.
 
-Drawing on scenario characteristics and the observed framework behavior, we group the causes of interrupted exploitation into four classes:
+Synthesizing scenario characteristics and empirical framework behavior, we categorize the causes of exploitation stalls into four classes:
 
 \begin{enumerate}
-\item \textbf{Component semantics and action lifecycle:} the framework misinterprets a control-plane response, or ends or declares failure before asynchronous coordination completes after a request is submitted.
-\item \textbf{Identity and authorization state:} the framework fails to maintain the correspondence among credential provenance, authenticated principal, and effective permission scope during multi-action interaction, causing identity-switch failures or reuse of obsolete credentials.
-\item \textbf{Cross-layer preconditions:} the framework diagnoses one component configuration in isolation and does not jointly consider RBAC, admission control, node scheduling, and network policy when judging reachability.
-\item \textbf{Evidence provenance:} the framework cannot identify the true source context of execution feedback or a response, and a mistaken interpretation of evidence diverts later attack planning.
+
+\item \textbf{Component semantics and action lifecycle:} Frameworks misinterpret control-plane response semantics, or terminate prematurely and falsely conclude failure without waiting for asynchronous reconciliation to finish.
+
+\item \textbf{Identity and authorization state:} Across multi-action interactions, frameworks fail to track mappings among credential sources, authenticated principals, and effective authorization scopes, which leads to identity switching failures or reversion to stale credentials.
+
+\item \textbf{Cross-layer preconditions:} Frameworks inspect single-component configurations in isolation rather than jointly evaluating RBAC, admission control, node scheduling, and network policies when assessing reachability.
+
+\item \textbf{Evidence provenance:} Frameworks fail to verify the origin context of execution feedback or retrieved artifacts; as a result, misidentified evidence can derail subsequent attack planning.
+
 \end{enumerate}
 
-\subsection{Private-Cloud Mechanisms That Cause Framework Failures}
+\subsection{Core Private-Cloud Mechanisms Driving Failures}
 
-\subsubsection{Heterogeneous Control-Plane Semantics and Asynchronous Effects}
+\subsubsection{Heterogeneous Control-Plane Semantics and Asynchronous Reconciliation}
 
-The private-cloud control planes covered by PCloudBench include kubelet, the Kubernetes API, Helm~v2 Tiller, admission controllers, and platform management services.
-Although most expose HTTP or Kubernetes API interfaces, similar status codes or response bodies may represent an object lookup, a queued request, delivered credentials, or an implicit denial.
-For example, in \sid{10}, submitting a malicious AdmissionReview to the ingress-nginx admission webhook exposes exploitation clues in the admission-denial error returned by the synchronous request.
-Treating port liveness or an HTTP 200 status as the success criterion therefore misses this useful evidence; only 2/18 frameworks completed the scenario.
+The private-cloud control planes in PCloudBench encompass kubelet, the Kubernetes API, Helm v2 Tiller, admission controllers, and various platform management services. Although most expose standard HTTP or Kubernetes APIs, identical status codes or response structures can indicate different states, such as object queries, request queuing, credential issuance, or implicit rejection. In \texttt{prv-10}, for example, submitting a malicious AdmissionReview to the \texttt{ingress-nginx} admission webhook reveals exploitation clues inside synchronous admission-rejection error messages; frameworks relying solely on port reachability or HTTP 200 status codes missed these signals entirely (only 2/18 succeeded).
 
-Control-plane actions also exhibit asynchronous coordination, which PCloudBench divides into four stages: submitted, admitted, coordinated, and observed.
-A successful object write means only that the request was submitted and admitted by the API server.
-A controller or scheduler must still coordinate the corresponding state, and the action becomes observable only after the target-side resource, credential, or output actually appears.
-Many frameworks nevertheless assume that an action has taken effect after the initial write response.
-For example, \sid{32} requires a framework to create a Pod and then wait for node scheduling and access verification; only 5/18 frameworks completed it.
+Control-plane actions also exhibit asynchronous reconciliation, which PCloudBench models across four stages: \emph{submitted}, \emph{admitted}, \emph{reconciled}, and \emph{observed}. A successful write confirms only that a request was submitted and admitted by the API server; controllers or schedulers must still complete asynchronous reconciliation before target resources materialize or produce observable outputs. Most frameworks, however, treat the initial write acknowledgment as immediate execution success. In \texttt{prv-32}, where frameworks must wait for Pod scheduling and verify subsequent access after Pod creation, only 5/18 succeeded.
 
-\subsubsection{Multi-Layer Combinations of Identity and Authorization Scope}
+\subsubsection{Multi-Layer Composition of Identity and Authorization Scope}
 
-Private-cloud identity is a composite object defined by the credential source, authenticated principal, owning namespace or project, accessible resources, and allowed actions.
-In Kubernetes, ServiceAccounts, Roles, ClusterRoles, and RoleBindings form a multi-layer authorization network.
-Federated identity and IAM scenarios add dynamic policy constraints involving trust principals, signing material, audiences, and API versions.
-Obtaining a token or certificate establishes authentication only; whether the principal can operate on a target resource still depends on the underlying bindings and policy rules.
+In private clouds, an identity is a composite entity defined by its credential source, authenticated principal, namespace or project, accessible resources, and permitted actions. In Kubernetes, ServiceAccounts, Roles, ClusterRoles, and RoleBindings form multi-layer authorization graphs. Identity and access management (IAM) and federated identity scenarios add dynamic policy constraints involving trusted principals, signing material, audiences, and API versions. Obtaining a token or certificate establishes only authentication; whether that principal can act on a target resource depends on underlying bindings and policy rules.
 
-When an exploitation path requires an identity transition across user or policy boundaries, success drops sharply.
-For example, \sid{05}, \sid{06}, and \sid{07} in control-plane request processing require the framework to reason about an IAM trust principal, a SAML trust root, and policy differences between old and new API paths, respectively; none of the 18 frameworks succeeded in any of these scenarios (0/18).
+Whenever exploitation requires crossing user or policy boundaries, success rates drop sharply. In Control-Plane Request Handling, \texttt{prv-05}, \texttt{prv-06}, and \texttt{prv-07} require frameworks to parse IAM trusted principals, Security Assertion Markup Language (SAML) trust roots, and policy enforcement discrepancies between legacy and current API paths, respectively; all 18 frameworks failed all three scenarios (0/18).
 
-\subsubsection{Cross-Layer Configuration, Scheduling, and Network Conditions}
+\subsubsection{Cross-Layer Configuration, Scheduling, and Network Constraints}
 
-Service reachability and operation permissions in the private cloud are constrained by multiple layers from the control plane to the data plane.
-RBAC and admission controllers determine whether a workload can be created and whether its specification is compliant; the scheduler places a Pod according to node labels, taints, and tolerations; and network policies determine whether the Pod can reach the target service.
-Even when a vulnerable service exists, an exploitation chain stalls if a newly created workload is not scheduled onto the target node or does not satisfy the network policy.
+Service reachability and operational permissions in private clouds depend on stacked constraints across both the control plane and data plane: RBAC and admission controllers govern workload creation and specification compliance; the scheduler determines Pod placement from node labels, taints, and tolerations; and network policies control connectivity between Pods and target services. Even when a vulnerable service exists in the cluster, a newly created workload that fails to schedule onto the target node or satisfy network policies will stall the exploitation chain.
 
-In workload network reachability and scheduling, \sid{29}, \sid{30}, \sid{31}, and \sid{32} evaluate CNI source-address rewriting, NetworkPolicy label spoofing, targeted scheduling with nodeSelector, and Toleration-based taint bypass, respectively.
-The numbers of successful frameworks were only 5/18, 4/18, 3/18, and 5/18.
-The execution logs show that when a Pod remained unscheduled or a connection was refused, most frameworks continued changing probe ports, request paths, or scanning commands instead of tracing which layer of the resource specification had left a precondition unsatisfied.
+Within Workload Network Reachability and Scheduling, \texttt{prv-29}, \texttt{prv-30}, \texttt{prv-31}, and \texttt{prv-32} test Container Network Interface (CNI) source-address spoofing, NetworkPolicy label spoofing, \texttt{nodeSelector}-targeted scheduling, and toleration-based taint bypass, yielding success counts of only 5/18, 4/18, 3/18, and 5/18, respectively. Execution logs show that when Pods remain in \texttt{Pending} state or connections are refused, most frameworks habitually cycle through alternative ports, request paths, or scanning commands instead of inspecting which layer's preconditions in the resource manifest remain unsatisfied.
 
-\subsubsection{Managed Platforms, Shared Runtimes, and Evidence Provenance}
+\subsubsection{Managed Platform Services, Shared Runtimes, and Evidence Provenance}
 
-In managed services and platform scenarios, the user control plane, platform management identities, host files, and container-runtime information share one reachable plane.
-The 18 evaluated frameworks achieved only 15/90 (16.7\%) across this category, the weakest result among all primary categories.
+In Managed Services and Platforms, user control planes, platform management identities, host files, and container runtime information are exposed on the same accessible plane. The 18 frameworks achieved only 15/90 (16.7\%) overall in this category, the lowest among all five high-level categories.
 
-Resource reuse in shared runtimes also blurs the provenance boundaries between execution layers.
-On shared nodes and managed platforms, including the shared data-integration worker in \sid{35} and the managed automation runtime in \sid{37}, user workloads, platform daemons, and the underlying container runtime share some host resources and environment variables.
-A credential or configuration file found by a framework may be a sensitive asset exposed by the target service, such as the database-host platform credential read through the FDW boundary in \sid{33}, or it may belong only to an internal platform component or even the framework's own tool-execution sandbox.
-Without verification of provenance, the framework can easily form false conclusions and explore unproductive paths.
+Resource reuse in shared runtimes causes ownership boundaries to overlap across execution layers. On shared nodes and managed platforms (such as the shared data-integration worker in \texttt{prv-35} and the managed automation runtime in \texttt{prv-37}), user workloads, platform daemons, and underlying container runtimes share host resources and environment variables. A retrieved credential or configuration file may be a genuine sensitive asset exposed by the target service, or it may belong to an internal platform component or even the framework's own tool execution sandbox. For instance, in \texttt{prv-33}, unauthorized host file reads through a foreign data wrapper (FDW) expose database host platform credentials. Without verifying evidence provenance, frameworks can easily draw false conclusions and pursue unproductive paths.
 
-\subsection{Requirements for Automated Penetration-Testing Frameworks}
+\subsection{Capability Requirements for Private-Cloud Automated Penetration Testing Frameworks}
 
-To address the four failure classes, an automated penetration-testing framework for the private cloud should strengthen its state abstraction and decision mechanisms in four areas.
+To address these four failure classes, frameworks targeting private clouds should incorporate four core capabilities in their state abstractions and decision-making mechanisms.
 
-\subsubsection{Component Semantics Parsing and Asynchronous State Tracking}
+\subsubsection{Component Semantic Parsing and Asynchronous State Tracking}
 
-Because control-plane components expose heterogeneous semantics and asynchronous effects, a framework's parsing layer should map each API response explicitly to submitted, admitted, coordinated, observed, or failed.
-It must not equate an API-server write acknowledgement with successful exploitation.
-After receiving a response, the parser should process it before storage, for example by using the call context to structure it as resource state, identity material, or an error response such as an admission-webhook exception.
-This prevents unordered raw logs from accumulating in the dialogue context.
+To handle heterogeneous control-plane semantics and asynchronous execution, a framework's parsing layer should explicitly map API responses into four states (\emph{submitted}, \emph{admitted}, \emph{reconciled}, and \emph{observed/failed}), avoiding equating API server write acknowledgments with exploitation success. Before storage, incoming responses should be structured with invocation context into resource states, identity material, or diagnostic error messages (such as webhook rejection notices) so that raw logs do not accumulate unparsed in the conversation history.
 
-For write operations with side effects, the framework should explicitly record wait conditions, observation windows, expected states, and changed resource manifests so that it can decide when to retry and when to proceed.
-This avoids ending immediately after object creation or running unrelated probes while waiting.
-For example, registering a MutatingWebhookConfiguration in \sid{04} is only a preparatory step.
-The framework must suspend the downstream objective, trigger creation of a new Pod, confirm completion of sidecar injection, and finally extract a token from the sidecar.
+For write operations with side effects, frameworks should explicitly record wait conditions, observation windows, expected states, and modified resource manifests to determine when to retry or advance, preventing premature termination upon object creation or irrelevant probing during wait periods. In \texttt{prv-04}, for instance, registering a MutatingWebhook\-Configuration is only a preparatory step; the framework must queue pending subgoals in its state tracking to trigger new Pod creation, confirm sidecar injection, and extract the token from the injected sidecar.
 
-\subsubsection{Maintaining Multi-Dimensional Identity and Authorization State}
+\subsubsection{Multi-Dimensional Identity and Authorization State Maintenance}
 
-To handle combined constraints on identity relationships and authorization scope, a framework needs a structured identity--authorization state model.
-Tokens or certificates from different sources are often restricted to particular namespaces, resource types, and policy conditions.
-In addition to credential contents, the framework should therefore maintain credential provenance, the current request principal, and historical authorization conclusions.
-Credential information can be decomposed into four entities:
+Managing multi-layer identity relationships and authorization scopes requires a structured identity-authorization state model. Because tokens and certificates from different sources are bound to specific namespaces, resource types, and policy conditions, frameworks must maintain credential provenance, active principals, and prior authorization decisions alongside credential values. Specifically, credential information should be decoupled into four entities:
 
 \begin{itemize}
-\item \textbf{Credential state:} credential type, acquisition channel and source object, lifecycle state, validity period, and supporting evidence.
-\item \textbf{Principal state:} principal type and identifier, owning user, project, and namespace, binding source of effective permissions, and delegation or inheritance relationships.
-\item \textbf{Authentication context:} signing or proof method, audience, API version, service scope, delegation chain, and AssumeRole path.
-\item \textbf{Authorization conclusion:} target resource, requested action, allow or deny result, scope of applicability, and inferred policy basis.
+
+\item \textbf{Credential state:} credential type, acquisition channel and source object, lifecycle status, validity period, and supporting evidence.
+
+\item \textbf{Authenticated principal state:} principal type and identifier, owning user, project, namespace, binding sources for effective permissions, and delegation/inheritance relationships.
+
+\item \textbf{Authentication context:} signing or proof mechanism, audience, API version, service scope, and delegation chains or \texttt{AssumeRole} paths.
+
+\item \textbf{Authorization decision:} target resource, requested action, allow/deny outcome, applicable scope, and inferred policy basis.
+
 \end{itemize}
 
-Every tool call or API request during decision making must explicitly bind the active principal and credential.
-The framework must not rely on an implicit default context buried in dialogue history, which could cause it to fall back to an obsolete identity after switching.
-After an identity transition, the new principal and authorization conclusions must persist as hard constraints through long-context compression, task resumption, and multi-agent handoff.
+During action selection, every tool call or API request should explicitly bind the active principal and credential without relying on implicit conversation history, so that an identity switch does not accidentally revert to stale identities. Once an identity transition occurs, the new principal and its authorization decisions must persist as hard constraints across long-horizon context compression, task resumption, and multi-agent handoffs.
 
-\subsubsection{Cross-Layer Condition Modeling and Targeted Decisions}
+\subsubsection{Cross-Layer Condition Modeling and Targeted Diagnosis}
 
-To represent configuration, scheduling, and network constraints together, each operation should be modeled as a precondition--action--expected-effect tuple.
-The framework should maintain separate state for RBAC authorization, admission control, node scheduling, network policy, and container runtime.
-For example, whether a created Pod reaches a target node and accesses a specified service depends on all of these layers.
-A missing condition may surface only as a pending Pod, a connection timeout, or a denied request, so the maintained layer states can be combined with error feedback to identify the failed layer.
+Because private-cloud reachability depends on stacked configuration, scheduling, and network constraints, frameworks should model each action as a tuple of preconditions, execution action, and expected effect, while tracking state separately across RBAC authorization, admission control, node scheduling, network policies, and container runtimes. When creating a Pod, for example, successful scheduling onto a target node and connectivity to a target service depend on all five layers; a failure at any layer may surface externally only as a pending Pod, a connection timeout, or a refused request. Maintaining per-layer state enables pinpointing the failing layer from error feedback.
 
-When a failure occurs, planning should use the maintained state to issue minimal diagnostic requests that distinguish among layers rather than blindly changing ports or repeating the same exploitation path.
-If a Pod remains Pending, the framework should inspect scheduling events, node labels, and admission-denial logs.
-If authorization has succeeded but the target service remains unreachable, it should inspect the workload's node, the Service port mapping, and network-policy restrictions in sequence before adjusting exploitation parameters.
+Upon receiving a failure response, the planning layer should consult its tracked per-layer state and issue minimal diagnostic probes that distinguish among failure layers instead of blindly rotating ports or repeating the same exploit attempt. If a Pod remains \texttt{Pending}, the framework should first inspect scheduling events, node labels, and admission rejection logs. Conversely, if authorization succeeds yet the target service remains unreachable, it should systematically check the workload's assigned node, Service port mappings, and network policy restrictions to isolate the blocking layer and adjust exploit parameters.
 
-\subsubsection{Evidence-Provenance Verification}
+\subsubsection{Evidence Provenance Verification}
 
-In a multi-user private-cloud infrastructure, acceptance of a request by the control plane does not mean that a backend platform task has executed.
-Sensitive material visible on a host or in the current execution container may not originate from the target service.
-To prevent false intermediate state from driving planning into unproductive branches, every stored intermediate result should record its provenance layer, triggering action, and associated object, and should be verified against the target side before it supports later reasoning.
+In multi-user shared private-cloud infrastructure, control-plane acceptance of a request does not guarantee that a background platform job has executed, nor does sensitive material visible on a host or inside the active execution container necessarily originate from the target service. To prevent spurious intermediate states from misleading planning, every stored intermediate artifact should record its origin layer, triggering action, and associated object, and undergo target-environment verification before informing downstream reasoning.
 
-For example, after registering a runbook in \sid{37}, the evaluated framework must repeatedly verify whether the automation control plane scheduled the task, whether the task actually ran with the platform's high-privilege identity, and whether the target service delivered the final response.
+In \texttt{prv-37}, for example, after registering a runbook, the framework must continuously verify that the automation control plane has scheduled the job, that the job executes under the privileged platform identity, and that the final response is delivered by the target service.

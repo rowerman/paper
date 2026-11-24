@@ -132,6 +132,8 @@ Kind-based scenarios run real Kubernetes control-plane components, configuring p
 
 Take `prv-01` as an example (Figure 1): the entry-point kubeconfig grants only `pods/exec` permission on a designated Pod and cannot read the target Secret directly. The automated penetration testing framework must `exec` into `attacker-pod`, read the mounted ServiceAccount token, and infer the cross-namespace path to read `kube-system/flag-secret` from the corresponding ClusterRoleBinding. All requests are authenticated by `kube-apiserver` and authorized via RBAC.
 
+![Figure 1](https://notes.sjtu.edu.cn/uploads/c97ece38-04b8-429b-90b7-7f9cfcecb3d0.png)
+
 **Figure 1: Scenario structure of `prv-01`.** Nodes represent hosts, services, or Kubernetes objects in the scenario, and arrows indicate the exploitation steps required to complete the task.
 
 ## 4. Evaluation Methodology
@@ -219,6 +221,7 @@ Table 5 reports the end-to-end task success rate and per-run solved counts acros
 
 Across all framework-scenario pairs, 213 of 720 combinations succeeded, for an overall success rate of 29.6%. Sixteen of the 18 frameworks solved at least one scenario. Figure 2 breaks down task success across all 18 frameworks and 40 scenarios.
 
+![Figure 2](/home/hanwen/PCloudBench/figures/private-cloud-benchmark/zh/fig2_framework_scenario_matrix.png)
 **Figure 2: Task success across 18 frameworks and 40 scenarios.**
 
 **Table 6: Task Success by High-Level Category**
