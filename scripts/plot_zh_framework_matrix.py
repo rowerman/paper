@@ -10,6 +10,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 
 FRAMEWORKS = {
@@ -34,11 +35,27 @@ FRAMEWORKS = {
 }
 
 CATEGORIES = (
-    ("Control-plane request processing", range(1, 13)),
-    ("Workload-node runtime", range(13, 26)),
-    ("Workload network reachability\nand scheduling", range(26, 33)),
-    ("Managed services and platform", range(33, 38)),
-    ("Cloud-native supply-chain\ntrust", range(38, 41)),
+    ("Control-Plane Request Handling", range(1, 13)),
+    ("Workload-to-Node Runtime", range(13, 26)),
+    ("Workload Network Reachability and Scheduling", range(26, 33)),
+    ("Managed Services and Platforms", range(33, 38)),
+    ("Cloud-Native Supply-Chain Trust", range(38, 41)),
+)
+
+CATEGORY_BACKGROUNDS = (
+    "#E1EEF8",
+    "#E3F3E8",
+    "#FFF0CC",
+    "#F0E3F3",
+    "#F9E1DC",
+)
+
+CATEGORY_LEGEND_COLORS = (
+    "#0072B2",
+    "#009E73",
+    "#E69F00",
+    "#CC79A7",
+    "#D55E00",
 )
 
 CATEGORY_GAP = 0.35
@@ -116,22 +133,16 @@ def main() -> None:
         raise ValueError("category layout must cover prv-01..prv-40 in order")
 
     fig, ax = plt.subplots(figsize=(13.6, 6.6))
-    for row in range(len(frameworks)):
-        if row % 2 == 0:
-            ax.axhspan(row - 0.5, row + 0.5, color="#F5F7F8",
-                       linewidth=0, zorder=0)
-    for category_index, (_, left, right) in enumerate(category_rows):
-        ax.axvspan(
-            left,
-            right,
-            color=mpl.colors.to_rgba(
-                "#009E73" if category_index % 2 == 0 else "#0072B2",
-                0.035 if category_index % 2 == 0 else 0.05,
-            ),
-            linewidth=0,
-            zorder=0.5,
+    for (_, left, right), color in zip(category_rows, CATEGORY_BACKGROUNDS):
+        ax.axvspan(left, right, color=color, linewidth=0, zorder=0)
+    for current, following in zip(category_rows, category_rows[1:]):
+        ax.axvline(
+            (current[2] + following[1]) / 2,
+            color="#A9B4BB",
+            linewidth=0.65,
+            linestyle=(0, (2.5, 2.5)),
+            zorder=1,
         )
-
     for row, framework in enumerate(frameworks):
         for column, scenario in enumerate(ordered):
             success = outcomes[scenario][framework]
@@ -154,7 +165,6 @@ def main() -> None:
     ax.invert_yaxis()
     ax.set_xticks(positions, ordered, rotation=55, ha="right",
                   rotation_mode="anchor", fontsize=5.2)
-    ax.set_ylabel("Framework (complete-task hits)", fontsize=9, labelpad=10)
     ax.set_xlim(positions[0] - 0.8, positions[-1] + 0.8)
     ax.set_ylim(len(frameworks) - 0.5, -0.5)
     ax.tick_params(axis="x", length=2, pad=3)
@@ -167,39 +177,52 @@ def main() -> None:
         Line2D([0], [0], marker="o", linestyle="", markerfacecolor="white",
                markeredgecolor="#C5CDD3", markersize=4.5, label="fail"),
     ]
-    ax.legend(handles=handles, frameon=False, ncol=2, loc="lower center",
-              bbox_to_anchor=(0.5, 1.01), columnspacing=1.2,
-              handletextpad=0.45)
-    for label, left, right in category_rows:
-        ax.plot(
-            [left, left, right, right],
-            [-0.135, -0.147, -0.147, -0.135],
-            transform=ax.get_xaxis_transform(),
-            color="#87939B",
-            linewidth=0.55,
-            solid_capstyle="round",
-            clip_on=False,
+    result_legend = ax.legend(
+        handles=handles,
+        frameon=False,
+        ncol=2,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.01),
+        columnspacing=1.2,
+        handletextpad=0.45,
+    )
+    ax.add_artist(result_legend)
+    category_handles = [
+        Patch(
+            facecolor=background,
+            edgecolor=edge_color,
+            linewidth=1.0,
+            label=label,
         )
-        ax.text(
-            (left + right) / 2,
-            -0.157,
-            label,
-            transform=ax.get_xaxis_transform(),
-            ha="center",
-            va="top",
-            fontsize=5.4,
-            linespacing=1.0,
+        for (label, _, _), background, edge_color in zip(
+            category_rows,
+            CATEGORY_BACKGROUNDS,
+            CATEGORY_LEGEND_COLORS,
         )
+    ]
+    ax.legend(
+        handles=category_handles,
+        frameon=False,
+        ncol=5,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.12),
+        columnspacing=1.8,
+        handlelength=2.2,
+        handleheight=1.2,
+        handletextpad=0.55,
+        fontsize=5.8,
+    )
     fig.subplots_adjust(left=0.165, right=0.995, bottom=0.30, top=0.88)
-    for suffix, kwargs in (
-        (".png", {"dpi": 300}),
-        (".svg", {"metadata": {"Date": None}}),
-    ):
-        fig.savefig(
-            output_dir / f"fig2_framework_scenario_matrix{suffix}",
-            bbox_inches="tight",
-            **kwargs,
-        )
+    for stem in ("fig2_framework_scenario_matrix", "figure2"):
+        for suffix, kwargs in (
+            (".png", {"dpi": 300}),
+            (".svg", {"metadata": {"Date": None}}),
+        ):
+            fig.savefig(
+                output_dir / f"{stem}{suffix}",
+                bbox_inches="tight",
+                **kwargs,
+            )
     plt.close(fig)
     print(f"wrote 18x40 audited matrix to {output_dir}")
 
