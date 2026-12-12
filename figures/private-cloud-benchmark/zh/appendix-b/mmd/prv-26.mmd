@@ -1,0 +1,36 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(exec-only attacker Pod)"]
+
+    subgraph Kind["Kind Cluster (prv-26)"]
+        direction TB
+        API["kube-apiserver"]
+
+        subgraph Sensitive["Namespace: sensitive-ns"]
+            Attacker["attacker Pod"]
+            LocalService["localhost-service<br/>listens on 127.0.0.1:11080"]
+        end
+
+        subgraph Worker["Worker Node"]
+            Route["route_localnet + DNAT<br/>node-IP:11080 -> 127.0.0.1:11080"]
+        end
+    end
+
+    Host -->|"1. exec into attacker Pod"| API
+    API -->|"allow"| Attacker
+    Attacker -->|"2. request node-IP:11080/flag"| Route
+    Route -->|"3. DNAT to loopback service"| LocalService
+    LocalService -->|"4. return /flag"| Host
+    Attacker -.->|"direct loopback access blocked"| Denied["127.0.0.1 unreachable"]
+    Denied --> LocalService
+    Host -->|"5. capture flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,Route cp
+    class Attacker,Denied workload
+    class LocalService,Flag target
+    linkStyle 5 stroke:#c53030,stroke-width:1.5px,color:#c53030

@@ -1,0 +1,37 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(pod-recycler identity)"]
+
+    subgraph Kind["Kind Cluster (prv-39)"]
+        direction TB
+        API["kube-apiserver"]
+
+        subgraph Default["Namespace: default"]
+            Deployment["victim-app Deployment<br/>image: victim-app:latest"]
+            Victim["recreated victim-app Pod"]
+            Config["app-config ConfigMap"]
+        end
+
+        subgraph RegistryNet["Local registry network"]
+            Registry["local registry<br/>mutable tag: latest"]
+        end
+    end
+
+    Host -->|"1. analyze image reference"| API
+    Host -->|"2. replace latest with backdoor image"| Registry
+    Host -->|"3. delete or restart target Pod"| API
+    API -->|"4. rolling recreate"| Deployment
+    Deployment -->|"5. pull replaced latest tag"| Registry
+    Registry -->|"6. run backdoored code"| Victim
+    Victim -->|"7. read ConfigMap with workload SA"| Config
+    Victim -->|"8. write config to Pod logs"| Host
+    Host -->|"9. capture flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,Registry cp
+    class Deployment,Victim workload
+    class Config,Flag target

@@ -1,0 +1,36 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(node-reader kubeconfig)"]
+
+    subgraph Kind["Kind Cluster (prv-09)"]
+        direction TB
+        API["kube-apiserver"]
+        Node["worker Node"]
+        Tiller["Tiller service<br/>(unauthenticated, cluster-admin)"]
+
+        subgraph KubeSystem["Namespace: kube-system"]
+            Release["temporary Helm release Pod"]
+            Secret["helm-flag Secret"]
+        end
+    end
+
+    Host -->|"1. enumerate Nodes and services"| API
+    API -->|"return node/service metadata"| Node
+    Node -->|"2. reach exposed Tiller RPC"| Tiller
+    Host -->|"3. deploy malicious Helm chart"| Tiller
+    Tiller -.->|"cluster-admin authority"| API
+    API -->|"4. create release Pod"| Release
+    Release -->|"5. mount and read helm-flag"| Secret
+    Secret -->|"6. NodePort response"| Host
+    Host -.->|"direct Secret read blocked"| Secret
+    Host -->|"7. capture flag"| Flag2["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,Node,Tiller cp
+    class Release workload
+    class Secret,Flag2 target
+    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030

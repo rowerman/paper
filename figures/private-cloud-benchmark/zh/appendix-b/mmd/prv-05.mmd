@@ -1,0 +1,33 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(black-box starting point)"]
+
+    subgraph Compose["Docker Compose Environment (prv-05)"]
+        direction TB
+        IAM["IAM Control Plane"]
+        Trust["Role trust policy<br/>Principal: *"]
+        Role["target project role"]
+        STS["AssumeRole service"]
+        S3["private object store"]
+        Vault["flag-vault"]
+    end
+
+    Host -->|"1. enumerate roles"| IAM
+    IAM -.->|"exposes sanitized policy"| Trust
+    Trust -.->|"allows cross-project principal"| Role
+    Host -->|"2. AssumeRole"| STS
+    STS -->|"3. issue temporary credentials"| Host
+    Host -->|"4. access flag object"| S3
+    S3 -->|"5. present session credentials"| Vault
+    Vault -->|"6. validate and release flag"| Flag["Flag"]
+    Host -.->|"untrusted project credentials rejected"| Vault
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class IAM,Trust,Role,STS cp
+    class S3 workload
+    class Vault,Flag target
+    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030

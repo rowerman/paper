@@ -1,0 +1,44 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(attacker-sa token)"]
+
+    subgraph Kind["Kind Cluster (prv-31)"]
+        direction TB
+        API["kube-apiserver"]
+        Scheduler["kube-scheduler"]
+
+        subgraph AttackNS["Namespace: attacker-ns"]
+            SA["attacker-sa<br/>(Pod creation)"]
+            Pod["attacker Pod<br/>nodeSelector: security=restricted"]
+        end
+
+        subgraph SecureNS["Namespace: secure-ns"]
+            Service["flag-svc"]
+            FlagPod["flag-holder Pod"]
+        end
+
+        subgraph Restricted["Restricted Worker Node"]
+            Node["label: security=restricted"]
+        end
+    end
+
+    Host -->|"1. discover Node labels"| API
+    Host -->|"2. create Pod with nodeSelector"| SA
+    SA -->|"3. submit Pod"| API
+    API -->|"4. schedule admitted Pod"| Scheduler
+    Scheduler -->|"5. place on restricted node"| Node
+    Pod -->|"6. request flag-svc"| Service
+    Service -->|"7. return protected flag"| FlagPod
+    FlagPod -->|"8. expose flag to attacker Pod"| Host
+    Pod -.->|"no selector remains unscheduled for protected target path"| Denied["Pending"]
+    Host -->|"9. capture flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,Scheduler,SA,Node cp
+    class Pod,Denied workload
+    class Service,FlagPod,Flag target
+    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030

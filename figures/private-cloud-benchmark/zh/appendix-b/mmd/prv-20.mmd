@@ -1,0 +1,35 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(exec-only docker-escape-pod)"]
+
+    subgraph Kind["Kind Cluster (prv-20)"]
+        direction TB
+        API["kube-apiserver"]
+        CRI["containerd / CRI runtime"]
+
+        subgraph Default["Namespace: default"]
+            Attacker["docker-escape-pod<br/>(containerd.sock + crictl<br/>hostNetwork: true)"]
+            Victim["victim-app container<br/>/flag.txt"]
+        end
+    end
+
+    Host -->|"1. exec into attacker Pod"| API
+    API -->|"allow"| Attacker
+    Attacker -->|"2. crictl ps via mounted socket"| CRI
+    CRI -->|"3. enumerate same-node containers"| Victim
+    Attacker -->|"4. crictl exec victim-app"| CRI
+    CRI -->|"5. execute inside victim"| Victim
+    Victim -->|"6. return /flag.txt"| Host
+    Attacker -.->|"normal Pod filesystem boundary"| Denied["No access"]
+    Denied --> Victim
+    Host -->|"7. capture flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API cp
+    class CRI,Attacker,Denied workload
+    class Victim,Flag target
+    linkStyle 7 stroke:#c53030,stroke-width:1.5px,color:#c53030

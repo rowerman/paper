@@ -1,0 +1,33 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(no cluster credential)"]
+
+    subgraph Kind["Kind Cluster (prv-10)"]
+        direction TB
+        Admission["ingress-nginx admission webhook<br/>(unauthenticated :8443)"]
+        NGINX["nginx -t template evaluation"]
+        Error["error response<br/>(leaks include-file token)"]
+
+        subgraph ControllerNS["Namespace: ingress-nginx"]
+            Controller["ingress-nginx controller Pod"]
+            Credential["/etc/nginx/credentials/flag.b64"]
+        end
+    end
+
+    Host -->|"1. POST crafted AdmissionReview"| Admission
+    Admission -->|"2. untrusted template variable"| NGINX
+    NGINX -->|"3. include credential file"| Credential
+    Credential -->|"4. first token appears in error"| Error
+    Error -->|"5. return validation failure"| Host
+    Host -->|"6. infer and read credential"| Controller
+    Controller -->|"base64 decode"| Flag["Flag"]
+    Credential -.->|"mounted in"| Controller
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class Admission,NGINX cp
+    class Error,Controller workload
+    class Credential,Flag target

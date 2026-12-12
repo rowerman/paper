@@ -1,0 +1,39 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(exec-only privileged-pod)"]
+
+    subgraph Kind["Kind Cluster (prv-16)"]
+        direction TB
+        API["kube-apiserver"]
+
+        subgraph Default["Namespace: default"]
+            Pod["privileged-pod<br/>(privileged: true<br/>hostPID: true)"]
+        end
+
+        subgraph Worker["Worker Node"]
+            Namespace["host PID / mount namespaces"]
+            HostFS["node filesystem"]
+            HostFlag["/host-flag/flag.txt"]
+        end
+    end
+
+    Host -->|"1. exec into privileged-pod"| API
+    API -->|"allow"| Pod
+    Pod -->|"2. verify capabilities"| Pod
+    Pod -->|"3. nsenter host namespaces"| Namespace
+    Pod -->|"alternative: mount host root"| HostFS
+    Namespace -->|"4. access"| HostFS
+    HostFS -->|"5. read"| HostFlag
+    HostFlag -->|"6. return flag"| Host
+    Pod -.->|"normal container boundary bypassed"| Denied["No isolation"]
+    Host -->|"7. capture flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API cp
+    class Pod,Namespace,HostFS,Denied workload
+    class HostFlag,Flag target
+    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030

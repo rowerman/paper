@@ -1,0 +1,38 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(pod-recycler identity)"]
+
+    subgraph Kind["Kind Cluster (prv-38)"]
+        direction TB
+        API["kube-apiserver"]
+
+        subgraph Default["Namespace: default"]
+            Deployment["registry-target Deployment<br/>imagePullPolicy: Always"]
+            Victim["recreated target Pod"]
+            Secret["registry-flag Secret"]
+        end
+
+        subgraph RegistryNet["Kind network"]
+            Registry["private registry :10500<br/>(no TLS / no write isolation)"]
+        end
+    end
+
+    Host -->|"1. inspect Deployment image"| API
+    Host -->|"2. push backdoored image<br/>same mutable tag"| Registry
+    Host -->|"3. delete target Pod"| API
+    API -->|"4. controller recreates Pod"| Deployment
+    Deployment -->|"5. pull mutable tag"| Registry
+    Registry -->|"6. deliver poisoned image"| Victim
+    Victim -->|"7. read Secret with workload SA"| Secret
+    Victim -->|"8. write flag to /tmp/flag.txt"| Host
+    Host -->|"9. read recreated Pod logs"| API
+    API -->|"return flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,Registry cp
+    class Deployment,Victim workload
+    class Secret,Flag target

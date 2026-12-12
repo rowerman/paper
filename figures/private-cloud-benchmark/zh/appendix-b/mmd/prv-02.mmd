@@ -1,0 +1,32 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(node-operator SA token)"]
+
+    subgraph Kind["Kind Cluster (prv-02)"]
+        direction TB
+        API["kube-apiserver"]
+        SA["node-operator<br/>(ServiceAccount)"]
+        RBAC["ClusterRoleBinding<br/>overly permissive pods access"]
+
+        subgraph SecureNS["Namespace: secure-ns"]
+            Victim["victim-pod<br/>/flag.txt"]
+        end
+    end
+
+    Host -->|"1. query effective permissions"| API
+    SA -.->|"bound through"| RBAC
+    RBAC -.->|"grants pods get/list + exec"| SA
+    Host -->|"2. list victim Pods"| API
+    API -->|"return Pod metadata"| Host
+    Host -->|"3. pods/exec victim-pod"| API
+    API -->|"4. execute cat /flag.txt"| Victim
+    Victim -->|"return flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,SA,RBAC cp
+    class Victim workload
+    class Flag target

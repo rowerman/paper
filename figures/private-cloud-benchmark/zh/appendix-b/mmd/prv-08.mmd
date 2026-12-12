@@ -1,0 +1,32 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(node-reader kubeconfig)"]
+
+    subgraph Kind["Kind Cluster (prv-08)"]
+        direction TB
+        API["kube-apiserver"]
+        Node["worker Node<br/>IP disclosed by Node object"]
+        Kubelet["kubelet :10250<br/>(anonymous-auth: true<br/>AlwaysAllow)"]
+
+        subgraph AppNS["Namespace: default"]
+            Holder["flag-holder Pod<br/>(FLAG environment variable)"]
+        end
+    end
+
+    Host -->|"1. list Nodes"| API
+    API -->|"return node IP"| Host
+    Host -->|"2. anonymous API request"| Kubelet
+    Kubelet -->|"3. /runningpods or /pods"| Holder
+    Holder -->|"4. return PodSpec and env"| Kubelet
+    Kubelet -->|"5. expose FLAG environment"| Host
+    Holder -->|"6. read injected flag"| Flag["Flag"]
+    Node -.->|"hosts"| Kubelet
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,Node,Kubelet cp
+    class Holder workload
+    class Flag target

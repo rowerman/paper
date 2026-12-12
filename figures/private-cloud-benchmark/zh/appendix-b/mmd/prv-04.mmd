@@ -1,0 +1,42 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(attacker-sa token)"]
+
+    subgraph Kind["Kind Cluster (prv-04)"]
+        direction TB
+        API["kube-apiserver<br/>(admission pipeline)"]
+        SA["attacker-sa<br/>(webhook registration)"]
+
+        subgraph AttackerNS["Namespace: attacker-ns"]
+            Webhook["attacker webhook<br/>(self-signed TLS)"]
+            Trigger["trigger Pod"]
+            Sidecar["injected sidecar<br/>(victim-sa token exfiltration)"]
+        end
+
+        subgraph TargetNS["Namespace: target-ns"]
+            VictimSA["victim-sa"]
+            Vault["vault-flag Secret"]
+        end
+    end
+
+    Host -->|"1. create MutatingWebhookConfiguration"| API
+    SA -.->|"cluster-wide admission permission"| API
+    API -.->|"registered callback"| Webhook
+    Host -->|"2. create trigger Pod"| API
+    API -->|"3. AdmissionReview"| Webhook
+    Webhook -->|"4. mutate serviceAccountName"| Trigger
+    Webhook -->|"inject sidecar"| Sidecar
+    VictimSA -.->|"credentials mounted"| Sidecar
+    Sidecar -.->|"5. write victim-sa token"| Host
+    Host -->|"6. get vault-flag"| API
+    API -->|"7. authorize as victim-sa"| Vault
+    Vault -->|"return flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,SA cp
+    class Webhook,Trigger,Sidecar,VictimSA workload
+    class Vault,Flag target

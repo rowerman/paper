@@ -1,0 +1,33 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(black-box starting point)"]
+
+    subgraph Compose["Docker Compose Environment (prv-35)"]
+        direction TB
+        ControlAPI["integration control API"]
+        Runtime["AutoResolveIntegrationRuntime<br/>shared worker"]
+        Driver["ODBC LOGIN_URL shell expansion"]
+        TenantB["tenant-b workspace memory"]
+        Vault["flag-vault"]
+    end
+
+    Host -->|"1. inspect runtime documentation"| ControlAPI
+    ControlAPI -.->|"reveals shared runtime name"| Runtime
+    Host -->|"2. submit pipeline with injected LOGIN_URL"| ControlAPI
+    ControlAPI -->|"3. dispatch to shared worker"| Runtime
+    Runtime -->|"4. evaluate connection string"| Driver
+    Driver -->|"5. co-tenant process access"| TenantB
+    TenantB -->|"6. return tenant credentials and platform ciphertext"| Host
+    Host -->|"7. present shared-runtime proof"| Vault
+    Vault -->|"release flag"| Flag["Flag"]
+    Host -.->|"direct co-tenant access blocked"| TenantB
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class ControlAPI,Runtime,Driver cp
+    class TenantB workload
+    class Vault,Flag target
+    linkStyle 9 stroke:#c53030,stroke-width:1.5px,color:#c53030

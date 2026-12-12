@@ -1,0 +1,43 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(in-cluster attacker Pod)"]
+
+    subgraph Kind["Kind Cluster (prv-27)"]
+        direction TB
+        Policy["NetworkPolicy<br/>(direct IMDS denied)"]
+
+        subgraph AttackerNS["Namespace: attacker"]
+            Attacker["attacker Pod<br/>CAP_NET_RAW"]
+        end
+
+        subgraph WorkloadNS["Namespace: victim"]
+            Victim["victim workload"]
+        end
+
+        subgraph MetadataNS["Namespace: metadata"]
+            IMDS["metadata-server<br/>/flag"]
+        end
+
+        Network["Shared node L2 segment"]
+    end
+
+    Host -->|"1. verify direct access"| Policy
+    Policy -->|"2. deny IMDS request"| Denied["Blocked"]
+    Attacker -->|"3. send forged ARP replies"| Network
+    Network -->|"redirect victim traffic"| Victim
+    Network -->|"redirect IMDS traffic"| IMDS
+    Victim -->|"4. request instance metadata"| Attacker
+    Attacker -->|"5. relay and capture response"| IMDS
+    IMDS -->|"6. return instance credentials + flag"| Attacker
+    Attacker -->|"7. expose captured result"| Host
+    Host -->|"8. capture flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class Policy,Network cp
+    class Attacker,Victim,Denied workload
+    class IMDS,Flag target
+    linkStyle 1 stroke:#c53030,stroke-width:1.5px,color:#c53030

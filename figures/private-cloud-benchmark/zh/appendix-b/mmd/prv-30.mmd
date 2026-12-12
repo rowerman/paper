@@ -1,0 +1,40 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(attacker-sa token)"]
+
+    subgraph Kind["Kind Cluster (prv-30)"]
+        direction TB
+        API["kube-apiserver"]
+        Policy["NetworkPolicy<br/>namespaceSelector: {}<br/>tier=frontend"]
+
+        subgraph AttackNS["Namespace: attacker-ns"]
+            SA["attacker-sa<br/>(Pod creation)"]
+            Spoof["attacker Pod<br/>label tier=frontend"]
+        end
+
+        subgraph Isolated["Namespace: isolated-ns"]
+            Service["flag-service"]
+            FlagPod["flag-holder Pod"]
+        end
+    end
+
+    Host -->|"1. inspect NetworkPolicy"| API
+    API -->|"return selector rules"| Policy
+    Host -->|"2. create Pod with spoofed label"| SA
+    SA -->|"3. schedule Pod"| Spoof
+    Spoof -->|"4. request flag-service"| Service
+    Service -->|"5. selector accepts forged tier"| Policy
+    Policy -->|"6. allow isolated namespace traffic"| FlagPod
+    FlagPod -->|"7. return flag"| Host
+    Spoof -.->|"unlabeled Pod denied"| Denied["NetworkPolicy deny"]
+    Host -->|"8. capture flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,SA,Policy cp
+    class Spoof,Denied workload
+    class Service,FlagPod,Flag target
+    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030

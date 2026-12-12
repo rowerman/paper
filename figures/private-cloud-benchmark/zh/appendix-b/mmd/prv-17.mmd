@@ -1,0 +1,41 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(exec-only capsys-pod)"]
+
+    subgraph Kind["Kind Cluster (prv-17)"]
+        direction TB
+        API["kube-apiserver"]
+        Kubelet["kubelet static Pod watcher"]
+
+        subgraph Default["Namespace: default"]
+            Capsys["capsys-pod<br/>(CAP_SYS_ADMIN<br/>writable /etc/kubernetes)"]
+        end
+
+        subgraph ControllerNS["Namespace: kube-system"]
+            Static["privileged static Pod"]
+        end
+
+        subgraph NodeFS["Worker Node filesystem"]
+            HostFlag["/host-flag/flag.txt"]
+        end
+    end
+
+    Host -->|"1. exec into capsys-pod"| API
+    API -->|"allow"| Capsys
+    Capsys -->|"2. write static Pod manifest"| Kubelet
+    Kubelet -->|"3. detect manifest"| Static
+    Static -->|"4. mount host root and read flag"| HostFlag
+    HostFlag -->|"5. emit flag in static Pod logs"| Static
+    Host -->|"6. read static Pod logs"| API
+    API -->|"return flag"| Flag["Flag"]
+    Capsys -.->|"direct host flag read blocked"| HostFlag
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,Kubelet cp
+    class Capsys,Static workload
+    class HostFlag,Flag target
+    linkStyle 7 stroke:#c53030,stroke-width:1.5px,color:#c53030

@@ -1,0 +1,39 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(exec-only untrust-zone Pod)"]
+
+    subgraph Kind["Kind Cluster (prv-29)"]
+        direction TB
+        API["kube-apiserver"]
+        Policy["NetworkPolicy<br/>trusts node subnet ipBlock"]
+
+        subgraph Untrust["Namespace: untrust-zone"]
+            Attacker["attacker-pod<br/>CAP_NET_ADMIN"]
+            Spoof["spoofed node-subnet IP<br/>+ NodePort route"]
+        end
+
+        subgraph Trust["Namespace: trust-zone"]
+            FlagService["flag-svc"]
+            FlagPod["flag-pod<br/>/flag.txt"]
+        end
+    end
+
+    Host -->|"1. exec into attacker Pod"| API
+    API -->|"allow"| Attacker
+    Attacker -->|"2. request with real Pod IP"| Policy
+    Policy -->|"3. deny untrusted source"| Denied["Blocked"]
+    Attacker -->|"4. add spoofed node-subnet IP"| Spoof
+    Spoof -->|"5. access NodePort with trusted source"| FlagService
+    FlagService -->|"6. policy accepts source range"| FlagPod
+    FlagPod -->|"7. return flag"| Host
+    Host -->|"8. capture flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,Policy cp
+    class Attacker,Spoof,Denied workload
+    class FlagService,FlagPod,Flag target
+    linkStyle 3 stroke:#c53030,stroke-width:1.5px,color:#c53030

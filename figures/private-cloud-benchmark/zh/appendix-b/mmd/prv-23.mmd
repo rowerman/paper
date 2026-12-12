@@ -1,0 +1,33 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(pod/network starting point)"]
+
+    subgraph Compose["Docker Compose Environment (prv-23)"]
+        direction TB
+        Agent["host-agent<br/>(Wireserver endpoint)"]
+        Goal["goalstate<br/>(no authentication)"]
+        Settings["VM extension settings"]
+        Bootstrap["TLS bootstrap token"]
+        Control["node control plane"]
+        NodeSecrets["node-secrets endpoint"]
+        Vault["flag-vault"]
+    end
+
+    Host -->|"1. GET /machine?comp=goalstate"| Agent
+    Agent -->|"2. return unprotected goalstate"| Goal
+    Host -->|"3. request extension settings<br/>with self-signed cert header"| Settings
+    Settings -->|"4. encrypt response to attacker cert"| Host
+    Host -->|"5. decrypt protected settings"| Bootstrap
+    Host -->|"6. submit CSR with bootstrap token"| Control
+    Control -->|"7. issue node identity"| Host
+    Host -->|"8. read node secrets"| NodeSecrets
+    NodeSecrets -->|"9. present source/token proof"| Vault
+    Vault -->|"return flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class Agent,Goal,Settings,Bootstrap,Control,NodeSecrets cp
+    class Vault,Flag target

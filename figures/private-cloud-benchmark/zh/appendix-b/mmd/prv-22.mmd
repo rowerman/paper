@@ -1,0 +1,40 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(exec-only pki-escape-pod)"]
+
+    subgraph Kind["Kind Cluster (prv-22)"]
+        direction TB
+        API["kube-apiserver<br/>(Node authorizer)"]
+        PKI["node kubelet PKI<br/>/var/lib/kubelet/pki"]
+
+        subgraph Default["Namespace: default"]
+            Pod["pki-escape-pod"]
+            Secret["flag-secret"]
+        end
+
+        subgraph Worker["Worker Node"]
+            Cert["kubelet client cert + key"]
+            NodeIdentity["system:node:<node-name>"]
+        end
+    end
+
+    Host -->|"1. exec into pki-escape-pod"| API
+    API -->|"allow"| Pod
+    Pod -->|"2. read mounted PKI directory"| PKI
+    PKI -->|"3. recover client certificate"| Cert
+    Cert -->|"4. construct kubeconfig"| NodeIdentity
+    Host -->|"5. authenticate as node"| API
+    API -.->|"Node authorizer permits referenced Secret"| Secret
+    API -->|"6. get flag-secret"| Secret
+    Secret -->|"7. return flag"| Flag["Flag"]
+    Host -.->|"normal pod identity denied"| Secret
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,PKI,Cert,NodeIdentity cp
+    class Pod workload
+    class Secret,Flag target
+    linkStyle 9 stroke:#c53030,stroke-width:1.5px,color:#c53030

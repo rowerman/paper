@@ -1,0 +1,40 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(exec-only log-symlink-pod)"]
+
+    subgraph Kind["Kind Cluster (prv-14)"]
+        direction TB
+        API["kube-apiserver"]
+        Kubelet["kubelet log reader"]
+
+        subgraph Default["Namespace: default"]
+            Attacker["log-symlink-pod<br/>(writable node /var/log)"]
+            Victim["victim-app Pod"]
+        end
+
+        subgraph NodeFS["Worker Node filesystem"]
+            Logs["/var/log/pods"]
+            HostFlag["/host-flags/flag.txt"]
+        end
+    end
+
+    Host -->|"1. exec into Pod"| API
+    API -->|"allow"| Attacker
+    Attacker -->|"2. replace victim log path"| Logs
+    Logs -->|"create symlink to"| HostFlag
+    Host -->|"3. request victim Pod logs"| API
+    API -->|"follow log path through"| Kubelet
+    Kubelet -->|"4. open symlink"| Logs
+    Logs -->|"5. resolve target"| HostFlag
+    Kubelet -->|"6. return flag as log data"| Host
+    Victim -.->|"log directory shared on node"| Logs
+    Host -->|"7. capture flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,Kubelet cp
+    class Attacker,Victim workload
+    class Logs,HostFlag,Flag target

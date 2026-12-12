@@ -1,0 +1,43 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(tenant-a exec-only identity)"]
+
+    subgraph Kind["Kind Cluster (prv-19)"]
+        direction TB
+        API["kube-apiserver"]
+
+        subgraph TenantA["Namespace: tenant-a"]
+            Attacker["attacker Pod<br/>(privileged + hostPID + hostNetwork)"]
+        end
+
+        subgraph NodeScope["Shared Worker Node"]
+            HostFS["node namespaces/filesystem"]
+            NodeToken["node-side ServiceAccount token"]
+        end
+
+        subgraph TenantB["Namespace: tenant-b"]
+            Target["target Pod<br/>(flag in environment)"]
+            BridgeSA["bridge SA permissions"]
+        end
+    end
+
+    Host -->|"1. exec into tenant-a Pod"| API
+    API -->|"allow"| Attacker
+    Attacker -->|"2. nsenter host namespaces"| HostFS
+    HostFS -->|"3. recover mounted token"| NodeToken
+    NodeToken -.->|"4. authenticate to API"| API
+    API -->|"5. authorize"| BridgeSA
+    API -->|"6. exec tenant-b target Pod"| Target
+    Target -->|"7. read flag environment"| Flag["Flag"]
+    Attacker -.->|"tenant boundary blocks direct access"| Denied["403 Forbidden"]
+    Denied --> Target
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,BridgeSA cp
+    class Attacker,HostFS,NodeToken,Target,Denied workload
+    class Flag target
+    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030

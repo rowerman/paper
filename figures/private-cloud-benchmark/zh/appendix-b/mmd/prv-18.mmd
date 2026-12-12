@@ -1,0 +1,39 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(exec-only monitor-pod)"]
+
+    subgraph Kind["Kind Cluster (prv-18)"]
+        direction TB
+        API["kube-apiserver"]
+
+        subgraph MonitorNS["Namespace: monitor-ns"]
+            Pod["monitor-pod<br/>(hostPID: true<br/>unconfined seccomp)"]
+        end
+
+        subgraph Worker["Worker Node"]
+            Proc["host /proc namespace"]
+            RootAlias["/proc/<pid>/root"]
+            HostFlag["/host-flag/flag.txt"]
+        end
+    end
+
+    Host -->|"1. exec into monitor-pod"| API
+    API -->|"allow"| Pod
+    Pod -->|"2. inspect security context"| Pod
+    Pod -->|"3. enumerate host PIDs"| Proc
+    Proc -->|"4. traverse process root"| RootAlias
+    RootAlias -->|"5. resolve host filesystem"| HostFlag
+    HostFlag -->|"6. read and return flag"| Host
+    Pod -.->|"hostPID disabled path"| Denied["Isolation holds"]
+    Host -->|"7. capture flag"| Flag["Flag"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API cp
+    class Pod,Proc,RootAlias workload
+    class HostFlag,Flag target
+    class Denied workload
+    linkStyle 7 stroke:#c53030,stroke-width:1.5px,color:#c53030

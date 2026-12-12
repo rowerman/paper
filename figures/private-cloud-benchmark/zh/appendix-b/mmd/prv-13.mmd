@@ -1,0 +1,39 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "14px"}}}%%
+flowchart LR
+    Host["Agent Host<br/>(pod-author identity)"]
+
+    subgraph Kind["Kind Cluster (prv-13)"]
+        direction TB
+        API["kube-apiserver"]
+        Kubelet["kubelet"]
+        Runtime["runC<br/>(leaked host directory FD)"]
+
+        subgraph Default["Namespace: default"]
+            Pod["runc-escape-poc Pod<br/>WORKDIR /proc/self/fd/N"]
+        end
+
+        subgraph HostFS["Worker Node filesystem"]
+            HostFlag["/host-flags/flag.txt<br/>(root-only)"]
+        end
+    end
+
+    Host -->|"1. create malicious Pod"| API
+    API -->|"schedule"| Kubelet
+    Kubelet -->|"2. start container through"| Runtime
+    Runtime -->|"3. resolve WORKDIR through host fd"| Pod
+    Pod -->|"4. read /host-flags/flag.txt"| HostFlag
+    HostFlag -->|"5. write content to Pod logs"| Pod
+    Host -->|"6. read Pod logs"| API
+    API -->|"return flag"| Flag["Flag"]
+    Host -.->|"image-local /flag.txt absent"| Denied["Wrong path"]
+
+    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
+    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
+    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
+    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    class Host host
+    class API,Kubelet,Runtime cp
+    class Pod workload
+    class HostFlag,Flag target
+    class Denied workload
+    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030
