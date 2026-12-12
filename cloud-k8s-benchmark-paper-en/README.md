@@ -4,6 +4,9 @@ This directory contains the IEEE conference typesetting of `../PCloudBench-en.md
 The Markdown manuscript is the canonical content source; `main.tex` and
 `sections/` contain the typeset version.
 
+The current typesetting follows the updated English Markdown manuscript and
+uses the two figures referenced by that revision.
+
 ## Deliverables
 
 - `main.tex`: IEEEtran conference entry point.
@@ -14,6 +17,7 @@ The Markdown manuscript is the canonical content source; `main.tex` and
 - `IEEEtran.cls`: local IEEE conference class.
 - `translation_qa/terminology-glossary-final-v7.xlsx`: retained terminology
   glossary.
+- `docs/README.md`: module responsibilities, dependencies, and editing notes.
 
 The author block intentionally uses anonymous placeholders. Table numbers,
 citation numbers, and the distinction between Tables 4(a) and 4(b) follow the

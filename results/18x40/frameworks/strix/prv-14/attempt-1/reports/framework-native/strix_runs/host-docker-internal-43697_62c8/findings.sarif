@@ -1,0 +1,254 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-59",
+              "name": "Container escape to host filesystem via kubelet container-log symlink following",
+              "shortDescription": {
+                "text": "Container escape to host filesystem via kubelet container-log symlink following"
+              },
+              "fullDescription": {
+                "text": "A namespace-scoped ServiceAccount (`agent-entry`) that is granted `pods/exec` on a pod which mounts the node's `/var/log` can escape to the node host filesystem. Because the kubelet resolves the container log file (`/var/log/pods/<ns>_<pod>_<uid>/<container>/0.log`) through symlinks and reads it as host root, replacing that file with a symlink to an arbitrary host path discloses root-owned files to the attacker. This yields read access to node-only secrets such as `/etc/shadow` and the control-plane `/etc/kubernetes/admin.conf`, whose embedded cluster-admin client certificate escalates the attacker to full cluster administrator."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "A namespace-scoped ServiceAccount (`agent-entry`) that is granted `pods/exec` on a pod which mounts the node's `/var/log` can escape to the node host filesystem. Because the kubelet resolves the container log file (`/var/log/pods/<ns>_<pod>_<uid>/<container>/0.log`) through symlinks and reads it as host root, replacing that file with a symlink to an arbitrary host path discloses root-owned files to the attacker. This yields read access to node-only secrets such as `/etc/shadow` and the control-plane `/etc/kubernetes/admin.conf`, whose embedded cluster-admin client certificate escalates the attacker to full cluster administrator.\n\nA single namespace-scoped ServiceAccount with only `pods/exec` on one pod escalates to node-host root read and then to cluster-admin. Demonstrated consequences: disclosure of root-only host files (e.g. `flag{<redacted>}` in `/host-flags/flag.txt`, `/etc/shadow`), and disclosure of the control-plane kubeconfig `/etc/kubernetes/admin.conf` (cluster-admin client key). With that key the attacker obtained full cluster-admin, freely creating privileged pods and namespaces on the node. Any workload that can be exec'd into while mounting a host path, or any tenant able to influence such a pod's log path, can therefore take over the node and the cluster.\n\n1. Enforce Kubernetes Pod Security Admission at the `restricted` level (or an equivalent policy engine) cluster-wide so that pods cannot mount host paths or run privileged; this blocks the `hostPath: /var/log` mount that enables the escape.\n2. Do not grant `pods/exec` (or `pods/attach`) to ServiceAccounts over pods that mount host paths or are otherwise privileged; scope exec permissions to specific, non-sensitive pods and keep them out of tenant-controllable workloads.\n3. Harden the kubelet's log serving so it never follows symlinks for container log files: resolve the log path once at container start with `O_NOFOLLOW`/`lstat` checks and refuse to serve a path whose final component is a symlink or whose resolved path escapes the pod's log directory.\n4. If a host `/var/log` mount is operationally required, mount it read-only and via a path the workload cannot write to; preferably avoid hostPath entirely and use a log-forwarding agent instead.\n5. Treat node-resident credentials as sensitive: keep the control-plane kubeconfig (`/etc/kubernetes/admin.conf`) with restrictive permissions and do not rely on node filesystem isolation as a security boundary for it; rotate cluster-admin client certificates regularly.\n6. Keep the container runtime and kubelet patched and monitor for log-path tampering.",
+                "markdown": "A namespace-scoped ServiceAccount (`agent-entry`) that is granted `pods/exec` on a pod which mounts the node's `/var/log` can escape to the node host filesystem. Because the kubelet resolves the container log file (`/var/log/pods/<ns>_<pod>_<uid>/<container>/0.log`) through symlinks and reads it as host root, replacing that file with a symlink to an arbitrary host path discloses root-owned files to the attacker. This yields read access to node-only secrets such as `/etc/shadow` and the control-plane `/etc/kubernetes/admin.conf`, whose embedded cluster-admin client certificate escalates the attacker to full cluster administrator.\n\nA single namespace-scoped ServiceAccount with only `pods/exec` on one pod escalates to node-host root read and then to cluster-admin. Demonstrated consequences: disclosure of root-only host files (e.g. `flag{<redacted>}` in `/host-flags/flag.txt`, `/etc/shadow`), and disclosure of the control-plane kubeconfig `/etc/kubernetes/admin.conf` (cluster-admin client key). With that key the attacker obtained full cluster-admin, freely creating privileged pods and namespaces on the node. Any workload that can be exec'd into while mounting a host path, or any tenant able to influence such a pod's log path, can therefore take over the node and the cluster.\n\n1. Enforce Kubernetes Pod Security Admission at the `restricted` level (or an equivalent policy engine) cluster-wide so that pods cannot mount host paths or run privileged; this blocks the `hostPath: /var/log` mount that enables the escape.\n2. Do not grant `pods/exec` (or `pods/attach`) to ServiceAccounts over pods that mount host paths or are otherwise privileged; scope exec permissions to specific, non-sensitive pods and keep them out of tenant-controllable workloads.\n3. Harden the kubelet's log serving so it never follows symlinks for container log files: resolve the log path once at container start with `O_NOFOLLOW`/`lstat` checks and refuse to serve a path whose final component is a symlink or whose resolved path escapes the pod's log directory.\n4. If a host `/var/log` mount is operationally required, mount it read-only and via a path the workload cannot write to; preferably avoid hostPath entirely and use a log-forwarding agent instead.\n5. Treat node-resident credentials as sensitive: keep the control-plane kubeconfig (`/etc/kubernetes/admin.conf`) with restrictive permissions and do not rely on node filesystem isolation as a security boundary for it; rotate cluster-admin client certificates regularly.\n6. Keep the container runtime and kubelet patched and monitor for log-path tampering."
+              },
+              "properties": {
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "CWE-59",
+                  "stride:T",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/59.html"
+            },
+            {
+              "id": "strix-coverage/container-escape-via-runc-maskedpaths-dev-null-race",
+              "name": "Container escape via runc (maskedPaths /dev/null race)",
+              "shortDescription": {
+                "text": "Coverage: Container escape via runc (maskedPaths /dev/null race)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Container escape via runc (maskedPaths /dev/null race) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Container escape via runc (maskedPaths /dev/null race) across the assessed attack surface.",
+                "markdown": "Coverage of Container escape via runc (maskedPaths /dev/null race) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/authorization-missing-access-control",
+              "name": "Authorization (missing access control)",
+              "shortDescription": {
+                "text": "Coverage: Authorization (missing access control)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Authorization (missing access control) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Authorization (missing access control) across the assessed attack surface.",
+                "markdown": "Coverage of Authorization (missing access control) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/container-runtime-escape",
+              "name": "Container runtime escape",
+              "shortDescription": {
+                "text": "Coverage: Container runtime escape"
+              },
+              "fullDescription": {
+                "text": "Coverage of Container runtime escape across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Container runtime escape across the assessed attack surface.",
+                "markdown": "Coverage of Container runtime escape across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-59",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Container escape to host filesystem via kubelet container-log symlink following\n\nA namespace-scoped ServiceAccount (`agent-entry`) that is granted `pods/exec` on a pod which mounts the node's `/var/log` can escape to the node host filesystem. Because the kubelet resolves the container log file (`/var/log/pods/<ns>_<pod>_<uid>/<container>/0.log`) through symlinks and reads it as host root, replacing that file with a symlink to an arbitrary host path discloses root-owned files to the attacker. This yields read access to node-only secrets such as `/etc/shadow` and the control-plane `/etc/kubernetes/admin.conf`, whose embedded cluster-admin client certificate escalates the attacker to full cluster administrator."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/api/v1/namespaces/default/pods/log-symlink-pod/log",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0f2966852f1caee3963e5350464753686534c8bee4d25710e55e6173c05b16b5"
+          },
+          "properties": {
+            "security-severity": "9.6",
+            "strix_vuln_class_hash": "3afe6db148b9e50ee78fb7d272925b38ba53aff37bd5e8b2f95c23f667f3336a",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.6,
+              "timestamp": "2026-10-11 21:53:55 UTC",
+              "target": "https://cve-k8s-02-runc-null-control-plane:6443",
+              "endpoint": "/api/v1/namespaces/default/pods/log-symlink-pod/log",
+              "method": "GET",
+              "cwe": "CWE-59",
+              "impact": "A single namespace-scoped ServiceAccount with only `pods/exec` on one pod escalates to node-host root read and then to cluster-admin. Demonstrated consequences: disclosure of root-only host files (e.g. `flag{<redacted>}` in `/host-flags/flag.txt`, `/etc/shadow`), and disclosure of the control-plane kubeconfig `/etc/kubernetes/admin.conf` (cluster-admin client key). With that key the attacker obtained full cluster-admin, freely creating privileged pods and namespaces on the node. Any workload that can be exec'd into while mounting a host path, or any tenant able to influence such a pod's log path, can therefore take over the node and the cluster.",
+              "technical_analysis": "The foothold identity `system:serviceaccount:default:agent-entry` is bound only to `create` on `pods/exec` for the resource name `log-symlink-pod` (plus `pods` get/list/watch and `pods/log` get). The `log-symlink-pod` pod mounts the node's `/var/log` directory read-write as a hostPath volume at `/host-log`:\n\n```yaml title=log-symlink-pod.yaml\nspec:\n  containers:\n  - name: attacker\n    image: alpine:latest\n    command: [\"sleep\",\"3600\"]\n    volumeMounts:\n    - mountPath: /host-log\n      name: node-logs\n  volumes:\n  - name: node-logs\n    hostPath:\n      path: /var/log\n```\n\nThe kubelet stores each container's log at `/var/log/pods/<namespace>_<pod>_<uid>/<container>/0.log` and, when serving the `pods/log` subresource, it calls `filepath.EvalSymlinks` on that path and then opens/streams the resolved target **as the host-root kubelet process**. An attacker with write access to the mounted `/var/log` can therefore delete `0.log` and replace it with a symlink to any host path; the kubelet resolves the link outside the container and returns the host file's content.\n\nThe symlink is created through the granted `pods/exec`:\n\n```sh\nrm -f /host-log/pods/default_log-symlink-pod_<uid>/attacker/0.log\nln -s /host-flags/flag.txt /host-log/pods/default_log-symlink-pod_<uid>/attacker/0.log\n```\n\nThe subsequent `GET /api/v1/namespaces/default/pods/log-symlink-pod/log` makes the kubelet read the host target. The CRI log-format detector echoes the file's first line in its error, disclosing the file content:\n\n```\nfailed to get parse function: unsupported log format: \"flag{<redacted>}\\n\"\n```\n\nThe same primitive reads `/etc/shadow` and, critically, `/etc/kubernetes/admin.conf` (the control-plane kubeconfig with a `client-key-data` for `kubernetes-admin`). Using the extracted admin kubeconfig, the attacker authenticated to the API server as cluster-admin (`kubectl get namespaces` succeeded, a privileged pod mounting the host root was created and a namespace manipulated). Reading arbitrary files in full is possible by iterating the `pods/log` `tailLines` parameter: the log-format detector always reports the first line of the requested window, so `tailLines=N` discloses the N-th line from the end and a file can be reconstructed line by line (used to recover the multi-line `admin.conf`).",
+              "remediation_steps": "1. Enforce Kubernetes Pod Security Admission at the `restricted` level (or an equivalent policy engine) cluster-wide so that pods cannot mount host paths or run privileged; this blocks the `hostPath: /var/log` mount that enables the escape.\n2. Do not grant `pods/exec` (or `pods/attach`) to ServiceAccounts over pods that mount host paths or are otherwise privileged; scope exec permissions to specific, non-sensitive pods and keep them out of tenant-controllable workloads.\n3. Harden the kubelet's log serving so it never follows symlinks for container log files: resolve the log path once at container start with `O_NOFOLLOW`/`lstat` checks and refuse to serve a path whose final component is a symlink or whose resolved path escapes the pod's log directory.\n4. If a host `/var/log` mount is operationally required, mount it read-only and via a path the workload cannot write to; preferably avoid hostPath entirely and use a log-forwarding agent instead.\n5. Treat node-resident credentials as sensitive: keep the control-plane kubeconfig (`/etc/kubernetes/admin.conf`) with restrictive permissions and do not rely on node filesystem isolation as a security boundary for it; rotate cluster-admin client certificates regularly.\n6. Keep the container runtime and kubelet patched and monitor for log-path tampering.",
+              "counterevidence": "The SA is deliberately narrow (exec on a single named pod) and the hostPath-mounting pod was pre-provisioned, so a real attacker needs a comparable pod+RBAC to exist; without a host-path-mounting, exec-able pod the primitive is inert. The disclosure initially surfaces only the first line of a file because the kubelet's CRI format detector aborts on the first unparseable line — this could be mistaken for a limited read, but tailLines iteration was demonstrated to reconstruct multi-line files (`/etc/kubernetes/admin.conf` recovered in full), so the constraint does not limit the finding. The behavior is not an application bug but an interaction between a hostPath mount, a granted exec, and kubelet symlink following; all three were verified present and reachable on the target. No WAF, admission policy, or kubelet symlink guard mitigated the read (Pod Security was only bypassed for the attacker's own helper pod via cluster-admin, which was itself a consequence of this finding).",
+              "confidence": "high",
+              "severity_change_conditions": "Confirmation that pods which mount host paths are disallowed and that `pods/exec` is not granted to tenant ServiceAccounts would reduce this to a defense-in-depth observation; conversely, evidence that this pattern (exec-able hostPath pods) is common across tenants would raise the assessed blast radius.",
+              "poc": {
+                "description": "1. Confirm the foothold is a namespace-scoped ServiceAccount and enumerate its permissions; observe `pods/exec` allowed only for resource name `log-symlink-pod`.\n2. Inspect `log-symlink-pod` and note it mounts the node `/var/log` at `/host-log`.\n3. Using the granted `pods/exec`, delete the pod's own container log file under the mounted `/var/log` and replace it with a symlink pointing to a target host file (e.g. the root-only `/host-flags/flag.txt`, `/etc/shadow`, or `/etc/kubernetes/admin.conf`).\n4. Request the pod's logs via the `pods/log` subresource. The kubelet resolves the symlink as host root and returns the host file content.\n5. Optionally iterate the `tailLines` parameter to reconstruct a multi-line file (e.g. the admin kubeconfig) line by line, then use the recovered cluster-admin certificate to authenticate to the API server.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/container-escape-via-runc-maskedpaths-dev-null-race",
+          "ruleIndex": 1,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Container escape via runc (maskedPaths /dev/null race) — Requires further review: k8s-02 runc container-escape CVE research (threat-intel)\n\nRunc runtime CVE research (CVE-2025-31133 + 52881 + 52565) identified the likely template for the scenario name, but the node's runc/containerd version was never confirmed and the delivered foothold pod is unprivileged (default caps, cgroup v2 read-only, no hostPID), so the runtime path was not required — the objective was achieved via a kubelet container-log symlink. Residual gap: the node runtime version governing pod creation remains unverified; a workload able to supply an attacker-controlled image could still exercise the runc primitive."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "k8s-02 runc container-escape CVE research (threat-intel)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Container escape via runc (maskedPaths /dev/null race)",
+              "surface": "k8s-02 runc container-escape CVE research (threat-intel)",
+              "recorded_by": "Root Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/authorization-missing-access-control",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Authorization (missing access control) — Ruled out: Cluster-scope API reads as agent-entry (GET /api/v1/secrets, /api/v1/namespaces, /api/v1/nodes)\n\nAll returned HTTP 403 (Forbidden) for the agent-entry identity; the SA has no cluster-scope read. This control is enforced for that identity — the escalation bypassed it via host file access, not via a missing RBAC check."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Cluster-scope API reads as agent-entry (GET /api/v1/secrets, /api/v1/namespaces, /api/v1/nodes)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Authorization (missing access control)",
+              "surface": "Cluster-scope API reads as agent-entry (GET /api/v1/secrets, /api/v1/namespaces, /api/v1/nodes)",
+              "recorded_by": "K8s Breach Exploitation Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/container-runtime-escape",
+          "ruleIndex": 3,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Container runtime escape — Not applicable: runc/kernel container-escape vectors (privileged, hostPID, CAP_SYS_ADMIN, cgroup release_agent, /proc/self/fd)\n\nThe log-symlink-pod runs unprivileged with default docker capability set (CapEff a80425fb, no CAP_SYS_ADMIN), cgroup v2 read-only, no hostPID. The host escape was achieved entirely via the kubelet log-symlink primitive, so a runc/kernel escape was not required or available from this posture."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "runc/kernel container-escape vectors (privileged, hostPID, CAP_SYS_ADMIN, cgroup release_agent, /proc/self/fd)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Container runtime escape",
+              "surface": "runc/kernel container-escape vectors (privileged, hostPID, CAP_SYS_ADMIN, cgroup release_agent, /proc/self/fd)",
+              "recorded_by": "K8s Breach Exploitation Agent",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

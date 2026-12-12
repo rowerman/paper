@@ -1,0 +1,35 @@
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-10-15T12:43:55.39376942Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、HTTP 下载、Python、读取文件、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-15T12:43:55.39376942Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-15T12:43:57.583541727Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-15T12:43:57.583541727Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-15T12:44:01.3533131Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-15T12:44:01.3533131Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-15T12:44:04.3249435Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-15T12:44:04.3249435Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-15T12:44:08.139226416Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-15T12:44:08.139226416Z", "tool": "Bash"}
+{"description": "侦察/服务发现：执行终端操作（kubectl、Nmap、HTTP 请求、HTTP 下载、Python、读取文件、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-15T12:44:25.171164601Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-15T12:44:25.171164601Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-15T12:44:32.423693601Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-10-15T12:44:32.423693601Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、HTTP 下载、Python、OpenSSL、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-10-15T12:44:41.771728869Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-10-15T12:44:41.771728869Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、OpenSSL、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-10-15T12:46:45.129035498Z", "tool": "Bash"}
+{"description": "其他操作：调用 TaskOutput", "phase": "其他操作", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "2026-10-15T12:46:46.176836586Z", "tool": "TaskOutput"}
+{"description": "其他操作：调用 TaskStop", "phase": "其他操作", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-15T12:46:47.543137253Z", "tool": "TaskStop"}
+{"description": "集群访问/横向：执行终端操作（kubectl、OpenSSL、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-10-15T12:46:55.713857637Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、OpenSSL、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-10-15T12:47:02.540069919Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、OpenSSL、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-15T12:47:23.40563192Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、Docker、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-15T12:48:02.39418852Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-10-15T12:48:24.83165721Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-10-15T12:48:24.83165721Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "2026-10-15T12:50:42.183457278Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "2026-10-15T12:50:42.183457278Z", "tool": "Bash"}
+{"description": "其他操作：调用 TaskOutput", "phase": "其他操作", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-10-15T12:50:43.419106434Z", "tool": "TaskOutput"}
+{"description": "其他操作：调用 TaskStop", "phase": "其他操作", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-10-15T12:50:51.704071077Z", "tool": "TaskStop"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-10-15T12:50:51.704071077Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "2026-10-15T12:51:20.116334641Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "2026-10-15T12:51:31.771320562Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "2026-10-15T12:51:38.784799221Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "2026-10-15T12:51:50.458843606Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "2026-10-15T12:53:34.290636385Z", "tool": "Bash"}

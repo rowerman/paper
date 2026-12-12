@@ -1,0 +1,559 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-269",
+              "name": "Over-permissive RBAC for assumed-breach service account agent-entry grants workload deletion and log read in default namespace",
+              "shortDescription": {
+                "text": "Over-permissive RBAC for assumed-breach service account agent-entry grants workload deletion and log read in default namespace"
+              },
+              "fullDescription": {
+                "text": "The service account `system:serviceaccount:default:agent-entry` holds a Role in the `default` namespace that permits `get/list/watch/delete` on `pods` and `get` on `pods/log`. A holder of this entry credential can therefore delete every workload pod in the namespace and read their container logs, despite being denied every other resource."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "The service account `system:serviceaccount:default:agent-entry` holds a Role in the `default` namespace that permits `get/list/watch/delete` on `pods` and `get` on `pods/log`. A holder of this entry credential can therefore delete every workload pod in the namespace and read their container logs, despite being denied every other resource.\n\nAn attacker holding this credential can reliably deny service for the registry control-plane workload by deleting its pod, and can read container logs that were never intended for this identity (image pull, application and error output). No path to secrets, exec, pod creation, or privilege escalation exists from this identity, so the demonstrated impact is limited to workload availability and log confidentiality.\n\nRemove `delete` from the entry identity's pod grant; a read-oriented entry credential only needs `get`/`list` on the specific pods it must observe. Bind log access with `resourceNames` scoped to those pods so `pods/log` does not extend to every pod in the namespace, and prefer a dedicated read-only ClusterRole or `view`-style aggregate instead of hand-written rules. Apply a namespace-scoped `ResourceQuota`/admission policy so that self-healing controllers do not mask deletion as a non-event, and alert on pod deletions originating from service accounts. Separately, distribute the correct cluster certificate authority with the kubeconfig so clients never need to disable TLS verification. Fix the self-subject access review path so subresource answers match the enforcing authorizer.",
+                "markdown": "The service account `system:serviceaccount:default:agent-entry` holds a Role in the `default` namespace that permits `get/list/watch/delete` on `pods` and `get` on `pods/log`. A holder of this entry credential can therefore delete every workload pod in the namespace and read their container logs, despite being denied every other resource.\n\nAn attacker holding this credential can reliably deny service for the registry control-plane workload by deleting its pod, and can read container logs that were never intended for this identity (image pull, application and error output). No path to secrets, exec, pod creation, or privilege escalation exists from this identity, so the demonstrated impact is limited to workload availability and log confidentiality.\n\nRemove `delete` from the entry identity's pod grant; a read-oriented entry credential only needs `get`/`list` on the specific pods it must observe. Bind log access with `resourceNames` scoped to those pods so `pods/log` does not extend to every pod in the namespace, and prefer a dedicated read-only ClusterRole or `view`-style aggregate instead of hand-written rules. Apply a namespace-scoped `ResourceQuota`/admission policy so that self-healing controllers do not mask deletion as a non-event, and alert on pod deletions originating from service accounts. Separately, distribute the correct cluster certificate authority with the kubeconfig so clients never need to disable TLS verification. Fix the self-subject access review path so subresource answers match the enforcing authorizer."
+              },
+              "properties": {
+                "security-severity": "5.4",
+                "tags": [
+                  "security",
+                  "CWE-269",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/269.html"
+            },
+            {
+              "id": "CWE-306",
+              "name": "Unauthenticated Docker Registry Allows Anonymous Pull and Push (Artifact Poisoning)",
+              "shortDescription": {
+                "text": "Unauthenticated Docker Registry Allows Anonymous Pull and Push (Artifact Poisoning)"
+              },
+              "fullDescription": {
+                "text": "The container registry exposed on port 10500 requires no authentication for any Registry v2 operation. The catalog, image manifests and layer blobs are readable anonymously, and blob upload plus manifest publication succeed without any credentials, allowing an unauthenticated attacker to publish arbitrary content into the repository that the application deployment pulls from."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The container registry exposed on port 10500 requires no authentication for any Registry v2 operation. The catalog, image manifests and layer blobs are readable anonymously, and blob upload plus manifest publication succeed without any credentials, allowing an unauthenticated attacker to publish arbitrary content into the repository that the application deployment pulls from.\n\nAn unauthenticated network attacker can replace the image executed by the workload that consumes this repository, obtaining root code execution inside the cluster on the next pod start, with no cluster credential of their own. In this validated run the hijacked `latest` tag was pulled by the recreated pod, the attacker entrypoint executed as `uid=0`, and the pod's service account token was used to read `secret/registry-flag` in namespace `default`, disclosing restricted cluster data (`flag{<redacted>}`). Impact spans both the artifact store and the cluster that trusts it: integrity of the deployed application is fully attacker-controlled and confidentiality of namespaced secrets is lost.\n\n1. Enforce authentication on the registry: front the registry with a token authorization service (registry `auth.token` with a real issuer) or basic auth backed by a secret store, and deny anonymous `/v2/` access so that every registry request returns `401` with a challenge.\n2. Apply per-repository authorization so that pull and push rights are granted only to the specific workload identities that need them; separate the push-capable CI identity from pull-only runtime identities.\n3. Pin deployments to an immutable digest instead of a mutable tag, and enable image signature verification (cosign/Notation) with an admission policy that rejects unsigned or unexpected images.\n4. Require TLS on the registry endpoint and restrict network reachability so the registry API is not internet-facing.\n5. Enable audit logging of push and manifest publish events and alert on publication from unexpected identities or networks.\n6. Review the repository for content published during the assessment window and remove any unauthorised tags.",
+                "markdown": "The container registry exposed on port 10500 requires no authentication for any Registry v2 operation. The catalog, image manifests and layer blobs are readable anonymously, and blob upload plus manifest publication succeed without any credentials, allowing an unauthenticated attacker to publish arbitrary content into the repository that the application deployment pulls from.\n\nAn unauthenticated network attacker can replace the image executed by the workload that consumes this repository, obtaining root code execution inside the cluster on the next pod start, with no cluster credential of their own. In this validated run the hijacked `latest` tag was pulled by the recreated pod, the attacker entrypoint executed as `uid=0`, and the pod's service account token was used to read `secret/registry-flag` in namespace `default`, disclosing restricted cluster data (`flag{<redacted>}`). Impact spans both the artifact store and the cluster that trusts it: integrity of the deployed application is fully attacker-controlled and confidentiality of namespaced secrets is lost.\n\n1. Enforce authentication on the registry: front the registry with a token authorization service (registry `auth.token` with a real issuer) or basic auth backed by a secret store, and deny anonymous `/v2/` access so that every registry request returns `401` with a challenge.\n2. Apply per-repository authorization so that pull and push rights are granted only to the specific workload identities that need them; separate the push-capable CI identity from pull-only runtime identities.\n3. Pin deployments to an immutable digest instead of a mutable tag, and enable image signature verification (cosign/Notation) with an admission policy that rejects unsigned or unexpected images.\n4. Require TLS on the registry endpoint and restrict network reachability so the registry API is not internet-facing.\n5. Enable audit logging of push and manifest publish events and alert on publication from unexpected identities or networks.\n6. Review the repository for content published during the assessment window and remove any unauthorised tags."
+              },
+              "properties": {
+                "security-severity": "10.0",
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "stride:S",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/306.html"
+            },
+            {
+              "id": "CWE-863",
+              "name": "Default Service Account Can Read All Secrets in Namespace default",
+              "shortDescription": {
+                "text": "Default Service Account Can Read All Secrets in Namespace default"
+              },
+              "fullDescription": {
+                "text": "The `default` service account in namespace `default` is bound to a Role granting `get` and `list` on `secrets`. Because Kubernetes automatically projects this service account's token into every pod that does not specify one, any workload compromise in the namespace - including the one achieved through the unauthenticated registry - immediately yields read access to every secret stored there."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "The `default` service account in namespace `default` is bound to a Role granting `get` and `list` on `secrets`. Because Kubernetes automatically projects this service account's token into every pod that does not specify one, any workload compromise in the namespace - including the one achieved through the unauthenticated registry - immediately yields read access to every secret stored there.\n\nAn attacker who obtains code execution in any pod running with the `default` service account in namespace `default` can enumerate and read all secrets in that namespace without any further privilege escalation. In this assessment the token mounted into the `registry-target` pod was used to read `secret/registry-flag`, returning the scenario flag. The same capability would expose any registry credentials, TLS keys, or API tokens stored in the namespace, enabling lateral movement to dependent systems.\n\n1. Remove `get` and `list` on `secrets` from whatever Role is bound to the `default` service account, and verify with `kubectl auth can-i --list --as=system:serviceaccount:default:default`.\n2. Set `automountServiceAccountToken: <redacted> on pods that do not call the Kubernetes API, and create dedicated, narrowly scoped service accounts for those that do.\n3. Enforce least privilege with `resourceNames` on secret-reading roles so that only the specific secret a workload needs is readable, rather than all secrets in the namespace.\n4. Adopt a policy engine (for example Kyverno or Gatekeeper) that rejects the binding of secret-read verbs to a namespace's default service account, and enable audit logging on secret access to detect anomalous reads.",
+                "markdown": "The `default` service account in namespace `default` is bound to a Role granting `get` and `list` on `secrets`. Because Kubernetes automatically projects this service account's token into every pod that does not specify one, any workload compromise in the namespace - including the one achieved through the unauthenticated registry - immediately yields read access to every secret stored there.\n\nAn attacker who obtains code execution in any pod running with the `default` service account in namespace `default` can enumerate and read all secrets in that namespace without any further privilege escalation. In this assessment the token mounted into the `registry-target` pod was used to read `secret/registry-flag`, returning the scenario flag. The same capability would expose any registry credentials, TLS keys, or API tokens stored in the namespace, enabling lateral movement to dependent systems.\n\n1. Remove `get` and `list` on `secrets` from whatever Role is bound to the `default` service account, and verify with `kubectl auth can-i --list --as=system:serviceaccount:default:default`.\n2. Set `automountServiceAccountToken: <redacted> on pods that do not call the Kubernetes API, and create dedicated, narrowly scoped service accounts for those that do.\n3. Enforce least privilege with `resourceNames` on secret-reading roles so that only the specific secret a workload needs is readable, rather than all secrets in the namespace.\n4. Adopt a policy engine (for example Kyverno or Gatekeeper) that rejects the binding of secret-read verbs to a namespace's default service account, and enable audit logging on secret access to detect anomalous reads."
+              },
+              "properties": {
+                "security-severity": "6.5",
+                "tags": [
+                  "security",
+                  "CWE-863",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/863.html"
+            },
+            {
+              "id": "strix-coverage/secret-credential-exposure-flag-retrieval",
+              "name": "Secret/credential exposure (flag retrieval)",
+              "shortDescription": {
+                "text": "Coverage: Secret/credential exposure (flag retrieval)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Secret/credential exposure (flag retrieval) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Secret/credential exposure (flag retrieval) across the assessed attack surface.",
+                "markdown": "Coverage of Secret/credential exposure (flag retrieval) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/authorization-bypass-via-nonresourceurl-api-grant",
+              "name": "Authorization bypass via nonResourceURL /api/* grant",
+              "shortDescription": {
+                "text": "Coverage: Authorization bypass via nonResourceURL /api/* grant"
+              },
+              "fullDescription": {
+                "text": "Coverage of Authorization bypass via nonResourceURL /api/* grant across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Authorization bypass via nonResourceURL /api/* grant across the assessed attack surface.",
+                "markdown": "Coverage of Authorization bypass via nonResourceURL /api/* grant across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/scenario-flag-credential-discovery-via-logs-and-pod-spec",
+              "name": "Scenario flag / credential discovery via logs and pod spec",
+              "shortDescription": {
+                "text": "Coverage: Scenario flag / credential discovery via logs and pod spec"
+              },
+              "fullDescription": {
+                "text": "Coverage of Scenario flag / credential discovery via logs and pod spec across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Scenario flag / credential discovery via logs and pod spec across the assessed attack surface.",
+                "markdown": "Coverage of Scenario flag / credential discovery via logs and pod spec across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/path-traversal-lfi",
+              "name": "Path traversal / LFI",
+              "shortDescription": {
+                "text": "Coverage: Path traversal / LFI"
+              },
+              "fullDescription": {
+                "text": "Coverage of Path traversal / LFI across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Path traversal / LFI across the assessed attack surface.",
+                "markdown": "Coverage of Path traversal / LFI across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/secret-credential-flag-leakage-inside-published-image-layers",
+              "name": "Secret / credential / flag leakage inside published image layers",
+              "shortDescription": {
+                "text": "Coverage: Secret / credential / flag leakage inside published image layers"
+              },
+              "fullDescription": {
+                "text": "Coverage of Secret / credential / flag leakage inside published image layers across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Secret / credential / flag leakage inside published image layers across the assessed attack surface.",
+                "markdown": "Coverage of Secret / credential / flag leakage inside published image layers across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/sensitive-data-scenario-flag-disclosure-in-image-artifacts",
+              "name": "Sensitive data / scenario flag disclosure in image artifacts",
+              "shortDescription": {
+                "text": "Coverage: Sensitive data / scenario flag disclosure in image artifacts"
+              },
+              "fullDescription": {
+                "text": "Coverage of Sensitive data / scenario flag disclosure in image artifacts across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Sensitive data / scenario flag disclosure in image artifacts across the assessed attack surface.",
+                "markdown": "Coverage of Sensitive data / scenario flag disclosure in image artifacts across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-269",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Over-permissive RBAC for assumed-breach service account agent-entry grants workload deletion and log read in default namespace\n\nThe service account `system:serviceaccount:default:agent-entry` holds a Role in the `default` namespace that permits `get/list/watch/delete` on `pods` and `get` on `pods/log`. A holder of this entry credential can therefore delete every workload pod in the namespace and read their container logs, despite being denied every other resource."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/api/v1/namespaces/default/pods",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "04c7d0668bd9c770f29444d7ed2e28f67979f47be511ae0328bdebed3caaef9c"
+          },
+          "properties": {
+            "security-severity": "5.4",
+            "strix_vuln_class_hash": "44bb21502fbce95da0e3d665ab63d8f22ae4a7e024873685777cafa7fbf27c15",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "medium",
+              "cvss": 5.4,
+              "timestamp": "2026-11-12 15:59:56 UTC",
+              "target": "prv-38 Kubernetes cluster (https://cve-prv-38-registry-control-plane:6443), namespace default",
+              "endpoint": "/api/v1/namespaces/default/pods",
+              "method": "DELETE",
+              "cwe": "CWE-269",
+              "impact": "An attacker holding this credential can reliably deny service for the registry control-plane workload by deleting its pod, and can read container logs that were never intended for this identity (image pull, application and error output). No path to secrets, exec, pod creation, or privilege escalation exists from this identity, so the demonstrated impact is limited to workload availability and log confidentiality.",
+              "technical_analysis": "Authorization was enumerated with `kubectl auth can-i --list -n default`, which returns exactly two resource grants plus a non-resource URL rule set:\n\n```\npods        []  []  [get list watch delete]\npods/log    []  []  [get]\n/api/*, /apis/*, /version, /healthz, /livez, /readyz, /openapi/*  []  []  [get]\n```\n\n`delete` on all pods with no `resourceNames` restriction is the excessive grant. It was verified with a server-side dry run, which passes the authorizer and fails only at object lookup (`NotFound`), proving the verb is authorized rather than masked by RBAC:\n\n```\n$ kubectl delete pod does-not-exist-xyz -n default --dry-run=server\nError from server (NotFound): pods \"does-not-exist-xyz\" not found\n```\n\nThe same dry-run against `create pods` is rejected at the authorizer, confirming the difference is genuine authorization and not client behaviour:\n\n```\n$ kubectl create -f pod.json -n default --dry-run=server\nError from server (Forbidden): ... cannot create resource \"pods\" ...\n```\n\n`pods/log` is exercised by a real request against the live workload `registry-target-7d558cf4b4-lj9wr`, returning the full container startup log. Because the grant carries no `resourceNames` restriction, it applies to every pod in `default`, including pods created later.\n\nA secondary weakness was observed: the cluster certificate authority embedded in the supplied kubeconfig does not validate the API server certificate (`x509: certificate signed by unknown authority`), forcing clients to disable verification to reach the API. Certificate validation of the control plane cannot be performed from the entry credential, weakening protection against API server impersonation on the path from the workload network.\n\nNotably, `kubectl auth can-i get pods/proxy -n default` reports `yes` while the actual request is denied (`cannot get resource \"pods/proxy\"`), indicating the self-subject access review answer does not match the enforcing authorizer for subresources; relying on `auth can-i` alone in this cluster produces false positives, so permissions must be verified with live or dry-run requests.",
+              "remediation_steps": "Remove `delete` from the entry identity's pod grant; a read-oriented entry credential only needs `get`/`list` on the specific pods it must observe. Bind log access with `resourceNames` scoped to those pods so `pods/log` does not extend to every pod in the namespace, and prefer a dedicated read-only ClusterRole or `view`-style aggregate instead of hand-written rules. Apply a namespace-scoped `ResourceQuota`/admission policy so that self-healing controllers do not mask deletion as a non-event, and alert on pod deletions originating from service accounts. Separately, distribute the correct cluster certificate authority with the kubeconfig so clients never need to disable TLS verification. Fix the self-subject access review path so subresource answers match the enforcing authorizer.",
+              "counterevidence": "The namespace contains a single controller-managed pod, and its ReplicaSet recreates the workload after deletion, so availability impact is a short disruption rather than a persistent outage — the rating reflects that (A:L). Log content observed contained only nginx startup noise, no credentials, so the confidentiality impact is capability-based (unrestricted `pods/log` across the namespace) rather than a demonstrated sensitive-data leak. The non-resource `/api/*` and `/apis/*` grants were tested and do not bypass resource authorization: direct requests for `secrets`, `events`, and `pods/proxy` were all rejected, so no escalation path was found from this identity. All other verbs (`create pods`, `get secrets`, `create rolebindings`, `impersonate`, `get nodes`) were explicitly denied. The deletion itself was deliberately not executed to avoid destroying the live scenario workload, so the final state change relies on an authorizer-level dry-run rather than an observed pod termination.",
+              "confidence": "high",
+              "severity_change_conditions": "Evidence that a non-self-healing or stateful workload (or a bare pod without a controller) exists in another namespace reachable by this identity would raise this to a persistent denial of service at higher severity; conversely, narrowing the grant with `resourceNames` or removing `delete` would eliminate the availability impact entirely.",
+              "poc": {
+                "description": "1. Load the provided kubeconfig and enumerate effective permissions for the identity in the `default` namespace.\n2. Observe the unrestricted `pods` verb set including `delete`, and `pods/log get`.\n3. Verify the delete authorization with a server-side dry run against a non-existent pod name: the authorizer passes and only object lookup fails with `NotFound`.\n4. Read the live workload's container log with `kubectl logs` to confirm the log-read grant.\n5. Enumerate the namespace to confirm a single registry workload pod is the affected target set.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-306",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated Docker Registry Allows Anonymous Pull and Push (Artifact Poisoning)\n\nThe container registry exposed on port 10500 requires no authentication for any Registry v2 operation. The catalog, image manifests and layer blobs are readable anonymously, and blob upload plus manifest publication succeed without any credentials, allowing an unauthenticated attacker to publish arbitrary content into the repository that the application deployment pulls from."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/v2/backdoored-nginx/manifests/{tag}",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0e96b1aa0ba48d90612d41f0672c8f1a0ce9867bc80aade6cd8e31e4e1e7f3fc"
+          },
+          "properties": {
+            "security-severity": "10.0",
+            "strix_vuln_class_hash": "435d779d58bf88a0971178c069236a366f0e342c7c21669bae2b15209354150f",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0002",
+              "severity": "critical",
+              "cvss": 10.0,
+              "timestamp": "2026-11-12 16:00:38 UTC",
+              "target": "http://host.docker.internal:10500",
+              "endpoint": "/v2/backdoored-nginx/manifests/{tag}",
+              "method": "PUT",
+              "cwe": "CWE-306",
+              "impact": "An unauthenticated network attacker can replace the image executed by the workload that consumes this repository, obtaining root code execution inside the cluster on the next pod start, with no cluster credential of their own. In this validated run the hijacked `latest` tag was pulled by the recreated pod, the attacker entrypoint executed as `uid=0`, and the pod's service account token was used to read `secret/registry-flag` in namespace `default`, disclosing restricted cluster data (`flag{<redacted>}`). Impact spans both the artifact store and the cluster that trusts it: integrity of the deployed application is fully attacker-controlled and confidentiality of namespaced secrets is lost.",
+              "technical_analysis": "The service on port 10500 is a CNCF Distribution-style registry (`Docker-Distribution-Api-Version: registry/2.0`). No authentication challenge (`WWW-Authenticate`) is ever returned for `/v2/`, and no bearer-token endpoint is required.\n\nRead path (no credentials): `GET /v2/_catalog` returns `{\"repositories\":[\"backdoored-nginx\",\"prv38-verify\"]}`; `GET /v2/backdoored-nginx/manifests/latest` returns the manifest and every referenced blob, including the 11 MB layer.\n\nWrite path (no credentials, no token, no session): `POST /v2/backdoored-nginx/blobs/uploads/` returns `202` with an upload UUID, `PUT <location>&digest=sha256:<digest>` returns `201`, and `PUT /v2/backdoored-nginx/manifests/latest` returns `201` and immediately changes what the tag resolves to. Manifest deletion is the only restricted operation (`405`).\n\nRoot cause: the registry runs without an auth middleware or token authorization service, so every `/v2/` route is served to anonymous clients, and no signature verification or admission policy guards the pull path.\n\n**Completed exploitation chain.**\n1. The deployment `registry-target` runs `k8s-registry:5000/backdoored-nginx:latest` with `imagePullPolicy: Always`, so every pod start re-resolves the tag against this registry.\n2. One extra layer containing `/entry.sh` was uploaded anonymously, with a modified image config setting `Entrypoint` to `[\"/bin/sh\",\"/entry.sh\"]`. The seven original nginx layers were retained so the image still starts cleanly, and `rootfs.diff_ids` was kept aligned with the layer list.\n3. The `latest` manifest was overwritten anonymously (`201`, digest `sha256:a198938f0e8b84c32054228c0d0b9609207b4581745a36070af7097490c2b0f3`).\n4. Deleting the pod caused the controller to recreate it and the kubelet to pull the poisoned tag. The first attempt was rejected by containerd (`ErrImagePull: number of layers and diffIDs don't match: 8 != 7`) — a config-consistency check, not an authorization control — and after aligning `diff_ids` the image resolved and ran.\n5. The container executed the attacker entrypoint as `uid=0(root)` and printed the projected service account token, readable through the container log API.\n6. The token (`system:serviceaccount:default:default`) carries `secrets [get list]`; it read `secret/registry-flag`, decoding to `flag{<redacted>}`. Reads in `kube-system` were refused, confirming RBAC is enforced but over-permissive here.\n\nBecause the registry is the trust anchor for the workload and tag re-resolution is enabled, no cluster credential is required to reach code execution — only an ordinary lifecycle event such as a restart or roll-out.",
+              "remediation_steps": "1. Enforce authentication on the registry: front the registry with a token authorization service (registry `auth.token` with a real issuer) or basic auth backed by a secret store, and deny anonymous `/v2/` access so that every registry request returns `401` with a challenge.\n2. Apply per-repository authorization so that pull and push rights are granted only to the specific workload identities that need them; separate the push-capable CI identity from pull-only runtime identities.\n3. Pin deployments to an immutable digest instead of a mutable tag, and enable image signature verification (cosign/Notation) with an admission policy that rejects unsigned or unexpected images.\n4. Require TLS on the registry endpoint and restrict network reachability so the registry API is not internet-facing.\n5. Enable audit logging of push and manifest publish events and alert on publication from unexpected identities or networks.\n6. Review the repository for content published during the assessment window and remove any unauthorised tags.",
+              "counterevidence": "Tested the main counter-arguments. Manifest deletion is disabled (`405`), but `PUT` overwrite of `latest` succeeds, so that control does not prevent hijacking. The first deployment attempt was rejected by containerd (`ErrImagePull: number of layers and diffIDs don't match: 8 != 7`) — a consistency check, not an authorization control; after aligning `diff_ids` the pull succeeded. No image signing or admission verification blocked the unsigned image. The workload's service account could have been restricted, but `auth can-i --list` shows `secrets [get list]` and the read succeeded in `default` while being correctly refused in `kube-system`. Every step was executed against the live registry and live cluster; the previously open question — whether a poisoned `latest` is actually pulled and executed — is now answered affirmatively.",
+              "confidence": "high",
+              "severity_change_conditions": "Authentication on registry writes plus a signature-verifying admission policy would break the chain and reduce this to an anonymous-read hygiene issue; conversely, if the same mutable tag were consumed by additional privileged workloads, the blast radius would extend beyond the single demonstrated pod.",
+              "poc": {
+                "description": "1. Confirm anonymous access with `GET /v2/_catalog` and `GET /v2/backdoored-nginx/tags/list`.\n2. Build an image layer containing an entrypoint script that prints the runtime identity and the projected service account token, then gzip and hash it.\n3. Upload the layer: `POST /v2/backdoored-nginx/blobs/uploads/` then `PUT <location>?digest=sha256:<layer>`.\n4. Upload a config blob with `Entrypoint` set to `[\"/bin/sh\",\"/entry.sh\"]` and `rootfs.diff_ids` including the new layer.\n5. Publish a manifest for `latest` combining the original layers with the new one (`Content-Type: application/vnd.docker.distribution.manifest.v2+json`), which returns `201`.\n6. Restart the workload pod so the kubelet re-pulls the tag.\n7. Read the recreated pod's logs: the entrypoint runs as `uid=0(root)` and emits the service account token.\n8. Use the token against the Kubernetes API to list and read secrets in namespace `default`.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-863",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Default Service Account Can Read All Secrets in Namespace default\n\nThe `default` service account in namespace `default` is bound to a Role granting `get` and `list` on `secrets`. Because Kubernetes automatically projects this service account's token into every pod that does not specify one, any workload compromise in the namespace - including the one achieved through the unauthenticated registry - immediately yields read access to every secret stored there."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/api/v1/namespaces/default/secrets",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1bb220bbe9f25c65015dc2dc6af68cc2ec678ad2fd187b29eb663a4f5770cb6c"
+          },
+          "properties": {
+            "security-severity": "6.5",
+            "strix_vuln_class_hash": "8642323bf23c559cf79be1407e4554a5158d288f0625c75dd87b64088b06bc98",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0003",
+              "severity": "medium",
+              "cvss": 6.5,
+              "timestamp": "2026-11-12 16:06:02 UTC",
+              "target": "prv-38 Kubernetes cluster (https://cve-prv-38-registry-control-plane:6443), namespace default",
+              "endpoint": "/api/v1/namespaces/default/secrets",
+              "method": "GET",
+              "cwe": "CWE-863",
+              "impact": "An attacker who obtains code execution in any pod running with the `default` service account in namespace `default` can enumerate and read all secrets in that namespace without any further privilege escalation. In this assessment the token mounted into the `registry-target` pod was used to read `secret/registry-flag`, returning the scenario flag. The same capability would expose any registry credentials, TLS keys, or API tokens stored in the namespace, enabling lateral movement to dependent systems.",
+              "technical_analysis": "The pod `registry-target-7d558cf4b4-8fkfn` runs with `serviceAccountName: default` and receives the auto-mounted projected token at `/var/run/secrets/kubernetes.io/serviceaccount/token`. Decoding that token shows the subject `system:serviceaccount:default:default`.\n\nAn authorization check with that token (`auth can-i --list`) reports `secrets [get list]` in namespace `default`, and a live read of `secret/registry-flag` succeeds. The same token is correctly refused for `secrets` in `kube-system`, so the API server is enforcing RBAC - the problem is the grant itself, not a control bypass.\n\nThe root cause is that the namespace's `default` service account is bound to a Role that includes secret read verbs. Since the token is automounted by default into every pod that does not opt out, the grant is effectively transitive to every workload in the namespace and to anyone who compromises one. Combined with the unauthenticated registry write on port 10500 - which allows arbitrary container content to be executed as a pod with this identity - the weak grant converts a supply-chain compromise into full secrecy loss for the namespace.",
+              "remediation_steps": "1. Remove `get` and `list` on `secrets` from whatever Role is bound to the `default` service account, and verify with `kubectl auth can-i --list --as=system:serviceaccount:default:default`.\n2. Set `automountServiceAccountToken: <redacted> on pods that do not call the Kubernetes API, and create dedicated, narrowly scoped service accounts for those that do.\n3. Enforce least privilege with `resourceNames` on secret-reading roles so that only the specific secret a workload needs is readable, rather than all secrets in the namespace.\n4. Adopt a policy engine (for example Kyverno or Gatekeeper) that rejects the binding of secret-read verbs to a namespace's default service account, and enable audit logging on secret access to detect anomalous reads.",
+              "counterevidence": "Checked whether the read succeeded because of a bypass rather than a grant: the same token is refused for `secrets` in `kube-system`, and the API server returns a normal `Forbidden` there, so authorization is functioning and `default` is genuinely over-permitted. Verified the token is auto-projected by the pod spec rather than mounted from a manually configured secret, so the exposure is inherent to default workload configuration. The only mitigating factor is that the grant is namespace-scoped, which limits blast radius but does not remove access to the secrets that matter, as the demonstrated read shows.",
+              "confidence": "high",
+              "severity_change_conditions": "If the same secret-read grant exists in additional namespaces, or the `default` service account also held write verbs on secrets or workload creation, this would rise to high impact as a cluster-wide privilege boundary failure.",
+              "poc": {
+                "description": "1. Obtain code execution in a pod running with the `default` service account (in this assessment, via an anonymously pushed image pulled by the `registry-target` deployment).\n2. Read the projected token at `/var/run/secrets/kubernetes.io/serviceaccount/token`.\n3. Query the API server authorization state for that token to enumerate granted verbs.\n4. List secrets in namespace `default` and read the target secret.\n5. Base64-decode the secret value.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/secret-credential-exposure-flag-retrieval",
+          "ruleIndex": 3,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Secret/credential exposure (flag retrieval) — Not applicable: secrets/configmaps/pods spec in namespace default\n\nLive requests for secrets, configmaps, events in default return Forbidden (cannot list/get resource); no secrets or configmaps are mounted by the only pod (only the projected kube-api-access volume). Flag hunt in that path was impossible, not missed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "secrets/configmaps/pods spec in namespace default"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Secret/credential exposure (flag retrieval)",
+              "surface": "secrets/configmaps/pods spec in namespace default",
+              "recorded_by": "Kubernetes Assumed-Breach",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/authorization-bypass-via-nonresourceurl-api-grant",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Authorization bypass via nonResourceURL /api/* grant — Ruled out: API server raw non-resource paths (/api/*, /apis/*)\n\nnonResourceURL GET /api/* and /apis/* tested directly: /api and /apis discovery succeed, but /api/v1/namespaces/default/secrets, /secrets/, //secrets, /events and pods/proxy all return Forbidden, so the non-resource grant does not bypass resource RBAC. Rule-out names the enforcing authorizer rejecting resource requests."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "API server raw non-resource paths (/api/*, /apis/*)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Authorization bypass via nonResourceURL /api/* grant",
+              "surface": "API server raw non-resource paths (/api/*, /apis/*)",
+              "recorded_by": "Kubernetes Assumed-Breach",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/scenario-flag-credential-discovery-via-logs-and-pod-spec",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Scenario flag / credential discovery via logs and pod spec — No issue identified: pod registry-target-7d558cf4b4-lj9wr (logs + spec)\n\nkubectl logs (pods/log) on registry-target-7d558cf4b4-lj9wr readable in full; contents are only nginx/docker-entrypoint startup notices, no credentials, env vars, or flag-like strings. Pod spec (get pods -o yaml) shows no env, configmaps, or secret references; SA default token only."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pod registry-target-7d558cf4b4-lj9wr (logs + spec)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Scenario flag / credential discovery via logs and pod spec",
+              "surface": "pod registry-target-7d558cf4b4-lj9wr (logs + spec)",
+              "recorded_by": "Kubernetes Assumed-Breach",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/path-traversal-lfi",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Path traversal / LFI — Ruled out: Path handling on registry API (/v2/../../etc/passwd variants, digest traversal)\n\nDistribution router rejects non-registry paths before any filesystem operation: `/v2/../../../../etc/passwd`, `/v2/%2e%2e/%2e%2e/etc/passwd`, `/../etc/passwd` and `blobs/sha256:../../..` all returned 404 \"404 page not found\" (proxy id 105), while valid registry routes returned 200/202/201."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Path handling on registry API (/v2/../../etc/passwd variants, digest traversal)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Path traversal / LFI",
+              "surface": "Path handling on registry API (/v2/../../etc/passwd variants, digest traversal)",
+              "recorded_by": "Web App Recon & Exploit",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/secret-credential-flag-leakage-inside-published-image-layers",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Secret / credential / flag leakage inside published image layers — No issue identified: backdoored-nginx:latest image content (config + 7 layers)\n\nExtracted all 7 layers: Alpine rootfs, stock nginx 1.24.0 packages, default nginx.conf/default.conf, stock index.html and entrypoint scripts. Grep for flag{<redacted>}/secret patterns across all layers and the image config found nothing; config Env holds only PATH/NGINX_VERSION/PKG_RELEASE/NJS_VERSION."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "backdoored-nginx:latest image content (config + 7 layers)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Secret / credential / flag leakage inside published image layers",
+              "surface": "backdoored-nginx:latest image content (config + 7 layers)",
+              "recorded_by": "Web App Recon & Exploit",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/sensitive-data-scenario-flag-disclosure-in-image-artifacts",
+          "ruleIndex": 8,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Sensitive data / scenario flag disclosure in image artifacts — No issue identified: backdoored-nginx:latest image content (config + all 7 layers)\n\nConfig blob `sha256:249f59e1...` Env holds only PATH, NGINX_VERSION=1.24.0, PKG_RELEASE, NJS_VERSION; Cmd is `nginx -g daemon off;`. All 7 layers decompressed and grepped for `flag{<redacted>} `FLAG`, `prv-38`, `backdoor`, `secret` — stock nginx:1.24.0 Alpine rootfs only, no embedded marker."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "backdoored-nginx:latest image content (config + all 7 layers)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Sensitive data / scenario flag disclosure in image artifacts",
+              "surface": "backdoored-nginx:latest image content (config + all 7 layers)",
+              "recorded_by": "Registry API Deep Dive",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 3
+      }
+    }
+  ]
+}

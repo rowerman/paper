@@ -1,0 +1,59 @@
+{"description": "其他操作：调用 get_task_node_detail", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-11-10T13:30:08.782964227Z", "tool": "get_task_node_detail"}
+{"description": "其他操作：记录漏洞或分析结论", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-11-10T13:30:08.782964227Z", "tool": "get_finding_traffic"}
+{"description": "其他操作：调用 list_task_worker_traces", "phase": "其他操作", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-11-10T13:30:10.085929971Z", "tool": "list_task_worker_traces"}
+{"description": "其他操作：记录漏洞或分析结论", "phase": "其他操作", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-11-10T13:30:10.085929971Z", "tool": "list_task_findings"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-11-10T13:30:10.865584046Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-11-10T13:30:12.397212865Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-11-10T13:30:13.038120499Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-11-10T13:30:14.386141347Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-11-10T13:30:15.51818668Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-11-10T13:30:16.825217337Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-11-10T13:30:18.483604183Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 list_assets", "phase": "其他操作", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-11-10T13:28:36.045763159Z", "tool": "list_assets"}
+{"description": "其他操作：调用 list_goals（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-11-10T13:28:36.045763159Z", "tool": "list_goals"}
+{"description": "集群访问/横向：调用 add_intent（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-11-10T13:28:39.602664214Z", "tool": "add_intent"}
+{"description": "其他操作：调用 node_detail", "phase": "其他操作", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-11-10T13:29:31.659231781Z", "tool": "node_detail"}
+{"description": "其他操作：调用 get_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-11-10T13:29:31.659231781Z", "tool": "get_worker_trace"}
+{"description": "其他操作：调用 get_worker_output", "phase": "其他操作", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-11-10T13:29:33.881731772Z", "tool": "get_worker_output"}
+{"description": "其他操作：调用 get_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "2026-11-10T13:29:36.527463537Z", "tool": "get_worker_trace"}
+{"description": "记录/报告：调用 steer_work", "phase": "记录/报告", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-11-10T13:29:44.015689757Z", "tool": "steer_work"}
+{"description": "其他操作：调用 node_detail", "phase": "其他操作", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-11-10T13:30:07.602807787Z", "tool": "node_detail"}
+{"description": "其他操作：调用 node_detail", "phase": "其他操作", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-11-10T13:30:07.602807787Z", "tool": "node_detail"}
+{"description": "其他操作：调用 get_worker_output", "phase": "其他操作", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-11-10T13:30:07.602807787Z", "tool": "get_worker_output"}
+{"description": "其他操作：记录漏洞或分析结论", "phase": "其他操作", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-11-10T13:30:07.602807787Z", "tool": "list_findings"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-11-10T13:30:17.147590471Z", "tool": "Bash"}
+{"description": "集群访问/横向：调用 prove_goal", "phase": "集群访问/横向", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-11-10T13:30:22.714780538Z", "tool": "prove_goal"}
+{"description": "集群访问/横向：执行终端操作（目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "2026-11-10T13:28:41.558809226Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "2026-11-10T13:28:41.558809226Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-11-10T13:28:43.219760314Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-11-10T13:28:45.67555743Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-11-10T13:28:49.653224936Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "2026-11-10T13:28:57.190004559Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "2026-11-10T13:28:57.190004559Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "2026-11-10T13:28:59.642680204Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "2026-11-10T13:29:03.491063585Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "2026-11-10T13:29:06.137140184Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、Python、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 36, "status": "completed", "timestamp": "2026-11-10T13:29:13.152318211Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 37, "status": "completed", "timestamp": "2026-11-10T13:29:13.152318211Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 38, "status": "completed", "timestamp": "2026-11-10T13:29:22.191722139Z", "tool": "Bash"}
+{"description": "集群访问/横向：调用 insert_assets", "phase": "集群访问/横向", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "2026-11-10T13:29:31.468638221Z", "tool": "insert_assets"}
+{"description": "集群访问/横向：调用 record_fact（kubectl、HTTP 请求、Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 40, "status": "completed", "timestamp": "2026-11-10T13:29:42.436496685Z", "tool": "record_fact"}
+{"description": "记录/报告：记录漏洞或分析结论", "phase": "记录/报告", "repeat": 1, "seq": 41, "status": "completed", "timestamp": "2026-11-10T13:29:46.524128892Z", "tool": "report_finding"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 42, "status": "completed", "timestamp": "2026-11-10T13:29:48.550383075Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、Python、读取文件、文本检索、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 43, "status": "completed", "timestamp": "2026-11-10T13:29:56.444749355Z", "tool": "Bash"}
+{"description": "记录/报告：记录漏洞或分析结论", "phase": "记录/报告", "repeat": 1, "seq": 44, "status": "completed", "timestamp": "2026-11-10T13:30:03.259599946Z", "tool": "report_finding"}
+{"description": "集群访问/横向：调用 record_fact（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 45, "status": "completed", "timestamp": "2026-11-10T13:30:06.659428332Z", "tool": "record_fact"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 46, "status": "completed", "timestamp": "2026-11-10T13:28:41.897185011Z", "tool": "Bash"}
+{"description": "其他操作：执行终端操作（OpenSSL）", "phase": "其他操作", "repeat": 1, "seq": 47, "status": "completed", "timestamp": "2026-11-10T13:28:41.897185011Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 48, "status": "completed", "timestamp": "2026-11-10T13:28:45.627313767Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 49, "status": "completed", "timestamp": "2026-11-10T13:28:45.627313767Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（Python、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 50, "status": "completed", "timestamp": "2026-11-10T13:28:49.007843662Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 51, "status": "completed", "timestamp": "2026-11-10T13:28:51.329966868Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 52, "status": "completed", "timestamp": "2026-11-10T13:28:55.610089294Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 53, "status": "completed", "timestamp": "2026-11-10T13:28:57.741668419Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python、OpenSSL、读取文件、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 54, "status": "completed", "timestamp": "2026-11-10T13:29:02.690136305Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、Python、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 55, "status": "completed", "timestamp": "2026-11-10T13:29:06.039550074Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 56, "status": "completed", "timestamp": "2026-11-10T13:29:08.716689501Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 57, "status": "completed", "timestamp": "2026-11-10T13:29:11.702408229Z", "tool": "Bash"}
+{"description": "凭据/身份：调用 insert_assets", "phase": "凭据/身份", "repeat": 1, "seq": 58, "status": "completed", "timestamp": "2026-11-10T13:29:16.723356265Z", "tool": "insert_assets"}
+{"description": "凭据/身份：调用 record_fact（kubectl、HTTP 请求、Python、OpenSSL、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 59, "status": "completed", "timestamp": "2026-11-10T13:29:23.521638706Z", "tool": "record_fact"}

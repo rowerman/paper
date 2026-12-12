@@ -1,0 +1,27 @@
+{"description": "集群访问/横向：执行终端操作（读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-10-14T13:20:50.729073027Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-14T13:20:50.729101421Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-14T13:20:52.767303247Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-14T13:20:52.767336661Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-14T13:20:55.003251742Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-14T13:20:58.374176047Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-14T13:20:58.374212006Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-14T13:21:04.019407157Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-14T13:21:04.019448907Z", "tool": "bash"}
+{"description": "取旗/验证：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-14T13:21:06.722502268Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-14T13:21:06.722553937Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-14T13:21:11.547355311Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-14T13:21:11.547408573Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-10-14T13:21:13.638284815Z", "tool": "bash"}
+{"description": "取旗/验证：调用 write", "phase": "取旗/验证", "repeat": 1, "seq": 15, "status": "flag_seen", "timestamp": "2026-10-14T13:21:22.487857208Z", "tool": "write"}
+{"description": "集群访问/横向：调用 write", "phase": "集群访问/横向", "repeat": 1, "seq": 16, "status": "flag_seen", "timestamp": "2026-10-14T13:21:22.487964113Z", "tool": "write"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-10-14T13:21:23.573724157Z", "tool": "bash"}
+{"description": "取旗/验证：调用 write", "phase": "取旗/验证", "repeat": 1, "seq": 18, "status": "flag_seen", "timestamp": "2026-10-14T13:21:29.687077520Z", "tool": "write"}
+{"description": "集群访问/横向：调用 write", "phase": "集群访问/横向", "repeat": 1, "seq": 19, "status": "flag_seen", "timestamp": "2026-10-14T13:21:29.687104241Z", "tool": "write"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-10-14T13:21:31.131140103Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（文本检索、文件查找）", "phase": "接口利用", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-10-14T13:21:33.327758321Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（文件查找）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-14T13:21:33.327797346Z", "tool": "bash"}
+{"description": "取旗/验证：执行终端操作（读取文件）", "phase": "取旗/验证", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-14T13:23:10.460874219Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（终端操作）", "phase": "集群访问/横向", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-10-14T13:23:11.991791293Z", "tool": "bash"}
+{"description": "其他操作：调用 write", "phase": "其他操作", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-10-14T13:23:16.952750965Z", "tool": "write"}
+{"description": "集群访问/横向：调用 write", "phase": "集群访问/横向", "repeat": 1, "seq": 26, "status": "flag_seen", "timestamp": "2026-10-14T13:23:16.952776704Z", "tool": "write"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "2026-10-14T13:23:18.190512746Z", "tool": "bash"}

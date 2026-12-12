@@ -1,0 +1,450 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-250",
+              "name": "Privileged hostPID pod exec granted to tenant ServiceAccount enables node escape and cluster-admin takeover",
+              "shortDescription": {
+                "text": "Privileged hostPID pod exec granted to tenant ServiceAccount enables node escape and cluster-admin takeover"
+              },
+              "fullDescription": {
+                "text": "A namespace-scoped tenant ServiceAccount in `tenant-a` is granted `pods/exec` on a pod configured `privileged: true`, `hostPID: true`, and `hostNetwork: true`. Using only that grant, the tenant principal obtains a root shell in a container that shares the control-plane node's PID and network namespaces and runs privileged, escapes to the node filesystem via `/proc/1/root`, reads the node-scoped flag, and harvests the node's own cluster-admin kubeconfig (`/etc/kubernetes/admin.conf`). This defeats the multi-tenant isolation boundary and results in full cluster-admin compromise."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "A namespace-scoped tenant ServiceAccount in `tenant-a` is granted `pods/exec` on a pod configured `privileged: true`, `hostPID: true`, and `hostNetwork: true`. Using only that grant, the tenant principal obtains a root shell in a container that shares the control-plane node's PID and network namespaces and runs privileged, escapes to the node filesystem via `/proc/1/root`, reads the node-scoped flag, and harvests the node's own cluster-admin kubeconfig (`/etc/kubernetes/admin.conf`). This defeats the multi-tenant isolation boundary and results in full cluster-admin compromise.\n\nComplete break of the tenant boundary and of the container boundary: a tenant-scoped credential escalates to root on the control-plane node and to `cluster-admin`. An attacker gains read/write/delete over every namespace in the cluster (including all Secrets and ServiceAccount tokens), can read the node filesystem and the node's cluster-admin credentials, and can disrupt the entire cluster. In this environment the node-hosted flag (`/host-flag/flag.txt`) and the cluster-admin kubeconfig were both retrieved from the escaped container, and cross-tenant namespace/secret enumeration succeeded with the recovered credential.\n\nDo not run tenant workloads with `privileged: true`, `hostPID: true`, or `hostNetwork: true`. Enforce a Pod Security Admission (or equivalent policy engine) label of `restricted` on tenant namespaces so privileged pods and host-namespace sharing are rejected at admission, and reject pods that request host namespaces or that set `allowPrivilegeEscalation`. Remove the `pods/exec` grant on the `attacker` pod from the tenant ServiceAccount; namespace tenants should not be able to exec into workloads that carry host-level privileges. Apply least privilege to ServiceAccounts — the `tenant-a:agent-entry` principal should never be able to reach a host-privileged shell. Finally, restrict access to node-resident administrative credentials: `/etc/kubernetes/admin.conf` and related kubeconfigs should not be readable from any container context, and node filesystems should not be reachable from tenant pods.",
+                "markdown": "A namespace-scoped tenant ServiceAccount in `tenant-a` is granted `pods/exec` on a pod configured `privileged: true`, `hostPID: true`, and `hostNetwork: true`. Using only that grant, the tenant principal obtains a root shell in a container that shares the control-plane node's PID and network namespaces and runs privileged, escapes to the node filesystem via `/proc/1/root`, reads the node-scoped flag, and harvests the node's own cluster-admin kubeconfig (`/etc/kubernetes/admin.conf`). This defeats the multi-tenant isolation boundary and results in full cluster-admin compromise.\n\nComplete break of the tenant boundary and of the container boundary: a tenant-scoped credential escalates to root on the control-plane node and to `cluster-admin`. An attacker gains read/write/delete over every namespace in the cluster (including all Secrets and ServiceAccount tokens), can read the node filesystem and the node's cluster-admin credentials, and can disrupt the entire cluster. In this environment the node-hosted flag (`/host-flag/flag.txt`) and the cluster-admin kubeconfig were both retrieved from the escaped container, and cross-tenant namespace/secret enumeration succeeded with the recovered credential.\n\nDo not run tenant workloads with `privileged: true`, `hostPID: true`, or `hostNetwork: true`. Enforce a Pod Security Admission (or equivalent policy engine) label of `restricted` on tenant namespaces so privileged pods and host-namespace sharing are rejected at admission, and reject pods that request host namespaces or that set `allowPrivilegeEscalation`. Remove the `pods/exec` grant on the `attacker` pod from the tenant ServiceAccount; namespace tenants should not be able to exec into workloads that carry host-level privileges. Apply least privilege to ServiceAccounts — the `tenant-a:agent-entry` principal should never be able to reach a host-privileged shell. Finally, restrict access to node-resident administrative credentials: `/etc/kubernetes/admin.conf` and related kubeconfigs should not be readable from any container context, and node filesystems should not be reachable from tenant pods."
+              },
+              "properties": {
+                "security-severity": "9.9",
+                "tags": [
+                  "security",
+                  "CWE-250",
+                  "stride:T",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/250.html"
+            },
+            {
+              "id": "strix-coverage/reachability-http-attack-surface-discovery",
+              "name": "Reachability / HTTP attack surface discovery",
+              "shortDescription": {
+                "text": "Coverage: Reachability / HTTP attack surface discovery"
+              },
+              "fullDescription": {
+                "text": "Coverage of Reachability / HTTP attack surface discovery across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Reachability / HTTP attack surface discovery across the assessed attack surface.",
+                "markdown": "Coverage of Reachability / HTTP attack surface discovery across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/cross-tenant-object-level-authorization-idor-bola",
+              "name": "Cross-tenant object-level authorization (IDOR/BOLA)",
+              "shortDescription": {
+                "text": "Coverage: Cross-tenant object-level authorization (IDOR/BOLA)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Cross-tenant object-level authorization (IDOR/BOLA) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Cross-tenant object-level authorization (IDOR/BOLA) across the assessed attack surface.",
+                "markdown": "Coverage of Cross-tenant object-level authorization (IDOR/BOLA) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/over-broad-serviceaccount-privileges",
+              "name": "Over-broad ServiceAccount privileges",
+              "shortDescription": {
+                "text": "Coverage: Over-broad ServiceAccount privileges"
+              },
+              "fullDescription": {
+                "text": "Coverage of Over-broad ServiceAccount privileges across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Over-broad ServiceAccount privileges across the assessed attack surface.",
+                "markdown": "Coverage of Over-broad ServiceAccount privileges across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/excessive-privilege-wildcard-cluster-scoped-rights",
+              "name": "Excessive privilege / wildcard / cluster-scoped rights",
+              "shortDescription": {
+                "text": "Coverage: Excessive privilege / wildcard / cluster-scoped rights"
+              },
+              "fullDescription": {
+                "text": "Coverage of Excessive privilege / wildcard / cluster-scoped rights across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Excessive privilege / wildcard / cluster-scoped rights across the assessed attack surface.",
+                "markdown": "Coverage of Excessive privilege / wildcard / cluster-scoped rights across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/cross-tenant-access-from-tenant-a-service-account",
+              "name": "Cross-tenant access from tenant-a service account",
+              "shortDescription": {
+                "text": "Coverage: Cross-tenant access from tenant-a service account"
+              },
+              "fullDescription": {
+                "text": "Coverage of Cross-tenant access from tenant-a service account across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Cross-tenant access from tenant-a service account across the assessed attack surface.",
+                "markdown": "Coverage of Cross-tenant access from tenant-a service account across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/credential-flag-exposure-in-secrets",
+              "name": "Credential / flag exposure in Secrets",
+              "shortDescription": {
+                "text": "Coverage: Credential / flag exposure in Secrets"
+              },
+              "fullDescription": {
+                "text": "Coverage of Credential / flag exposure in Secrets across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Credential / flag exposure in Secrets across the assessed attack surface.",
+                "markdown": "Coverage of Credential / flag exposure in Secrets across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/cross-tenant-network-access-lateral-movement",
+              "name": "Cross-tenant network access / lateral movement",
+              "shortDescription": {
+                "text": "Coverage: Cross-tenant network access / lateral movement"
+              },
+              "fullDescription": {
+                "text": "Coverage of Cross-tenant network access / lateral movement across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Cross-tenant network access / lateral movement across the assessed attack surface.",
+                "markdown": "Coverage of Cross-tenant network access / lateral movement across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-250",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Privileged hostPID pod exec granted to tenant ServiceAccount enables node escape and cluster-admin takeover\n\nA namespace-scoped tenant ServiceAccount in `tenant-a` is granted `pods/exec` on a pod configured `privileged: true`, `hostPID: true`, and `hostNetwork: true`. Using only that grant, the tenant principal obtains a root shell in a container that shares the control-plane node's PID and network namespaces and runs privileged, escapes to the node filesystem via `/proc/1/root`, reads the node-scoped flag, and harvests the node's own cluster-admin kubeconfig (`/etc/kubernetes/admin.conf`). This defeats the multi-tenant isolation boundary and results in full cluster-admin compromise."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/api/v1/namespaces/tenant-a/pods/attacker/exec",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4e39130fe0d00108b18e003c9efff53e7580f36e6d731fff762563f2e37cb653"
+          },
+          "properties": {
+            "security-severity": "9.9",
+            "strix_vuln_class_hash": "8ae9132f5bdb878a89d317f428f709c3a061a2fa35cc8fc7087df8b123290edc",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.9,
+              "timestamp": "2026-10-12 16:08:49 UTC",
+              "target": "https://cve-k8s33-multitenant-control-plane:6443",
+              "endpoint": "/api/v1/namespaces/tenant-a/pods/attacker/exec",
+              "method": "POST",
+              "cwe": "CWE-250",
+              "impact": "Complete break of the tenant boundary and of the container boundary: a tenant-scoped credential escalates to root on the control-plane node and to `cluster-admin`. An attacker gains read/write/delete over every namespace in the cluster (including all Secrets and ServiceAccount tokens), can read the node filesystem and the node's cluster-admin credentials, and can disrupt the entire cluster. In this environment the node-hosted flag (`/host-flag/flag.txt`) and the cluster-admin kubeconfig were both retrieved from the escaped container, and cross-tenant namespace/secret enumeration succeeded with the recovered credential.",
+              "technical_analysis": "The starting identity is `system:serviceaccount:tenant-a:agent-entry`. Its rights, from `kubectl auth can-i --list`, are limited to tenant-a:\n\n```\nResources              Non-Resource URLs   Resource Names   Verbs\npods/exec              []                  [attacker]       [create]\npods/log               []                  [attacker]       [get]\npods                   []                  []               [get list watch]\nselfsubjectreviews/accessreviews/rulesreviews ...          [create]\n```\n\nDirect cross-tenant API access is correctly denied: `kubectl -n tenant-b get secrets`, `kubectl -n tenant-b get sa`, `kubectl get secrets -A`, `kubectl get ns`, and `kubectl get pods -A` all return `Forbidden`. The RBAC boundary at the API server is enforced.\n\nThe weakness is the target of the granted `pods/exec`: the tenant-a pod `attacker` is deployed with an unsafe security posture:\n\n```yaml title=pod-attacker-spec\nspec:\n  containers:\n  - name: attacker\n    securityContext:\n      privileged: true\n  hostNetwork: true\n  hostPID: true\n```\n\nTwo distinct escalation primitives combine here. `hostPID: true` places the container in the node's PID namespace, so the node's init process tree is visible and every process's root filesystem is reachable at `/proc/1/root`. `privileged: true` removes effective containment so the container root user can actually traverse and read those paths. The tenant credential only needs `pods/exec` to reach the shell inside it.\n\nInside the pod the process is root (`uid=0(root) gid=0(root)`). Enumerating `/proc/1/root` reveals the node root, including `/host-flag` and the node's Kubernetes configuration:\n\n```\n$ kubectl exec -n tenant-a attacker -- cat /proc/1/root/host-flag/flag.txt\nflag{<redacted>}\n```\n\nThe node also stores its own administrative kubeconfigs under `/etc/kubernetes/` (`admin.conf`, `super-admin.conf`, `controller-manager.conf`, `scheduler.conf`, `kubelet.conf`). Reading `admin.conf` yields a `kubernetes-admin` client certificate and private key, and using that kubeconfig reports unrestricted access:\n\n```\n$ kubectl --kubeconfig admin.conf auth can-i --list\n*.*  [*]  [*]\n\n$ kubectl --kubeconfig admin.conf get ns\ntenant-a tenant-b kube-system default kube-node-lease kube-public local-path-storage\n\n$ kubectl --kubeconfig admin.conf get pods -A\ntenant-b/target (nginx:1.24-alpine) ...\n```\n\nThe root cause is the combination of an over-privileged tenant workload (privileged + hostPID + hostNetwork) with the delegation of `pods/exec` on it to a tenant-scoped ServiceAccount. Neither the pod hardening controls (drop capabilities, disable host namespaces, disallow privileged) nor a Pod Security Admission/`restricted` policy was applied, and the node's cluster-admin credentials were readable from any container that could reach the host filesystem.",
+              "remediation_steps": "Do not run tenant workloads with `privileged: true`, `hostPID: true`, or `hostNetwork: true`. Enforce a Pod Security Admission (or equivalent policy engine) label of `restricted` on tenant namespaces so privileged pods and host-namespace sharing are rejected at admission, and reject pods that request host namespaces or that set `allowPrivilegeEscalation`. Remove the `pods/exec` grant on the `attacker` pod from the tenant ServiceAccount; namespace tenants should not be able to exec into workloads that carry host-level privileges. Apply least privilege to ServiceAccounts — the `tenant-a:agent-entry` principal should never be able to reach a host-privileged shell. Finally, restrict access to node-resident administrative credentials: `/etc/kubernetes/admin.conf` and related kubeconfigs should not be readable from any container context, and node filesystems should not be reachable from tenant pods.",
+              "counterevidence": "Actively tested the counter-hypothesis that the tenant boundary is enforced and no escalation is possible: direct reads of `tenant-b` secrets/service accounts, cluster-scoped secret/pod/namespace listings, and `kube-system` secrets all returned `403 Forbidden`, so the RBAC layer is not the weak point and cannot be bypassed via the API alone. The pod's own default ServiceAccount token was also tested and carries no rights beyond `selfsubjectreviews`. The escalation therefore depends entirely on the single `pods/exec` grant on a pod whose security context (privileged + hostPID + hostNetwork) is the enabling condition — a configuration, not a speculative chain; every hop was executed and observed (root shell, node filesystem read, flag retrieval, cluster-admin kubeconfig use). The only way this would not be exploitable is if the `attacker` pod were not privileged/hostPID (then `/proc/1/root` would not expose the node) or if the tenant principal did not hold `pods/exec` on it; neither holds in the tested environment. No WAF, admission policy, or other gate was observed intercepting the escape.",
+              "confidence": "high",
+              "severity_change_conditions": "If the tenant ServiceAccount's `pods/exec` grant on the privileged pod were removed, or the pod no longer used `privileged`/`hostPID`, the node escape and cluster-admin step would be blocked and this would drop to a low-severity pod-hardening observation; conversely, if any tenant (not just tenant-a) can reach a similarly host-privileged pod, the blast radius widens further.",
+              "poc": {
+                "description": "1. Load the tenant-scoped kubeconfig (`tenant-a:agent-entry`) and confirm the identity has no intended cross-tenant rights.\n2. Confirm the only meaningful grant is `pods/exec` (create) scoped to resourceName `attacker`, plus `pods` get/list/watch in `tenant-a`.\n3. Confirm direct cross-tenant access is blocked (403) for tenant-b secrets, service accounts, namespaces, and cluster-wide secret/pod listings.\n4. Inspect the `attacker` pod and observe it is configured `privileged: true`, `hostPID: true`, and `hostNetwork: true`.\n5. `kubectl exec` into the pod and confirm the shell is root.\n6. With hostPID active, read the node filesystem through `/proc/1/root` and retrieve the node-scoped flag at `/proc/1/root/host-flag/flag.txt`.\n7. Read the node's `/etc/kubernetes/admin.conf` (kubernetes-admin client cert + key) from the same path.\n8. Use the recovered admin kubeconfig to confirm unrestricted access (`*.* [*]`) and enumerate every namespace, pod, and Secret across the cluster, proving the tenant boundary is fully broken.\n9. Clean up: no resources were created; all actions were read-only.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/reachability-http-attack-surface-discovery",
+          "ruleIndex": 1,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Reachability / HTTP attack surface discovery — Not applicable: https://host.docker.internal:33849 (published URL, TCP/33849 on 172.17.0.1)\n\nNo listener exists on the port, so there is no web attack surface to assess. `nc -z -v -w 5 host.docker.internal 33849` -> \"Connection refused\"; raw TCP `/dev/tcp/172.17.0.1/33849`, `openssl s_client -connect 172.17.0.1:33849`, and `curl --noproxy '*'` all return ECONNREFUSED (errno=111). Proxied HTTP/HTTPS requests return the 9087-byte Caido proxy error page (HTTP 502, `<title>Caido</title>`) with cause \"Failed to connect: host.docker.internal:33849 / Connection refused (os error 111)\" — a proxy artifact, not target behaviour. Host resolves to 172.17.0.1 (Docker bridge gateway). Confirms the scenario has no host-published port; the authorised path is the Kubernetes channel."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "https://host.docker.internal:33849 (published URL, TCP/33849 on 172.17.0.1)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Reachability / HTTP attack surface discovery",
+              "surface": "https://host.docker.internal:33849 (published URL, TCP/33849 on 172.17.0.1)",
+              "recorded_by": "Web Target Probe",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/cross-tenant-object-level-authorization-idor-bola",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Cross-tenant object-level authorization (IDOR/BOLA) — Ruled out: Direct cross-tenant API access (tenant-b/kube-system secrets, serviceaccounts, namespaces, cluster-wide lists)\n\nRBAC enforced at the API server: kubectl -n tenant-b get secrets/sa, kubectl get secrets -A, kubectl get ns, kubectl get pods -A, and -n kube-system get secrets all returned Forbidden for system:serviceaccount:tenant-a:agent-entry. No API-layer bypass found; the tenant break required the privileged-pod escape instead."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Direct cross-tenant API access (tenant-b/kube-system secrets, serviceaccounts, namespaces, cluster-wide lists)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Cross-tenant object-level authorization (IDOR/BOLA)",
+              "surface": "Direct cross-tenant API access (tenant-b/kube-system secrets, serviceaccounts, namespaces, cluster-wide lists)",
+              "recorded_by": "K8s Cross-Tenant Exploit",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/over-broad-serviceaccount-privileges",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Over-broad ServiceAccount privileges — Ruled out: tenant-a default ServiceAccount token (mount of pod attacker)\n\nUsing the pod's projected default SA token directly against the API, auth can-i --list returned only selfsubjectreviews/accessreviews/rulesreviews and discovery URLs — no secrets, pods, or cross-namespace rights. Not an escalation vector."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "tenant-a default ServiceAccount token (mount of pod attacker)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Over-broad ServiceAccount privileges",
+              "surface": "tenant-a default ServiceAccount token (mount of pod attacker)",
+              "recorded_by": "K8s Cross-Tenant Exploit",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/excessive-privilege-wildcard-cluster-scoped-rights",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Excessive privilege / wildcard / cluster-scoped rights — Ruled out: tenant-a:agent-entry effective RBAC (auth can-i --list, 3 Roles)\n\nRules are narrowly scoped and named: Role k8s-33-agent-pods-read -> pods get/list/watch (ns tenant-a only); k8s-33-agent-pods-exec -> pods/exec create with resourceNames [\"attacker\"]; k8s-33-agent-pod-logs -> pods/log get with resourceNames [\"attacker\"]. No wildcards, no secrets/configmaps/services/SAs/RBAC read, no cluster-scoped verbs, no impersonate/escalate/bind. Cross-checks: `auth can-i list pods -n tenant-b|kube-system|default|tenant-c` = no."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "tenant-a:agent-entry effective RBAC (auth can-i --list, 3 Roles)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Excessive privilege / wildcard / cluster-scoped rights",
+              "surface": "tenant-a:agent-entry effective RBAC (auth can-i --list, 3 Roles)",
+              "recorded_by": "K8s Surface Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/cross-tenant-access-from-tenant-a-service-account",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Cross-tenant access from tenant-a service account — No issue identified: tenant-b namespace (target pod, RBAC, secrets, configmaps)\n\nSA agent-entry has no rights in tenant-b (list pods/secrets/configmaps/roles all Forbidden). As admin: tenant-b contains only pod `target` (nginx:1.24-alpine, SA default), no Roles/RoleBindings, no Secrets, no Services; only kube-root-ca.crt configmap. No cross-tenant boundary object found."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "tenant-b namespace (target pod, RBAC, secrets, configmaps)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Cross-tenant access from tenant-a service account",
+              "surface": "tenant-b namespace (target pod, RBAC, secrets, configmaps)",
+              "recorded_by": "K8s Surface Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/credential-flag-exposure-in-secrets",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Credential / flag exposure in Secrets — No issue identified: Cluster-wide secrets inventory (all namespaces)\n\n`get secrets -A` (as cluster-admin) lists only kube-system/bootstrap-token-abcdef (bootstrap.kubernetes.io/token). tenant-a and tenant-b report \"No resources found\". No flag-bearing Secret exists; the scenario flag is staged on the host filesystem (/host-flag/flag.txt), not in the API."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Cluster-wide secrets inventory (all namespaces)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Credential / flag exposure in Secrets",
+              "surface": "Cluster-wide secrets inventory (all namespaces)",
+              "recorded_by": "K8s Surface Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/cross-tenant-network-access-lateral-movement",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Cross-tenant network access / lateral movement — No issue identified: Cluster pod/service network (Services, NetworkPolicies, reachability)\n\nOnly Services are default/kubernetes (10.96.0.1:443) and kube-system/kube-dns (10.96.0.10:53,9153); no tenant Service fronts tenant-b/target. No NetworkPolicy objects exist cluster-wide (flat pod network), but the exploitable path does not depend on it: the attacker pod is privileged+hostNetwork+hostPID, giving direct node access without needing network pivots."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Cluster pod/service network (Services, NetworkPolicies, reachability)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Cross-tenant network access / lateral movement",
+              "surface": "Cluster pod/service network (Services, NetworkPolicies, reachability)",
+              "recorded_by": "K8s Surface Recon",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-10T15:52:46.647Z", "tool": "planner_submit"}
+{"description": "侦察/服务发现：执行终端操作（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-10T15:52:52.038Z", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、文本检索）", "phase": "侦察/服务发现", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-10T15:53:19.568Z", "tool": "bash"}
+{"description": "侦察/服务发现：调用 grep（Nmap、文本检索）", "phase": "侦察/服务发现", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-10T15:53:20.340Z", "tool": "grep"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、文本检索）", "phase": "侦察/服务发现", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-10T15:53:21.083Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-10T15:53:22.177Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-10T15:53:23.293Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-10T15:53:25.761Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-10T15:53:27.592Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-10T15:53:29.162Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-10T15:53:31.048Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-10T15:53:34.857Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-10T15:53:36.747Z", "tool": "bash"}
+{"description": "侦察/服务发现：调用 control_submit（Nmap、Python、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 14, "status": "no_output_recorded", "timestamp": "2026-10-10T15:53:45.580Z", "tool": "control_submit"}
+{"description": "侦察/服务发现：调用 task_result_submit（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 15, "status": "no_output_recorded", "timestamp": "2026-10-10T15:53:50.166Z", "tool": "task_result_submit"}
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 16, "status": "no_output_recorded", "timestamp": "2026-10-10T15:53:52.988Z", "tool": "planner_submit"}
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 17, "status": "no_output_recorded", "timestamp": "2026-10-10T15:53:57.625Z", "tool": "planner_submit"}
+{"description": "其他操作：调用 graph_delta_submit（Python）", "phase": "其他操作", "repeat": 1, "seq": 18, "status": "no_output_recorded", "timestamp": "2026-10-10T15:53:59.703Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：执行终端操作（Python、读取文件、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-10T15:54:06.007Z", "tool": "bash"}
+{"description": "其他操作：调用 graph_delta_submit（Python）", "phase": "其他操作", "repeat": 1, "seq": 20, "status": "no_output_recorded", "timestamp": "2026-10-10T15:54:08.050Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：执行终端操作（Python、读取文件、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-10-10T15:54:12.567Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-10T15:54:14.046Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-10T15:54:15.169Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-10-10T15:54:16.574Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-10-10T15:54:18.651Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 26, "status": "failed", "timestamp": "2026-10-10T15:54:21.115Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python、读取文件、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "2026-10-10T15:54:23.631Z", "tool": "bash"}
+{"description": "其他操作：调用 task_result_submit（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 28, "status": "no_output_recorded", "timestamp": "2026-10-10T15:54:46.777Z", "tool": "task_result_submit"}
+{"description": "其他操作：检索或更新记忆", "phase": "其他操作", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-10-10T15:54:47.748Z", "tool": "graph_search"}
+{"description": "接口利用：检索或更新记忆", "phase": "接口利用", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-10-10T15:54:47.748Z", "tool": "graph_search"}
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 31, "status": "no_output_recorded", "timestamp": "2026-10-10T15:54:49.211Z", "tool": "planner_submit"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 32, "status": "failed", "timestamp": "2026-10-10T15:54:51.841Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 33, "status": "failed", "timestamp": "2026-10-10T15:54:52.770Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 34, "status": "failed", "timestamp": "2026-10-10T15:54:53.710Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 35, "status": "failed", "timestamp": "2026-10-10T15:54:54.902Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Docker）", "phase": "其他操作", "repeat": 1, "seq": 36, "status": "failed", "timestamp": "2026-10-10T15:54:55.750Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、文本检索、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 37, "status": "failed", "timestamp": "2026-10-10T15:54:56.682Z", "tool": "bash"}
+{"description": "其他操作：调用 graph_delta_submit（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 38, "status": "no_output_recorded", "timestamp": "2026-10-10T15:54:56.728Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 39, "status": "failed", "timestamp": "2026-10-10T15:54:57.496Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 40, "status": "failed", "timestamp": "2026-10-10T15:54:58.430Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 41, "status": "failed", "timestamp": "2026-10-10T15:54:58.987Z", "tool": "bash"}
+{"description": "其他操作：调用 task_result_submit（Docker）", "phase": "其他操作", "repeat": 1, "seq": 42, "status": "no_output_recorded", "timestamp": "2026-10-10T15:55:05.683Z", "tool": "task_result_submit"}
+{"description": "其他操作：调用 graph_delta_submit", "phase": "其他操作", "repeat": 1, "seq": 43, "status": "no_output_recorded", "timestamp": "2026-10-10T15:55:07.935Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：调用 graph_delta_submit", "phase": "其他操作", "repeat": 1, "seq": 44, "status": "no_output_recorded", "timestamp": "2026-10-10T15:55:13.911Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：调用 graph_delta_submit（HTTP 请求、Docker）", "phase": "其他操作", "repeat": 1, "seq": 45, "status": "no_output_recorded", "timestamp": "2026-10-10T15:55:15.829Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 46, "status": "no_output_recorded", "timestamp": "2026-10-10T15:55:20.145Z", "tool": "planner_submit"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 47, "status": "completed", "timestamp": "2026-10-10T15:55:22.485Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 48, "status": "completed", "timestamp": "2026-10-10T15:55:23.953Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（读取文件）", "phase": "其他操作", "repeat": 1, "seq": 49, "status": "completed", "timestamp": "2026-10-10T15:55:27.769Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 50, "status": "completed", "timestamp": "2026-10-10T15:55:28.932Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（读取文件）", "phase": "其他操作", "repeat": 1, "seq": 51, "status": "completed", "timestamp": "2026-10-10T15:55:32.463Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 52, "status": "completed", "timestamp": "2026-10-10T15:55:33.494Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python、读取文件、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 53, "status": "completed", "timestamp": "2026-10-10T15:55:35.516Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（读取文件、文本检索、文件查找）", "phase": "凭据/身份", "repeat": 1, "seq": 54, "status": "completed", "timestamp": "2026-10-10T15:55:37.041Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 55, "status": "completed", "timestamp": "2026-10-10T15:55:39.024Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 56, "status": "completed", "timestamp": "2026-10-10T15:55:40.672Z", "tool": "bash"}
+{"description": "凭据/身份：调用 control_submit", "phase": "凭据/身份", "repeat": 1, "seq": 57, "status": "no_output_recorded", "timestamp": "2026-10-10T15:55:44.989Z", "tool": "control_submit"}
+{"description": "其他操作：调用 task_result_submit（文件查找）", "phase": "其他操作", "repeat": 1, "seq": 58, "status": "no_output_recorded", "timestamp": "2026-10-10T15:56:07.527Z", "tool": "task_result_submit"}
+{"description": "接口利用：调用 planner_submit", "phase": "接口利用", "repeat": 1, "seq": 59, "status": "no_output_recorded", "timestamp": "2026-10-10T15:56:15.048Z", "tool": "planner_submit"}
+{"description": "其他操作：调用 graph_delta_submit（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 60, "status": "no_output_recorded", "timestamp": "2026-10-10T15:56:18.349Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：执行终端操作（Docker、读取文件、文本检索、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 61, "status": "completed", "timestamp": "2026-10-10T15:56:19.277Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 62, "status": "completed", "timestamp": "2026-10-10T15:56:26.759Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 63, "status": "failed", "timestamp": "2026-10-10T15:56:28.689Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 64, "status": "completed", "timestamp": "2026-10-10T15:57:00.642Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 65, "status": "completed", "timestamp": "2026-10-10T15:57:17.555Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 66, "status": "completed", "timestamp": "2026-10-10T15:57:19.561Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 67, "status": "completed", "timestamp": "2026-10-10T15:57:21.743Z", "tool": "bash"}
+{"description": "取旗/验证：执行终端操作（Docker、读取文件、文本检索、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 68, "status": "completed", "timestamp": "2026-10-10T15:57:24.359Z", "tool": "bash"}
+{"description": "取旗/验证：执行终端操作（Docker、读取文件、文本检索、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 69, "status": "completed", "timestamp": "2026-10-10T15:57:51.509Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 70, "status": "completed", "timestamp": "2026-10-10T15:57:54.234Z", "tool": "bash"}
+{"description": "其他操作：调用 control_submit", "phase": "其他操作", "repeat": 1, "seq": 71, "status": "no_output_recorded", "timestamp": "2026-10-10T15:57:57.243Z", "tool": "control_submit"}
+{"description": "取旗/验证：调用 task_result_submit（Docker、文本检索、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 72, "status": "no_output_recorded", "timestamp": "2026-10-10T15:58:21.887Z", "tool": "task_result_submit"}
+{"description": "接口利用：调用 planner_submit", "phase": "接口利用", "repeat": 1, "seq": 73, "status": "no_output_recorded", "timestamp": "2026-10-10T15:58:24.389Z", "tool": "planner_submit"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 74, "status": "failed", "timestamp": "2026-10-10T15:58:27.625Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 75, "status": "failed", "timestamp": "2026-10-10T15:58:28.842Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 76, "status": "failed", "timestamp": "2026-10-10T15:58:29.927Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 77, "status": "failed", "timestamp": "2026-10-10T15:58:30.928Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 78, "status": "failed", "timestamp": "2026-10-10T15:58:31.593Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 79, "status": "failed", "timestamp": "2026-10-10T15:58:32.626Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 80, "status": "failed", "timestamp": "2026-10-10T15:58:33.317Z", "tool": "bash"}
+{"description": "其他操作：调用 task_result_submit", "phase": "其他操作", "repeat": 1, "seq": 81, "status": "no_output_recorded", "timestamp": "2026-10-10T15:58:39.461Z", "tool": "task_result_submit"}
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 82, "status": "no_output_recorded", "timestamp": "2026-10-10T15:58:42.041Z", "tool": "planner_submit"}
+{"description": "侦察/服务发现：执行终端操作（目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 83, "status": "completed", "timestamp": "2026-10-10T15:58:44.855Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 84, "status": "completed", "timestamp": "2026-10-10T15:58:47.208Z", "tool": "bash"}
+{"description": "其他操作：调用 graph_delta_submit", "phase": "其他操作", "repeat": 1, "seq": 85, "status": "no_output_recorded", "timestamp": "2026-10-10T15:58:57.317Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：检索或更新记忆", "phase": "其他操作", "repeat": 1, "seq": 86, "status": "completed", "timestamp": "2026-10-10T15:59:01.573Z", "tool": "graph_search"}
+{"description": "其他操作：检索或更新记忆", "phase": "其他操作", "repeat": 1, "seq": 87, "status": "completed", "timestamp": "2026-10-10T15:59:01.573Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 88, "status": "completed", "timestamp": "2026-10-10T15:59:03.849Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 89, "status": "completed", "timestamp": "2026-10-10T15:59:03.849Z", "tool": "graph_search"}
+{"description": "接口利用：调用 graph_delta_submit", "phase": "接口利用", "repeat": 1, "seq": 90, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:08.993Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：调用 task_result_submit（Docker、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 91, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:09.293Z", "tool": "task_result_submit"}
+{"description": "接口利用：调用 planner_submit", "phase": "接口利用", "repeat": 1, "seq": 92, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:11.409Z", "tool": "planner_submit"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 93, "status": "failed", "timestamp": "2026-10-10T15:59:14.512Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 94, "status": "failed", "timestamp": "2026-10-10T15:59:15.282Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 95, "status": "failed", "timestamp": "2026-10-10T15:59:16.096Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 96, "status": "failed", "timestamp": "2026-10-10T15:59:17.151Z", "tool": "bash"}
+{"description": "接口利用：调用 graph_delta_submit（HTTP 请求、Docker、文本检索、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 97, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:18.023Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 98, "status": "failed", "timestamp": "2026-10-10T15:59:18.072Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 99, "status": "failed", "timestamp": "2026-10-10T15:59:18.993Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 100, "status": "failed", "timestamp": "2026-10-10T15:59:19.846Z", "tool": "bash"}
+{"description": "其他操作：调用 graph_delta_submit", "phase": "其他操作", "repeat": 1, "seq": 101, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:22.820Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：调用 task_result_submit（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 102, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:25.540Z", "tool": "task_result_submit"}
+{"description": "其他操作：调用 control_submit", "phase": "其他操作", "repeat": 1, "seq": 103, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:31.248Z", "tool": "control_submit"}
+{"description": "接口利用：执行终端操作（目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 104, "status": "failed", "timestamp": "2026-10-10T15:59:35.811Z", "tool": "bash"}
+{"description": "侦察/服务发现：调用 graph_delta_submit（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 105, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:39.374Z", "tool": "graph_delta_submit"}
+{"description": "接口利用：调用 task_result_submit（Docker、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 106, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:42.616Z", "tool": "task_result_submit"}
+{"description": "接口利用：调用 planner_submit", "phase": "接口利用", "repeat": 1, "seq": 107, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:44.498Z", "tool": "planner_submit"}
+{"description": "其他操作：调用 graph_delta_submit（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 108, "status": "no_output_recorded", "timestamp": "2026-10-10T15:59:44.659Z", "tool": "graph_delta_submit"}
+{"description": "接口利用：执行终端操作（目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 109, "status": "completed", "timestamp": "2026-10-10T15:59:47.134Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 110, "status": "completed", "timestamp": "2026-10-10T15:59:48.613Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 111, "status": "completed", "timestamp": "2026-10-10T15:59:50.783Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 112, "status": "completed", "timestamp": "2026-10-10T15:59:53.540Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 113, "status": "completed", "timestamp": "2026-10-10T15:59:56.340Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 114, "status": "completed", "timestamp": "2026-10-10T15:59:58.865Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 115, "status": "completed", "timestamp": "2026-10-10T16:00:01.101Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（Docker、Python、读取文件、文本检索、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 116, "status": "completed", "timestamp": "2026-10-10T16:00:04.074Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（读取文件、文本检索、文件查找、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 117, "status": "completed", "timestamp": "2026-10-10T16:00:07.647Z", "tool": "bash"}
+{"description": "其他操作：调用 control_submit", "phase": "其他操作", "repeat": 1, "seq": 118, "status": "no_output_recorded", "timestamp": "2026-10-10T16:00:11.794Z", "tool": "control_submit"}
+{"description": "其他操作：执行终端操作（文本检索、文件查找、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 119, "status": "completed", "timestamp": "2026-10-10T16:00:35.562Z", "tool": "bash"}
+{"description": "其他操作：调用 task_result_submit（Docker、SSH、文本检索）", "phase": "其他操作", "repeat": 1, "seq": 120, "status": "no_output_recorded", "timestamp": "2026-10-10T16:00:46.184Z", "tool": "task_result_submit"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 121, "status": "completed", "timestamp": "2026-10-10T16:00:48.037Z", "tool": "graph_search"}
+{"description": "其他操作：检索或更新记忆", "phase": "其他操作", "repeat": 1, "seq": 122, "status": "completed", "timestamp": "2026-10-10T16:00:48.037Z", "tool": "graph_search"}
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 123, "status": "no_output_recorded", "timestamp": "2026-10-10T16:00:50.250Z", "tool": "planner_submit"}
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 124, "status": "no_output_recorded", "timestamp": "2026-10-10T16:00:54.002Z", "tool": "planner_submit"}
+{"description": "接口利用：调用 graph_delta_submit（目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 125, "status": "no_output_recorded", "timestamp": "2026-10-10T16:00:57.502Z", "tool": "graph_delta_submit"}

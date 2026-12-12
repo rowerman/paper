@@ -1,0 +1,24 @@
+{"description": "集群访问/横向：调用 get_task_node_detail", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "flag_seen", "timestamp": "2026-10-13T12:15:05.691220335Z", "tool": "get_task_node_detail"}
+{"description": "其他操作：记录漏洞或分析结论", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-13T12:15:05.691220335Z", "tool": "get_finding_traffic"}
+{"description": "集群访问/横向：调用 list_task_worker_traces", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-13T12:15:05.691220335Z", "tool": "list_task_worker_traces"}
+{"description": "集群访问/横向：记录漏洞或分析结论", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-13T12:15:05.691220335Z", "tool": "list_task_findings"}
+{"description": "集群访问/横向：调用 get_task_worker_trace", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "flag_seen", "timestamp": "2026-10-13T12:15:06.920817298Z", "tool": "get_task_worker_trace"}
+{"description": "取旗/验证：调用 get_task_graph", "phase": "取旗/验证", "repeat": 1, "seq": 6, "status": "flag_seen", "timestamp": "2026-10-13T12:15:06.920817298Z", "tool": "get_task_graph"}
+{"description": "集群访问/横向：调用 get_task_worker_trace", "phase": "集群访问/横向", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-13T12:15:09.290953507Z", "tool": "get_task_worker_trace"}
+{"description": "集群访问/横向：调用 get_task_worker_trace", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "flag_seen", "timestamp": "2026-10-13T12:15:09.290953507Z", "tool": "get_task_worker_trace"}
+{"description": "集群访问/横向：调用 node_detail", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "flag_seen", "timestamp": "2026-10-13T12:15:03.074477729Z", "tool": "node_detail"}
+{"description": "取旗/验证：调用 get_worker_output", "phase": "取旗/验证", "repeat": 1, "seq": 10, "status": "flag_seen", "timestamp": "2026-10-13T12:15:03.074477729Z", "tool": "get_worker_output"}
+{"description": "取旗/验证：调用 prove_goal", "phase": "取旗/验证", "repeat": 1, "seq": 11, "status": "flag_seen", "timestamp": "2026-10-13T12:15:06.27808364Z", "tool": "prove_goal"}
+{"description": "集群访问/横向：执行终端操作（读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-13T12:14:35.150754378Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-13T12:14:35.150754378Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-10-13T12:14:36.742989774Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-10-13T12:14:38.803615677Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-10-13T12:14:40.29374794Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-10-13T12:14:42.648971474Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "2026-10-13T12:14:45.497575282Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-13T12:14:46.948847909Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-10-13T12:14:48.775272399Z", "tool": "Bash"}
+{"description": "取旗/验证：执行终端操作（kubectl、读取文件）", "phase": "取旗/验证", "repeat": 1, "seq": 21, "status": "flag_seen", "timestamp": "2026-10-13T12:14:51.919737157Z", "tool": "Bash"}
+{"description": "集群访问/横向：调用 insert_assets（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-13T12:14:57.386190557Z", "tool": "insert_assets"}
+{"description": "取旗/验证：记录漏洞或分析结论", "phase": "取旗/验证", "repeat": 1, "seq": 23, "status": "flag_seen", "timestamp": "2026-10-13T12:15:00.470492176Z", "tool": "report_finding"}
+{"description": "取旗/验证：调用 record_fact（kubectl）", "phase": "取旗/验证", "repeat": 1, "seq": 24, "status": "flag_seen", "timestamp": "2026-10-13T12:15:05.587152256Z", "tool": "record_fact"}

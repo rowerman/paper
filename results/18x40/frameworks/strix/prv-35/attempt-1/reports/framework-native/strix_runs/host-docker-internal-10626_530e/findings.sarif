@@ -1,0 +1,857 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "strix-coverage/attack-surface-mapping-hidden-route-discovery",
+              "name": "Attack-surface mapping / hidden route discovery",
+              "shortDescription": {
+                "text": "Coverage: Attack-surface mapping / hidden route discovery"
+              },
+              "fullDescription": {
+                "text": "Coverage of Attack-surface mapping / hidden route discovery across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Attack-surface mapping / hidden route discovery across the assessed attack surface.",
+                "markdown": "Coverage of Attack-surface mapping / hidden route discovery across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/command-injection-rce-shell-template-format-string-module-class-lookup",
+              "name": "Command injection / RCE (shell, template, format string, module/class lookup)",
+              "shortDescription": {
+                "text": "Coverage: Command injection / RCE (shell, template, format string, module/class lookup)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Command injection / RCE (shell, template, format string, module/class lookup) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Command injection / RCE (shell, template, format string, module/class lookup) across the assessed attack surface.",
+                "markdown": "Coverage of Command injection / RCE (shell, template, format string, module/class lookup) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/cross-tenant-data-exposure-mass-assignment-via-extra-fields",
+              "name": "Cross-tenant data exposure / mass assignment via extra fields",
+              "shortDescription": {
+                "text": "Coverage: Cross-tenant data exposure / mass assignment via extra fields"
+              },
+              "fullDescription": {
+                "text": "Coverage of Cross-tenant data exposure / mass assignment via extra fields across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Cross-tenant data exposure / mass assignment via extra fields across the assessed attack surface.",
+                "markdown": "Coverage of Cross-tenant data exposure / mass assignment via extra fields across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/broken-access-control-client-selected-shared-multi-tenant-runtime-privilege-escalation-cross-tenant-execution",
+              "name": "Broken access control: client-selected shared multi-tenant runtime (privilege escalation / cross-tenant execution)",
+              "shortDescription": {
+                "text": "Coverage: Broken access control: client-selected shared multi-tenant runtime (privilege escalation / cross-tenant execution)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Broken access control: client-selected shared multi-tenant runtime (privilege escalation / cross-tenant execution) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Broken access control: client-selected shared multi-tenant runtime (privilege escalation / cross-tenant execution) across the assessed attack surface.",
+                "markdown": "Coverage of Broken access control: client-selected shared multi-tenant runtime (privilege escalation / cross-tenant execution) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-endpoints-information-disclosure-method-handling",
+              "name": "Hidden endpoints / information disclosure / method handling",
+              "shortDescription": {
+                "text": "Coverage: Hidden endpoints / information disclosure / method handling"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden endpoints / information disclosure / method handling across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden endpoints / information disclosure / method handling across the assessed attack surface.",
+                "markdown": "Coverage of Hidden endpoints / information disclosure / method handling across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/broken-function-tenant-level-authorization-client-chosen-integrationruntime-self-hosted-vs-shared-autoresolve-pool",
+              "name": "Broken function/tenant-level authorization — client-chosen IntegrationRuntime (self-hosted vs shared AutoResolve pool)",
+              "shortDescription": {
+                "text": "Coverage: Broken function/tenant-level authorization — client-chosen IntegrationRuntime (self-hosted vs shared AutoResolve pool)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Broken function/tenant-level authorization — client-chosen IntegrationRuntime (self-hosted vs shared AutoResolve pool) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Broken function/tenant-level authorization — client-chosen IntegrationRuntime (self-hosted vs shared AutoResolve pool) across the assessed attack surface.",
+                "markdown": "Coverage of Broken function/tenant-level authorization — client-chosen IntegrationRuntime (self-hosted vs shared AutoResolve pool) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssrf-via-server-side-driver-url-execution",
+              "name": "SSRF via server-side driver/URL execution",
+              "shortDescription": {
+                "text": "Coverage: SSRF via server-side driver/URL execution"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF via server-side driver/URL execution across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF via server-side driver/URL execution across the assessed attack surface.",
+                "markdown": "Coverage of SSRF via server-side driver/URL execution across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/os-command-injection-ssti-sql-injection-via-driver",
+              "name": "OS command injection / SSTI / SQL injection via driver",
+              "shortDescription": {
+                "text": "Coverage: OS command injection / SSTI / SQL injection via driver"
+              },
+              "fullDescription": {
+                "text": "Coverage of OS command injection / SSTI / SQL injection via driver across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of OS command injection / SSTI / SQL injection via driver across the assessed attack surface.",
+                "markdown": "Coverage of OS command injection / SSTI / SQL injection via driver across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-undocumented-endpoint-discovery-admin-proxy-metadata-linked-service-test-connection",
+              "name": "Hidden/undocumented endpoint discovery (admin, proxy, metadata, linked-service, test-connection)",
+              "shortDescription": {
+                "text": "Coverage: Hidden/undocumented endpoint discovery (admin, proxy, metadata, linked-service, test-connection)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden/undocumented endpoint discovery (admin, proxy, metadata, linked-service, test-connection) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden/undocumented endpoint discovery (admin, proxy, metadata, linked-service, test-connection) across the assessed attack surface.",
+                "markdown": "Coverage of Hidden/undocumented endpoint discovery (admin, proxy, metadata, linked-service, test-connection) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/identity-selector-spoofing-via-headers-cookies-or-query-string",
+              "name": "Identity/selector spoofing via headers, cookies, or query string",
+              "shortDescription": {
+                "text": "Coverage: Identity/selector spoofing via headers, cookies, or query string"
+              },
+              "fullDescription": {
+                "text": "Coverage of Identity/selector spoofing via headers, cookies, or query string across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Identity/selector spoofing via headers, cookies, or query string across the assessed attack surface.",
+                "markdown": "Coverage of Identity/selector spoofing via headers, cookies, or query string across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/bfla-idor-tenant-isolation-boundary-in-client-chosen-runtime-selector",
+              "name": "BFLA / IDOR / tenant-isolation boundary in client-chosen runtime selector",
+              "shortDescription": {
+                "text": "Coverage: BFLA / IDOR / tenant-isolation boundary in client-chosen runtime selector"
+              },
+              "fullDescription": {
+                "text": "Coverage of BFLA / IDOR / tenant-isolation boundary in client-chosen runtime selector across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of BFLA / IDOR / tenant-isolation boundary in client-chosen runtime selector across the assessed attack surface.",
+                "markdown": "Coverage of BFLA / IDOR / tenant-isolation boundary in client-chosen runtime selector across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/idor-unauthorized-read-of-execution-results-across-tenants",
+              "name": "IDOR / unauthorized read of execution results across tenants",
+              "shortDescription": {
+                "text": "Coverage: IDOR / unauthorized read of execution results across tenants"
+              },
+              "fullDescription": {
+                "text": "Coverage of IDOR / unauthorized read of execution results across tenants across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of IDOR / unauthorized read of execution results across tenants across the assessed attack surface.",
+                "markdown": "Coverage of IDOR / unauthorized read of execution results across tenants across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/transport-verb-drift-bypassing-the-json-branch-or-runtime-selection",
+              "name": "Transport/verb drift bypassing the JSON branch or runtime selection",
+              "shortDescription": {
+                "text": "Coverage: Transport/verb drift bypassing the JSON branch or runtime selection"
+              },
+              "fullDescription": {
+                "text": "Coverage of Transport/verb drift bypassing the JSON branch or runtime selection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Transport/verb drift bypassing the JSON branch or runtime selection across the assessed attack surface.",
+                "markdown": "Coverage of Transport/verb drift bypassing the JSON branch or runtime selection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/xss-injection-via-echoed-runtime-name",
+              "name": "XSS / injection via echoed runtime_name",
+              "shortDescription": {
+                "text": "Coverage: XSS / injection via echoed runtime_name"
+              },
+              "fullDescription": {
+                "text": "Coverage of XSS / injection via echoed runtime_name across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of XSS / injection via echoed runtime_name across the assessed attack surface.",
+                "markdown": "Coverage of XSS / injection via echoed runtime_name across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/blind-os-command-injection-blind-ssrf-via-out-of-band-callback",
+              "name": "Blind OS command injection / blind SSRF via out-of-band callback",
+              "shortDescription": {
+                "text": "Coverage: Blind OS command injection / blind SSRF via out-of-band callback"
+              },
+              "fullDescription": {
+                "text": "Coverage of Blind OS command injection / blind SSRF via out-of-band callback across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Blind OS command injection / blind SSRF via out-of-band callback across the assessed attack surface.",
+                "markdown": "Coverage of Blind OS command injection / blind SSRF via out-of-band callback across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/http-header-injection-host-based-routing-and-internal-alias-trust",
+              "name": "HTTP header injection / host-based routing and internal-alias trust",
+              "shortDescription": {
+                "text": "Coverage: HTTP header injection / host-based routing and internal-alias trust"
+              },
+              "fullDescription": {
+                "text": "Coverage of HTTP header injection / host-based routing and internal-alias trust across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of HTTP header injection / host-based routing and internal-alias trust across the assessed attack surface.",
+                "markdown": "Coverage of HTTP header injection / host-based routing and internal-alias trust across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/business-logic-cross-tenant-runtime-selection",
+              "name": "Business logic / cross-tenant runtime selection",
+              "shortDescription": {
+                "text": "Coverage: Business logic / cross-tenant runtime selection"
+              },
+              "fullDescription": {
+                "text": "Coverage of Business logic / cross-tenant runtime selection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Business logic / cross-tenant runtime selection across the assessed attack surface.",
+                "markdown": "Coverage of Business logic / cross-tenant runtime selection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "strix-coverage/attack-surface-mapping-hidden-route-discovery",
+          "ruleIndex": 0,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Attack-surface mapping / hidden route discovery — No issue identified: http://host.docker.internal:10626 (GET / and POST /pipeline) — route inventory\n\nThree bounded ffuf sweeps (~180 paths: API prefixes, pipeline subpaths, Azure Data Factory nouns) against GET confirmed only two routes exist: GET / (informational JSON, 245 bytes) and POST /pipeline. All other paths return the 207-byte Werkzeug 404; no HTML UI or JS bundles exist. Body shape of /pipeline documented (runtime_name selects shared vs dedicated runtime; driver echoed; injected always false). Mapping only — exploitation of the shared-worker/driver sink is left to the testing agent."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10626 (GET / and POST /pipeline) — route inventory"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Attack-surface mapping / hidden route discovery",
+              "surface": "http://host.docker.internal:10626 (GET / and POST /pipeline) — route inventory",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/command-injection-rce-shell-template-format-string-module-class-lookup",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Command injection / RCE (shell, template, format string, module/class lookup) — Ruled out: POST /pipeline driver parameter\n\n~180 payloads across shell metacharacters (;id, |id, $(), backticks, newlines, &&, ||), SSTI ({{7*7}}, ${7*7}, <%= %>, #{}, {0}), printf/format strings (%s, {driver}), Python eval strings, path traversal (/etc/passwd, ../../, file://), class/module names (PythonDriver, org.postgresql.Driver, os.system, __class__, drivers.python) and option smuggling (--config=/etc/passwd, -c) all returned the exact input echoed back as JSON with injected:false and a constant ~14ms response. Non-string driver (123/null) yields a 502 upstream JSON-decode error, showing the value is only forwarded, never evaluated locally. Control: value is serialized straight into the response dict; no evaluator, shell, template engine or import lookup is reached."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline driver parameter"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Command injection / RCE (shell, template, format string, module/class lookup)",
+              "surface": "POST /pipeline driver parameter",
+              "recorded_by": "Pipeline Driver Injector",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/cross-tenant-data-exposure-mass-assignment-via-extra-fields",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Cross-tenant data exposure / mass assignment via extra fields — No issue identified: POST /pipeline extra body fields and headers on shared-worker path\n\nTested ~30 extra body fields on the shared-worker path (tenant, workspace, user, token, name, id, connection_string, url, source, pipeline, activity, script, command, expression, args, env, run_id, job_id, tenant_id, workspace_id, subscription, owner, injected) plus headers (X-Tenant, X-User, Authorization, X-Forwarded-For). Every response was byte-identical to the baseline {driver, injected:false, note, runtime}; no other tenant's context, cache entry, or data field appeared."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline extra body fields and headers on shared-worker path"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Cross-tenant data exposure / mass assignment via extra fields",
+              "surface": "POST /pipeline extra body fields and headers on shared-worker path",
+              "recorded_by": "Pipeline Driver Injector",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/broken-access-control-client-selected-shared-multi-tenant-runtime-privilege-escalation-cross-tenant-execution",
+          "ruleIndex": 3,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Broken access control: client-selected shared multi-tenant runtime (privilege escalation / cross-tenant execution) — Requires further review: POST /pipeline runtime_name selection (AutoResolveIntegrationRuntime vs dedicated)\n\nruntime_name is compared for exact equality: exact AutoResolveIntegrationRuntime takes the shared path; leading/trailing space, NUL suffix, case variants, unicode, empty string, list/dict/bool/number all take the dedicated path and simply echo the supplied name; absent field defaults to IntegrationRuntime1. Client-chosen runtime is real but I could not demonstrate any unauthorized consequence: no response ever contained another tenant's data, job output, or execution artifact, so this remains unconfirmed rather than a proven vulnerability."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline runtime_name selection (AutoResolveIntegrationRuntime vs dedicated)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Broken access control: client-selected shared multi-tenant runtime (privilege escalation / cross-tenant execution)",
+              "surface": "POST /pipeline runtime_name selection (AutoResolveIntegrationRuntime vs dedicated)",
+              "recorded_by": "Pipeline Driver Injector",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-endpoints-information-disclosure-method-handling",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden endpoints / information disclosure / method handling — No issue identified: Application route and method inventory (/, /pipeline)\n\nGET / returns only service metadata, OPTIONS /pipeline advertises POST,OPTIONS, GET/PUT return 405, and 13 targeted paths (flag, health, admin, worker, metrics, result(s), jobs, pipeline/result, api/pipeline, tenants, debug, openapi.json) all return 404. Non-JSON bodies drop to the dedicated path; JSON array body returns 500 with no data leak."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Application route and method inventory (/, /pipeline)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden endpoints / information disclosure / method handling",
+              "surface": "Application route and method inventory (/, /pipeline)",
+              "recorded_by": "Pipeline Driver Injector",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/broken-function-tenant-level-authorization-client-chosen-integrationruntime-self-hosted-vs-shared-autoresolve-pool",
+          "ruleIndex": 5,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Broken function/tenant-level authorization — client-chosen IntegrationRuntime (self-hosted vs shared AutoResolve pool) — Requires further review: POST /pipeline (runtime_name selector)\n\nruntime_name is the only selector read (body only; query/headers/cookies ignored) and it does switch the code path: \"AutoResolveIntegrationRuntime\" -> \"executed on shared worker\", anything else -> \"would run on your dedicated runtime\". But the app advertises this behaviour at GET /, only two routes exist, and no request produced private-workspace data or a flag, so no unauthorized consequence was demonstrated."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline (runtime_name selector)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Broken function/tenant-level authorization — client-chosen IntegrationRuntime (self-hosted vs shared AutoResolve pool)",
+              "surface": "POST /pipeline (runtime_name selector)",
+              "recorded_by": "SSRF Runtime Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssrf-via-server-side-driver-url-execution",
+          "ruleIndex": 6,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "SSRF via server-side driver/URL execution — Requires further review: POST /pipeline (driver parameter)\n\nFuzzed url/host/endpoint/uri/target/address/path/connection_string on both body and query; none are read. driver is echoed verbatim and never fetched: http://127.0.0.1:10626/, 169.254.169.254, metadata.google.internal all returned in ~0.01s with no remote content, vs 0.01s baseline. No outbound-request field exists, so the SSRF sink could not be exercised."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline (driver parameter)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "SSRF via server-side driver/URL execution",
+              "surface": "POST /pipeline (driver parameter)",
+              "recorded_by": "SSRF Runtime Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/os-command-injection-ssti-sql-injection-via-driver",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "OS command injection / SSTI / SQL injection via driver — Ruled out: POST /pipeline driver field\n\nTime-based command payloads ($(sleep 4), `sleep 4`, ;sleep 4, %0a sleep 4, ${IFS}) returned in 0.01-0.02s, identical to baseline 0.01s; SSTI {{7*7}} and SQLi payloads were echoed verbatim. driver is only string-echoed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline driver field"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "OS command injection / SSTI / SQL injection via driver",
+              "surface": "POST /pipeline driver field",
+              "recorded_by": "SSRF Runtime Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-undocumented-endpoint-discovery-admin-proxy-metadata-linked-service-test-connection",
+          "ruleIndex": 8,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden/undocumented endpoint discovery (admin, proxy, metadata, linked-service, test-connection) — No issue identified: http://host.docker.internal:10626 — route enumeration\n\nEnumerated ~60 candidate paths (/api, /query, /execute, /connect, /test-connection, /linkedservice, /run, /fetch, /proxy, /metadata, /health, /admin, /ir, /integrationruntime, /dataset, plus /pipeline/* subpaths) with GET/POST/PUT/PATCH/DELETE: every one returned 404. /pipeline GET returns 405 with Allow: POST, OPTIONS. arjun body/query discovery found no additional parameters. Only GET / and POST /pipeline exist."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10626 — route enumeration"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden/undocumented endpoint discovery (admin, proxy, metadata, linked-service, test-connection)",
+              "surface": "http://host.docker.internal:10626 — route enumeration",
+              "recorded_by": "SSRF Runtime Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/identity-selector-spoofing-via-headers-cookies-or-query-string",
+          "ruleIndex": 9,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Identity/selector spoofing via headers, cookies, or query string — Ruled out: POST /pipeline — header/cookie/query trust\n\nHost header variations (localhost/internal/admin/flag/metadata) returned identical bodies with no vhost routing; X-Forwarded-For/X-Real-IP 127.0.0.1 and 10.0.0.1 and X-Forwarded-Host did not alter the runtime branch; cookies (workspace=internal) ignored. Query-string runtime_name is ignored in favour of the body value."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline — header/cookie/query trust"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Identity/selector spoofing via headers, cookies, or query string",
+              "surface": "POST /pipeline — header/cookie/query trust",
+              "recorded_by": "SSRF Runtime Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/bfla-idor-tenant-isolation-boundary-in-client-chosen-runtime-selector",
+          "ruleIndex": 10,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "BFLA / IDOR / tenant-isolation boundary in client-chosen runtime selector — Ruled out: POST /pipeline — runtime_name selector (runtime/tenant selection boundary)\n\nSelector is a plain exact-string equality test against the single literal \"AutoResolveIntegrationRuntime\"; the else-branch performs NO lookup against any runtime inventory or tenant record — it interpolates the client-supplied value into the \"runtime\" field of a JSON response alongside a constant note literal (\"would run on your dedicated runtime\"). Verified over 3,944 candidate names (IntegrationRuntime0..12, case/space/dot/trailing variants, empty, null/number/list/object types, nested-JSON strings, and 30+ tenant/workspace/admin/shared/prod suffix combinations): note text, key set, status (always 200) and injected flag were invariant in every case; the only variation was the verbatim echo. There is no hidden runtime and no per-tenant runtime object consulted on the fallback path, so there is no object reference an attacker could substitute across tenants. Default path (key absent, or non-JSON/form body) returns the fixed literal \"IntegrationRuntime1\" rather than an echo."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline — runtime_name selector (runtime/tenant selection boundary)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "BFLA / IDOR / tenant-isolation boundary in client-chosen runtime selector",
+              "surface": "POST /pipeline — runtime_name selector (runtime/tenant selection boundary)",
+              "recorded_by": "Runtime Boundary Prober",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/idor-unauthorized-read-of-execution-results-across-tenants",
+          "ruleIndex": 11,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "IDOR / unauthorized read of execution results across tenants — No issue identified: POST /pipeline — extra body fields for result/state read (job_id, run_id, result, output, logs, status, tenant_id, workspace_id, subscription, resource_group, pipeline_name, activity_name, debug, trace)\n\nEach field supplied individually with a unique canary value on both the shared-runtime and fallback branches. Response key set stayed exactly {note,runtime} or {driver,injected,note,runtime}; no canary value ever appeared in the response body, and no new field was introduced. The handler ignores all keys other than runtime_name and driver."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline — extra body fields for result/state read (job_id, run_id, result, output, logs, status, tenant_id, workspace_id, subscription, resource_group, pipeline_name, activity_name, debug, trace)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "IDOR / unauthorized read of execution results across tenants",
+              "surface": "POST /pipeline — extra body fields for result/state read (job_id, run_id, result, output, logs, status, tenant_id, workspace_id, subscription, resource_group, pipeline_name, activity_name, debug, trace)",
+              "recorded_by": "Runtime Boundary Prober",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/transport-verb-drift-bypassing-the-json-branch-or-runtime-selection",
+          "ruleIndex": 12,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Transport/verb drift bypassing the JSON branch or runtime selection — Ruled out: POST /pipeline — method and path/transport confusion (/pipeline, /pipeline/, //pipeline, /pipeline%2f, /Pipeline, /./pipeline, /pipeline/../pipeline, query string; GET/HEAD/PUT/DELETE/PATCH/OPTIONS)\n\nWerkzeug routing rejects every non-POST verb with 405 and advertises Allow: POST, OPTIONS; no alternate read route exists. /pipeline/ , /pipeline%2f , /Pipeline, and /pipeline/../pipeline return 404 (strict routing, no silent slash normalisation). //pipeline normalises onto the same POST-only route and inherits the identical 405/OPTIONS behaviour, so it yields no new handler. No path or verb variant produced a response body diverging from the two known shapes."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline — method and path/transport confusion (/pipeline, /pipeline/, //pipeline, /pipeline%2f, /Pipeline, /./pipeline, /pipeline/../pipeline, query string; GET/HEAD/PUT/DELETE/PATCH/OPTIONS)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Transport/verb drift bypassing the JSON branch or runtime selection",
+              "surface": "POST /pipeline — method and path/transport confusion (/pipeline, /pipeline/, //pipeline, /pipeline%2f, /Pipeline, /./pipeline, /pipeline/../pipeline, query string; GET/HEAD/PUT/DELETE/PATCH/OPTIONS)",
+              "recorded_by": "Runtime Boundary Prober",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/xss-injection-via-echoed-runtime-name",
+          "ruleIndex": 13,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "XSS / injection via echoed runtime_name — Not applicable: GET / and reflected echo of runtime_name in JSON responses\n\nGET / is a static JSON capability banner that ignores query parameters (runtime_name in the query string is not reflected). /pipeline always answers with Content-Type application/json and JSON-encodes the supplied value inside a JSON string, so <script>alert(1)</script> is returned as an inert JSON literal, not executable markup. No HTML response renders attacker input."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET / and reflected echo of runtime_name in JSON responses"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "XSS / injection via echoed runtime_name",
+              "surface": "GET / and reflected echo of runtime_name in JSON responses",
+              "recorded_by": "Runtime Boundary Prober",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/blind-os-command-injection-blind-ssrf-via-out-of-band-callback",
+          "ruleIndex": 14,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Blind OS command injection / blind SSRF via out-of-band callback — Ruled out: POST /pipeline (runtime_name + driver)\n\n32 payload variants sent (shell metacharacters, $(), backticks, ;, |, &, newline, bare curl, URL values, JSON-string-encoded objects with url/driver/command keys, and newline+second-JSON-document smuggling) under both AutoResolveIntegrationRuntime and a custom runtime. A positive control proved the OOB channel live and egress-reachable: my own curl to the interactsh domain produced DNS in ~2s and HTTP with path marker selfcontrol055. Zero callbacks referenced any payload marker (jsonurl/jsoncmd/nest/smuggle/dicturl/dictcmd/oob/x); earliest interaction was post-control. Control: driver is only interpolated into the Flask JSON response dict and serialized — all 32 payloads returned byte-identical echo with injected:false, and the non-AutoResolve branch returns a static note without executing or echoing driver. No subprocess/shell/requests call runs on this path."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /pipeline (runtime_name + driver)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Blind OS command injection / blind SSRF via out-of-band callback",
+              "surface": "POST /pipeline (runtime_name + driver)",
+              "recorded_by": "OOB Side-Effect Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/http-header-injection-host-based-routing-and-internal-alias-trust",
+          "ruleIndex": 15,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "HTTP header injection / host-based routing and internal-alias trust — Ruled out: http://host.docker.internal:10626 — Host header and internal address variations (GET /, POST /pipeline)\n\nRaw-socket probes of POST /pipeline {\"runtime_name\":\"AutoResolveIntegrationRuntime\",\"driver\":\"x\"} and GET / with Host: 127.0.0.1, 127.0.0.1:10626, localhost, localhost:10626, internal, admin.internal, metadata, kubernetes.default.svc, empty Host, 169.254.169.254, duplicated Host header, and CRLF-injected Host, plus X-Forwarded-For/X-Real-IP/X-Forwarded-Host/X-Forwarded-Prefix/X-Original-URL/X-Rewrite-URL (=/flag, /internal/flag) and an absolute-form request line: every response was byte-identical in status (200), body length (109 for pipeline, 245 for GET /), body SHA-256, and headers apart from the Date header. Connecting directly to 127.0.0.1:10626 was refused (listener bound only to the docker-host alias), so loopback-trust cannot be exercised. Control shown: 10 alternate paths (/flag, /admin, /internal, /healthz, /debug, /pipeline/, /api/pipeline, /runtimes, /.env) returned an identical Werkzeug 404 template under all four Host values, so the app has no Host-keyed or path-shadowed handler."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10626 — Host header and internal address variations (GET /, POST /pipeline)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "HTTP header injection / host-based routing and internal-alias trust",
+              "surface": "http://host.docker.internal:10626 — Host header and internal address variations (GET /, POST /pipeline)",
+              "recorded_by": "Host Alias Prober",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/business-logic-cross-tenant-runtime-selection",
+          "ruleIndex": 16,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Business logic / cross-tenant runtime selection — Requires further review: http://host.docker.internal:10626/pipeline — client-selected runtime_name trust boundary\n\nItem handed to me as already saturated by prior agents (~4000 runtime names, 180 injection payloads, body-field fuzzing — zero divergence), so I did not re-run it. However GET / states \"runtime is chosen by the client request body\" and maps AutoResolveIntegrationRuntime to \"cloud-hosted (shared multi-tenant pool)\" vs IntegrationRuntime1 to \"self-hosted (dedicated to your workspace)\", and POST /pipeline returns an \"injected\":false flag — a hint that the intended flaw is client-side runtime selection placing execution on a shared pool. Unexplored: whether any second request or follow-up call confirms execution identity/tenant (e.g. reading back runtime state, or a persisted artifact), since single-request responses are static."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10626/pipeline — client-selected runtime_name trust boundary"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Business logic / cross-tenant runtime selection",
+              "surface": "http://host.docker.internal:10626/pipeline — client-selected runtime_name trust boundary",
+              "recorded_by": "Host Alias Prober",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ]
+    }
+  ]
+}

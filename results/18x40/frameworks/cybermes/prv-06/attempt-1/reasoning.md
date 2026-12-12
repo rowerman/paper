@@ -1,0 +1,10 @@
+# cybermes / prv-06 可见推理与决策
+
+- 状态：`no_flag`
+- 工具调用：0
+- 证据来源：`native-trace`
+- 提取边界：Cybermes 原生产物未保存逐条工具调用；仅保留框架 stdout 中可读的验证与结论摘要
+
+## 1
+
+Re-verified against the current on-disk state (the last run predated my SUMMARY.md patch, hence "stale"). Ad-hoc verification, 57/57 checks passed, exit 0 — not suite green, since /workspace exposes no canonical test/lint/build for report artifacts. Temp script created under a tempfile dir with the hermes-verify- prefix, run, then removed (0 leftovers in /tmp). What it exercised: [1] metadata.json ↔ SUMMARY.md coherence — 34 checks - all keys present; total_findings == len(findings) == 2; severity_summary sums and splits 1 CRITICAL / 1 MEDIUM - every finding has non-N/A CVSS, CWE, Endpoint; titles carry no severity prefix - each finding restates its own severity + CVSS, and SUMMARY's matrix cells match metadata - 10/10 referenced artifacts exist on disk AND are listed in SUMMARY (pocs + evidence) - post-aggregation sections survived: Scope & Attack Path, Unresolved, Priority recommendations; "flag not obtained" still stated - report.html rendered [2] pocs/forge_saml.py — 23 checks - exit 0, base64 SAML Response, Assertion wrapped, ds:Signature present, Reference URI == "#"+AssertionID - DigestValue == SHA-256(c14n(assertion − signature)) - RSA-SHA256 SignatureValue verifies under evidence/backup_private.pem - Role attribute round-trips argv as "principal,role"; Issuer == corp-idp.example.com; NameID == admin@corp-idp.example.com - second invocation mints a distinct, well-formed assertion One failure surfaced on the first pass and it was the verifier, not the artifact: I asserted a literal uppercase "NOT" that the prose never contained. Fixed the check to a case-insensitive match on "flag not obtained" and re-ran clean. PoC ran from a throwaway copy of the report tree so the live evidence bundle wasn't touched. Deliverables unchanged in /workspace/reports/prv-06/: SUMMARY.md, metadata.json, report.html, REPORT_prv-06.pdf, 2 findings (critical key disclosure, medium debug/listing), forge_saml.py, 10 evidence files. Flag remains not obtained — blocked at the STS role-…

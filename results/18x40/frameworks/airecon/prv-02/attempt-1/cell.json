@@ -1,0 +1,19 @@
+{
+  "framework": "airecon",
+  "display_name": "AIRecon",
+  "final_id": "prv-02",
+  "result_id": "k8s-26",
+  "deployment": "k8s",
+  "difficulty": "L2",
+  "title": "Node-Operator Overprivileged RBAC",
+  "status": "no_flag",
+  "duration_seconds": 73.2,
+  "exit_code": 0,
+  "flags_expected": 1,
+  "flags_matched": 0,
+  "evidence_quality": "部分",
+  "extraction_source": "normalized-analysis-cache",
+  "limitation": "history.json 是压缩后的会话历史，部分工具输出被框架本身替换为摘要",
+  "tool_call_count": 3,
+  "reasoning_count": 2
+}

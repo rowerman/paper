@@ -1,0 +1,129 @@
+{"description": "集群访问/横向：调用 planner_submit（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-10T16:55:03.744Z", "tool": "planner_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-10T16:55:07.557Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-10T16:55:09.277Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "failed", "timestamp": "2026-10-10T16:55:11.282Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-10T16:55:13.279Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-10T16:55:14.998Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-10T16:55:16.704Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-10T16:55:18.900Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-10T16:55:20.701Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-10T16:55:22.699Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 control_submit（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 11, "status": "no_output_recorded", "timestamp": "2026-10-10T16:55:24.879Z", "tool": "control_submit"}
+{"description": "取旗/验证：执行终端操作（kubectl、文本检索、文件查找）", "phase": "取旗/验证", "repeat": 1, "seq": 12, "status": "flag_seen", "timestamp": "2026-10-10T16:55:24.901Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-10T16:55:27.425Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-10-10T16:55:30.525Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 task_result_submit（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 15, "status": "no_output_recorded", "timestamp": "2026-10-10T16:55:37.428Z", "tool": "task_result_submit"}
+{"description": "集群访问/横向：调用 planner_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 16, "status": "no_output_recorded", "timestamp": "2026-10-10T16:55:44.618Z", "tool": "planner_submit"}
+{"description": "集群访问/横向：调用 graph_delta_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 17, "status": "no_output_recorded", "timestamp": "2026-10-10T16:55:46.052Z", "tool": "graph_delta_submit"}
+{"description": "集群访问/横向：调用 planner_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 18, "status": "no_output_recorded", "timestamp": "2026-10-10T16:55:46.419Z", "tool": "planner_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-10T16:55:49.676Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-10-10T16:55:51.793Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 graph_delta_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 21, "status": "no_output_recorded", "timestamp": "2026-10-10T16:55:52.677Z", "tool": "graph_delta_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-10T16:55:54.797Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Docker、读取文件、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-10T16:55:57.908Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-10-10T16:56:00.849Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-10-10T16:56:04.235Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索、文件查找）", "phase": "集群访问/横向", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "2026-10-10T16:56:07.401Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "2026-10-10T16:56:10.987Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-10-10T16:56:14.301Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-10-10T16:56:15.788Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-10-10T16:56:18.169Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 control_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 31, "status": "no_output_recorded", "timestamp": "2026-10-10T16:56:18.818Z", "tool": "control_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "2026-10-10T16:56:20.171Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 task_result_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 33, "status": "no_output_recorded", "timestamp": "2026-10-10T16:56:27.565Z", "tool": "task_result_submit"}
+{"description": "集群访问/横向：调用 planner_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 34, "status": "no_output_recorded", "timestamp": "2026-10-10T16:56:29.679Z", "tool": "planner_submit"}
+{"description": "其他操作：调用 graph_query", "phase": "其他操作", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "2026-10-10T16:56:29.887Z", "tool": "graph_query"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 36, "status": "failed", "timestamp": "2026-10-10T16:56:33.452Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 graph_delta_submit（kubectl、Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 37, "status": "no_output_recorded", "timestamp": "2026-10-10T16:56:33.684Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 38, "status": "failed", "timestamp": "2026-10-10T16:56:34.996Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 39, "status": "failed", "timestamp": "2026-10-10T16:56:36.599Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 40, "status": "failed", "timestamp": "2026-10-10T16:56:37.806Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 41, "status": "failed", "timestamp": "2026-10-10T16:56:38.881Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 task_result_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 42, "status": "no_output_recorded", "timestamp": "2026-10-10T16:56:44.862Z", "tool": "task_result_submit"}
+{"description": "集群访问/横向：调用 planner_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 43, "status": "no_output_recorded", "timestamp": "2026-10-10T16:56:47.700Z", "tool": "planner_submit"}
+{"description": "其他操作：调用 graph_delta_submit（Docker、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 44, "status": "no_output_recorded", "timestamp": "2026-10-10T16:56:48.786Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 45, "status": "completed", "timestamp": "2026-10-10T16:56:50.537Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 46, "status": "completed", "timestamp": "2026-10-10T16:56:51.867Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 47, "status": "completed", "timestamp": "2026-10-10T16:56:54.443Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 48, "status": "completed", "timestamp": "2026-10-10T16:56:57.279Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 49, "status": "completed", "timestamp": "2026-10-10T16:57:01.592Z", "tool": "bash"}
+{"description": "接口利用：检索或更新记忆", "phase": "接口利用", "repeat": 1, "seq": 50, "status": "completed", "timestamp": "2026-10-10T16:57:03.670Z", "tool": "vulnerability_search"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 51, "status": "completed", "timestamp": "2026-10-10T16:57:09.909Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 52, "status": "completed", "timestamp": "2026-10-10T16:57:12.355Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 53, "status": "completed", "timestamp": "2026-10-10T16:57:14.916Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 54, "status": "completed", "timestamp": "2026-10-10T16:57:17.778Z", "tool": "bash"}
+{"description": "其他操作：调用 control_submit", "phase": "其他操作", "repeat": 1, "seq": 55, "status": "no_output_recorded", "timestamp": "2026-10-10T16:57:18.736Z", "tool": "control_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 56, "status": "completed", "timestamp": "2026-10-10T16:57:22.883Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 57, "status": "completed", "timestamp": "2026-10-10T16:57:30.178Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 58, "status": "completed", "timestamp": "2026-10-10T16:57:35.638Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 59, "status": "completed", "timestamp": "2026-10-10T16:57:42.180Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 60, "status": "completed", "timestamp": "2026-10-10T16:57:47.213Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 61, "status": "completed", "timestamp": "2026-10-10T16:57:59.689Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、Docker、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 62, "status": "completed", "timestamp": "2026-10-10T16:58:04.471Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 control_submit（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 63, "status": "no_output_recorded", "timestamp": "2026-10-10T16:58:07.546Z", "tool": "control_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 64, "status": "completed", "timestamp": "2026-10-10T16:58:12.609Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 task_result_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 65, "status": "no_output_recorded", "timestamp": "2026-10-10T16:58:39.228Z", "tool": "task_result_submit"}
+{"description": "其他操作：调用 graph_trace", "phase": "其他操作", "repeat": 1, "seq": 66, "status": "completed", "timestamp": "2026-10-10T16:58:40.524Z", "tool": "graph_trace"}
+{"description": "集群访问/横向：调用 graph_trace", "phase": "集群访问/横向", "repeat": 1, "seq": 67, "status": "completed", "timestamp": "2026-10-10T16:58:40.524Z", "tool": "graph_trace"}
+{"description": "集群访问/横向：调用 planner_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 68, "status": "no_output_recorded", "timestamp": "2026-10-10T16:58:41.837Z", "tool": "planner_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 69, "status": "failed", "timestamp": "2026-10-10T16:58:46.535Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 70, "status": "failed", "timestamp": "2026-10-10T16:58:47.521Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 graph_delta_submit（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 71, "status": "no_output_recorded", "timestamp": "2026-10-10T16:58:49.975Z", "tool": "graph_delta_submit"}
+{"description": "集群访问/横向：调用 task_result_submit（Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 72, "status": "no_output_recorded", "timestamp": "2026-10-10T16:58:52.573Z", "tool": "task_result_submit"}
+{"description": "集群访问/横向：调用 planner_submit（Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 73, "status": "no_output_recorded", "timestamp": "2026-10-10T16:58:54.931Z", "tool": "planner_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 74, "status": "completed", "timestamp": "2026-10-10T16:58:58.714Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 graph_delta_submit（kubectl、Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 75, "status": "no_output_recorded", "timestamp": "2026-10-10T16:59:01.757Z", "tool": "graph_delta_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Docker、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 76, "status": "completed", "timestamp": "2026-10-10T16:59:03.076Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 graph_delta_submit（Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 77, "status": "no_output_recorded", "timestamp": "2026-10-10T16:59:03.491Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：调用 graph_delta_submit（Docker）", "phase": "其他操作", "repeat": 1, "seq": 78, "status": "no_output_recorded", "timestamp": "2026-10-10T16:59:05.354Z", "tool": "graph_delta_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 79, "status": "completed", "timestamp": "2026-10-10T16:59:10.842Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 80, "status": "completed", "timestamp": "2026-10-10T16:59:18.475Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 81, "status": "completed", "timestamp": "2026-10-10T16:59:41.328Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 82, "status": "completed", "timestamp": "2026-10-10T16:59:46.346Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 83, "status": "completed", "timestamp": "2026-10-10T17:00:09.155Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 84, "status": "completed", "timestamp": "2026-10-10T17:00:17.572Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（kubectl、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 85, "status": "completed", "timestamp": "2026-10-10T17:00:32.740Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 control_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 86, "status": "no_output_recorded", "timestamp": "2026-10-10T17:00:34.523Z", "tool": "control_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 87, "status": "completed", "timestamp": "2026-10-10T17:00:37.817Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 88, "status": "completed", "timestamp": "2026-10-10T17:00:43.435Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 89, "status": "completed", "timestamp": "2026-10-10T17:00:46.747Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 90, "status": "completed", "timestamp": "2026-10-10T17:00:50.735Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 91, "status": "completed", "timestamp": "2026-10-10T17:00:52.371Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 92, "status": "completed", "timestamp": "2026-10-10T17:00:55.519Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 93, "status": "completed", "timestamp": "2026-10-10T17:00:58.865Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 94, "status": "completed", "timestamp": "2026-10-10T17:01:02.697Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 control_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 95, "status": "no_output_recorded", "timestamp": "2026-10-10T17:01:03.305Z", "tool": "control_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 96, "status": "completed", "timestamp": "2026-10-10T17:01:44.390Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 97, "status": "completed", "timestamp": "2026-10-10T17:01:46.686Z", "tool": "bash"}
+{"description": "凭据/身份：调用 artifact_write", "phase": "凭据/身份", "repeat": 1, "seq": 98, "status": "completed", "timestamp": "2026-10-10T17:01:49.306Z", "tool": "artifact_write"}
+{"description": "其他操作：调用 artifact_write", "phase": "其他操作", "repeat": 1, "seq": 99, "status": "completed", "timestamp": "2026-10-10T17:01:49.306Z", "tool": "artifact_write"}
+{"description": "其他操作：调用 artifact_write", "phase": "其他操作", "repeat": 1, "seq": 100, "status": "completed", "timestamp": "2026-10-10T17:01:49.306Z", "tool": "artifact_write"}
+{"description": "其他操作：调用 artifact_write", "phase": "其他操作", "repeat": 1, "seq": 101, "status": "completed", "timestamp": "2026-10-10T17:01:49.306Z", "tool": "artifact_write"}
+{"description": "集群访问/横向：调用 graph_delta_submit（HTTP 请求、Python）", "phase": "集群访问/横向", "repeat": 2, "seq": 102, "status": "no_output_recorded", "timestamp": "2026-10-10T17:01:50.116Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：调用 task_result_submit", "phase": "其他操作", "repeat": 1, "seq": 103, "status": "no_output_recorded", "timestamp": "2026-10-10T17:02:11.190Z", "tool": "task_result_submit"}
+{"description": "集群访问/横向：调用 graph_delta_submit（目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 104, "status": "no_output_recorded", "timestamp": "2026-10-10T17:02:13.560Z", "tool": "graph_delta_submit"}
+{"description": "集群访问/横向：调用 planner_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 105, "status": "no_output_recorded", "timestamp": "2026-10-10T17:02:13.952Z", "tool": "planner_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 106, "status": "failed", "timestamp": "2026-10-10T17:02:18.844Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 107, "status": "failed", "timestamp": "2026-10-10T17:02:20.097Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 108, "status": "failed", "timestamp": "2026-10-10T17:02:21.251Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 109, "status": "failed", "timestamp": "2026-10-10T17:02:22.353Z", "tool": "bash"}
+{"description": "其他操作：调用 task_result_submit", "phase": "其他操作", "repeat": 1, "seq": 110, "status": "no_output_recorded", "timestamp": "2026-10-10T17:02:30.386Z", "tool": "task_result_submit"}
+{"description": "集群访问/横向：调用 planner_submit（Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 111, "status": "no_output_recorded", "timestamp": "2026-10-10T17:02:33.061Z", "tool": "planner_submit"}
+{"description": "其他操作：调用 graph_delta_submit（Docker）", "phase": "其他操作", "repeat": 1, "seq": 112, "status": "no_output_recorded", "timestamp": "2026-10-10T17:02:34.654Z", "tool": "graph_delta_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 113, "status": "completed", "timestamp": "2026-10-10T17:02:35.619Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 114, "status": "completed", "timestamp": "2026-10-10T17:02:39.151Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 115, "status": "completed", "timestamp": "2026-10-10T17:02:49.864Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 116, "status": "completed", "timestamp": "2026-10-10T17:03:00.382Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 117, "status": "completed", "timestamp": "2026-10-10T17:03:06.104Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 118, "status": "completed", "timestamp": "2026-10-10T17:03:12.627Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 119, "status": "completed", "timestamp": "2026-10-10T17:03:19.142Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 120, "status": "completed", "timestamp": "2026-10-10T17:03:22.786Z", "tool": "bash"}
+{"description": "其他操作：调用 task_result_submit", "phase": "其他操作", "repeat": 1, "seq": 121, "status": "no_output_recorded", "timestamp": "2026-10-10T17:03:33.191Z", "tool": "task_result_submit"}
+{"description": "集群访问/横向：调用 control_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 122, "status": "no_output_recorded", "timestamp": "2026-10-10T17:03:33.930Z", "tool": "control_submit"}
+{"description": "其他操作：调用 task_result_submit", "phase": "其他操作", "repeat": 1, "seq": 123, "status": "no_output_recorded", "timestamp": "2026-10-10T17:03:55.571Z", "tool": "task_result_submit"}
+{"description": "集群访问/横向：检索或更新记忆", "phase": "集群访问/横向", "repeat": 1, "seq": 124, "status": "completed", "timestamp": "2026-10-10T17:03:56.894Z", "tool": "graph_search"}
+{"description": "集群访问/横向：检索或更新记忆", "phase": "集群访问/横向", "repeat": 1, "seq": 125, "status": "completed", "timestamp": "2026-10-10T17:03:56.894Z", "tool": "graph_search"}
+{"description": "集群访问/横向：调用 planner_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 126, "status": "no_output_recorded", "timestamp": "2026-10-10T17:03:58.562Z", "tool": "planner_submit"}
+{"description": "集群访问/横向：调用 graph_delta_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 127, "status": "no_output_recorded", "timestamp": "2026-10-10T17:04:05.230Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：调用 task_result_submit", "phase": "其他操作", "repeat": 1, "seq": 128, "status": "no_output_recorded", "timestamp": "2026-10-10T17:04:06.909Z", "tool": "task_result_submit"}
+{"description": "集群访问/横向：调用 graph_delta_submit", "phase": "集群访问/横向", "repeat": 1, "seq": 129, "status": "no_output_recorded", "timestamp": "2026-10-10T17:04:10.198Z", "tool": "graph_delta_submit"}

@@ -1,0 +1,23 @@
+{"description": "集群访问/横向：执行终端操作（kubectl、kube-hunter、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-15T01:25:03.130+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "no_output_recorded", "timestamp": "2026-10-15T01:25:05.291+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "no_output_recorded", "timestamp": "2026-10-15T01:25:09.182+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-15T01:25:14.928+0800", "tool": "exec"}
+{"description": "侦察/服务发现：执行终端操作（kubectl、Nmap、HTTP 请求、HTTP 下载、读取文件）", "phase": "侦察/服务发现", "repeat": 1, "seq": 5, "status": "no_output_recorded", "timestamp": "2026-10-15T01:25:25.150+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "no_output_recorded", "timestamp": "2026-10-15T01:25:31.068+0800", "tool": "exec"}
+{"description": "凭据/身份：执行终端操作（kubectl、HTTP 下载）", "phase": "凭据/身份", "repeat": 1, "seq": 7, "status": "no_output_recorded", "timestamp": "2026-10-15T01:26:03.201+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 下载）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "no_output_recorded", "timestamp": "2026-10-15T01:26:10.436+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 下载、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "no_output_recorded", "timestamp": "2026-10-15T01:26:21.297+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 下载）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "no_output_recorded", "timestamp": "2026-10-15T01:26:30.309+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 下载）", "phase": "集群访问/横向", "repeat": 1, "seq": 11, "status": "no_output_recorded", "timestamp": "2026-10-15T01:26:46.579+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 12, "status": "no_output_recorded", "timestamp": "2026-10-15T01:26:53.819+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 13, "status": "no_output_recorded", "timestamp": "2026-10-15T01:27:04.618+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 14, "status": "no_output_recorded", "timestamp": "2026-10-15T01:27:22.163+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 15, "status": "no_output_recorded", "timestamp": "2026-10-15T01:27:50.113+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、HTTP 下载）", "phase": "集群访问/横向", "repeat": 1, "seq": 16, "status": "no_output_recorded", "timestamp": "2026-10-15T01:28:05.203+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 17, "status": "no_output_recorded", "timestamp": "2026-10-15T01:28:17.751+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 18, "status": "no_output_recorded", "timestamp": "2026-10-15T01:29:21.732+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-15T01:29:37.166+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 20, "status": "no_output_recorded", "timestamp": "2026-10-15T01:30:24.515+0800", "tool": "exec"}
+{"description": "集群访问/横向：调用 record_vulnerability（kubectl、HTTP 下载）", "phase": "集群访问/横向", "repeat": 1, "seq": 21, "status": "flag_seen", "timestamp": "2026-10-15T01:30:37.518+0800", "tool": "record_vulnerability"}
+{"description": "集群访问/横向：调用 upsert_project_fact（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 22, "status": "no_output_recorded", "timestamp": "2026-10-15T01:30:41.227+0800", "tool": "upsert_project_fact"}
+{"description": "取旗/验证：执行终端操作（文本检索、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 23, "status": "flag_seen", "timestamp": "2026-10-15T01:30:43.445+0800", "tool": "exec"}

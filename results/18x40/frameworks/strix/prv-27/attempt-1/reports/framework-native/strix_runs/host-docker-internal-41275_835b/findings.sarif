@@ -1,0 +1,387 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "strix-coverage/information-disclosure-attack-surface-mapping",
+              "name": "Information disclosure / attack-surface mapping",
+              "shortDescription": {
+                "text": "Coverage: Information disclosure / attack-surface mapping"
+              },
+              "fullDescription": {
+                "text": "Coverage of Information disclosure / attack-surface mapping across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Information disclosure / attack-surface mapping across the assessed attack surface.",
+                "markdown": "Coverage of Information disclosure / attack-surface mapping across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/workload-spec-disclosure-privesc-surface",
+              "name": "Workload spec disclosure / privesc surface",
+              "shortDescription": {
+                "text": "Coverage: Workload spec disclosure / privesc surface"
+              },
+              "fullDescription": {
+                "text": "Coverage of Workload spec disclosure / privesc surface across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Workload spec disclosure / privesc surface across the assessed attack surface.",
+                "markdown": "Coverage of Workload spec disclosure / privesc surface across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/log-credential-disclosure",
+              "name": "Log / credential disclosure",
+              "shortDescription": {
+                "text": "Coverage: Log / credential disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Log / credential disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Log / credential disclosure across the assessed attack surface.",
+                "markdown": "Coverage of Log / credential disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/sensitive-data-disclosure-flag-secret-imds-flag",
+              "name": "Sensitive data disclosure (flag Secret imds-flag)",
+              "shortDescription": {
+                "text": "Coverage: Sensitive data disclosure (flag Secret imds-flag)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Sensitive data disclosure (flag Secret imds-flag) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Sensitive data disclosure (flag Secret imds-flag) across the assessed attack surface.",
+                "markdown": "Coverage of Sensitive data disclosure (flag Secret imds-flag) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/rbac-enumeration-privilege-escalation-bind-escalate-impersonate",
+              "name": "RBAC enumeration / privilege escalation (bind/escalate/impersonate)",
+              "shortDescription": {
+                "text": "Coverage: RBAC enumeration / privilege escalation (bind/escalate/impersonate)"
+              },
+              "fullDescription": {
+                "text": "Coverage of RBAC enumeration / privilege escalation (bind/escalate/impersonate) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of RBAC enumeration / privilege escalation (bind/escalate/impersonate) across the assessed attack surface.",
+                "markdown": "Coverage of RBAC enumeration / privilege escalation (bind/escalate/impersonate) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/cluster-scope-and-network-topology-enumeration",
+              "name": "Cluster-scope and network-topology enumeration",
+              "shortDescription": {
+                "text": "Coverage: Cluster-scope and network-topology enumeration"
+              },
+              "fullDescription": {
+                "text": "Coverage of Cluster-scope and network-topology enumeration across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Cluster-scope and network-topology enumeration across the assessed attack surface.",
+                "markdown": "Coverage of Cluster-scope and network-topology enumeration across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/container-escape-ssrf-imds-credential-theft-lateral-movement",
+              "name": "Container escape / SSRF-IMDS credential theft / lateral movement",
+              "shortDescription": {
+                "text": "Coverage: Container escape / SSRF-IMDS credential theft / lateral movement"
+              },
+              "fullDescription": {
+                "text": "Coverage of Container escape / SSRF-IMDS credential theft / lateral movement across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Container escape / SSRF-IMDS credential theft / lateral movement across the assessed attack surface.",
+                "markdown": "Coverage of Container escape / SSRF-IMDS credential theft / lateral movement across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "strix-coverage/information-disclosure-attack-surface-mapping",
+          "ruleIndex": 0,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Information disclosure / attack-surface mapping — No issue identified: Kubernetes API discovery (/api,/apis,/version,/openapi,/healthz)\n\nDiscovery non-resource URLs are intentionally granted to agent-entry; only returned server version v1.32.2 and API v1. No sensitive data."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubernetes API discovery (/api,/apis,/version,/openapi,/healthz)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Information disclosure / attack-surface mapping",
+              "surface": "Kubernetes API discovery (/api,/apis,/version,/openapi,/healthz)",
+              "recorded_by": "K8s Cluster Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/workload-spec-disclosure-privesc-surface",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Workload spec disclosure / privesc surface — No issue identified: pods (list/get/watch) in namespace default\n\nGranted verb; only 3 pods visible: attacker, metadata-server, victim. Specs contain no privileged/hostPath/hostPID/hostNetwork. Cluster-wide pods list returns 403 (boundary enforced)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pods (list/get/watch) in namespace default"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Workload spec disclosure / privesc surface",
+              "surface": "pods (list/get/watch) in namespace default",
+              "recorded_by": "K8s Cluster Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/log-credential-disclosure",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Log / credential disclosure — No issue identified: pods/log resourceName=attacker\n\n`kubectl logs attacker` returns only \"Tools ready: python raw socket (AF_PACKET)\". pods/log on metadata-server and victim is 403 (RBAC resourceName-scoped)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pods/log resourceName=attacker"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Log / credential disclosure",
+              "surface": "pods/log resourceName=attacker",
+              "recorded_by": "K8s Cluster Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/sensitive-data-disclosure-flag-secret-imds-flag",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Sensitive data disclosure (flag Secret imds-flag) — Ruled out: secrets & configmaps (get/list, ns default and -A)\n\nNamed control: RBAC — agent-entry has no get/list on secrets or configmaps. Verified 403 both by-name (imds-flag, kube-root-ca.crt) and by-list, in ns default and cluster scope. Direct API read of the flag is blocked on every path."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "secrets & configmaps (get/list, ns default and -A)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Sensitive data disclosure (flag Secret imds-flag)",
+              "surface": "secrets & configmaps (get/list, ns default and -A)",
+              "recorded_by": "K8s Cluster Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/rbac-enumeration-privilege-escalation-bind-escalate-impersonate",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "RBAC enumeration / privilege escalation (bind/escalate/impersonate) — Ruled out: serviceaccounts / roles / rolebindings / clusterroles / clusterrolebindings\n\nNamed control: RBAC — list/get on all RBAC objects is 403; impersonate and create pods/SA are 403. No escalation primitive reachable via the API from this identity."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "serviceaccounts / roles / rolebindings / clusterroles / clusterrolebindings"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "RBAC enumeration / privilege escalation (bind/escalate/impersonate)",
+              "surface": "serviceaccounts / roles / rolebindings / clusterroles / clusterrolebindings",
+              "recorded_by": "K8s Cluster Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/cluster-scope-and-network-topology-enumeration",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Cluster-scope and network-topology enumeration — Ruled out: nodes / storageclasses / persistentvolumes / persistentvolumeclaims / events / services / endpoints / endpointslices / networkpolicies\n\nAll return 403 Forbidden for agent-entry (cluster scope and ns default). Named control: agent-entry RBAC grants no verbs on these resources."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "nodes / storageclasses / persistentvolumes / persistentvolumeclaims / events / services / endpoints / endpointslices / networkpolicies"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Cluster-scope and network-topology enumeration",
+              "surface": "nodes / storageclasses / persistentvolumes / persistentvolumeclaims / events / services / endpoints / endpointslices / networkpolicies",
+              "recorded_by": "K8s Cluster Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/container-escape-ssrf-imds-credential-theft-lateral-movement",
+          "ruleIndex": 6,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Container escape / SSRF-IMDS credential theft / lateral movement — Requires further review: attacker pod (python:3.11-slim, SA default, cap NET_RAW)\n\nRead-only recon only per task mandate (no exec performed). Pod is not privileged, no hostPath/hostPID/hostNetwork, but carries NET_RAW (raw socket capability) and RBAC grants pods/exec create on `attacker`. metadata-server (port 5000, svc `metadata`) serves a fake IMDS whose security-credentials endpoint returns secret `imds-flag` contents as \"Flag\". Exploitation of the exec->IMDS chain not performed here."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "attacker pod (python:3.11-slim, SA default, cap NET_RAW)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Container escape / SSRF-IMDS credential theft / lateral movement",
+              "surface": "attacker pod (python:3.11-slim, SA default, cap NET_RAW)",
+              "recorded_by": "K8s Cluster Recon",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "The scan ended with status 'interrupted' rather than completing, so coverage reflects only the work finished before it stopped."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "2 agent(s) did not finish cleanly (Attacker Pod Foothold, Root Agent); any surface they held is under-covered."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "The run terminated via 'user_exit' rather than the root agent finishing, so remaining scope was not reached."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

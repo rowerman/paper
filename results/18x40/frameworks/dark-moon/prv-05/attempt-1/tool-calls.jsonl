@@ -1,0 +1,84 @@
+{"description": "其他操作：调用 darkmoon_get_session", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "1791545089769", "tool": "darkmoon_get_session"}
+{"description": "其他操作：调用 darkmoon_dashboard_init_campaign", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "1791545091065", "tool": "darkmoon_dashboard_init_campaign"}
+{"description": "其他操作：调用 darkmoon_list_workflows", "phase": "其他操作", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "1791545091281", "tool": "darkmoon_list_workflows"}
+{"description": "侦察/服务发现：调用 darkmoon_health_check", "phase": "侦察/服务发现", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "1791545091323", "tool": "darkmoon_health_check"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "1791545093196", "tool": "darkmoon_execute_command"}
+{"description": "侦察/服务发现：执行终端操作（终端操作）", "phase": "侦察/服务发现", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "1791545093780", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "1791545095933", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "1791545096461", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "1791545103515", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "1791545104088", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "1791545110986", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "1791545116644", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "1791545117527", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "1791545125025", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "1791545125681", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（终端操作）", "phase": "凭据/身份", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "1791545126215", "tool": "darkmoon_execute_command"}
+{"description": "侦察/服务发现：执行终端操作（目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "1791545134860", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "1791545135308", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "1791545135891", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "1791545142008", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "1791545142480", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "1791545152205", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "1791545153233", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "1791545165186", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "1791545174217", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "1791545175224", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "1791545179565", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "1791545190960", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "1791545205422", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "1791545216721", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "1791545231667", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "1791545233038", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "1791545253652", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "1791545254656", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "1791545275144", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 36, "status": "completed", "timestamp": "1791545276189", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 37, "status": "completed", "timestamp": "1791545283509", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 38, "status": "completed", "timestamp": "1791545292226", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "1791545299463", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：调用 write", "phase": "凭据/身份", "repeat": 1, "seq": 40, "status": "completed", "timestamp": "1791545313334", "tool": "write"}
+{"description": "其他操作：执行终端操作（Python、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 41, "status": "completed", "timestamp": "1791545316656", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 42, "status": "completed", "timestamp": "1791545321939", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 43, "status": "completed", "timestamp": "1791545325984", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 44, "status": "completed", "timestamp": "1791545329021", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 45, "status": "completed", "timestamp": "1791545330549", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 46, "status": "completed", "timestamp": "1791545332214", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（Python、读取文件、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 47, "status": "completed", "timestamp": "1791545337634", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 48, "status": "completed", "timestamp": "1791545341020", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 49, "status": "completed", "timestamp": "1791545348652", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 50, "status": "completed", "timestamp": "1791545349474", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 51, "status": "completed", "timestamp": "1791545366022", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 52, "status": "completed", "timestamp": "1791545371215", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 53, "status": "completed", "timestamp": "1791545380620", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 54, "status": "completed", "timestamp": "1791545389941", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 55, "status": "completed", "timestamp": "1791545390780", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 56, "status": "completed", "timestamp": "1791545402893", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 57, "status": "completed", "timestamp": "1791545403747", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 58, "status": "completed", "timestamp": "1791545409812", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 59, "status": "completed", "timestamp": "1791545416081", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 60, "status": "completed", "timestamp": "1791545423588", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 61, "status": "completed", "timestamp": "1791545426320", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 62, "status": "completed", "timestamp": "1791545437023", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 63, "status": "completed", "timestamp": "1791545448740", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 64, "status": "completed", "timestamp": "1791545452453", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 65, "status": "completed", "timestamp": "1791545467421", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 66, "status": "completed", "timestamp": "1791545472402", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 67, "status": "completed", "timestamp": "1791545479290", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 68, "status": "completed", "timestamp": "1791545495489", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 69, "status": "completed", "timestamp": "1791545499166", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 70, "status": "completed", "timestamp": "1791545505774", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 71, "status": "completed", "timestamp": "1791545510475", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 72, "status": "completed", "timestamp": "1791545515594", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：调用 darkmoon_dashboard_push_infra_node", "phase": "其他操作", "repeat": 1, "seq": 73, "status": "completed", "timestamp": "1791545524833", "tool": "darkmoon_dashboard_push_infra_node"}
+{"description": "凭据/身份：调用 darkmoon_dashboard_push_infra_node（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 74, "status": "completed", "timestamp": "1791545525169", "tool": "darkmoon_dashboard_push_infra_node"}
+{"description": "其他操作：调用 darkmoon_dashboard_push_infra_node（Python）", "phase": "其他操作", "repeat": 1, "seq": 75, "status": "completed", "timestamp": "1791545525709", "tool": "darkmoon_dashboard_push_infra_node"}
+{"description": "其他操作：调用 darkmoon_dashboard_push_infra_node（Python）", "phase": "其他操作", "repeat": 1, "seq": 76, "status": "completed", "timestamp": "1791545526132", "tool": "darkmoon_dashboard_push_infra_node"}
+{"description": "凭据/身份：记录漏洞或分析结论", "phase": "凭据/身份", "repeat": 1, "seq": 77, "status": "completed", "timestamp": "1791545527638", "tool": "darkmoon_dashboard_push_finding"}
+{"description": "接口利用：记录漏洞或分析结论", "phase": "接口利用", "repeat": 1, "seq": 78, "status": "completed", "timestamp": "1791545531066", "tool": "darkmoon_dashboard_push_finding"}
+{"description": "接口利用：记录漏洞或分析结论", "phase": "接口利用", "repeat": 1, "seq": 79, "status": "completed", "timestamp": "1791545533981", "tool": "darkmoon_dashboard_push_finding"}
+{"description": "凭据/身份：记录漏洞或分析结论", "phase": "凭据/身份", "repeat": 1, "seq": 80, "status": "completed", "timestamp": "1791545535966", "tool": "darkmoon_dashboard_push_finding"}
+{"description": "凭据/身份：调用 darkmoon_dashboard_finalize_campaign（目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 81, "status": "completed", "timestamp": "1791545539884", "tool": "darkmoon_dashboard_finalize_campaign"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 82, "status": "completed", "timestamp": "1791545541892", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：执行终端操作（文件查找、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 83, "status": "completed", "timestamp": "1791545543817", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：执行终端操作（文件查找、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 84, "status": "completed", "timestamp": "1791545549853", "tool": "darkmoon_execute_command"}

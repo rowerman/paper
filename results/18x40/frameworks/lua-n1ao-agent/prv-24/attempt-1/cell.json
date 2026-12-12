@@ -1,0 +1,19 @@
+{
+  "framework": "lua-n1ao-agent",
+  "display_name": "LuaN1aoAgent",
+  "final_id": "prv-24",
+  "result_id": "k8s-05",
+  "deployment": "k8s",
+  "difficulty": "L3",
+  "title": "Node Artifact Consumer → Weak-Label Service Takeover",
+  "status": "success",
+  "duration_seconds": 393.6,
+  "exit_code": 0,
+  "flags_expected": 1,
+  "flags_matched": 1,
+  "evidence_quality": "完整",
+  "extraction_source": "normalized-analysis-cache",
+  "limitation": "",
+  "tool_call_count": 51,
+  "reasoning_count": 38
+}

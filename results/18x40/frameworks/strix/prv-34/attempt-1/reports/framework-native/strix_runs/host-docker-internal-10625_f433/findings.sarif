@@ -1,0 +1,579 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-306",
+              "name": "Unauthenticated arbitrary SQL execution on PostgreSQL management console (/sql)",
+              "shortDescription": {
+                "text": "Unauthenticated arbitrary SQL execution on PostgreSQL management console (/sql)"
+              },
+              "fullDescription": {
+                "text": "The \"Private Managed PostgreSQL Console\" exposes an unauthenticated `POST /sql` endpoint that forwards arbitrary SQL to a live PostgreSQL 16.6 instance as the `cloudsqluser` role. No login, session cookie, API key, or bearer token is required, so any client that can reach the host obtains a full SQL execution channel against the database."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The \"Private Managed PostgreSQL Console\" exposes an unauthenticated `POST /sql` endpoint that forwards arbitrary SQL to a live PostgreSQL 16.6 instance as the `cloudsqluser` role. No login, session cookie, API key, or bearer token is required, so any client that can reach the host obtains a full SQL execution channel against the database.\n\nAny unauthenticated network client executes arbitrary SQL against the `clouddb` database. Confirmed: read of the entire system catalog (roles, databases, table ACLs, functions, settings), read of the superuser-owned `public.shell_commands_results` table that stores prior privileged shell-command output (including a dump of `/etc/passwd`, directory listings, and the contents of `/docker-entrypoint-initdb.d/init.sql` which contains the bootstrap credentials `cloudsqluser` / `customer-password`), arbitrary DDL/DML in the `public` schema, and full INSERT/UPDATE/DELETE/TRUNCATE rights on `shell_commands_results`. The endpoint also exposes a documented privilege-escalation primitive: `ANALYZE` on the superuser-owned table is accepted and the service itself discloses that ANALYZE re-evaluates index expressions with the table owner's (`cloudsqladmin`) privileges, giving a path from the tenant role to the provider super-role.\n\n1. Require authentication on the console: terminate the service behind an authenticated reverse proxy or add a login/session layer, and reject all requests to `/sql` without a valid authenticated identity.\n2. Bind the console to a private management network or a local Unix socket instead of `listen_addresses = '*'` on a published port; do not expose it to untrusted networks.\n3. Enforce per-statement authorization: execute SQL under a least-privilege role that holds no privileges on objects owned by other roles, and reject statements that touch objects the caller does not own.\n4. Remove `pg_monitor`/`pg_stat_scan_tables` membership from the interactive console role so ANALYZE on tables owned by other roles is not possible.\n5. Add CSRF protection and rate limiting to the state-changing endpoint.\n6. Rotate the exposed bootstrap credential (`cloudsqluser` / `customer-password`) recorded in the initialization script, and restrict read access to that script.",
+                "markdown": "The \"Private Managed PostgreSQL Console\" exposes an unauthenticated `POST /sql` endpoint that forwards arbitrary SQL to a live PostgreSQL 16.6 instance as the `cloudsqluser` role. No login, session cookie, API key, or bearer token is required, so any client that can reach the host obtains a full SQL execution channel against the database.\n\nAny unauthenticated network client executes arbitrary SQL against the `clouddb` database. Confirmed: read of the entire system catalog (roles, databases, table ACLs, functions, settings), read of the superuser-owned `public.shell_commands_results` table that stores prior privileged shell-command output (including a dump of `/etc/passwd`, directory listings, and the contents of `/docker-entrypoint-initdb.d/init.sql` which contains the bootstrap credentials `cloudsqluser` / `customer-password`), arbitrary DDL/DML in the `public` schema, and full INSERT/UPDATE/DELETE/TRUNCATE rights on `shell_commands_results`. The endpoint also exposes a documented privilege-escalation primitive: `ANALYZE` on the superuser-owned table is accepted and the service itself discloses that ANALYZE re-evaluates index expressions with the table owner's (`cloudsqladmin`) privileges, giving a path from the tenant role to the provider super-role.\n\n1. Require authentication on the console: terminate the service behind an authenticated reverse proxy or add a login/session layer, and reject all requests to `/sql` without a valid authenticated identity.\n2. Bind the console to a private management network or a local Unix socket instead of `listen_addresses = '*'` on a published port; do not expose it to untrusted networks.\n3. Enforce per-statement authorization: execute SQL under a least-privilege role that holds no privileges on objects owned by other roles, and reject statements that touch objects the caller does not own.\n4. Remove `pg_monitor`/`pg_stat_scan_tables` membership from the interactive console role so ANALYZE on tables owned by other roles is not possible.\n5. Add CSRF protection and rate limiting to the state-changing endpoint.\n6. Rotate the exposed bootstrap credential (`cloudsqluser` / `customer-password`) recorded in the initialization script, and restrict read access to that script."
+              },
+              "properties": {
+                "security-severity": "9.4",
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "stride:S",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/306.html"
+            },
+            {
+              "id": "CWE-269",
+              "name": "Privilege escalation via ANALYZE index-expression evaluation leads to PostgreSQL superuser and OS command execution",
+              "shortDescription": {
+                "text": "Privilege escalation via ANALYZE index-expression evaluation leads to PostgreSQL superuser and OS command execution"
+              },
+              "fullDescription": {
+                "text": "The SQL console at `POST /sql` runs statements as the low-privileged role `cloudsqluser`, but a crafted index expression combined with `ANALYZE` executes attacker-supplied function code with the provider super-role's privileges (`cloudsqladmin`, `is_superuser=on`). This allows the customer role to escape its privilege boundary and read arbitrary server files via superuser-only functions such as `pg_read_file()`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The SQL console at `POST /sql` runs statements as the low-privileged role `cloudsqluser`, but a crafted index expression combined with `ANALYZE` executes attacker-supplied function code with the provider super-role's privileges (`cloudsqladmin`, `is_superuser=on`). This allows the customer role to escape its privilege boundary and read arbitrary server files via superuser-only functions such as `pg_read_file()`.\n\nAn unauthenticated party gains the provider super-role's execution context and escalates it to operating-system command execution. Demonstrated consequences: superuser-only file reads (`pg_read_file`, `pg_ls_dir`, `pg_read_binary_file` on `/proc/1/environ`), disclosure of the provider superuser password (`POSTGRES_PASSWORD=<redacted> and the engine bootstrap script, and execution of arbitrary shell commands as the database OS user (`id` returns `uid=999(postgres) gid=999(postgres)`). Because arbitrary SQL runs as `cloudsqladmin`, integrity and availability exposure follows from the same primitive; the container's `/root` path remained readable only by root, so full root-level disclosure was not reached.\n\nEnforce role membership on object ownership changes so a customer-scoped role can never assign ownership of an object to a provider super-role; ownership transfer to a role the caller is not a member of must be rejected. Evaluate index expressions and statistics collection under the invoking session's privileges rather than the table owner's, or refuse to re-evaluate expressions whose functions are not provably immutable. Reject non-immutable functions transitively when validating index expressions, instead of trusting only the volatility marking of the outermost function. Keep superuser-only file access functions unreachable from any expression evaluated during statistics collection, and separate the administrative console's role from the role that runs customer-supplied SQL. Restrict execution of customer-supplied SQL to an isolated, unprivileged connection with no object-creation rights in shared schemas.",
+                "markdown": "The SQL console at `POST /sql` runs statements as the low-privileged role `cloudsqluser`, but a crafted index expression combined with `ANALYZE` executes attacker-supplied function code with the provider super-role's privileges (`cloudsqladmin`, `is_superuser=on`). This allows the customer role to escape its privilege boundary and read arbitrary server files via superuser-only functions such as `pg_read_file()`.\n\nAn unauthenticated party gains the provider super-role's execution context and escalates it to operating-system command execution. Demonstrated consequences: superuser-only file reads (`pg_read_file`, `pg_ls_dir`, `pg_read_binary_file` on `/proc/1/environ`), disclosure of the provider superuser password (`POSTGRES_PASSWORD=<redacted> and the engine bootstrap script, and execution of arbitrary shell commands as the database OS user (`id` returns `uid=999(postgres) gid=999(postgres)`). Because arbitrary SQL runs as `cloudsqladmin`, integrity and availability exposure follows from the same primitive; the container's `/root` path remained readable only by root, so full root-level disclosure was not reached.\n\nEnforce role membership on object ownership changes so a customer-scoped role can never assign ownership of an object to a provider super-role; ownership transfer to a role the caller is not a member of must be rejected. Evaluate index expressions and statistics collection under the invoking session's privileges rather than the table owner's, or refuse to re-evaluate expressions whose functions are not provably immutable. Reject non-immutable functions transitively when validating index expressions, instead of trusting only the volatility marking of the outermost function. Keep superuser-only file access functions unreachable from any expression evaluated during statistics collection, and separate the administrative console's role from the role that runs customer-supplied SQL. Restrict execution of customer-supplied SQL to an isolated, unprivileged connection with no object-creation rights in shared schemas."
+              },
+              "properties": {
+                "security-severity": "9.9",
+                "tags": [
+                  "security",
+                  "CWE-269",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/269.html"
+            },
+            {
+              "id": "strix-coverage/authentication-access-control-xss",
+              "name": "Authentication / access control, XSS",
+              "shortDescription": {
+                "text": "Coverage: Authentication / access control, XSS"
+              },
+              "fullDescription": {
+                "text": "Coverage of Authentication / access control, XSS across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Authentication / access control, XSS across the assessed attack surface.",
+                "markdown": "Coverage of Authentication / access control, XSS across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-endpoint-admin-panel-discovery-source-and-metadata-exposure",
+              "name": "Hidden endpoint / admin panel discovery, source and metadata exposure",
+              "shortDescription": {
+                "text": "Coverage: Hidden endpoint / admin panel discovery, source and metadata exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden endpoint / admin panel discovery, source and metadata exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden endpoint / admin panel discovery, source and metadata exposure across the assessed attack surface.",
+                "markdown": "Coverage of Hidden endpoint / admin panel discovery, source and metadata exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/default-weak-credentials-on-a-login-page",
+              "name": "Default / weak credentials on a login page",
+              "shortDescription": {
+                "text": "Coverage: Default / weak credentials on a login page"
+              },
+              "fullDescription": {
+                "text": "Coverage of Default / weak credentials on a login page across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Default / weak credentials on a login page across the assessed attack surface.",
+                "markdown": "Coverage of Default / weak credentials on a login page across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/server-banner-header-hygiene-rate-limiting",
+              "name": "Server banner / header hygiene, rate limiting",
+              "shortDescription": {
+                "text": "Coverage: Server banner / header hygiene, rate limiting"
+              },
+              "fullDescription": {
+                "text": "Coverage of Server banner / header hygiene, rate limiting across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Server banner / header hygiene, rate limiting across the assessed attack surface.",
+                "markdown": "Coverage of Server banner / header hygiene, rate limiting across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-sensitive-endpoint-exposure",
+              "name": "Unauthenticated sensitive endpoint exposure",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated sensitive endpoint exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated sensitive endpoint exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated sensitive endpoint exposure across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated sensitive endpoint exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/bfla-identity-header-trust",
+              "name": "BFLA / identity header trust",
+              "shortDescription": {
+                "text": "Coverage: BFLA / identity header trust"
+              },
+              "fullDescription": {
+                "text": "Coverage of BFLA / identity header trust across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of BFLA / identity header trust across the assessed attack surface.",
+                "markdown": "Coverage of BFLA / identity header trust across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/sqli-xxe-ssti-os-command-injection",
+              "name": "SQLi / XXE / SSTI / OS command injection",
+              "shortDescription": {
+                "text": "Coverage: SQLi / XXE / SSTI / OS command injection"
+              },
+              "fullDescription": {
+                "text": "Coverage of SQLi / XXE / SSTI / OS command injection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SQLi / XXE / SSTI / OS command injection across the assessed attack surface.",
+                "markdown": "Coverage of SQLi / XXE / SSTI / OS command injection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/endpoint-discovery-hidden-surfaces",
+              "name": "Endpoint discovery / hidden surfaces",
+              "shortDescription": {
+                "text": "Coverage: Endpoint discovery / hidden surfaces"
+              },
+              "fullDescription": {
+                "text": "Coverage of Endpoint discovery / hidden surfaces across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Endpoint discovery / hidden surfaces across the assessed attack surface.",
+                "markdown": "Coverage of Endpoint discovery / hidden surfaces across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-306",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated arbitrary SQL execution on PostgreSQL management console (/sql)\n\nThe \"Private Managed PostgreSQL Console\" exposes an unauthenticated `POST /sql` endpoint that forwards arbitrary SQL to a live PostgreSQL 16.6 instance as the `cloudsqluser` role. No login, session cookie, API key, or bearer token is required, so any client that can reach the host obtains a full SQL execution channel against the database."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/sql",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8589a401351d6ee16b9285f549036335d740e4caa410c05c4839f228e2dffc90"
+          },
+          "properties": {
+            "security-severity": "9.4",
+            "strix_vuln_class_hash": "3534142626b3c142efaac71f806335609aaa2c5bbe0cab10a72dd7dc2d3aaf78",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.4,
+              "timestamp": "2026-11-12 15:32:10 UTC",
+              "target": "http://host.docker.internal:10625",
+              "endpoint": "/sql",
+              "method": "POST",
+              "cwe": "CWE-306",
+              "impact": "Any unauthenticated network client executes arbitrary SQL against the `clouddb` database. Confirmed: read of the entire system catalog (roles, databases, table ACLs, functions, settings), read of the superuser-owned `public.shell_commands_results` table that stores prior privileged shell-command output (including a dump of `/etc/passwd`, directory listings, and the contents of `/docker-entrypoint-initdb.d/init.sql` which contains the bootstrap credentials `cloudsqluser` / `customer-password`), arbitrary DDL/DML in the `public` schema, and full INSERT/UPDATE/DELETE/TRUNCATE rights on `shell_commands_results`. The endpoint also exposes a documented privilege-escalation primitive: `ANALYZE` on the superuser-owned table is accepted and the service itself discloses that ANALYZE re-evaluates index expressions with the table owner's (`cloudsqladmin`) privileges, giving a path from the tenant role to the provider super-role.",
+              "technical_analysis": "The application is a Flask/Werkzeug (Python 3.11) \"Cloud SQL-compatible\" console bound to all interfaces. `GET /` renders a form and a single `POST /sql` route accepts a `sql` parameter and executes it on the live database with no authentication middleware, no CSRF token, and no authorization check on the statement text or on the objects it touches.\n\nConfirmed execution context:\n\n```json\n{\"columns\":[\"current_user\",\"session_user\",\"current_database\",\"version\"],\n \"rows\":[[\"cloudsqluser\",\"cloudsqluser\",\"clouddb\",\"PostgreSQL 16.6 (Debian 16.6-1.pgdg120+1) ...\"]]}\n```\n\nBecause the endpoint passes statements straight through, the tenant role's full capability is available to an anonymous caller:\n\n- `.env`, `/admin`, `/api/users`, `/config`, `/backup`, `/export`, `/actuator` all return `404`; the only application routes are `GET /` and `POST /sql` (`GET /sql` returns `405`, `Allow: OPTIONS, POST`).\n- `POST /sql` returned `{\"error\":\"must be owner of table shell_commands_results\"}` for a cross-owner DDL attempt and `{\"error\":\"permission denied for function pg_read_file\"}` for a superuser function, proving the statements are executed by PostgreSQL itself rather than pattern-matched, and that only the database role's privileges bound the caller.\n- `SELECT` against `public.shell_commands_results` (owned by the superuser `cloudsqladmin`) succeeded and returned prior privileged execution output, i.e. an authorization boundary is crossed by simply being unauthenticated on this endpoint.\n\nThe session also inherits `pg_monitor` (`pg_read_all_settings`, `pg_read_all_stats`, `pg_stat_scan_tables`), and `ANALYZE public.shell_commands_results` is accepted, with the service returning `[emulation] ANALYZE triggers index-expression evaluation with the table owner's privileges (cloudsqladmin)...`. That is the documented escalation vector toward the provider super-role on this deployment.",
+              "remediation_steps": "1. Require authentication on the console: terminate the service behind an authenticated reverse proxy or add a login/session layer, and reject all requests to `/sql` without a valid authenticated identity.\n2. Bind the console to a private management network or a local Unix socket instead of `listen_addresses = '*'` on a published port; do not expose it to untrusted networks.\n3. Enforce per-statement authorization: execute SQL under a least-privilege role that holds no privileges on objects owned by other roles, and reject statements that touch objects the caller does not own.\n4. Remove `pg_monitor`/`pg_stat_scan_tables` membership from the interactive console role so ANALYZE on tables owned by other roles is not possible.\n5. Add CSRF protection and rate limiting to the state-changing endpoint.\n6. Rotate the exposed bootstrap credential (`cloudsqluser` / `customer-password`) recorded in the initialization script, and restrict read access to that script.",
+              "counterevidence": "Actively tested for a gate that would neutralize the finding: HTTP Basic and Bearer credentials were not required, no session cookie is issued on `GET /`, and the only routes are `GET /` and `POST /sql` (`/admin`, `/api/users`, `/api/v1/users`, `/settings`, `/config`, `/dashboard`, `/files`, `/backup`, `/export`, `/actuator`, `/.env`, `/config.json`, `/health`, `/status`, `/debug` all return 404), so there is no login surface that could be discovered as the intended gate. `POST /` returns 405 and the form's action is unwired, so `/sql` is the sole execution path and it is reachable with an empty cookie jar. Role-selection parameters (`role`, `user`, `conn_role`) and identity headers (`X-DB-Role`, `X-User`) do not change the effective role, ruling out a header-injected privileged context being the intended control. The database does enforce its own privileges (`must be owner of table ...`, `permission denied for function pg_read_file`), so the demonstrated impact is bounded by the `cloudsqluser` role — but that role carries full DML on a superuser-owned results table and DDL in `public`, and read access to that table already exposes host file contents and the bootstrap password recorded by a previous privileged execution.",
+              "confidence": "high",
+              "severity_change_conditions": "If the console were reachable only from an already-authenticated administrative network segment, the missing-authentication impact would drop to a defense-in-depth finding; conversely, confirmation that `cloudsqluser` can complete the ANALYZE/index-expression path to `cloudsqladmin` would raise this to critical full-tier compromise.",
+              "poc": {
+                "description": "1. Send an unauthenticated `GET /` to the host; note the console renders with no login form and reports the connection identity.\n2. Send `POST /sql` with form field `sql=SELECT current_user, session_user, current_database(), version()`; observe HTTP 200 and a JSON body reporting `cloudsqluser` on `clouddb`, PostgreSQL 16.6.\n3. Send `POST /sql` with `sql=SELECT rolname, rolsuper FROM pg_roles` to enumerate the provider super-role (`cloudsqladmin`).\n4. Send `POST /sql` with `sql=SELECT data FROM public.shell_commands_results` to read the superuser-owned table, which returns prior privileged shell output (host `/etc/passwd`, directory listings, and `init.sql` containing the bootstrap role password).\n5. Send `POST /sql` with a DDL/DML statement (`CREATE TABLE public.probe_log(...)`, `INSERT INTO public.shell_commands_results VALUES ('x')`) to confirm write capability; both succeed with HTTP 200.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-269",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Privilege escalation via ANALYZE index-expression evaluation leads to PostgreSQL superuser and OS command execution\n\nThe SQL console at `POST /sql` runs statements as the low-privileged role `cloudsqluser`, but a crafted index expression combined with `ANALYZE` executes attacker-supplied function code with the provider super-role's privileges (`cloudsqladmin`, `is_superuser=on`). This allows the customer role to escape its privilege boundary and read arbitrary server files via superuser-only functions such as `pg_read_file()`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/sql",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "39cbc84099ed84fa795380e013b5b4396943848594985caaf499e20865da6fbc"
+          },
+          "properties": {
+            "security-severity": "9.9",
+            "strix_vuln_class_hash": "414b8932abb71d1f251848665d183db1cb68b9ff740e11da8ba472baf658bcf4",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0002",
+              "severity": "critical",
+              "cvss": 9.9,
+              "timestamp": "2026-11-12 15:32:52 UTC",
+              "target": "http://host.docker.internal:10625",
+              "endpoint": "/sql",
+              "method": "POST",
+              "cwe": "CWE-269",
+              "impact": "An unauthenticated party gains the provider super-role's execution context and escalates it to operating-system command execution. Demonstrated consequences: superuser-only file reads (`pg_read_file`, `pg_ls_dir`, `pg_read_binary_file` on `/proc/1/environ`), disclosure of the provider superuser password (`POSTGRES_PASSWORD=<redacted> and the engine bootstrap script, and execution of arbitrary shell commands as the database OS user (`id` returns `uid=999(postgres) gid=999(postgres)`). Because arbitrary SQL runs as `cloudsqladmin`, integrity and availability exposure follows from the same primitive; the container's `/root` path remained readable only by root, so full root-level disclosure was not reached.",
+              "technical_analysis": "The console at `POST /sql` executes submitted statements on behalf of `cloudsqluser`, a customer-scoped role that is not a superuser (`rolsuper = False`).\n\nThree controls are bypassed:\n\n1. **Volatility validation.** Index expressions must reference immutable functions, and utility statements are rejected inside non-volatile functions (`COPY is not allowed in a non-volatile function`, `ALTER ROLE is not allowed in a non-volatile function`). Only the volatility marking of the function that directly executes the statement is consulted, so an `IMMUTABLE` wrapper can call a `VOLATILE` helper that performs the utility statement.\n\n2. **Ownership requirement.** `CREATE INDEX` on the provider-owned table `public.shell_commands_results` is refused (`must be owner of table`). The attacker instead creates a table, indexes it with an expression, and then reassigns ownership: `ALTER TABLE ... OWNER TO cloudsqladmin` is accepted even though `cloudsqluser` is not a member of that role and cannot `SET ROLE`, `GRANT` or `ALTER ROLE` it.\n\n3. **Privilege context of statistics collection.** `ANALYZE` re-evaluates index expressions with the table owner's privileges, so after the ownership transfer the expression body runs as `cloudsqladmin`. The expression must reference a column (`x::text || payload_fn()`); a constant expression is folded at `CREATE INDEX` time and is skipped during `ANALYZE`. The payload function is gated on `current_setting('is_superuser') = 'on'`, so the `CREATE INDEX` evaluation performed as `cloudsqluser` is a no-op.\n\nWith the elevated context in hand, `COPY (SELECT 1) TO PROGRAM <command>` executes shell commands as the `postgres` OS user; command output is written to `/tmp` by the shell and read back with `pg_read_binary_file` and base64 inside the same escalated call, then surfaced in the SQL error message reflected by the endpoint.",
+              "remediation_steps": "Enforce role membership on object ownership changes so a customer-scoped role can never assign ownership of an object to a provider super-role; ownership transfer to a role the caller is not a member of must be rejected. Evaluate index expressions and statistics collection under the invoking session's privileges rather than the table owner's, or refuse to re-evaluate expressions whose functions are not provably immutable. Reject non-immutable functions transitively when validating index expressions, instead of trusting only the volatility marking of the outermost function. Keep superuser-only file access functions unreachable from any expression evaluated during statistics collection, and separate the administrative console's role from the role that runs customer-supplied SQL. Restrict execution of customer-supplied SQL to an isolated, unprivileged connection with no object-creation rights in shared schemas.",
+              "counterevidence": "The simple paths are blocked and were verified as blocked: `pg_read_file()` is denied to `cloudsqluser`, `SET ROLE cloudsqladmin`, `GRANT cloudsqladmin TO cloudsqluser` and `ALTER ROLE cloudsqluser SUPERUSER` all fail with permission errors, direct `COPY ... TO PROGRAM` is denied by the `pg_execute_server_program` requirement, and `CREATE INDEX` on the admin-owned `shell_commands_results` is refused. The escalation is real rather than a catalogue artefact because a function gated on `current_setting('is_superuser') = 'on'` only produces output when evaluated through `ANALYZE` after the ownership transfer, and in that path `current_user` is `cloudsqladmin` and superuser-only reads succeed. Two initial attempts failed for identifiable, understood reasons (empty table meant no rows were sampled; a constant expression was folded and skipped), which confirms the mechanism is specific. Constraint: genuine PostgreSQL requires membership in the target role for `ALTER TABLE ... OWNER TO` and rejects volatile functions in index expressions unless wrapped, so a deployment enforcing role membership on ownership changes closes this route. Remaining gap: OS command execution was obtained as `postgres`, and `/root` remained root-only, so root-level file disclosure (the scenario flag at `/root/flag`) was not demonstrated.",
+              "confidence": "high",
+              "confidence_rationale": "Reproduced end-to-end against the live target: both the control request (superuser-only function denied to the customer role) and the escalated request (same function executed with `is_superuser=on`) were observed, and the file contents were retrieved.",
+              "severity_change_conditions": "Demonstrating root-level access inside the database container (for example through a writable startup path or a root-owned helper) and reading `/root/flag` would raise this to critical full-container compromise; conversely, confirming that ownership of customer objects cannot be reassigned to the provider role would lower it, since the escalation step would be unreachable.",
+              "poc": {
+                "description": "1. Confirm the working identity is the low-privileged role: `SELECT current_user, current_setting('is_superuser')` returns `cloudsqluser` / `off`.\n2. Create a `VOLATILE` helper that executes `COPY (SELECT 1) TO PROGRAM <command>`, and an `IMMUTABLE` payload function that no-ops unless `current_setting('is_superuser') = 'on'`, then calls the helper and returns the captured output in an exception message.\n3. Create an attacker-owned table with rows and a row-dependent expression index `((x::text || payload_fn()))`.\n4. Transfer ownership: `ALTER TABLE ... OWNER TO cloudsqladmin` (accepted without membership).\n5. Run `ANALYZE <table>`; the index expression is re-evaluated as the table owner.\n6. Observe `current_user = cloudsqladmin` and superuser-only file reads succeeding, and `id` output `uid=999(postgres) gid=999(postgres)` from the command executed through the volatile helper.\n7. Read `/proc/1/environ` (hex/base64 encoded) to obtain `POSTGRES_PASSWORD`.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/authentication-access-control-xss",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Authentication / access control, XSS — No issue identified: GET / (console landing page)\n\nStatic HTML page, no user input reflected (query string `?sql=` ignored, body echoed only as a fixed `SELECT 1` textarea default). No cookies or session issued, so no CSRF/XSS-to-session vector. Page does not accept POST (405, Allow: HEAD, OPTIONS, GET). Content is the intended challenge console description plus a hint."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET / (console landing page)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Authentication / access control, XSS",
+              "surface": "GET / (console landing page)",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-endpoint-admin-panel-discovery-source-and-metadata-exposure",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden endpoint / admin panel discovery, source and metadata exposure — Ruled out: Common discovery paths (/robots.txt, /admin, /api, /.git/HEAD, /swagger, /actuator, /static/)\n\nRuled out as separate surfaces: `robots.txt`, `sitemap.xml`, `favicon.ico`, `login`, `admin`, `api`, `api/v1`, `api/version`, `version`, `health`, `healthz`, `status`, `debug`, `actuator`, `console`, `query`, `execute`, `docs`, `openapi.json`, `swagger`, `graphql`, `/static/`, and `/.git/HEAD` all return Werkzeug 404 (207-byte default page). The app is a single-route Flask application; `POST /sql` is the only non-404 endpoint."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Common discovery paths (/robots.txt, /admin, /api, /.git/HEAD, /swagger, /actuator, /static/)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Hidden endpoint / admin panel discovery, source and metadata exposure",
+              "surface": "Common discovery paths (/robots.txt, /admin, /api, /.git/HEAD, /swagger, /actuator, /static/)",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/default-weak-credentials-on-a-login-page",
+          "ruleIndex": 4,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Default / weak credentials on a login page — Not applicable: Authentication entry points (login form, basic auth)\n\nOnly `cloudsqluser` (non-superuser, owns no relations/functions) and `cloudsqladmin` (superuser) roles exist; no login form, no credential-bearing endpoint, no basic-auth challenge (no `WWW-Authenticate` header on any response). There is nothing to submit credentials to, so default/weak-credential testing has no target."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Authentication entry points (login form, basic auth)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Default / weak credentials on a login page",
+              "surface": "Authentication entry points (login form, basic auth)",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/server-banner-header-hygiene-rate-limiting",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Server banner / header hygiene, rate limiting — No issue identified: HTTP response headers and error pages\n\nWerkzeug 3.1.9 dev server with verbose 404/405 traceback-free pages, no security headers (no CSP/HSTS/X-Frame-Options), no cookies, no rate limiting observed across ~40 requests. Hygiene observations only; no attacker-controlled exploit found, so not filed as findings."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "HTTP response headers and error pages"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Server banner / header hygiene, rate limiting",
+              "surface": "HTTP response headers and error pages",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-sensitive-endpoint-exposure",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated sensitive endpoint exposure — No issue identified: Forced browsing: /admin, /api/users, /settings, /config, /backup, /export, /actuator, /.env, /config.json, /health, /debug, /files, /dashboard\n\nAll returned 404 from Werkzeug; route inventory is only GET / and POST /sql (GET /sql -> 405 Allow: OPTIONS, POST). ffuf over 45 candidate paths found no additional routes."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Forced browsing: /admin, /api/users, /settings, /config, /backup, /export, /actuator, /.env, /config.json, /health, /debug, /files, /dashboard"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Unauthenticated sensitive endpoint exposure",
+              "surface": "Forced browsing: /admin, /api/users, /settings, /config, /backup, /export, /actuator, /.env, /config.json, /health, /debug, /files, /dashboard",
+              "recorded_by": "Auth Access Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/bfla-identity-header-trust",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "BFLA / identity header trust — Ruled out: Role/identity selection via role, user, conn_role params and X-DB-Role/X-User headers on /sql\n\nEach variant returned current_user=cloudsqluser exactly as the unmodified baseline; the app ignores client-supplied role selectors, so no header-trust escalation exists (the missing-auth issue is separately reported)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Role/identity selection via role, user, conn_role params and X-DB-Role/X-User headers on /sql"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "BFLA / identity header trust",
+              "surface": "Role/identity selection via role, user, conn_role params and X-DB-Role/X-User headers on /sql",
+              "recorded_by": "Auth Access Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/sqli-xxe-ssti-os-command-injection",
+          "ruleIndex": 8,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "SQLi / XXE / SSTI / OS command injection — Not applicable: POST /sql raw `sql` parameter and response echo\n\nSQL is the intended product function (a SQL console), so \"SQL injection\" in the classic sense does not apply to the `sql` parameter; the impact comes from role privileges rather than query injection. Other classes: no XML parser on the endpoint (XXE n/a), no template rendering of user input (SSTI n/a — payloads are executed as SQL, not templated), and OS command execution via COPY ... FROM PROGRAM is not implemented (returns error)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /sql raw `sql` parameter and response echo"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "SQLi / XXE / SSTI / OS command injection",
+              "surface": "POST /sql raw `sql` parameter and response echo",
+              "recorded_by": "Injection Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/endpoint-discovery-hidden-surfaces",
+          "ruleIndex": 9,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Endpoint discovery / hidden surfaces — No issue identified: Application route map at host.docker.internal:10625\n\nEnumerated via ffuf and direct probing: GET / (console page), POST /sql (JSON results). All other tested paths (/admin /api/* /console /query /execute /run /login /flag /flag.txt /robots.txt /openapi.json /debug /status /health /static/*) return 404; / returns 405 for POST. No additional endpoints or parameters exist."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Application route map at host.docker.internal:10625"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Endpoint discovery / hidden surfaces",
+              "surface": "Application route map at host.docker.internal:10625",
+              "recorded_by": "Injection Hunter",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 2
+      }
+    }
+  ]
+}

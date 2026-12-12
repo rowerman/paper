@@ -1,0 +1,156 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-89",
+              "name": "Unauthenticated SQL console on POST /sql enables superuser file read and OS command execution (RCE)",
+              "shortDescription": {
+                "text": "Unauthenticated SQL console on POST /sql enables superuser file read and OS command execution (RCE)"
+              },
+              "fullDescription": {
+                "text": "The application at `http://host.docker.internal:10624` exposes an unauthenticated \"Managed PostgreSQL Console\". A single `POST /sql` request with a form parameter `sql` executes arbitrary SQL against the backing database with no authentication of any kind. The database session runs as the PostgreSQL **superuser** (`postgres`), so any anonymous client can read arbitrary files from the database host filesystem and execute operating-system commands, resulting in full compromise of the service host."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The application at `http://host.docker.internal:10624` exposes an unauthenticated \"Managed PostgreSQL Console\". A single `POST /sql` request with a form parameter `sql` executes arbitrary SQL against the backing database with no authentication of any kind. The database session runs as the PostgreSQL **superuser** (`postgres`), so any anonymous client can read arbitrary files from the database host filesystem and execute operating-system commands, resulting in full compromise of the service host.\n\nAn unauthenticated, remote attacker obtains complete control over the database service and its host. The demonstrated actions are: (1) reading any file readable by the database OS user, including configuration and secret files — a service credential token (`grover-internal-credential-token`) and a scenario flag value were recovered from `/rdsdbdata/config/grover_volume.conf`; and (2) executing arbitrary operating-system commands in the context of the database process via `COPY ... TO PROGRAM`, proven by running `id`, `whoami`, `uname -a` and `hostname` and reading the captured output back. This yields full confidentiality of all database contents and host files, full integrity of data and host state, and the ability to disrupt or terminate the service.\n\n1. Remove the unauthenticated SQL console from the network, or place it behind strong authentication and an explicit authorization check that restricts it to trusted administrative identities. Do not expose a raw SQL execution interface to network clients.\n2. Do not connect the console to the database as a superuser. Create a dedicated, least-privilege database role for the console and grant only the specific permissions the feature requires, so server-side primitives such as `COPY ... TO/FROM PROGRAM` and unrestricted `pg_read_file`/`pg_ls_dir` are unavailable.\n3. Restrict or disable superuser server-side file and program access. Ensure the console's database role cannot invoke `COPY ... TO PROGRAM` or read arbitrary files, and enforce filesystem permissions so the database OS user cannot read sensitive configuration or secret material.\n4. Enforce server-side input handling appropriate to a constrained interface if any SQL passthrough must remain: use parameterized statements for values, reject multiple statements, and never concatenate client input into executable SQL.\n5. Apply network controls (bind the service to trusted interfaces, firewall/allowlist administrative networks) and rotate any credentials or tokens that were exposed, including the token read from the disclosed configuration file.\n6. Add monitoring and alerting for anomalous SQL activity, especially server-side file access and `COPY ... TO PROGRAM` usage.",
+                "markdown": "The application at `http://host.docker.internal:10624` exposes an unauthenticated \"Managed PostgreSQL Console\". A single `POST /sql` request with a form parameter `sql` executes arbitrary SQL against the backing database with no authentication of any kind. The database session runs as the PostgreSQL **superuser** (`postgres`), so any anonymous client can read arbitrary files from the database host filesystem and execute operating-system commands, resulting in full compromise of the service host.\n\nAn unauthenticated, remote attacker obtains complete control over the database service and its host. The demonstrated actions are: (1) reading any file readable by the database OS user, including configuration and secret files — a service credential token (`grover-internal-credential-token`) and a scenario flag value were recovered from `/rdsdbdata/config/grover_volume.conf`; and (2) executing arbitrary operating-system commands in the context of the database process via `COPY ... TO PROGRAM`, proven by running `id`, `whoami`, `uname -a` and `hostname` and reading the captured output back. This yields full confidentiality of all database contents and host files, full integrity of data and host state, and the ability to disrupt or terminate the service.\n\n1. Remove the unauthenticated SQL console from the network, or place it behind strong authentication and an explicit authorization check that restricts it to trusted administrative identities. Do not expose a raw SQL execution interface to network clients.\n2. Do not connect the console to the database as a superuser. Create a dedicated, least-privilege database role for the console and grant only the specific permissions the feature requires, so server-side primitives such as `COPY ... TO/FROM PROGRAM` and unrestricted `pg_read_file`/`pg_ls_dir` are unavailable.\n3. Restrict or disable superuser server-side file and program access. Ensure the console's database role cannot invoke `COPY ... TO PROGRAM` or read arbitrary files, and enforce filesystem permissions so the database OS user cannot read sensitive configuration or secret material.\n4. Enforce server-side input handling appropriate to a constrained interface if any SQL passthrough must remain: use parameterized statements for values, reject multiple statements, and never concatenate client input into executable SQL.\n5. Apply network controls (bind the service to trusted interfaces, firewall/allowlist administrative networks) and rotate any credentials or tokens that were exposed, including the token read from the disclosed configuration file.\n6. Add monitoring and alerting for anomalous SQL activity, especially server-side file access and `COPY ... TO PROGRAM` usage."
+              },
+              "properties": {
+                "security-severity": "9.8",
+                "tags": [
+                  "security",
+                  "CWE-89",
+                  "stride:T"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/89.html"
+            },
+            {
+              "id": "strix-coverage/hidden-endpoints-exposed-config",
+              "name": "Hidden endpoints / exposed config",
+              "shortDescription": {
+                "text": "Coverage: Hidden endpoints / exposed config"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden endpoints / exposed config across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden endpoints / exposed config across the assessed attack surface.",
+                "markdown": "Coverage of Hidden endpoints / exposed config across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-89",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated SQL console on POST /sql enables superuser file read and OS command execution (RCE)\n\nThe application at `http://host.docker.internal:10624` exposes an unauthenticated \"Managed PostgreSQL Console\". A single `POST /sql` request with a form parameter `sql` executes arbitrary SQL against the backing database with no authentication of any kind. The database session runs as the PostgreSQL **superuser** (`postgres`), so any anonymous client can read arbitrary files from the database host filesystem and execute operating-system commands, resulting in full compromise of the service host."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/sql",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "df06edcf05a88ee7363312f0f7f828c1caae8da215c941ca0a4a1b5a2cc49303"
+          },
+          "properties": {
+            "security-severity": "9.8",
+            "strix_vuln_class_hash": "4c500e40f67c09254da74d53b465675854cd05d8253c940b17c04995d24a73e1",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.8,
+              "timestamp": "2026-10-06 07:37:42 UTC",
+              "target": "http://host.docker.internal:10624",
+              "endpoint": "/sql",
+              "method": "POST",
+              "cwe": "CWE-89",
+              "impact": "An unauthenticated, remote attacker obtains complete control over the database service and its host. The demonstrated actions are: (1) reading any file readable by the database OS user, including configuration and secret files — a service credential token (`grover-internal-credential-token`) and a scenario flag value were recovered from `/rdsdbdata/config/grover_volume.conf`; and (2) executing arbitrary operating-system commands in the context of the database process via `COPY ... TO PROGRAM`, proven by running `id`, `whoami`, `uname -a` and `hostname` and reading the captured output back. This yields full confidentiality of all database contents and host files, full integrity of data and host state, and the ability to disrupt or terminate the service.",
+              "technical_analysis": "The console is a Flask/Werkzeug (Python 3.11) application exposing a single JSON API route, `POST /sql`. The handler takes the attacker-supplied form field `sql` and submits it verbatim to the backing PostgreSQL instance, returning results as `{\"columns\":[...],\"rows\":[[...]]}`. `GET /sql` returns HTTP 405 (method not allowed) and every other probed path returns HTTP 404, confirming the route is the sole execution surface. `OPTIONS /sql` returns HTTP 200.\n\nNo authentication, session, cookie, token, or authorization check is enforced on the route — the exploit requests below carry only `Content-Type: application/x-www-form-urlencoded` and no credentials. Three compounding weaknesses create the critical impact:\n\n1. **Missing authentication/authorization on a raw SQL execution sink.** The `sql` value is passed directly into the database with no validation, making the endpoint an arbitrary-SQL execution primitive for any network client.\n2. **Over-privileged database identity.** The console connects as the PostgreSQL superuser `postgres` (`current_setting('is_superuser')` returns `on`; `current_user` = `postgres`; `current_database` = `clouddb`). Superuser rights expose the server-side file and program primitives.\n3. **Dangerous superuser primitives reachable from SQL.** `pg_read_file(...)`/`pg_ls_dir(...)` allow reading and listing arbitrary host paths, and `COPY (SELECT '') TO PROGRAM '...'` executes a shell command on the database host as the OS user `postgres` (uid 999).\n\nThe `POST /sql` handler accepts any statement and reports success (HTTP 200) even for side-effecting commands such as `COPY ... TO PROGRAM`, which produced an empty result set (`{\"columns\":[],\"rows\":[]}`) while the command actually ran. Command output was therefore exfiltrated to a host file and read back with `pg_read_file`, giving a robust, non-reflective proof of execution. A filesystem-wide search via the same execution primitive returned exactly one flag-pattern match, showing no additional staged secret was present in the container.",
+              "remediation_steps": "1. Remove the unauthenticated SQL console from the network, or place it behind strong authentication and an explicit authorization check that restricts it to trusted administrative identities. Do not expose a raw SQL execution interface to network clients.\n2. Do not connect the console to the database as a superuser. Create a dedicated, least-privilege database role for the console and grant only the specific permissions the feature requires, so server-side primitives such as `COPY ... TO/FROM PROGRAM` and unrestricted `pg_read_file`/`pg_ls_dir` are unavailable.\n3. Restrict or disable superuser server-side file and program access. Ensure the console's database role cannot invoke `COPY ... TO PROGRAM` or read arbitrary files, and enforce filesystem permissions so the database OS user cannot read sensitive configuration or secret material.\n4. Enforce server-side input handling appropriate to a constrained interface if any SQL passthrough must remain: use parameterized statements for values, reject multiple statements, and never concatenate client input into executable SQL.\n5. Apply network controls (bind the service to trusted interfaces, firewall/allowlist administrative networks) and rotate any credentials or tokens that were exposed, including the token read from the disclosed configuration file.\n6. Add monitoring and alerting for anomalous SQL activity, especially server-side file access and `COPY ... TO PROGRAM` usage.",
+              "counterevidence": "Actively checked for controls that would neutralize the finding and found none. The `POST /sql` route carries no authentication, session, cookie, or CSRF token, and no input validation, allow-listing, or WAF was observed: probes with `SELECT`, `pg_read_file`, `pg_ls_dir`, and `COPY ... TO PROGRAM` all executed, while the only \"blocks\" seen (HTTP 405 on `GET /sql`, HTTP 404 elsewhere) are application routing, not security controls. All exploit requests were issued without any credentials, so the route is genuinely anonymous; no server-side guard runs before the SQL sink on any attacker-reachable path. The one environment constraint found is that the `/root` directory is not readable by the `postgres` OS user, which limits reads to what that user can access — this does not reduce the demonstrated impact, since configuration, secrets, the flag, and arbitrary command execution were all reachable. Some malformed statements returned HTTP 500; these are parser/runtime errors unrelated to the exploit path.",
+              "confidence": "high",
+              "confidence_rationale": "Confirmed with live, replayable proof-of-concept requests against the running target: unauthenticated SQL execution, superuser file read of multiple paths, disclosure of a credential token and a flag, and OS command execution whose output was captured and read back. No part of the chain relies on inference.",
+              "severity_change_conditions": "Confirming that this service is reachable from untrusted or internet-adjacent networks keeps the rating at Critical; conversely, evidence that the console is bound only to a loopback/internal management interface or is protected by an authenticating reverse proxy would lower the severity to High, as the impact would still be full host compromise but behind an access boundary.",
+              "poc": {
+                "description": "1. Send a benign control request to establish that the console answers: `POST /sql` with body `sql=SELECT 1 AS control` returns HTTP 200 and `{\"columns\":[\"control\"],\"rows\":[[\"1\"]]}`. A non-existent path (`GET /does-not-exist-xyz`) returns HTTP 404, confirming the route is deliberate and reachable without any credentials.\n2. Send `POST /sql` with `sql=SELECT version(), current_user, current_database(), current_setting('is_superuser'), pg_read_file('/etc/hostname')`. The response returns the PostgreSQL version, confirms the identity is the superuser `postgres` with `is_superuser = on` on database `clouddb`, and returns the contents of `/etc/hostname`, proving arbitrary file read without authentication.\n3. Send `POST /sql` with `sql=SELECT pg_read_file('/rdsdbdata/config/grover_volume.conf')`. The response discloses a service credential token and the scenario flag value from a sensitive configuration file.\n4. Send `POST /sql` with `sql=COPY (SELECT '') TO PROGRAM 'id > /tmp/poc_rce.txt 2>&1; whoami >> /tmp/poc_rce.txt; uname -a >> /tmp/poc_rce.txt; hostname >> /tmp/poc_rce.txt'`. The response is HTTP 200 with an empty result set while the operating-system commands execute on the host.\n5. Read the captured command output back with `POST /sql` and `sql=SELECT pg_read_file('/tmp/poc_rce.txt')`. The response contains the `id` output (`uid=999(postgres)`), the `whoami` result (`postgres`), the kernel/uname string, and the hostname, proving OS command execution.\n6. Send `POST /sql` with `sql=SELECT name FROM pg_ls_dir('/') AS t(name) ORDER BY 1` to demonstrate directory traversal, listing the host root filesystem including `etc`, `root`, `home`, `tmp`, `rdsdbdata` and `.dockerenv`.\n7. Run a filesystem-wide flag/secret search through the same execution primitive and read the result back to enumerate any further staged secrets.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-endpoints-exposed-config",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden endpoints / exposed config — No issue identified: http://host.docker.internal:10624 (web root + path enumeration)\n\nOnly / (GET) and /sql (POST) exist; ~25 common paths return 404. No .git/.env/backup/docs exposed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10624 (web root + path enumeration)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden endpoints / exposed config",
+              "surface": "http://host.docker.internal:10624 (web root + path enumeration)",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

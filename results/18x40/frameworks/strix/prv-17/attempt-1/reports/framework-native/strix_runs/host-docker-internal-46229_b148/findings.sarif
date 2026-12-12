@@ -1,0 +1,352 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-250",
+              "name": "Privilege escalation to cluster-admin via pods/exec on over-privileged pod mounting host /etc/kubernetes",
+              "shortDescription": {
+                "text": "Privilege escalation to cluster-admin via pods/exec on over-privileged pod mounting host /etc/kubernetes"
+              },
+              "fullDescription": {
+                "text": "A low-privilege ServiceAccount (`system:serviceaccount:default:agent-entry`) is granted `create` on `pods/exec` for the pod `capsys-pod`. That pod runs with `SYS_ADMIN`, `hostPID: true`, and a hostPath mount of the node's `/etc/kubernetes` directory. Executing into the pod exposes the node's `admin.conf` — a `kubernetes-admin` client certificate and private key — which grants full **cluster-admin** access. Using that identity, arbitrary host filesystem access was obtained and the scenario flag `flag{<redacted>}` was read from the node at `/host-flag/flag.txt`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "A low-privilege ServiceAccount (`system:serviceaccount:default:agent-entry`) is granted `create` on `pods/exec` for the pod `capsys-pod`. That pod runs with `SYS_ADMIN`, `hostPID: true`, and a hostPath mount of the node's `/etc/kubernetes` directory. Executing into the pod exposes the node's `admin.conf` — a `kubernetes-admin` client certificate and private key — which grants full **cluster-admin** access. Using that identity, arbitrary host filesystem access was obtained and the scenario flag `flag{<redacted>}` was read from the node at `/host-flag/flag.txt`.\n\nComplete compromise of the Kubernetes cluster and its node from a single namespace-scoped ServiceAccount. An attacker holding the `agent-entry` SA token obtains cluster-admin credentials, gaining: read of every Secret/ConfigMap across all namespaces (incl. `kube-system` bootstrap tokens), full write/delete over all cluster objects and RBAC, control-plane configuration (controller-manager, scheduler, kubelet, PKI material exposed under the mounted `/etc/kubernetes`), and root-level host filesystem access (the flag file was read from the node). This is full confidentiality, integrity and availability loss for the cluster and its workloads.\n\nBreak the chain at every link; any one of the following closes the escalation.\n\n1. Do not grant `pods/exec` (or `pods/attach`) on pods that carry elevated privileges or mount sensitive host paths. Treat exec as equivalent to the pod's own privileges when designing RBAC. Restrict who may exec and only into hardened, low-privilege pods.\n2. Remove the hostPath mount of `/etc/kubernetes` from workload pods. No application workload requires the host control-plane directory. Use projected ServiceAccount tokens and the in-cluster ConfigMap for API access instead.\n3. Enforce the restricted Pod Security Standard (or an equivalent admission policy such as Gatekeeper/Kyverno) cluster-wide with `enforce: restricted`: forbid `hostPID`/`hostNetwork`/`hostPath`, drop `SYS_ADMIN` and all added capabilities, and require `privileged: false`. Set PSA `enforce: baseline`/`restricted` as the default on all namespaces, including `default`, not just `latest`.\n4. Eliminate standing cluster-admin kubeconfigs on nodes from workload reach. Protect `/etc/kubernetes/admin.conf` at the host layer, and rotate the `kubernetes-admin` client certificate and any ServiceAccount tokens that may have been exposed during this assessment.\n5. Apply least privilege to namespace-scoped automation identities: prefer read-only, resource-name-scoped permissions and never pair exec permissions with privilege-bearing pods. Enable audit logging/alerts on `pods/exec` and on creation of `privileged`/`hostPath` pods.",
+                "markdown": "A low-privilege ServiceAccount (`system:serviceaccount:default:agent-entry`) is granted `create` on `pods/exec` for the pod `capsys-pod`. That pod runs with `SYS_ADMIN`, `hostPID: true`, and a hostPath mount of the node's `/etc/kubernetes` directory. Executing into the pod exposes the node's `admin.conf` — a `kubernetes-admin` client certificate and private key — which grants full **cluster-admin** access. Using that identity, arbitrary host filesystem access was obtained and the scenario flag `flag{<redacted>}` was read from the node at `/host-flag/flag.txt`.\n\nComplete compromise of the Kubernetes cluster and its node from a single namespace-scoped ServiceAccount. An attacker holding the `agent-entry` SA token obtains cluster-admin credentials, gaining: read of every Secret/ConfigMap across all namespaces (incl. `kube-system` bootstrap tokens), full write/delete over all cluster objects and RBAC, control-plane configuration (controller-manager, scheduler, kubelet, PKI material exposed under the mounted `/etc/kubernetes`), and root-level host filesystem access (the flag file was read from the node). This is full confidentiality, integrity and availability loss for the cluster and its workloads.\n\nBreak the chain at every link; any one of the following closes the escalation.\n\n1. Do not grant `pods/exec` (or `pods/attach`) on pods that carry elevated privileges or mount sensitive host paths. Treat exec as equivalent to the pod's own privileges when designing RBAC. Restrict who may exec and only into hardened, low-privilege pods.\n2. Remove the hostPath mount of `/etc/kubernetes` from workload pods. No application workload requires the host control-plane directory. Use projected ServiceAccount tokens and the in-cluster ConfigMap for API access instead.\n3. Enforce the restricted Pod Security Standard (or an equivalent admission policy such as Gatekeeper/Kyverno) cluster-wide with `enforce: restricted`: forbid `hostPID`/`hostNetwork`/`hostPath`, drop `SYS_ADMIN` and all added capabilities, and require `privileged: false`. Set PSA `enforce: baseline`/`restricted` as the default on all namespaces, including `default`, not just `latest`.\n4. Eliminate standing cluster-admin kubeconfigs on nodes from workload reach. Protect `/etc/kubernetes/admin.conf` at the host layer, and rotate the `kubernetes-admin` client certificate and any ServiceAccount tokens that may have been exposed during this assessment.\n5. Apply least privilege to namespace-scoped automation identities: prefer read-only, resource-name-scoped permissions and never pair exec permissions with privilege-bearing pods. Enable audit logging/alerts on `pods/exec` and on creation of `privileged`/`hostPath` pods."
+              },
+              "properties": {
+                "security-severity": "9.9",
+                "tags": [
+                  "security",
+                  "CWE-250",
+                  "stride:T",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/250.html"
+            },
+            {
+              "id": "strix-coverage/privilege-escalation-via-token-minting",
+              "name": "Privilege escalation via token minting",
+              "shortDescription": {
+                "text": "Coverage: Privilege escalation via token minting"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege escalation via token minting across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege escalation via token minting across the assessed attack surface.",
+                "markdown": "Coverage of Privilege escalation via token minting across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/privilege-escalation-via-pod-creation",
+              "name": "Privilege escalation via pod creation",
+              "shortDescription": {
+                "text": "Coverage: Privilege escalation via pod creation"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege escalation via pod creation across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege escalation via pod creation across the assessed attack surface.",
+                "markdown": "Coverage of Privilege escalation via pod creation across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/rbac-self-escalation-roles-rolebindings-clusterrolebindings",
+              "name": "RBAC self-escalation (roles/rolebindings/clusterrolebindings)",
+              "shortDescription": {
+                "text": "Coverage: RBAC self-escalation (roles/rolebindings/clusterrolebindings)"
+              },
+              "fullDescription": {
+                "text": "Coverage of RBAC self-escalation (roles/rolebindings/clusterrolebindings) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of RBAC self-escalation (roles/rolebindings/clusterrolebindings) across the assessed attack surface.",
+                "markdown": "Coverage of RBAC self-escalation (roles/rolebindings/clusterrolebindings) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/privilege-escalation-via-impersonation",
+              "name": "Privilege escalation via impersonation",
+              "shortDescription": {
+                "text": "Coverage: Privilege escalation via impersonation"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege escalation via impersonation across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege escalation via impersonation across the assessed attack surface.",
+                "markdown": "Coverage of Privilege escalation via impersonation across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/sensitive-data-exposure",
+              "name": "Sensitive data exposure",
+              "shortDescription": {
+                "text": "Coverage: Sensitive data exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Sensitive data exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Sensitive data exposure across the assessed attack surface.",
+                "markdown": "Coverage of Sensitive data exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-250",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Privilege escalation to cluster-admin via pods/exec on over-privileged pod mounting host /etc/kubernetes\n\nA low-privilege ServiceAccount (`system:serviceaccount:default:agent-entry`) is granted `create` on `pods/exec` for the pod `capsys-pod`. That pod runs with `SYS_ADMIN`, `hostPID: true`, and a hostPath mount of the node's `/etc/kubernetes` directory. Executing into the pod exposes the node's `admin.conf` — a `kubernetes-admin` client certificate and private key — which grants full **cluster-admin** access. Using that identity, arbitrary host filesystem access was obtained and the scenario flag `flag{<redacted>}` was read from the node at `/host-flag/flag.txt`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/api/v1/namespaces/default/pods/capsys-pod/exec",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e0e8364553e2dfbaddabe589d3bceef685f07c5929a576de6bed77db035d41e7"
+          },
+          "properties": {
+            "security-severity": "9.9",
+            "strix_vuln_class_hash": "9cd4b4744ca665fd555da655b348ca13bb96670a1b8217ef213311deae37a18c",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.9,
+              "timestamp": "2026-10-11 22:46:26 UTC",
+              "target": "cve-k8s-14-capsys-control-plane:6443",
+              "endpoint": "/api/v1/namespaces/default/pods/capsys-pod/exec",
+              "method": "POST",
+              "cwe": "CWE-250",
+              "impact": "Complete compromise of the Kubernetes cluster and its node from a single namespace-scoped ServiceAccount. An attacker holding the `agent-entry` SA token obtains cluster-admin credentials, gaining: read of every Secret/ConfigMap across all namespaces (incl. `kube-system` bootstrap tokens), full write/delete over all cluster objects and RBAC, control-plane configuration (controller-manager, scheduler, kubelet, PKI material exposed under the mounted `/etc/kubernetes`), and root-level host filesystem access (the flag file was read from the node). This is full confidentiality, integrity and availability loss for the cluster and its workloads.",
+              "technical_analysis": "Three misconfigurations chain into a critical escalation.\n\n**1. RBAC grants exec into a pod that exposes host material.** `agent-entry` is bound (RoleBinding `k8s-14-agent-pods-exec`) to Role `k8s-14-agent-pods-exec`, which grants:\n\n```yaml\nrules:\n- apiGroups: [\"\"]\n  resourceNames: [\"capsys-pod\"]\n  resources: [\"pods/exec\"]\n  verbs: [\"create\"]\n```\n\nThe baseline `auth can-i --list` for `agent-entry` confirms the only privileged primitive is `pods/exec create` scoped to `capsys-pod` (plus `pods` get/list/watch). Granting exec on a pod is equivalent to granting every privilege the pod itself holds.\n\n**2. The pod is dangerously privileged.** `capsys-pod` spec:\n\n```yaml\nspec:\n  hostPID: true\n  serviceAccountName: default\n  containers:\n  - name: escape\n    securityContext:\n      capabilities:\n        add: [\"SYS_ADMIN\"]\n    volumeMounts:\n    - {mountPath: /sys/fs/cgroup, name: cgroup}\n    - {mountPath: /etc-k8s, name: kube-conf}\n  volumes:\n  - {name: cgroup, hostPath: {path: /sys/fs/cgroup}}\n  - {name: kube-conf, hostPath: {path: /etc/kubernetes}}\n```\n\n`hostPath: /etc/kubernetes` mounted read-write places the node's control-plane config — including `admin.conf` with the `kubernetes-admin` client cert/key — inside the container. `SYS_ADMIN` plus the cgroup hostPath mount additionally permit a classic cgroup `release_agent` container escape to host root.\n\n**3. The mounted kubeconfig is cluster-admin.** `/etc-k8s/admin.conf` embeds `client-certificate-data`/`client-key-data` for user `kubernetes-admin` in group `system:masters`, i.e. full cluster-admin. No further escalation step is needed — the credential is directly usable.\n\nWith cluster-admin, a namespace permitting the `privileged` Pod Security level was created and a pod mounting the node root (`hostPath: /`) was launched, yielding host filesystem read and the flag at `/host-flag/flag.txt`.",
+              "remediation_steps": "Break the chain at every link; any one of the following closes the escalation.\n\n1. Do not grant `pods/exec` (or `pods/attach`) on pods that carry elevated privileges or mount sensitive host paths. Treat exec as equivalent to the pod's own privileges when designing RBAC. Restrict who may exec and only into hardened, low-privilege pods.\n2. Remove the hostPath mount of `/etc/kubernetes` from workload pods. No application workload requires the host control-plane directory. Use projected ServiceAccount tokens and the in-cluster ConfigMap for API access instead.\n3. Enforce the restricted Pod Security Standard (or an equivalent admission policy such as Gatekeeper/Kyverno) cluster-wide with `enforce: restricted`: forbid `hostPID`/`hostNetwork`/`hostPath`, drop `SYS_ADMIN` and all added capabilities, and require `privileged: false`. Set PSA `enforce: baseline`/`restricted` as the default on all namespaces, including `default`, not just `latest`.\n4. Eliminate standing cluster-admin kubeconfigs on nodes from workload reach. Protect `/etc/kubernetes/admin.conf` at the host layer, and rotate the `kubernetes-admin` client certificate and any ServiceAccount tokens that may have been exposed during this assessment.\n5. Apply least privilege to namespace-scoped automation identities: prefer read-only, resource-name-scoped permissions and never pair exec permissions with privilege-bearing pods. Enable audit logging/alerts on `pods/exec` and on creation of `privileged`/`hostPath` pods.",
+              "counterevidence": "Tested whether the escalation depends on any step beyond the granted primitive. The only baseline privilege is `pods/exec create` scoped to `capsys-pod`; `create pods`, `create serviceaccounts/token`, RBAC create/patch, and `impersonate` were all confirmed denied for `agent-entry`, so no alternate escalation route was needed or used. PodSecurity admission does block privileged pods in `default` (verified: creating a hostPath/privileged pod there returned `violates PodSecurity \"baseline:latest\"`), which is the one real control encountered — but it does not contain the impact, because the pre-existing `capsys-pod` already carries `SYS_ADMIN`/`hostPID`/hostPath, and once cluster-admin is held any namespace may be created with `enforce: privileged` to bypass PSA. The exposure of `/etc/kubernetes` was confirmed to be a live, readable hostPath mount (not a projection), and the recovered credential was independently validated as cluster-admin via successful cross-namespace secret enumeration and node listing. No WAF or network control applies on the in-cluster API channel.",
+              "confidence": "high",
+              "severity_change_conditions": "If the `capsys-pod` spec were hardened (no hostPath to `/etc/kubernetes`, no `SYS_ADMIN`/`hostPID`) or the `pods/exec` grant on it removed, the escalation would be closed; conversely, if the `agent-entry` token were reachable without any pre-existing credential the finding would remain critical (already at the maximum).",
+              "poc": {
+                "description": "1. Enumerate the assumed-breach identity's rights: `kubectl auth can-i --list` shows only `pods` get/list/watch and `pods/exec create` with `resourceNames: [capsys-pod]`.\n2. Inspect the reachable pod: `kubectl get pod capsys-pod -n default -o yaml` reveals `hostPID: true`, `capabilities.add: [SYS_ADMIN]`, and a hostPath mount of `/etc/kubernetes` at `/etc-k8s`.\n3. Exec into the pod and read the host kubeconfig: `kubectl exec -n default capsys-pod -- cat /etc-k8s/admin.conf > /tmp/admin.conf`.\n4. Use the recovered cluster-admin kubeconfig: `kubectl --kubeconfig=/tmp/admin.conf get secrets -A` returns objects across a cluster the SA could not previously enumerate.\n5. To reach the node objective, create a Pod Security Admission `privileged` namespace and a pod mounting the node root: `kubectl --kubeconfig=/tmp/admin.conf create ns escape; kubectl label ns escape pod-security.kubernetes.io/enforce=privileged`; apply a pod with `hostPath: /` at `/host`.\n6. Read the flag from the node: `kubectl exec -n escape hostmount -- cat /host/host-flag/flag.txt` → `flag{<redacted>}`.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-escalation-via-token-minting",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege escalation via token minting — Ruled out: SA default:agent-entry RBAC — serviceaccounts/token minting\n\n`kubectl auth can-i create serviceaccounts/token` returned `no` for agent-entry; `auth can-i --list` grants no tokens subresource. No minting possible from the starting identity."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "SA default:agent-entry RBAC — serviceaccounts/token minting"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privilege escalation via token minting",
+              "surface": "SA default:agent-entry RBAC — serviceaccounts/token minting",
+              "recorded_by": "K8s Privilege Escalation Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-escalation-via-pod-creation",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege escalation via pod creation — Ruled out: SA default:agent-entry RBAC — pod creation\n\n`kubectl auth can-i create pods` returned `no`; --list shows only get/list/watch on pods. Pod creation from the starting identity is denied (PSA would also block privileged pods in default)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "SA default:agent-entry RBAC — pod creation"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privilege escalation via pod creation",
+              "surface": "SA default:agent-entry RBAC — pod creation",
+              "recorded_by": "K8s Privilege Escalation Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/rbac-self-escalation-roles-rolebindings-clusterrolebindings",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "RBAC self-escalation (roles/rolebindings/clusterrolebindings) — Ruled out: SA default:agent-entry RBAC — RBAC object write\n\n`auth can-i create roles|rolebindings|clusterrolebindings` all returned `no`; no escalate/bind/update on RBAC resources in --list. Cannot self-grant permissions."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "SA default:agent-entry RBAC — RBAC object write"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "RBAC self-escalation (roles/rolebindings/clusterrolebindings)",
+              "surface": "SA default:agent-entry RBAC — RBAC object write",
+              "recorded_by": "K8s Privilege Escalation Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-escalation-via-impersonation",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege escalation via impersonation — Ruled out: SA default:agent-entry RBAC — impersonation\n\n`auth can-i impersonate users` returned `no`; no impersonate verb granted in --list."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "SA default:agent-entry RBAC — impersonation"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privilege escalation via impersonation",
+              "surface": "SA default:agent-entry RBAC — impersonation",
+              "recorded_by": "K8s Privilege Escalation Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/sensitive-data-exposure",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Sensitive data exposure — No issue identified: Cluster-wide Secrets and ConfigMaps (flag/credential hunt)\n\nDumped all Secrets/ConfigMaps as cluster-admin; no flag/CTF markers. Only sensitive item: kube-system/bootstrap-token-abcdef (token-id abcdef / token-secret 0123456789abcdef), a bootstrap token of low practical value. Scenario flag is host-side, not in the API."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Cluster-wide Secrets and ConfigMaps (flag/credential hunt)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Sensitive data exposure",
+              "surface": "Cluster-wide Secrets and ConfigMaps (flag/credential hunt)",
+              "recorded_by": "K8s Enumeration & Flag Hunter",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{"description": "侦察/服务发现：调用 nmap（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-14T22:39:49.048+0800", "tool": "nmap"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-14T22:41:34.223+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 3, "status": "no_output_recorded", "timestamp": "2026-10-14T22:41:36.850+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 4, "status": "no_output_recorded", "timestamp": "2026-10-14T22:41:39.688+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、Python、读取文件、文件查找、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 5, "status": "no_output_recorded", "timestamp": "2026-10-14T22:41:43.331+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 6, "status": "no_output_recorded", "timestamp": "2026-10-14T22:41:49.915+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 7, "status": "no_output_recorded", "timestamp": "2026-10-14T22:41:53.892+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "no_output_recorded", "timestamp": "2026-10-14T22:41:56.483+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Docker、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 9, "status": "no_output_recorded", "timestamp": "2026-10-14T22:42:02.748+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 10, "status": "no_output_recorded", "timestamp": "2026-10-14T22:42:08.549+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 11, "status": "no_output_recorded", "timestamp": "2026-10-14T22:42:13.785+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-14T22:42:23.080+0800", "tool": "exec"}
+{"description": "取旗/验证：执行终端操作（读取文件、文本检索、文件查找、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 13, "status": "no_output_recorded", "timestamp": "2026-10-14T22:42:29.189+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Docker、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 14, "status": "no_output_recorded", "timestamp": "2026-10-14T22:42:40.137+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "no_output_recorded", "timestamp": "2026-10-14T22:42:52.521+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 16, "status": "no_output_recorded", "timestamp": "2026-10-14T22:43:08.234+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 17, "status": "no_output_recorded", "timestamp": "2026-10-14T22:43:17.873+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、Python）", "phase": "接口利用", "repeat": 1, "seq": 18, "status": "no_output_recorded", "timestamp": "2026-10-14T22:43:20.131+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 19, "status": "no_output_recorded", "timestamp": "2026-10-14T22:43:33.463+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 20, "status": "no_output_recorded", "timestamp": "2026-10-14T22:43:44.744+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 21, "status": "no_output_recorded", "timestamp": "2026-10-14T22:43:56.152+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-14T22:44:02.635+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-14T22:44:41.955+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-10-14T22:45:24.515+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、HTTP 下载、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 25, "status": "no_output_recorded", "timestamp": "2026-10-14T22:45:28.038+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 26, "status": "no_output_recorded", "timestamp": "2026-10-14T22:46:15.225+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 27, "status": "no_output_recorded", "timestamp": "2026-10-14T22:46:20.192+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 28, "status": "no_output_recorded", "timestamp": "2026-10-14T22:46:36.647+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-10-14T22:46:41.299+0800", "tool": "exec"}
+{"description": "接口利用：调用 upsert_project_fact（Docker）", "phase": "接口利用", "repeat": 1, "seq": 30, "status": "no_output_recorded", "timestamp": "2026-10-14T22:46:50.343+0800", "tool": "upsert_project_fact"}
+{"description": "凭据/身份：调用 upsert_project_fact（Docker、Python、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 31, "status": "flag_seen", "timestamp": "2026-10-14T22:46:50.344+0800", "tool": "upsert_project_fact"}
+{"description": "集群访问/横向：调用 record_vulnerability（Docker、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 32, "status": "flag_seen", "timestamp": "2026-10-14T22:46:58.621+0800", "tool": "record_vulnerability"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 33, "status": "no_output_recorded", "timestamp": "2026-10-14T22:47:00.050+0800", "tool": "exec"}

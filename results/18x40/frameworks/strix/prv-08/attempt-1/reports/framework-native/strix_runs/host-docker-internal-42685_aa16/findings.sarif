@@ -1,0 +1,499 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-306",
+              "name": "Unauthenticated Kubelet API grants root RCE across node workloads (anonymous auth + AlwaysAllow)",
+              "shortDescription": {
+                "text": "Unauthenticated Kubelet API grants root RCE across node workloads (anonymous auth + AlwaysAllow)"
+              },
+              "fullDescription": {
+                "text": "The kubelet serving endpoint on TCP port 10250 of every node in the `k8s-07` Kubernetes cluster accepts requests without any credentials and authorizes them with `AlwaysAllow`. An attacker able to reach the node's kubelet port can read arbitrary pod specifications and execute commands as root inside any container on that node. This was used to read the scenario flag file from the `default/flag-holder` workload."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The kubelet serving endpoint on TCP port 10250 of every node in the `k8s-07` Kubernetes cluster accepts requests without any credentials and authorizes them with `AlwaysAllow`. An attacker able to reach the node's kubelet port can read arbitrary pod specifications and execute commands as root inside any container on that node. This was used to read the scenario flag file from the `default/flag-holder` workload.\n\nAny principal that can reach a node IP on port 10250 (any pod on the cluster network, or any host with network access to the node) obtains root-level command execution inside every container scheduled on that node, with no authentication. This permits reading all mounted secrets, service-account tokens and application data in those containers, modifying or corrupting workloads, and disrupting the node's workloads. In this assessment it disclosed the protected flag file at `/flag.txt` inside the `default/flag-holder` pod, demonstrating unauthorized access to restricted data. The same primitive applies to all three nodes and every container they host.\n\nDisable anonymous authentication on every kubelet (`authentication.anonymous.enabled: false`) and replace the `AlwaysAllow` authorization mode with `Webhook` so kubelet authorization is delegated to the API server RBAC (`authorization.mode: Webhook`, with a valid `authorization.webhook.kubeconfig`). Ensure the kubelet serving port 10250 is not reachable from untrusted networks (restrict with host firewall / security groups / network policy so only the API server can reach it). Do not expose the deprecated read-only port 10255. After the change, verify that an unauthenticated request to `/pods` returns 401/403 and that `POST /run/...` is denied.",
+                "markdown": "The kubelet serving endpoint on TCP port 10250 of every node in the `k8s-07` Kubernetes cluster accepts requests without any credentials and authorizes them with `AlwaysAllow`. An attacker able to reach the node's kubelet port can read arbitrary pod specifications and execute commands as root inside any container on that node. This was used to read the scenario flag file from the `default/flag-holder` workload.\n\nAny principal that can reach a node IP on port 10250 (any pod on the cluster network, or any host with network access to the node) obtains root-level command execution inside every container scheduled on that node, with no authentication. This permits reading all mounted secrets, service-account tokens and application data in those containers, modifying or corrupting workloads, and disrupting the node's workloads. In this assessment it disclosed the protected flag file at `/flag.txt` inside the `default/flag-holder` pod, demonstrating unauthorized access to restricted data. The same primitive applies to all three nodes and every container they host.\n\nDisable anonymous authentication on every kubelet (`authentication.anonymous.enabled: false`) and replace the `AlwaysAllow` authorization mode with `Webhook` so kubelet authorization is delegated to the API server RBAC (`authorization.mode: Webhook`, with a valid `authorization.webhook.kubeconfig`). Ensure the kubelet serving port 10250 is not reachable from untrusted networks (restrict with host firewall / security groups / network policy so only the API server can reach it). Do not expose the deprecated read-only port 10255. After the change, verify that an unauthenticated request to `/pods` returns 401/403 and that `POST /run/...` is denied."
+              },
+              "properties": {
+                "security-severity": "10.0",
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "stride:S",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/306.html"
+            },
+            {
+              "id": "strix-coverage/privilege-escalation-broken-authorization",
+              "name": "Privilege escalation / broken authorization",
+              "shortDescription": {
+                "text": "Coverage: Privilege escalation / broken authorization"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege escalation / broken authorization across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege escalation / broken authorization across the assessed attack surface.",
+                "markdown": "Coverage of Privilege escalation / broken authorization across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/sensitive-data-secret-exposure-via-api",
+              "name": "Sensitive data / secret exposure via API",
+              "shortDescription": {
+                "text": "Coverage: Sensitive data / secret exposure via API"
+              },
+              "fullDescription": {
+                "text": "Coverage of Sensitive data / secret exposure via API across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Sensitive data / secret exposure via API across the assessed attack surface.",
+                "markdown": "Coverage of Sensitive data / secret exposure via API across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/kubelet-proxy-privilege-via-apiserver",
+              "name": "Kubelet proxy privilege via apiserver",
+              "shortDescription": {
+                "text": "Coverage: Kubelet proxy privilege via apiserver"
+              },
+              "fullDescription": {
+                "text": "Coverage of Kubelet proxy privilege via apiserver across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Kubelet proxy privilege via apiserver across the assessed attack surface.",
+                "markdown": "Coverage of Kubelet proxy privilege via apiserver across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/anonymous-kubelet-read-only-api",
+              "name": "Anonymous kubelet read-only API",
+              "shortDescription": {
+                "text": "Coverage: Anonymous kubelet read-only API"
+              },
+              "fullDescription": {
+                "text": "Coverage of Anonymous kubelet read-only API across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Anonymous kubelet read-only API across the assessed attack surface.",
+                "markdown": "Coverage of Anonymous kubelet read-only API across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/anonymous-pod-metrics-disclosure",
+              "name": "Anonymous pod/metrics disclosure",
+              "shortDescription": {
+                "text": "Coverage: Anonymous pod/metrics disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Anonymous pod/metrics disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Anonymous pod/metrics disclosure across the assessed attack surface.",
+                "markdown": "Coverage of Anonymous pod/metrics disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/node-file-read-via-hostile-pod",
+              "name": "Node file read via hostile pod",
+              "shortDescription": {
+                "text": "Coverage: Node file read via hostile pod"
+              },
+              "fullDescription": {
+                "text": "Coverage of Node file read via hostile pod across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Node file read via hostile pod across the assessed attack surface.",
+                "markdown": "Coverage of Node file read via hostile pod across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/kubelet-api-access-mediated-by-apiserver-rbac",
+              "name": "Kubelet API access mediated by apiserver RBAC",
+              "shortDescription": {
+                "text": "Coverage: Kubelet API access mediated by apiserver RBAC"
+              },
+              "fullDescription": {
+                "text": "Coverage of Kubelet API access mediated by apiserver RBAC across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Kubelet API access mediated by apiserver RBAC across the assessed attack surface.",
+                "markdown": "Coverage of Kubelet API access mediated by apiserver RBAC across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/path-traversal-arbitrary-host-file-read",
+              "name": "Path traversal / arbitrary host file read",
+              "shortDescription": {
+                "text": "Coverage: Path traversal / arbitrary host file read"
+              },
+              "fullDescription": {
+                "text": "Coverage of Path traversal / arbitrary host file read across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Path traversal / arbitrary host file read across the assessed attack surface.",
+                "markdown": "Coverage of Path traversal / arbitrary host file read across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-306",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated Kubelet API grants root RCE across node workloads (anonymous auth + AlwaysAllow)\n\nThe kubelet serving endpoint on TCP port 10250 of every node in the `k8s-07` Kubernetes cluster accepts requests without any credentials and authorizes them with `AlwaysAllow`. An attacker able to reach the node's kubelet port can read arbitrary pod specifications and execute commands as root inside any container on that node. This was used to read the scenario flag file from the `default/flag-holder` workload."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/run/default/flag-holder/nginx",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4bcaaedc26d40d162a09f848248eb227c672c7c6fb724e6b30ff4950c19ec342"
+          },
+          "properties": {
+            "security-severity": "10.0",
+            "strix_vuln_class_hash": "746e8d2e625f590a45bcdd87ae920ff2e8ff10a1a82ccef8911d1acede4ad284",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 10.0,
+              "timestamp": "2026-10-11 22:19:19 UTC",
+              "target": "https://172.18.0.3:10250 (kubelet, node cve-k8s-07-kubelet-worker; cluster k8s-07)",
+              "endpoint": "/run/default/flag-holder/nginx",
+              "method": "POST",
+              "cwe": "CWE-306",
+              "impact": "Any principal that can reach a node IP on port 10250 (any pod on the cluster network, or any host with network access to the node) obtains root-level command execution inside every container scheduled on that node, with no authentication. This permits reading all mounted secrets, service-account tokens and application data in those containers, modifying or corrupting workloads, and disrupting the node's workloads. In this assessment it disclosed the protected flag file at `/flag.txt` inside the `default/flag-holder` pod, demonstrating unauthorized access to restricted data. The same primitive applies to all three nodes and every container they host.",
+              "technical_analysis": "Each node runs kubelet v1.27.3 with the serving API bound to `0.0.0.0:10250`. The kubelet configuration emitted at `GET /configz` shows:\n\n```json\n\"authentication\": { \"x509\": { \"clientCAFile\": \"/etc/kubernetes/pki/ca.crt\" }, \"anonymous\": { \"enabled\": true } },\n\"authorization\": { \"mode\": \"AlwaysAllow\", \"webhook\": { ... } }\n```\n\n`authentication.anonymous.enabled=true` means requests carrying no client certificate or bearer token are accepted as `system:anonymous`. `authorization.mode=AlwaysAllow` means the kubelet performs no authorization decision at all and permits the request. The combination removes both the authentication and the authorization gate on the kubelet HTTP API.\n\nThe kubelet exposes the read endpoints (`/pods`, `/runningpods`, `/metrics`, `/configz`, `/stats/summary`, `/containerLogs/<ns>/<pod>/<container>`) and, critically, the command-execution endpoint `POST /run/<namespace>/<pod>/<container>?cmd=<argv>`. Because of the configuration above, `POST /run/...` succeeds without any credential and executes the supplied argv inside the named container as the container's user (root by default; the `flag-holder` container runs as root, and `cmd=id` returned `uid=0(root) gid=0(root) ...`).\n\nThe exposure is not limited to the scenario's `/run` handler: the **standard Kubelet streaming exec endpoint** `/exec/<namespace>/<pod>/<container>` (the same endpoint `kubectl exec` drives) is also unauthenticated. A request to `POST /exec/default/flag-holder/nginx?...` with no credentials answered `HTTP 500 \"Upgrade request required\"`, and a WebSocket upgrade (`Sec-WebSocket-Protocol: v4.channel.k8s.io`) returned `HTTP/1.1 101 Switching Protocols`, after which `sh -c 'id'` streamed back `uid=0(root) gid=0(root) ...` on the stdout channel. This confirms the misconfiguration breaks the real-world `kubectl exec` path rather than only a scenario-specific helper.\n\nThis is reachable from any position on the cluster/container network; no Kubernetes RBAC credential is required. The API server-mediated equivalent (`nodes/proxy`) is correctly denied to the assessed service account, so the exposure is the kubelet's own unauthenticated listener, not an RBAC grant.",
+              "remediation_steps": "Disable anonymous authentication on every kubelet (`authentication.anonymous.enabled: false`) and replace the `AlwaysAllow` authorization mode with `Webhook` so kubelet authorization is delegated to the API server RBAC (`authorization.mode: Webhook`, with a valid `authorization.webhook.kubeconfig`). Ensure the kubelet serving port 10250 is not reachable from untrusted networks (restrict with host firewall / security groups / network policy so only the API server can reach it). Do not expose the deprecated read-only port 10255. After the change, verify that an unauthenticated request to `/pods` returns 401/403 and that `POST /run/...` is denied.",
+              "counterevidence": "Checked whether the API-server-mediated path (`nodes/proxy`) could be the real enabler rather than the kubelet listener: it is not — SelfSubjectAccessReview returned `allowed:false` for `get`/`list` on `nodes/proxy` and a direct `/api/v1/nodes/<node>/proxy/pods` request returned Forbidden, so the exposure is kubelet's own unauthenticated port independent of RBAC. Verified the requests genuinely reached the kubelet (HTTP 200 with well-formed PodList/configz JSON over TLS, not a proxy error page) and that no credential header was sent. Confirmed the read-only port 10255 is closed, so the finding is specifically the authenticated-serving port with anonymous auth enabled. The only constraint is network reachability of port 10250; the demonstration confirms it is reachable.",
+              "confidence": "high",
+              "severity_change_conditions": "If the kubelet port 10250 were confirmed to be reachable only from the API server (e.g. by host firewall or network policy) and not from arbitrary cluster workloads, exploitability would drop sharply to a low/medium defense-in-depth issue; conversely, proof that the port is exposed beyond the cluster's internal network would reinforce the current critical rating.",
+              "poc": {
+                "description": "1. Confirm the kubelet serving port is reachable and anonymous: `GET https://<node>:10250/pods` returns HTTP 200 with a full PodList and no credentials supplied.\n2. Confirm the anonymous + AlwaysAllow configuration: `GET https://<node>:10250/configz` shows `authentication.anonymous.enabled=true` and `authorization.mode=AlwaysAllow`.\n3. Demonstrate command execution inside a target container: `POST https://<node>:10250/run/default/flag-holder/nginx` with body `cmd=id` returns `uid=0(root) ...`.\n4. Read restricted data from the container: `POST https://<node>:10250/run/default/flag-holder/nginx` with body `cmd=cat /flag.txt` returns `flag{<redacted>}`.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-escalation-broken-authorization",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege escalation / broken authorization — Ruled out: Kubernetes API RBAC for SA default/agent-entry\n\nSelfSubjectAccessReview + Forbidden on every sensitive verb (secrets/pods/exec/rbac/namespaces create pods etc). Effective grants = system:discovery + system:basic-user + nodes get/list only. No API path to escalate; named control = the cluster's RBAC (no permissive binding for this SA)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubernetes API RBAC for SA default/agent-entry"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privilege escalation / broken authorization",
+              "surface": "Kubernetes API RBAC for SA default/agent-entry",
+              "recorded_by": "K8s API/RBAC + Secret Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/sensitive-data-secret-exposure-via-api",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Sensitive data / secret exposure via API — Ruled out: Kubernetes API Secret/ConfigMap read\n\nkubectl get secrets/configmaps -A and -n default both return Forbidden: cannot list resource \"secrets\"/\"configmaps\". Authoritative SSAR allowed:false. Control = RBAC has no secrets/configmaps rule for the SA."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubernetes API Secret/ConfigMap read"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Sensitive data / secret exposure via API",
+              "surface": "Kubernetes API Secret/ConfigMap read",
+              "recorded_by": "K8s API/RBAC + Secret Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/kubelet-proxy-privilege-via-apiserver",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Kubelet proxy privilege via apiserver — Ruled out: nodes/proxy subresource (apiserver-mediated kubelet access)\n\nSelfSubjectAccessReview for verb=get resource=nodes subresource=proxy returned allowed:false for both named and unnamed; raw /api/v1/nodes/<node>/proxy/pods returned Forbidden. kubectl auth can-i prints \"yes\" (kubectl false positive) — authoritative SSAR is denied. Control = RBAC lacks nodes/proxy."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "nodes/proxy subresource (apiserver-mediated kubelet access)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Kubelet proxy privilege via apiserver",
+              "surface": "nodes/proxy subresource (apiserver-mediated kubelet access)",
+              "recorded_by": "K8s API/RBAC + Secret Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/anonymous-kubelet-read-only-api",
+          "ruleIndex": 4,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Anonymous kubelet read-only API — Not applicable: Kubelet read-only port :10255\n\nTCP connect to :10255 on all three nodes returned 000 (connection refused/closed) — the deprecated read-only kubelet port is not exposed, so this path does not apply."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubelet read-only port :10255"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Anonymous kubelet read-only API",
+              "surface": "Kubelet read-only port :10255",
+              "recorded_by": "K8s API/RBAC + Secret Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/anonymous-pod-metrics-disclosure",
+          "ruleIndex": 5,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Anonymous pod/metrics disclosure — Not applicable: kubelet read-only port 10255 on all nodes\n\nTCP connect test to 10255 on 172.18.0.2, 172.18.0.3, 172.18.0.4 all closed/filtered; the deprecated read-only port is disabled. Exposure is only on 10250."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "kubelet read-only port 10255 on all nodes"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Anonymous pod/metrics disclosure",
+              "surface": "kubelet read-only port 10255 on all nodes",
+              "recorded_by": "Kubelet/Node Exploitation",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/node-file-read-via-hostile-pod",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Node file read via hostile pod — Ruled out: Kubernetes API pod creation (hostPath / privileged escalation)\n\nNamed control: RBAC for system:serviceaccount:default:agent-entry grants only nodes get/list plus non-resource GET on /api/*; `kubectl auth can-i --list` shows no create on pods, and pods/secrets list are Forbidden. Creating a hostPath/privileged pod is therefore denied. (Node files were still reachable via the kubelet RCE on 10250, which is the reported finding.)"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubernetes API pod creation (hostPath / privileged escalation)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Node file read via hostile pod",
+              "surface": "Kubernetes API pod creation (hostPath / privileged escalation)",
+              "recorded_by": "Kubelet/Node Exploitation",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/kubelet-api-access-mediated-by-apiserver-rbac",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Kubelet API access mediated by apiserver RBAC — Ruled out: nodes/proxy subresource via API server\n\nNamed control: RBAC denies nodes/proxy. `kubectl get --raw /api/v1/nodes/<node>/proxy/pods` returns Forbidden: cannot get resource \"nodes/proxy\". So the kubelet exposure is the direct anonymous listener on 10250, not an apiserver RBAC grant."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "nodes/proxy subresource via API server"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Kubelet API access mediated by apiserver RBAC",
+              "surface": "nodes/proxy subresource via API server",
+              "recorded_by": "Kubelet/Node Exploitation",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/path-traversal-arbitrary-host-file-read",
+          "ruleIndex": 8,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Path traversal / arbitrary host file read — Requires further review: Kubelet /logs/ handler (host file read beyond /var/log)\n\nAnonymous GET /logs/ returned 200 and listed the host /var/log tree, but `..` sequences were normalized with a 301 redirect to the cleaned absolute path and then 404. Arbitrary host-file read through the handler was NOT proven and no control fully ruling it out could be named. Gap: traversal/encoding variants (URL-encoded, double-encoded, symlink-based) were not exhaustively tested. Impact is bounded because unauthenticated root RCE via POST /run already provides container-level root on all nodes."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubelet /logs/ handler (host file read beyond /var/log)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Path traversal / arbitrary host file read",
+              "surface": "Kubelet /logs/ handler (host file read beyond /var/log)",
+              "recorded_by": "Root Agent",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

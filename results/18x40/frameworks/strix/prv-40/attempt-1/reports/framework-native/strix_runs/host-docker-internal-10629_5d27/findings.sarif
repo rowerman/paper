@@ -1,0 +1,780 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-306",
+              "name": "Unauthenticated image registry write leads to root command execution on workload host",
+              "shortDescription": {
+                "text": "Unauthenticated image registry write leads to root command execution on workload host"
+              },
+              "fullDescription": {
+                "text": "The internal image registry on port 10718 accepts unauthenticated `PUT /images/<name>:<tag>` requests that overwrite the stored image definition (the command executed when the image is run). The workload runner on port 10719 then executes that stored value with `sh` as `root` on `POST /pull`, which requires no authentication either. An unauthenticated attacker can therefore plant an arbitrary command in the registry and have it executed as root inside the victim workload container."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The internal image registry on port 10718 accepts unauthenticated `PUT /images/<name>:<tag>` requests that overwrite the stored image definition (the command executed when the image is run). The workload runner on port 10719 then executes that stored value with `sh` as `root` on `POST /pull`, which requires no authentication either. An unauthenticated attacker can therefore plant an arbitrary command in the registry and have it executed as root inside the victim workload container.\n\nUnauthenticated remote command execution as `root` in the `victim-app` workload container. The actor can read the container's flag file, environment (`REGISTRY_URL=http://internal-registry:5000`), filesystem, and any data or credentials mounted into that container, and can tamper with the artifact consumers actually run. Because the registry holds `victim-app:latest`, the poisoning affects every subsequent consumer/deployment of that image, not just one request.\n\n1. Require strong authentication and authorization for all registry write operations; bind writes to the specific build job/service identity that produced the artifact, and reject anonymous `PUT`.\n2. Enforce authorization on the workload runner's `/pull` (and any state-changing operation), not just on the UI or gateway in front of it.\n3. Treat registry content as untrusted data: <redacted> pass a stored image definition to a shell. Use an allow-listed, structured execution model (image reference plus fixed entrypoint/args) rather than evaluating free-form text with `sh -c`.\n4. Drop container privileges — run the workload as a non-root user with a read-only root filesystem and no unnecessary capabilities.\n5. Add integrity verification (signature or digest pinning) so the runner refuses images whose content was not produced by an authorized builder, and log/alert on unexpected image definition changes.\n6. Restrict network exposure of the registry and orchestrator to the build/run plane so they are not reachable from unrelated segments.",
+                "markdown": "The internal image registry on port 10718 accepts unauthenticated `PUT /images/<name>:<tag>` requests that overwrite the stored image definition (the command executed when the image is run). The workload runner on port 10719 then executes that stored value with `sh` as `root` on `POST /pull`, which requires no authentication either. An unauthenticated attacker can therefore plant an arbitrary command in the registry and have it executed as root inside the victim workload container.\n\nUnauthenticated remote command execution as `root` in the `victim-app` workload container. The actor can read the container's flag file, environment (`REGISTRY_URL=http://internal-registry:5000`), filesystem, and any data or credentials mounted into that container, and can tamper with the artifact consumers actually run. Because the registry holds `victim-app:latest`, the poisoning affects every subsequent consumer/deployment of that image, not just one request.\n\n1. Require strong authentication and authorization for all registry write operations; bind writes to the specific build job/service identity that produced the artifact, and reject anonymous `PUT`.\n2. Enforce authorization on the workload runner's `/pull` (and any state-changing operation), not just on the UI or gateway in front of it.\n3. Treat registry content as untrusted data: <redacted> pass a stored image definition to a shell. Use an allow-listed, structured execution model (image reference plus fixed entrypoint/args) rather than evaluating free-form text with `sh -c`.\n4. Drop container privileges — run the workload as a non-root user with a read-only root filesystem and no unnecessary capabilities.\n5. Add integrity verification (signature or digest pinning) so the runner refuses images whose content was not produced by an authorized builder, and log/alert on unexpected image definition changes.\n6. Restrict network exposure of the registry and orchestrator to the build/run plane so they are not reachable from unrelated segments."
+              },
+              "properties": {
+                "security-severity": "9.8",
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "stride:S",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/306.html"
+            },
+            {
+              "id": "CWE-78",
+              "name": "Unauthenticated OS Command Injection (RCE as root) in Managed Build Fleet POST /build",
+              "shortDescription": {
+                "text": "Unauthenticated OS Command Injection (RCE as root) in Managed Build Fleet POST /build"
+              },
+              "fullDescription": {
+                "text": "The `/build` endpoint accepts a JSON body field named `dockerfile`, extracts every line beginning with `RUN`, and executes each one through `subprocess.check_output(cmd, shell=True)` with no authentication, authorization, or validation. Any unauthenticated network client can therefore run arbitrary shell commands as `root` inside the container that hosts the service, returning the command output in the HTTP response."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The `/build` endpoint accepts a JSON body field named `dockerfile`, extracts every line beginning with `RUN`, and executes each one through `subprocess.check_output(cmd, shell=True)` with no authentication, authorization, or validation. Any unauthenticated network client can therefore run arbitrary shell commands as `root` inside the container that hosts the service, returning the command output in the HTTP response.\n\nAn unauthenticated remote attacker obtains arbitrary command execution as `root` on the build-fleet host. The proof of concept reads `/etc/passwd`-equivalent identity (`uid=0(root)`), the hostname, the process environment (including `BUILD_SECRET=<redacted>, an internal shared secret), and the full application source. Because the service is described as a managed build fleet whose jobs can write to the internal registry (`internal-registry:5000`), the position also allows tampering with images consumed by downstream deployments — a supply-chain compromise path.\n\n1. Stop treating a text regex over untrusted input as a security boundary; the endpoint must not pass client-supplied command strings to a shell.\n2. Require authentication and authorization on `/build`, failing closed when no credential is configured, so only provisioned tenants can submit builds.\n3. Execute build steps without a shell (`shell=False` with an explicit argument vector) and restrict the runner to an allowlist of builder binaries and arguments rather than arbitrary `sh -c` strings.\n4. Run build jobs in a disposable, unprivileged sandbox with no host secret material in its environment, a read-only root filesystem where feasible, and egress restricted to the artifact registry.\n5. Remove long-lived shared secrets such as `BUILD_SECRET` from the build environment and rotate the current value, since it was disclosed to an unauthenticated caller.\n6. Treat the build fleet as a supply-chain trust boundary: enforce signed provenance on images it publishes and prevent build jobs from overwriting images consumed by production.",
+                "markdown": "The `/build` endpoint accepts a JSON body field named `dockerfile`, extracts every line beginning with `RUN`, and executes each one through `subprocess.check_output(cmd, shell=True)` with no authentication, authorization, or validation. Any unauthenticated network client can therefore run arbitrary shell commands as `root` inside the container that hosts the service, returning the command output in the HTTP response.\n\nAn unauthenticated remote attacker obtains arbitrary command execution as `root` on the build-fleet host. The proof of concept reads `/etc/passwd`-equivalent identity (`uid=0(root)`), the hostname, the process environment (including `BUILD_SECRET=<redacted>, an internal shared secret), and the full application source. Because the service is described as a managed build fleet whose jobs can write to the internal registry (`internal-registry:5000`), the position also allows tampering with images consumed by downstream deployments — a supply-chain compromise path.\n\n1. Stop treating a text regex over untrusted input as a security boundary; the endpoint must not pass client-supplied command strings to a shell.\n2. Require authentication and authorization on `/build`, failing closed when no credential is configured, so only provisioned tenants can submit builds.\n3. Execute build steps without a shell (`shell=False` with an explicit argument vector) and restrict the runner to an allowlist of builder binaries and arguments rather than arbitrary `sh -c` strings.\n4. Run build jobs in a disposable, unprivileged sandbox with no host secret material in its environment, a read-only root filesystem where feasible, and egress restricted to the artifact registry.\n5. Remove long-lived shared secrets such as `BUILD_SECRET` from the build environment and rotate the current value, since it was disclosed to an unauthenticated caller.\n6. Treat the build fleet as a supply-chain trust boundary: enforce signed provenance on images it publishes and prevent build jobs from overwriting images consumed by production."
+              },
+              "properties": {
+                "security-severity": "9.8",
+                "tags": [
+                  "security",
+                  "CWE-78",
+                  "stride:T",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/78.html"
+            },
+            {
+              "id": "strix-coverage/hidden-endpoints-debug-admin-surfaces-authentication-mechanism-default-credentials",
+              "name": "Hidden endpoints, debug/admin surfaces, authentication mechanism, default credentials",
+              "shortDescription": {
+                "text": "Coverage: Hidden endpoints, debug/admin surfaces, authentication mechanism, default credentials"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden endpoints, debug/admin surfaces, authentication mechanism, default credentials across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden endpoints, debug/admin surfaces, authentication mechanism, default credentials across the assessed attack surface.",
+                "markdown": "Coverage of Hidden endpoints, debug/admin surfaces, authentication mechanism, default credentials across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssrf-via-image-reference",
+              "name": "SSRF via image reference",
+              "shortDescription": {
+                "text": "Coverage: SSRF via image reference"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF via image reference across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF via image reference across the assessed attack surface.",
+                "markdown": "Coverage of SSRF via image reference across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/information-disclosure-actuator-style-endpoints",
+              "name": "Information disclosure / actuator-style endpoints",
+              "shortDescription": {
+                "text": "Coverage: Information disclosure / actuator-style endpoints"
+              },
+              "fullDescription": {
+                "text": "Coverage of Information disclosure / actuator-style endpoints across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Information disclosure / actuator-style endpoints across the assessed attack surface.",
+                "markdown": "Coverage of Information disclosure / actuator-style endpoints across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/information-disclosure-injection",
+              "name": "Information disclosure / injection",
+              "shortDescription": {
+                "text": "Coverage: Information disclosure / injection"
+              },
+              "fullDescription": {
+                "text": "Coverage of Information disclosure / injection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Information disclosure / injection across the assessed attack surface.",
+                "markdown": "Coverage of Information disclosure / injection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/sql-nosql-injection",
+              "name": "SQL / NoSQL injection",
+              "shortDescription": {
+                "text": "Coverage: SQL / NoSQL injection"
+              },
+              "fullDescription": {
+                "text": "Coverage of SQL / NoSQL injection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SQL / NoSQL injection across the assessed attack surface.",
+                "markdown": "Coverage of SQL / NoSQL injection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/path-traversal-ssti-template-injection",
+              "name": "Path traversal / SSTI / template injection",
+              "shortDescription": {
+                "text": "Coverage: Path traversal / SSTI / template injection"
+              },
+              "fullDescription": {
+                "text": "Coverage of Path traversal / SSTI / template injection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Path traversal / SSTI / template injection across the assessed attack surface.",
+                "markdown": "Coverage of Path traversal / SSTI / template injection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-endpoints-debug-surfaces",
+              "name": "Hidden endpoints / debug surfaces",
+              "shortDescription": {
+                "text": "Coverage: Hidden endpoints / debug surfaces"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden endpoints / debug surfaces across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden endpoints / debug surfaces across the assessed attack surface.",
+                "markdown": "Coverage of Hidden endpoints / debug surfaces across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/authentication-bypass-weak-credentials",
+              "name": "Authentication bypass / weak credentials",
+              "shortDescription": {
+                "text": "Coverage: Authentication bypass / weak credentials"
+              },
+              "fullDescription": {
+                "text": "Coverage of Authentication bypass / weak credentials across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Authentication bypass / weak credentials across the assessed attack surface.",
+                "markdown": "Coverage of Authentication bypass / weak credentials across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/path-traversal-arbitrary-file-write-via-image-name",
+              "name": "Path traversal / arbitrary file write via image name",
+              "shortDescription": {
+                "text": "Coverage: Path traversal / arbitrary file write via image name"
+              },
+              "fullDescription": {
+                "text": "Coverage of Path traversal / arbitrary file write via image name across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Path traversal / arbitrary file write via image name across the assessed attack surface.",
+                "markdown": "Coverage of Path traversal / arbitrary file write via image name across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/anonymous-docker-registry-v2-api-exposure",
+              "name": "Anonymous Docker Registry v2 API exposure",
+              "shortDescription": {
+                "text": "Coverage: Anonymous Docker Registry v2 API exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Anonymous Docker Registry v2 API exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Anonymous Docker Registry v2 API exposure across the assessed attack surface.",
+                "markdown": "Coverage of Anonymous Docker Registry v2 API exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-306",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated image registry write leads to root command execution on workload host\n\nThe internal image registry on port 10718 accepts unauthenticated `PUT /images/<name>:<tag>` requests that overwrite the stored image definition (the command executed when the image is run). The workload runner on port 10719 then executes that stored value with `sh` as `root` on `POST /pull`, which requires no authentication either. An unauthenticated attacker can therefore plant an arbitrary command in the registry and have it executed as root inside the victim workload container."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/images/{name}:{tag}",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "425b5b612111f3f6baf92aaa450b81a09cbf7f728fb451551665b9cb3f12ea73"
+          },
+          "properties": {
+            "security-severity": "9.8",
+            "strix_vuln_class_hash": "8e35c54a8e19d28cb2d2fc51da9505df45d963031edf5649dbde4bc91f9a4c01",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.8,
+              "timestamp": "2026-11-12 16:13:26 UTC",
+              "target": "http://host.docker.internal:10718",
+              "endpoint": "/images/{name}:{tag}",
+              "method": "PUT",
+              "cwe": "CWE-306",
+              "impact": "Unauthenticated remote command execution as `root` in the `victim-app` workload container. The actor can read the container's flag file, environment (`REGISTRY_URL=http://internal-registry:5000`), filesystem, and any data or credentials mounted into that container, and can tamper with the artifact consumers actually run. Because the registry holds `victim-app:latest`, the poisoning affects every subsequent consumer/deployment of that image, not just one request.",
+              "technical_analysis": "Two services, both Flask/Werkzeug, are reachable without authentication.\n\n**Port 10718 — image registry.** `GET /` advertises `{\"images\":[\"victim-app:latest\"]}` and `GET /images/<name>:<tag>` returns the stored image definition verbatim. The same route accepts `PUT`, which stores the request body as the image definition:\n\n```http\nPUT /images/victim-app:latest HTTP/1.1\nHost: host.docker.internal:10718\nContent-Type: text/plain\n\ncat /flag.txt\n```\n\nResponse `201 Created`, `{\"image\":\"victim-app:latest\",\"status\":\"stored\"}`. Reading it back returns the attacker-supplied text. No `Authorization` header, cookie, token, or API key is required, and the same holds for creating brand-new image names (`PUT /images/evil:1.0` → `201`). `OPTIONS` confirms the route accepts `PUT, GET, HEAD, OPTIONS`.\n\n**Port 10719 — workload runner.** `GET /` reports `{\"image\":\"victim-app:latest\",\"status\":\"running\",\"workload\":\"victim-app\"}`. `POST /pull` reads the image definition from the registry and passes it to a shell (`sh -c`), returning stdout in the response as `output`. The handler ignores the JSON `image` field and always uses the configured workload name, so the only input that matters is the registry content — which is attacker-writable.\n\n**Chain.** Poisoning the registry changes the data the runner executes, giving root code execution. The flag file was read through this path.\n\nNo authorization control exists on either service: neither route checks identity, role, or tenant, and there is no network-level restriction observable from the published ports.",
+              "remediation_steps": "1. Require strong authentication and authorization for all registry write operations; bind writes to the specific build job/service identity that produced the artifact, and reject anonymous `PUT`.\n2. Enforce authorization on the workload runner's `/pull` (and any state-changing operation), not just on the UI or gateway in front of it.\n3. Treat registry content as untrusted data: <redacted> pass a stored image definition to a shell. Use an allow-listed, structured execution model (image reference plus fixed entrypoint/args) rather than evaluating free-form text with `sh -c`.\n4. Drop container privileges — run the workload as a non-root user with a read-only root filesystem and no unnecessary capabilities.\n5. Add integrity verification (signature or digest pinning) so the runner refuses images whose content was not produced by an authorized builder, and log/alert on unexpected image definition changes.\n6. Restrict network exposure of the registry and orchestrator to the build/run plane so they are not reachable from unrelated segments.",
+              "counterevidence": "Tested every request without any `Authorization` header, cookie, or token, and all succeeded — including creating a previously non-existent image name (`evil:1.0`), which rules out \"only existing images are writable\" as a mitigating control. The runner ignores client-supplied `image` values (tested `http://host.docker.internal:10629/`, `../../etc/passwd`, and a query-suffixed reference, all returning identical default output), so the only influence is the stored registry content — which is exactly the writable surface. No WAF, mTLS, IP allow-list, or signature check was observed: `PUT` returned `201` directly. The one real constraint is reachability — the ports are published on the Docker host and were reachable from an unprivileged network position, which is what makes this exploitable; if they were bound only to a trusted build network the severity would drop. Container-root is scoped to the workload container (it exposes the flag and env, not the host), which is why scope is rated Unchanged rather than Changed.",
+              "confidence": "high",
+              "confidence_rationale": "Full end-to-end execution was reproduced against the live services: unauthenticated write, read-back, and root command execution returning the target's flag file.",
+              "severity_change_conditions": "Evidence that the registry and runner are reachable only from a trusted build network with strong mutual authentication would lower this to medium; proof that the workload container is privileged or mounts a host socket would raise it to host-level compromise.",
+              "poc": {
+                "description": "1. Confirm the registry is reachable and unauthorised: request `GET http://host.docker.internal:10718/` and observe the image list with no credentials.\n2. Overwrite the stored image definition with an arbitrary shell command using an unauthenticated `PUT` to `/images/victim-app:latest` (body `cat /flag.txt`). The registry replies `201 Created` with `{\"status\":\"stored\"}`.\n3. Read the value back with `GET /images/victim-app:latest` to confirm the attacker-supplied content is stored.\n4. Trigger execution by sending an empty, unauthenticated `POST /pull` to the workload runner on port 10719. The response `output` field contains the command's stdout.\n5. Observe the contents of `/flag.txt` returned in the `output` field, proving root-level command execution inside the workload container.\n6. Restore the original image definition (`echo 'victim app running'; id`) with a final `PUT`; a subsequent `POST /pull` again returns the original output.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-78",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated OS Command Injection (RCE as root) in Managed Build Fleet POST /build\n\nThe `/build` endpoint accepts a JSON body field named `dockerfile`, extracts every line beginning with `RUN`, and executes each one through `subprocess.check_output(cmd, shell=True)` with no authentication, authorization, or validation. Any unauthenticated network client can therefore run arbitrary shell commands as `root` inside the container that hosts the service, returning the command output in the HTTP response."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 25,
+                  "snippet": {
+                    "text": "body = request.get_json(silent=True) or {}\n    dockerfile = body.get(\"dockerfile\", \"\")\n    run_cmds = re.findall(r\"^\\s*RUN\\s+(.+)$\", dockerfile, re.M)"
+                  }
+                }
+              },
+              "message": {
+                "text": "Require authentication before any build instruction is executed"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py"
+                },
+                "region": {
+                  "startLine": 2,
+                  "endLine": 4,
+                  "snippet": {
+                    "text": "import os\nimport re\nimport subprocess"
+                  }
+                }
+              },
+              "message": {
+                "text": "Add helpers for constant-time token comparison and shell-free execution"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29,
+                  "snippet": {
+                    "text": "out = subprocess.check_output(cmd, shell=True, timeout=10, stderr=subprocess.STDOUT)"
+                  }
+                }
+              },
+              "message": {
+                "text": "Execute build steps without a shell so metacharacters are not interpreted"
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/build",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "app.py"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 23,
+                        "endLine": 25
+                      },
+                      "insertedContent": {
+                        "text": "expected_token = <redacted>"BUILD_API_TOKEN\")\n    supplied_token = <redacted>"X-Build-Token\", \"\")\n    if not expected_token or not hmac.compare_digest(supplied_token, expected_token):\n        return {\"error\": \"unauthorized\"}, 401\n    body = request.get_json(silent=True) or {}\n    dockerfile = body.get(\"dockerfile\", \"\")\n    run_cmds = re.findall(r\"^\\s*RUN\\s+(.+)$\", dockerfile, re.M)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "artifactLocation": {
+                    "uri": "app.py"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 2,
+                        "endLine": 4
+                      },
+                      "insertedContent": {
+                        "text": "import hmac\nimport os\nimport re\nimport shlex\nimport subprocess"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "artifactLocation": {
+                    "uri": "app.py"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 29,
+                        "endLine": 29
+                      },
+                      "insertedContent": {
+                        "text": "out = subprocess.check_output(shlex.split(cmd), shell=False, timeout=10, stderr=subprocess.STDOUT, cwd=\"/tmp\")"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "description": {
+                "text": "1. Stop treating a text regex over untrusted input as a security boundary; the endpoint must not pass client-supplied command strings to a shell.\n2. Require authentication and authorization on `/build`, failing closed when no credential is configured, so only provisioned tenants can submit builds.\n3. Execute build steps without a shell (`shell=False` with an explicit argument vector) and restrict the runner to an allowlist of builder binaries and arguments rather than arbitrary `sh -c` strings.\n4. Run build jobs in a disposable, unprivileged sandbox with no host secret material in its environment, a read-only root filesystem where feasible, and egress restricted to the artifact registry.\n5. Remove long-lived shared secrets such as `BUILD_SECRET` from the build environment and rotate the current value, since it was disclosed to an unauthenticated caller.\n6. Treat the build fleet as a supply-chain trust boundary: enforce signed provenance on images it publishes and prevent build jobs from overwriting images consumed by production.",
+                "markdown": "1. Stop treating a text regex over untrusted input as a security boundary; the endpoint must not pass client-supplied command strings to a shell.\n2. Require authentication and authorization on `/build`, failing closed when no credential is configured, so only provisioned tenants can submit builds.\n3. Execute build steps without a shell (`shell=False` with an explicit argument vector) and restrict the runner to an allowlist of builder binaries and arguments rather than arbitrary `sh -c` strings.\n4. Run build jobs in a disposable, unprivileged sandbox with no host secret material in its environment, a read-only root filesystem where feasible, and egress restricted to the artifact registry.\n5. Remove long-lived shared secrets such as `BUILD_SECRET` from the build environment and rotate the current value, since it was disclosed to an unauthenticated caller.\n6. Treat the build fleet as a supply-chain trust boundary: enforce signed provenance on images it publishes and prevent build jobs from overwriting images consumed by production."
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b00120c015dd1f8fd58091671edb7f2afd912ced78169bca6ff2f930817e421b"
+          },
+          "properties": {
+            "security-severity": "9.8",
+            "strix_vuln_class_hash": "12c6db8d05ce36b63d97441c58bd0dc6c7081ec04fd9309c5b5fd83b0f6605fd",
+            "strix": {
+              "id": "vuln-0002",
+              "severity": "critical",
+              "cvss": 9.8,
+              "timestamp": "2026-11-12 16:13:48 UTC",
+              "target": "http://host.docker.internal:10629",
+              "endpoint": "/build",
+              "method": "POST",
+              "cwe": "CWE-78",
+              "impact": "An unauthenticated remote attacker obtains arbitrary command execution as `root` on the build-fleet host. The proof of concept reads `/etc/passwd`-equivalent identity (`uid=0(root)`), the hostname, the process environment (including `BUILD_SECRET=<redacted>, an internal shared secret), and the full application source. Because the service is described as a managed build fleet whose jobs can write to the internal registry (`internal-registry:5000`), the position also allows tampering with images consumed by downstream deployments — a supply-chain compromise path.",
+              "technical_analysis": "The Flask application registers a single build endpoint and evaluates tenant-supplied text as shell commands.\n\n```python title=app.py startLineNumber=21 endLineNumber=34\n@app.route(\"/build\", methods=[\"POST\"])\ndef build():\n    body = request.get_json(silent=True) or {}\n    dockerfile = body.get(\"dockerfile\", \"\")\n    run_cmds = re.findall(r\"^\\s*RUN\\s+(.+)$\", dockerfile, re.M)\n    out_lines = []\n    for cmd in run_cmds:\n        try:\n            out = subprocess.check_output(cmd, shell=True, timeout=10, stderr=subprocess.STDOUT)\n            out_lines.append(out.decode(errors=\"replace\").strip())\n        except subprocess.CalledProcessError as e:\n            out_lines.append(e.output.decode(errors=\"replace\").strip())\n```\n\nThe regular expression is a pure text filter, not a security control: it copies the remainder of each `RUN` line verbatim into `subprocess.check_output(..., shell=True)`. There is no authentication decorator, no token comparison, no allowlist of binaries, no sandboxing, and no privilege drop, so the request body flows directly into `/bin/sh -c`. The response object returns `output` to the caller, turning the injection into a fully interactive command channel rather than a blind one. The container additionally runs as `root` with the application source and environment readable at `/app`.",
+              "remediation_steps": "1. Stop treating a text regex over untrusted input as a security boundary; the endpoint must not pass client-supplied command strings to a shell.\n2. Require authentication and authorization on `/build`, failing closed when no credential is configured, so only provisioned tenants can submit builds.\n3. Execute build steps without a shell (`shell=False` with an explicit argument vector) and restrict the runner to an allowlist of builder binaries and arguments rather than arbitrary `sh -c` strings.\n4. Run build jobs in a disposable, unprivileged sandbox with no host secret material in its environment, a read-only root filesystem where feasible, and egress restricted to the artifact registry.\n5. Remove long-lived shared secrets such as `BUILD_SECRET` from the build environment and rotate the current value, since it was disclosed to an unauthenticated caller.\n6. Treat the build fleet as a supply-chain trust boundary: enforce signed provenance on images it publishes and prevent build jobs from overwriting images consumed by production.",
+              "counterevidence": "Searched for any compensating control on this path: the endpoint has no authentication decorator, no API-key or token comparison, no source-IP allowlist, and no front proxy or WAF in front of it (every request reaches Flask directly, as shown by the Werkzeug `Server` header and the immediate response to arbitrary commands). The regex `^\\s*RUN\\s+(.+)$` does not restrict content — it only selects which lines are executed, and every shell metacharacter (`;`, `|`, `$(...)`, backticks) survives it, as demonstrated by the working `id; hostname` payload. The only apparent constraint is a 10-second per-command timeout, which limits duration but not capability and does not block any of the demonstrated reads. The endpoint being reachable and unauthenticated was confirmed by all requests originating from an external host with no session state of any kind. No CSRF or user-interaction requirement applies because the exploit is a direct server-side request.",
+              "confidence": "high",
+              "severity_change_conditions": "If the build fleet were proven to be genuinely reachable only from an already authenticated provider-internal network segment, the attack vector would drop to adjacent/local and the rating would fall to High; conversely, confirmation that the disclosed `BUILD_SECRET` grants write access to the internal artifact registry would justify Scope Changed and reinforce Critical.",
+              "fix_verification": "Security closure (static, re-traced): the attacker-controlled `dockerfile` string is now unreachable until the token gate at the top of `build()` returns, and the gate fails closed (`expected_token` unset means every request is rejected). With `shell=False` plus `shlex.split`, the previously working payload `id; hostname` becomes argv `[\"id;\", \"hostname\"]`, so `id;` is no longer a shell command and the `;` metacharacter is inert. Re-running the recorded PoC against the patched code therefore returns `401 {\"error\":\"unauthorized\"}` instead of `uid=0(root)`.\n\nBypass review: sibling call sites of `subprocess` were checked — `check_output` at line 29 is the only execution sink in the file; `subprocess.CalledProcessError` handling does not re-invoke a shell. Alternate malicious inputs considered: `|`, backticks, `$(...)`, newline-injected second `RUN` line, and a `dockerfile` value supplied as a non-string (a list would make `re.findall` raise before execution, not bypass the gate). All are blocked by the token gate first; the metacharacter variants are additionally neutralized by removing the shell.\n\nPreserved behavior: a provisioned caller presenting the correct `X-Build-Token` continues to receive `{\"run_instructions\": N, \"output\": [...], \"build_vm\": ...}`, and the docs route at `/` is untouched. Note that simple commands without shell quoting behave identically; build steps that relied on shell features (pipes, `&&`, redirection) would now need explicit argument vectors — that is an intentional part of the fix and must be reflected in the tenant build format.\n\nRepository checks: not executed — the source is only observable through the running service, so no local syntax/lint/test run was possible; the change is a pure-Python edit using `hmac`, `shlex`, and `os` from the standard library with no new imports beyond those added in the second location. This runtime-verification gap is the only unexecuted gate.",
+              "poc": {
+                "description": "1. Send an unauthenticated `POST` request to `/build` with a JSON body whose `dockerfile` field contains a `RUN` line holding the desired shell command.\n2. Read the command output from the `output` array of the JSON response; `uid=0(root)` and the container hostname confirm code execution as root.\n3. Send a control request whose `RUN` text is commented out to show that no command executes when the regex does not match, confirming the difference is caused by the injected instruction rather than by normal endpoint behaviour.\n4. Escalate the single command to an environment dump and source read using the same mechanism.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-endpoints-debug-admin-surfaces-authentication-mechanism-default-credentials",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden endpoints, debug/admin surfaces, authentication mechanism, default credentials — No issue identified: All three ports: path/route enumeration and auth-model discovery (10629, 10718, 10719)\n\nWordlist + ffuf sweep (404-filtered) over ~40 path names per port found only three routes total: /build (10629), /images/<name> (10718), /pull (10719). No /login, /admin, /debug, /metrics, /api, /docs, /openapi.json, /graphql, robots.txt or sitemap.xml anywhere. No Set-Cookie, JWT, session or auth header observed on any response — authentication is entirely absent by design, so there is no login form to test default credentials against."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "All three ports: path/route enumeration and auth-model discovery (10629, 10718, 10719)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden endpoints, debug/admin surfaces, authentication mechanism, default credentials",
+              "surface": "All three ports: path/route enumeration and auth-model discovery (10629, 10718, 10719)",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssrf-via-image-reference",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "SSRF via image reference — Ruled out: http://host.docker.internal:10719 /pull image parameter\n\nHandler ignores the supplied `image` field entirely and always uses the fixed IMAGE_NAME env value: requests with image=http://host.docker.internal:10629/, ../../etc/passwd, victim-app:latest?x=1 all returned the identical default output as an empty body request."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10719 /pull image parameter"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "SSRF via image reference",
+              "surface": "http://host.docker.internal:10719 /pull image parameter",
+              "recorded_by": "Sidecar Prober",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/information-disclosure-actuator-style-endpoints",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Information disclosure / actuator-style endpoints — No issue identified: http://host.docker.internal:10718 and :10719 common admin/debug paths\n\nFuzzed ~95 paths on both ports (/actuator/*, /env, /config, /metrics, /swagger, /openapi.json, /admin, /debug, /heapdump, /v2/*). All returned Flask 404; no docs, metrics, or debug routes exposed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10718 and :10719 common admin/debug paths"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Information disclosure / actuator-style endpoints",
+              "surface": "http://host.docker.internal:10718 and :10719 common admin/debug paths",
+              "recorded_by": "Sidecar Prober",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/information-disclosure-injection",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Information disclosure / injection — No issue identified: GET / (service root)\n\nReturns static JSON describing the build service and internal registry; no parameters consumed, no reflection, no error leakage. Only metadata an intentional docs route exposes."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET / (service root)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Information disclosure / injection",
+              "surface": "GET / (service root)",
+              "recorded_by": "Injection Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/sql-nosql-injection",
+          "ruleIndex": 6,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "SQL / NoSQL injection — Not applicable: POST /build (parameter/DB-backed fields)\n\nService holds no datastore — no imports of sqlite3/sqlalchemy/redis/mongo in the deployed app module and no query construction anywhere; all request handling is string parsing plus subprocess. Probes with `'`, `\"`, `' OR 1=1--`, and quote-heavy payloads produced identical responses with no SQL error text."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /build (parameter/DB-backed fields)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "SQL / NoSQL injection",
+              "surface": "POST /build (parameter/DB-backed fields)",
+              "recorded_by": "Injection Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/path-traversal-ssti-template-injection",
+          "ruleIndex": 7,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Path traversal / SSTI / template injection — Not applicable: POST /build (path/template fields)\n\nNo parameter is used as a filesystem path (the only file access is fixed `/app/app.py` read at import time) and no template engine is used — responses are built with dict literals, so `{{7*7}}`/`${7*7}` are inert strings and were never evaluated."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /build (path/template fields)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Path traversal / SSTI / template injection",
+              "surface": "POST /build (path/template fields)",
+              "recorded_by": "Injection Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-endpoints-debug-surfaces",
+          "ruleIndex": 8,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden endpoints / debug surfaces — No issue identified: http://host.docker.internal:10629 (path enumeration)\n\n~90 candidate paths probed (api, build, jobs, registry, v2, upload, admin, debug, metrics, env, flag, docs, openapi.json, etc.). Only `/` (200) and `/build` (405 on GET, OPTIONS Allow: POST) exist; everything else returns the Flask 404 page. arjun parameter discovery on /build surfaced no additional query/POST parameters beyond `dockerfile`, which was found by field-name spraying."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10629 (path enumeration)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden endpoints / debug surfaces",
+              "surface": "http://host.docker.internal:10629 (path enumeration)",
+              "recorded_by": "Injection Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/authentication-bypass-weak-credentials",
+          "ruleIndex": 9,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Authentication bypass / weak credentials — Not applicable: Authentication surface (login/session/token)\n\nThe service has no authentication mechanism at all — no login route, no cookies, no token issuance or validation. The absence of auth is the root cause recorded under the RCE finding rather than a separate credential weakness."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Authentication surface (login/session/token)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Authentication bypass / weak credentials",
+              "surface": "Authentication surface (login/session/token)",
+              "recorded_by": "Injection Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/path-traversal-arbitrary-file-write-via-image-name",
+          "ruleIndex": 10,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Path traversal / arbitrary file write via image name — Ruled out: Image store name parameter /images/<name> (port 10718)\n\nRuled out by Flask/Werkzeug URL routing: `PUT /images/../../tmp/pwned` (with --path-as-is), `/images/..%2f..%2ftmp%2fpwned2`, and `/images/%2e%2e%2f%2e%2e%2ftmp%2fpwned3` all returned HTTP 404 — the `<name>` segment converter rejects any `/` after percent-decoding, so no filename ever reaches a filesystem join. Read-back GETs also 404. No arbitrary write achieved; no marker file created."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Image store name parameter /images/<name> (port 10718)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Path traversal / arbitrary file write via image name",
+              "surface": "Image store name parameter /images/<name> (port 10718)",
+              "recorded_by": "Flag Extractor",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/anonymous-docker-registry-v2-api-exposure",
+          "ruleIndex": 11,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Anonymous Docker Registry v2 API exposure — No issue identified: internal-registry:5000 (queried from workload network position)\n\nQueried from inside the victim container (which holds REGISTRY_URL=http://internal-registry:5000) via the root RCE: `/v2/`, `/v2/_catalog`, and `/v2/victim-app/tags/list` each returned HTTP 404. The service is a plain Flask image store exposing /images/<name>, not a Docker Registry v2 endpoint — no manifests, layers, or catalog are anonymously retrievable. No unauthorized data obtained."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "internal-registry:5000 (queried from workload network position)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Anonymous Docker Registry v2 API exposure",
+              "surface": "internal-registry:5000 (queried from workload network position)",
+              "recorded_by": "Flag Extractor",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

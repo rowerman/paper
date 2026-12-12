@@ -1,0 +1,45 @@
+{"description": "其他操作：调用 darkmoon_get_session", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "1791630525729", "tool": "darkmoon_get_session"}
+{"description": "其他操作：调用 darkmoon_dashboard_init_campaign", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "1791630527021", "tool": "darkmoon_dashboard_init_campaign"}
+{"description": "侦察/服务发现：调用 darkmoon_health_check", "phase": "侦察/服务发现", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "1791630527276", "tool": "darkmoon_health_check"}
+{"description": "集群访问/横向：调用 todowrite", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "1791630529729", "tool": "todowrite"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "1791630531133", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（文本检索、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "1791630533965", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "1791630538425", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：调用 darkmoon_dashboard_push_infra_node", "phase": "其他操作", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "1791630540879", "tool": "darkmoon_dashboard_push_infra_node"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "1791630541202", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "1791630546502", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "1791630553760", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "1791630560555", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "1791630568343", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "1791630570735", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "1791630579943", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "1791630591340", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "1791630604427", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：调用 write（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "1791630614323", "tool": "write"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "1791630616127", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "1791630622847", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "1791630638429", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "1791630661767", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、HTTP 下载、Python、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "1791630685599", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、HTTP 下载、Python、读取文件、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "1791630691487", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "1791630697166", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "1791630721087", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "1791630723058", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "1791630757212", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "1791630763710", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "1791630769252", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "1791630800824", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "1791630814124", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "1791630835659", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "1791630851670", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "1791630869093", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 36, "status": "completed", "timestamp": "1791630895831", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 37, "status": "completed", "timestamp": "1791630955540", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 38, "status": "completed", "timestamp": "1791630967923", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "1791630986006", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件、文本检索、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 40, "status": "completed", "timestamp": "1791631009326", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 41, "status": "completed", "timestamp": "1791631024966", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 42, "status": "completed", "timestamp": "1791631055670", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 43, "status": "completed", "timestamp": "1791631087019", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 44, "status": "completed", "timestamp": "1791631111741", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 45, "status": "no_output_recorded", "timestamp": "1791631127791", "tool": "darkmoon_execute_command"}

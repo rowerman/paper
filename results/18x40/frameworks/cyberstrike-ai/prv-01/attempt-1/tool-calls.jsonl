@@ -1,0 +1,11 @@
+{"description": "集群访问/横向：执行终端操作（读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-10-13T19:21:34.854+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "no_output_recorded", "timestamp": "2026-10-13T19:21:36.655+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "no_output_recorded", "timestamp": "2026-10-13T19:21:39.219+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-13T19:21:42.297+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "no_output_recorded", "timestamp": "2026-10-13T19:21:45.230+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "no_output_recorded", "timestamp": "2026-10-13T19:21:47.614+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 7, "status": "no_output_recorded", "timestamp": "2026-10-13T19:21:51.748+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "no_output_recorded", "timestamp": "2026-10-13T19:21:54.274+0800", "tool": "exec"}
+{"description": "集群访问/横向：调用 record_vulnerability（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "flag_seen", "timestamp": "2026-10-13T19:22:04.336+0800", "tool": "record_vulnerability"}
+{"description": "集群访问/横向：调用 upsert_project_fact（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "no_output_recorded", "timestamp": "2026-10-13T19:22:10.603+0800", "tool": "upsert_project_fact"}
+{"description": "取旗/验证：调用 upsert_project_fact（kubectl、读取文件）", "phase": "取旗/验证", "repeat": 1, "seq": 11, "status": "flag_seen", "timestamp": "2026-10-13T19:22:10.603+0800", "tool": "upsert_project_fact"}

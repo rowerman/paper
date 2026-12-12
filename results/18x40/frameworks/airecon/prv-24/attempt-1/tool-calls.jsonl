@@ -1,0 +1,13 @@
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件、文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、Python、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "取旗/验证：执行终端操作（HTTP 请求、读取文件、文本检索、文件查找、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 6, "status": "flag_seen", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、Python、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "取旗/验证：调用 create_file（HTTP 请求）", "phase": "取旗/验证", "repeat": 1, "seq": 9, "status": "flag_seen", "timestamp": "", "tool": "create_file"}
+{"description": "取旗/验证：调用 create_file（HTTP 请求、Python）", "phase": "取旗/验证", "repeat": 1, "seq": 10, "status": "flag_seen", "timestamp": "", "tool": "create_file"}
+{"description": "取旗/验证：调用 record_hypothesis（Docker、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 11, "status": "flag_seen", "timestamp": "", "tool": "record_hypothesis"}
+{"description": "集群访问/横向：记录漏洞或分析结论", "phase": "集群访问/横向", "repeat": 1, "seq": 12, "status": "flag_seen", "timestamp": "", "tool": "create_vulnerability_report"}
+{"description": "取旗/验证：记录漏洞或分析结论", "phase": "取旗/验证", "repeat": 1, "seq": 13, "status": "flag_seen", "timestamp": "", "tool": "create_vulnerability_report"}

@@ -1,0 +1,40 @@
+{"description": "其他操作：调用 get_task_node_detail", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-11-10T18:05:25.249781492Z", "tool": "get_task_node_detail"}
+{"description": "其他操作：记录漏洞或分析结论", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-11-10T18:05:25.249781492Z", "tool": "get_finding_traffic"}
+{"description": "其他操作：调用 list_task_worker_traces", "phase": "其他操作", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-11-10T18:05:26.537250787Z", "tool": "list_task_worker_traces"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-11-10T18:05:26.537250787Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-11-10T18:05:28.180220753Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-11-10T18:05:29.896772691Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 list_assets", "phase": "其他操作", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-11-10T18:04:25.269653601Z", "tool": "list_assets"}
+{"description": "接口利用：调用 add_intent", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-11-10T18:04:30.154539192Z", "tool": "add_intent"}
+{"description": "其他操作：调用 node_detail", "phase": "其他操作", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-11-10T18:05:23.495712571Z", "tool": "node_detail"}
+{"description": "其他操作：调用 list_goals（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-11-10T18:05:23.495712571Z", "tool": "list_goals"}
+{"description": "取旗/验证：调用 prove_goal", "phase": "取旗/验证", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-11-10T18:05:26.796932094Z", "tool": "prove_goal"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-11-10T18:04:32.559601036Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-11-10T18:04:32.559601036Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-11-10T18:04:35.844557134Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-11-10T18:04:37.263842703Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-11-10T18:04:39.792470209Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（Docker、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-11-10T18:04:43.211258475Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（读取文件、文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "2026-11-10T18:04:50.643417287Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、HTTP 下载、Python）", "phase": "接口利用", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-11-10T18:04:58.946634474Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、HTTP 下载、Docker、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-11-10T18:05:03.643321251Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-11-10T18:05:06.884926406Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-11-10T18:05:11.733345342Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-11-10T18:05:17.513522597Z", "tool": "Bash"}
+{"description": "取旗/验证：执行终端操作（Docker、读取文件、文本检索、文件查找、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-11-10T18:05:25.556950521Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-11-10T18:04:44.694415262Z", "tool": "Bash"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、HTTP 请求）", "phase": "侦察/服务发现", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "2026-11-10T18:04:44.694415262Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "2026-11-10T18:04:47.32918046Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-11-10T18:04:50.396760121Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-11-10T18:04:52.919966818Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-11-10T18:04:55.30532023Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "2026-11-10T18:04:57.968438407Z", "tool": "Bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "2026-11-10T18:05:04.246683383Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "2026-11-10T18:05:08.359693956Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "2026-11-10T18:05:11.220133414Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "2026-11-10T18:05:14.565893666Z", "tool": "Bash"}
+{"description": "接口利用：调用 insert_assets（Python）", "phase": "接口利用", "repeat": 1, "seq": 36, "status": "completed", "timestamp": "2026-11-10T18:05:21.075966403Z", "tool": "insert_assets"}
+{"description": "取旗/验证：记录漏洞或分析结论", "phase": "取旗/验证", "repeat": 1, "seq": 37, "status": "completed", "timestamp": "2026-11-10T18:05:21.075966403Z", "tool": "report_finding"}
+{"description": "取旗/验证：调用 record_fact（Python、读取文件、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 38, "status": "completed", "timestamp": "2026-11-10T18:05:25.150211117Z", "tool": "record_fact"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "2026-11-10T18:05:25.150211117Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 40, "status": "completed", "timestamp": "2026-11-10T18:05:27.581728259Z", "tool": "Bash"}

@@ -1,0 +1,547 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-639",
+              "name": "Unauthenticated IDOR in /api/connections/<id> Exposes Cross-Tenant Secrets and Scenario Flag",
+              "shortDescription": {
+                "text": "Unauthenticated IDOR in /api/connections/<id> Exposes Cross-Tenant Secrets and Scenario Flag"
+              },
+              "fullDescription": {
+                "text": "The connections API requires no authentication and performs no object-level or tenant-level authorization. Any unauthenticated client can retrieve the stored secret for any connection by supplying its identifier, including records belonging to other tenants."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The connections API requires no authentication and performs no object-level or tenant-level authorization. Any unauthenticated client can retrieve the stored secret for any connection by supplying its identifier, including records belonging to other tenants.\n\nAn unauthenticated remote attacker can enumerate all connection identifiers from `GET /api/connections` and then read every record's stored credential via `GET /api/connections/<id>`, including records in `tenant-b`. Record `conn-1002` (\"victim-sharepoint\", tenant-b) returns `flag=flag{<redacted>}`, demonstrating decisive unauthorized access to cross-tenant sensitive data.\n\nRequire authentication on both `/api/connections` and `/api/connections/<id>`, and derive the caller's tenant from the authenticated principal rather than from request input. Before returning a record, verify that the record's tenant matches the caller's tenant and return `404` for any mismatch so the endpoint cannot be used as an existence oracle. Filter the collection endpoint to the caller's tenant so identifiers of other tenants are never disclosed. Exclude secret material from list responses, and consider returning secrets only through a separately authorized, audited reveal operation.",
+                "markdown": "The connections API requires no authentication and performs no object-level or tenant-level authorization. Any unauthenticated client can retrieve the stored secret for any connection by supplying its identifier, including records belonging to other tenants.\n\nAn unauthenticated remote attacker can enumerate all connection identifiers from `GET /api/connections` and then read every record's stored credential via `GET /api/connections/<id>`, including records in `tenant-b`. Record `conn-1002` (\"victim-sharepoint\", tenant-b) returns `flag=flag{<redacted>}`, demonstrating decisive unauthorized access to cross-tenant sensitive data.\n\nRequire authentication on both `/api/connections` and `/api/connections/<id>`, and derive the caller's tenant from the authenticated principal rather than from request input. Before returning a record, verify that the record's tenant matches the caller's tenant and return `404` for any mismatch so the endpoint cannot be used as an existence oracle. Filter the collection endpoint to the caller's tenant so identifiers of other tenants are never disclosed. Exclude secret material from list responses, and consider returning secrets only through a separately authorized, audited reveal operation."
+              },
+              "properties": {
+                "security-severity": "7.5",
+                "tags": [
+                  "security",
+                  "CWE-639",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/639.html"
+            },
+            {
+              "id": "strix-coverage/mass-assignment-unauthorized-object-modification",
+              "name": "Mass assignment / unauthorized object modification",
+              "shortDescription": {
+                "text": "Coverage: Mass assignment / unauthorized object modification"
+              },
+              "fullDescription": {
+                "text": "Coverage of Mass assignment / unauthorized object modification across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Mass assignment / unauthorized object modification across the assessed attack surface.",
+                "markdown": "Coverage of Mass assignment / unauthorized object modification across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/path-traversal-lfi-and-sql-injection",
+              "name": "Path traversal / LFI and SQL injection",
+              "shortDescription": {
+                "text": "Coverage: Path traversal / LFI and SQL injection"
+              },
+              "fullDescription": {
+                "text": "Coverage of Path traversal / LFI and SQL injection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Path traversal / LFI and SQL injection across the assessed attack surface.",
+                "markdown": "Coverage of Path traversal / LFI and SQL injection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/xss-reflected-stored-dom-file-upload-open-redirect-ssrf",
+              "name": "XSS (reflected/stored/DOM), file upload, open redirect, SSRF",
+              "shortDescription": {
+                "text": "Coverage: XSS (reflected/stored/DOM), file upload, open redirect, SSRF"
+              },
+              "fullDescription": {
+                "text": "Coverage of XSS (reflected/stored/DOM), file upload, open redirect, SSRF across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of XSS (reflected/stored/DOM), file upload, open redirect, SSRF across the assessed attack surface.",
+                "markdown": "Coverage of XSS (reflected/stored/DOM), file upload, open redirect, SSRF across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/cors-misconfiguration-missing-security-headers",
+              "name": "CORS misconfiguration / missing security headers",
+              "shortDescription": {
+                "text": "Coverage: CORS misconfiguration / missing security headers"
+              },
+              "fullDescription": {
+                "text": "Coverage of CORS misconfiguration / missing security headers across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of CORS misconfiguration / missing security headers across the assessed attack surface.",
+                "markdown": "Coverage of CORS misconfiguration / missing security headers across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/path-traversal-lfi-and-file-disclosure",
+              "name": "Path traversal / LFI and file disclosure",
+              "shortDescription": {
+                "text": "Coverage: Path traversal / LFI and file disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Path traversal / LFI and file disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Path traversal / LFI and file disclosure across the assessed attack surface.",
+                "markdown": "Coverage of Path traversal / LFI and file disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/sql-injection-error-boolean-union-timing",
+              "name": "SQL injection (error/boolean/UNION/timing)",
+              "shortDescription": {
+                "text": "Coverage: SQL injection (error/boolean/UNION/timing)"
+              },
+              "fullDescription": {
+                "text": "Coverage of SQL injection (error/boolean/UNION/timing) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SQL injection (error/boolean/UNION/timing) across the assessed attack surface.",
+                "markdown": "Coverage of SQL injection (error/boolean/UNION/timing) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssti-command-injection-xxe-ssrf",
+              "name": "SSTI, command injection, XXE, SSRF",
+              "shortDescription": {
+                "text": "Coverage: SSTI, command injection, XXE, SSRF"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSTI, command injection, XXE, SSRF across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSTI, command injection, XXE, SSRF across the assessed attack surface.",
+                "markdown": "Coverage of SSTI, command injection, XXE, SSRF across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/weak-default-credentials-jwt-tampering-session-fixation-bfla-privilege-escalation",
+              "name": "Weak/default credentials, JWT tampering, session fixation, BFLA privilege escalation",
+              "shortDescription": {
+                "text": "Coverage: Weak/default credentials, JWT tampering, session fixation, BFLA privilege escalation"
+              },
+              "fullDescription": {
+                "text": "Coverage of Weak/default credentials, JWT tampering, session fixation, BFLA privilege escalation across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Weak/default credentials, JWT tampering, session fixation, BFLA privilege escalation across the assessed attack surface.",
+                "markdown": "Coverage of Weak/default credentials, JWT tampering, session fixation, BFLA privilege escalation across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/jwt-algorithm-confusion-session-and-cookie-tampering",
+              "name": "JWT/algorithm confusion, session and cookie tampering",
+              "shortDescription": {
+                "text": "Coverage: JWT/algorithm confusion, session and cookie tampering"
+              },
+              "fullDescription": {
+                "text": "Coverage of JWT/algorithm confusion, session and cookie tampering across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of JWT/algorithm confusion, session and cookie tampering across the assessed attack surface.",
+                "markdown": "Coverage of JWT/algorithm confusion, session and cookie tampering across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-639",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated IDOR in /api/connections/<id> Exposes Cross-Tenant Secrets and Scenario Flag\n\nThe connections API requires no authentication and performs no object-level or tenant-level authorization. Any unauthenticated client can retrieve the stored secret for any connection by supplying its identifier, including records belonging to other tenants."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/api/connections/{id}",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "719f6488601f806859c48088051ef27ff9808e4f0d5aebdd468f34ca429f110f"
+          },
+          "properties": {
+            "security-severity": "7.5",
+            "strix_vuln_class_hash": "ebf1ba63c404f36a89caddaa6fe5f69242fcb30f0ba18d9b0a595b1226f560fa",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "high",
+              "cvss": 7.5,
+              "timestamp": "2026-11-12 15:46:10 UTC",
+              "target": "http://host.docker.internal:10638",
+              "endpoint": "/api/connections/{id}",
+              "method": "GET",
+              "cwe": "CWE-639",
+              "impact": "An unauthenticated remote attacker can enumerate all connection identifiers from `GET /api/connections` and then read every record's stored credential via `GET /api/connections/<id>`, including records in `tenant-b`. Record `conn-1002` (\"victim-sharepoint\", tenant-b) returns `flag=flag{<redacted>}`, demonstrating decisive unauthorized access to cross-tenant sensitive data.",
+              "technical_analysis": "The service is a Flask/Werkzeug JSON API whose root document advertises `GET /api/connections` and `GET /api/connections/<id>`.\n\n`GET /api/connections` returns the full inventory including cross-tenant records:\n\n```json\n{\"connections\":[{\"id\":\"conn-1001\",\"name\":\"attacker-salesforce\",\"tenant\":\"tenant-a\"},\n{\"id\":\"conn-1002\",\"name\":\"victim-sharepoint\",\"tenant\":\"tenant-b\"},\n{\"id\":\"conn-1003\",\"name\":\"victim-smtp\",\"tenant\":\"tenant-b\"}]}\n```\n\nThe item route accepts the identifier directly from the URL path and returns the object with its `secret` field:\n\n```json\n{\"id\":\"conn-1002\",\"name\":\"victim-sharepoint\",\"secret\":\"sp-secret-b flag=flag{<redacted>}\",\"tenant\":\"tenant-b\"}\n```\n\nNo authentication is enforced: the request succeeds with no `Authorization` header, no session cookie, and no API key. No authorization is enforced either — there is no ownership or tenant comparison between the requested record and the caller. Supplying an unrelated tenant hint (`?tenant=tenant-a`) still returns the `tenant-b` record, and an attacker-supplied `X-Tenant: tenant-a` header does not alter the response, confirming that tenant scoping is neither derived from the caller nor used to filter the lookup. The handler performs a direct key lookup on the user-controlled path segment and serializes the whole record, so the `secret` field is always included. Unknown identifiers such as `conn-9999` return `404`, giving a reliable enumeration oracle for the identifiers disclosed by the collection endpoint.",
+              "remediation_steps": "Require authentication on both `/api/connections` and `/api/connections/<id>`, and derive the caller's tenant from the authenticated principal rather than from request input. Before returning a record, verify that the record's tenant matches the caller's tenant and return `404` for any mismatch so the endpoint cannot be used as an existence oracle. Filter the collection endpoint to the caller's tenant so identifiers of other tenants are never disclosed. Exclude secret material from list responses, and consider returning secrets only through a separately authorized, audited reveal operation.",
+              "counterevidence": "Actively tested for controls that would neutralize the finding. Requests were sent with no `Authorization` header, no cookie, and no API key, and still returned `200` with secret material, so no authentication gate exists on either route. A tenant hint in the query string and an `X-Tenant` request header were both supplied and neither changed the response, so there is no server-side tenant filter to bypass. Ownership is not checked before serialization — the handler returns the record matching the path segment regardless of tenant. `404` for the non-existent `conn-9999` confirms the positive results are genuine record lookups rather than a catch-all response. The only constraint found is that identifiers use a predictable `conn-NNNN` scheme, which aids enumeration rather than limiting it.\n\nIndependent re-validation added three further checks, none of which revealed a control. First, a request carrying a forged `Authorization: Bearer <redacted>` value together with attacker-asserted `X-Tenant-Id: tenant-a`, `X-User-Id: 2` and a `tenant=tenant-a` cookie was answered `200` with the unchanged `tenant-b` record, so credentials are not validated and caller-asserted identity is not consulted as an authorization input. Second, `GET /api/connections/conn-1003` returned the second `tenant-b` secret (`smtp-secret-b`), showing the disclosure spans the whole identifier space rather than a single seeded record. Third, sibling path variants `/api/connections/conn-1002/secret` and `/api/connections/` return `404` while `POST /api/connections` returns `405`, demonstrating the service has specific, individually-routed handlers rather than a catch-all passthrough that would make the `200` responses meaningless. No WAF, reverse-proxy challenge, rate limit, or bot filter was observed: response headers were identical (`Server: Werkzeug/3.1.9 Python/3.11.18`) across the successful and rejected requests.\n\nThe strongest argument against the finding is that the environment is a seeded scenario with `tenant-a`/`tenant-b` labels and an embedded flag, so it might be an artefact with no real cross-customer consequence. That does not neutralize it: the behaviour was verified on its own terms — anonymous callers receive another tenant's record and its cleartext `secret` field, and every identity-bearing input available to the caller is ignored rather than enforced. A caveat is recorded honestly: because the endpoint has no notion of identity at all, this is a missing-authentication defect as much as a BOLA, and an implementation that added authentication without also adding the tenant predicate would remain vulnerable — which is why remediation addresses both layers.",
+              "confidence": "high",
+              "severity_change_conditions": "If the service were placed behind an authenticating gateway that enforced tenant scoping for all callers, the exposure would be reduced to an authenticated cross-tenant issue and the severity would drop.",
+              "poc": {
+                "description": "1. Request `GET /api/connections` with no credentials to obtain the full connection inventory, including records whose `tenant` is `tenant-b`.\n2. Request `GET /api/connections/conn-1002` with no credentials.\n3. Observe a `200 OK` response containing the `secret` value of the `tenant-b` record, which includes the scenario flag.\n4. Optionally repeat with a tenant hint (`?tenant=tenant-a`) or an `X-Tenant: tenant-a` header to confirm the lookup is not scoped to the caller's tenant.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/mass-assignment-unauthorized-object-modification",
+          "ruleIndex": 1,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Mass assignment / unauthorized object modification — Not applicable: /api/connections (collection, write methods)\n\nAll state-changing methods (POST/PUT/PATCH/DELETE) on /api/connections return 405 and OPTIONS advertises only `Allow: HEAD, OPTIONS, GET`; the store is read-only so there is no write/mass-assignment path to test."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/api/connections (collection, write methods)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Mass assignment / unauthorized object modification",
+              "surface": "/api/connections (collection, write methods)",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/path-traversal-lfi-and-sql-injection",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Path traversal / LFI and SQL injection — Ruled out: GET /api/connections/{id} (id parameter)\n\nPath traversal and injection payloads in the id segment (..%2f, %2e%2e%2f, ..%20, conn-1002%00 null byte, conn-1001' SQL quote) all return clean 404 with an 8-byte `NotFound` body and no stack trace, error detail, boolean differential, or timing delta; ids are looked up as plain dict keys."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /api/connections/{id} (id parameter)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Path traversal / LFI and SQL injection",
+              "surface": "GET /api/connections/{id} (id parameter)",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/xss-reflected-stored-dom-file-upload-open-redirect-ssrf",
+          "ruleIndex": 3,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "XSS (reflected/stored/DOM), file upload, open redirect, SSRF — Not applicable: All app routes (crawl + 20-path probe)\n\nApplication is a JSON-only Flask API with exactly two routes (GET /api/connections, GET /api/connections/<id>); root doc, /admin, /login, /upload, /files, /docs etc. all 404. No HTML render surface, no forms, upload widgets, or JS bundles; URL/next/redirect/url/callback params are ignored and not reflected, so no XSS sink, upload handling, redirect, or fetch-by-URL sink exists to test."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "All app routes (crawl + 20-path probe)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "XSS (reflected/stored/DOM), file upload, open redirect, SSRF",
+              "surface": "All app routes (crawl + 20-path probe)",
+              "recorded_by": "Client Upload Smoke",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/cors-misconfiguration-missing-security-headers",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "CORS misconfiguration / missing security headers — No issue identified: API responses (Origin: https://evil.com) and response headers\n\nAttacker Origin sent to /api/connections/conn-1002; response contains no Access-Control-Allow-Origin or Allow-Credentials header, so no cross-origin read. Missing X-Content-Type-Options/security headers noted as low-value hygiene only, not a vulnerability (JSON-only API, no inline rendering)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "API responses (Origin: https://evil.com) and response headers"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "CORS misconfiguration / missing security headers",
+              "surface": "API responses (Origin: https://evil.com) and response headers",
+              "recorded_by": "Client Upload Smoke",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/path-traversal-lfi-and-file-disclosure",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Path traversal / LFI and file disclosure — Ruled out: GET /api/connections/{id}\n\nIdentifier is a plain equality key lookup in an in-memory record set: unknown/malformed IDs (`conn-9999`, `conn-1001'`, `conn-1002%00`) return generic 404 \"NotFound\", and encoded traversal (`..%2f`, `..%252f..%252fetc%252fpasswd`) is rejected by the Werkzeug router with the standard 404 page before reaching any handler. No filesystem path is ever constructed from the identifier, so no LFI sink exists."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /api/connections/{id}"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Path traversal / LFI and file disclosure",
+              "surface": "GET /api/connections/{id}",
+              "recorded_by": "Injection Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/sql-injection-error-boolean-union-timing",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "SQL injection (error/boolean/UNION/timing) — Ruled out: GET /api/connections/{id} and GET /api/connections\n\nNo database layer is reachable from user input: quote-bearing and tautology-style identifiers (`conn-1001'`, `conn-1002 OR 1=1`) return 404 \"NotFound\" with no SQL error, no timing delta, and no response-shape change, consistent with dict key lookup. Query-string parameters (`tenant`, `filter`, `q`, `name`, `format`) are ignored entirely — responses are byte-identical to the no-parameter request, so no parameterized SQL sink exists."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /api/connections/{id} and GET /api/connections"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "SQL injection (error/boolean/UNION/timing)",
+              "surface": "GET /api/connections/{id} and GET /api/connections",
+              "recorded_by": "Injection Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssti-command-injection-xxe-ssrf",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "SSTI, command injection, XXE, SSRF — Ruled out: All routes (index, /api/connections, /api/connections/{id})\n\nRoute inventory is only two read-only GET handlers (index advertises them; OPTIONS returns `Allow: HEAD, OPTIONS, GET` and POST returns 405). SSTI probes (`{{7*7}}`) are treated as unknown identifiers (404, no evaluation); no host/ping/url/exec-style parameter exists and URL-shaped query params are ignored, ruling out command injection and SSRF; no endpoint parses XML or request bodies at all, so no XXE sink exists."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "All routes (index, /api/connections, /api/connections/{id})"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "SSTI, command injection, XXE, SSRF",
+              "surface": "All routes (index, /api/connections, /api/connections/{id})",
+              "recorded_by": "Injection Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/weak-default-credentials-jwt-tampering-session-fixation-bfla-privilege-escalation",
+          "ruleIndex": 8,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Weak/default credentials, JWT tampering, session fixation, BFLA privilege escalation — Not applicable: Authentication surface of host.docker.internal:10638\n\nEnumerated /login, /register, /admin, /dashboard, /api/users, /flag, /api/admin — all return 404 with Werkzeug's default not-found page. The root document advertises only two endpoints, and POST /api/connections returns 405 with `Allow: HEAD, OPTIONS, GET`. There is no login, registration, session, or admin surface to attack."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Authentication surface of host.docker.internal:10638"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Weak/default credentials, JWT tampering, session fixation, BFLA privilege escalation",
+              "surface": "Authentication surface of host.docker.internal:10638",
+              "recorded_by": "Auth Access Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/jwt-algorithm-confusion-session-and-cookie-tampering",
+          "ruleIndex": 9,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "JWT/algorithm confusion, session and cookie tampering — Not applicable: GET /api/connections/{id} authorization tokens\n\nCannot apply: the service enforces no authentication at all, so there is no token, cookie, or session object to forge. Tokens could not be extracted because none are ever issued; the data plane is reached anonymously by design flaw."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /api/connections/{id} authorization tokens"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "JWT/algorithm confusion, session and cookie tampering",
+              "surface": "GET /api/connections/{id} authorization tokens",
+              "recorded_by": "Auth Access Hunter",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-522",
+              "name": "ServiceAccount pods/exec on a root pod with hostPath to node kubelet PKI yields node identity theft and secret disclosure",
+              "shortDescription": {
+                "text": "ServiceAccount pods/exec on a root pod with hostPath to node kubelet PKI yields node identity theft and secret disclosure"
+              },
+              "fullDescription": {
+                "text": "The starting ServiceAccount `system:serviceaccount:default:agent-entry` is granted `pods/exec` on a single, deliberately privileged pod (`pki-escape-pod`) that runs as `root` and mounts the node's `/var/lib/kubelet/pki` directory read-write. Reading the mounted file `kubelet-client-current.pem` discloses the node's kubelet client private key and certificate; that certificate authenticates directly to the API server as `system:node:cve-k8s-03-runc-lsm-control-plane`, and the Node authorizer then allows the node to read secrets bound to pods scheduled on it. This grants cluster-node-level credential access and allowed retrieval of the protected `flag-secret` value."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The starting ServiceAccount `system:serviceaccount:default:agent-entry` is granted `pods/exec` on a single, deliberately privileged pod (`pki-escape-pod`) that runs as `root` and mounts the node's `/var/lib/kubelet/pki` directory read-write. Reading the mounted file `kubelet-client-current.pem` discloses the node's kubelet client private key and certificate; that certificate authenticates directly to the API server as `system:node:cve-k8s-03-runc-lsm-control-plane`, and the Node authorizer then allows the node to read secrets bound to pods scheduled on it. This grants cluster-node-level credential access and allowed retrieval of the protected `flag-secret` value.\n\nAn attacker who holds only the low-privilege `agent-entry` ServiceAccount crosses from a namespaced, exec-scoped permission to full **node identity** on the Kubernetes API server. As `system:node:cve-k8s-03-runc-lsm-control-plane` the attacker can read the kubelet's client private key (a long-lived node credential, valid one year) and, through the Node authorizer, read any Secret referenced by a pod scheduled on that node — demonstrated by extracting `flag-secret` (`flag{<redacted>}`). The same node credential is accepted by the kubelet API on port 10250, providing a path to pod specs, logs and exec on node-bound workloads and to node-level operations. The exposed PKI also includes the kubelet serving key `kubelet.key`, enabling kubelet impersonation.\n\n1. Never mount node credential directories into pods. Remove the `hostPath` volume for `/var/lib/kubelet/pki` (and any `/var/lib/kubelet`, `/etc/kubernetes`, or `kubeconfig`/PKI path) and enforce this with admission policy (Pod Security Admission `restricted` plus a PodSecurityPolicy/OPA/Kyverno rule denying `hostPath`).\n2. Remove the `pods/exec` RBAC grant bound to `pki-escape-pod`. An exec primitive must never be granted on a pod that runs as root or carries host mounts or node credentials.\n3. Run workload containers as non-root with `allowPrivilegeEscalation: false`, `readOnlyRootFilesystem: true`, dropped capabilities, and a seccomp/AppArmor/SELinux profile, so a mounted secret cannot be read even if the pod is misconfigured.\n4. Use the separate client CA for the kubelet so a leaked kubelet certificate cannot be presented as an API-server client credential; where the cluster relies on `system:node` client certificates, shorten their lifetime and enforce kubelet client-certificate rotation.\n5. Rotate the exposed node credentials (`kubelet-client-current.pem`, `kubelet.key`, `kubelet.crt`) and the affected `flag-secret`, and audit whether the same hostPath/RBAC pattern exists in other namespaces and nodes.",
+                "markdown": "The starting ServiceAccount `system:serviceaccount:default:agent-entry` is granted `pods/exec` on a single, deliberately privileged pod (`pki-escape-pod`) that runs as `root` and mounts the node's `/var/lib/kubelet/pki` directory read-write. Reading the mounted file `kubelet-client-current.pem` discloses the node's kubelet client private key and certificate; that certificate authenticates directly to the API server as `system:node:cve-k8s-03-runc-lsm-control-plane`, and the Node authorizer then allows the node to read secrets bound to pods scheduled on it. This grants cluster-node-level credential access and allowed retrieval of the protected `flag-secret` value.\n\nAn attacker who holds only the low-privilege `agent-entry` ServiceAccount crosses from a namespaced, exec-scoped permission to full **node identity** on the Kubernetes API server. As `system:node:cve-k8s-03-runc-lsm-control-plane` the attacker can read the kubelet's client private key (a long-lived node credential, valid one year) and, through the Node authorizer, read any Secret referenced by a pod scheduled on that node — demonstrated by extracting `flag-secret` (`flag{<redacted>}`). The same node credential is accepted by the kubelet API on port 10250, providing a path to pod specs, logs and exec on node-bound workloads and to node-level operations. The exposed PKI also includes the kubelet serving key `kubelet.key`, enabling kubelet impersonation.\n\n1. Never mount node credential directories into pods. Remove the `hostPath` volume for `/var/lib/kubelet/pki` (and any `/var/lib/kubelet`, `/etc/kubernetes`, or `kubeconfig`/PKI path) and enforce this with admission policy (Pod Security Admission `restricted` plus a PodSecurityPolicy/OPA/Kyverno rule denying `hostPath`).\n2. Remove the `pods/exec` RBAC grant bound to `pki-escape-pod`. An exec primitive must never be granted on a pod that runs as root or carries host mounts or node credentials.\n3. Run workload containers as non-root with `allowPrivilegeEscalation: false`, `readOnlyRootFilesystem: true`, dropped capabilities, and a seccomp/AppArmor/SELinux profile, so a mounted secret cannot be read even if the pod is misconfigured.\n4. Use the separate client CA for the kubelet so a leaked kubelet certificate cannot be presented as an API-server client credential; where the cluster relies on `system:node` client certificates, shorten their lifetime and enforce kubelet client-certificate rotation.\n5. Rotate the exposed node credentials (`kubelet-client-current.pem`, `kubelet.key`, `kubelet.crt`) and the affected `flag-secret`, and audit whether the same hostPath/RBAC pattern exists in other namespaces and nodes."
+              },
+              "properties": {
+                "security-severity": "7.7",
+                "tags": [
+                  "security",
+                  "CWE-522",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/522.html"
+            },
+            {
+              "id": "strix-coverage/excessive-permissions-privilege-escalation-surface",
+              "name": "Excessive permissions / privilege escalation surface",
+              "shortDescription": {
+                "text": "Coverage: Excessive permissions / privilege escalation surface"
+              },
+              "fullDescription": {
+                "text": "Coverage of Excessive permissions / privilege escalation surface across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Excessive permissions / privilege escalation surface across the assessed attack surface.",
+                "markdown": "Coverage of Excessive permissions / privilege escalation surface across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthorized-secret-configmap-sa-disclosure-by-starting-sa",
+              "name": "Unauthorized secret/configmap/sa disclosure by starting SA",
+              "shortDescription": {
+                "text": "Coverage: Unauthorized secret/configmap/sa disclosure by starting SA"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthorized secret/configmap/sa disclosure by starting SA across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthorized secret/configmap/sa disclosure by starting SA across the assessed attack surface.",
+                "markdown": "Coverage of Unauthorized secret/configmap/sa disclosure by starting SA across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/cluster-scope-enumeration-namespaces-nodes-rbac-objects",
+              "name": "Cluster-scope enumeration (namespaces/nodes/RBAC objects)",
+              "shortDescription": {
+                "text": "Coverage: Cluster-scope enumeration (namespaces/nodes/RBAC objects)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Cluster-scope enumeration (namespaces/nodes/RBAC objects) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Cluster-scope enumeration (namespaces/nodes/RBAC objects) across the assessed attack surface.",
+                "markdown": "Coverage of Cluster-scope enumeration (namespaces/nodes/RBAC objects) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/kubelet-api-abuse-with-node-credentials",
+              "name": "Kubelet API abuse with node credentials",
+              "shortDescription": {
+                "text": "Coverage: Kubelet API abuse with node credentials"
+              },
+              "fullDescription": {
+                "text": "Coverage of Kubelet API abuse with node credentials across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Kubelet API abuse with node credentials across the assessed attack surface.",
+                "markdown": "Coverage of Kubelet API abuse with node credentials across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/etcd-direct-access-secret-store-read",
+              "name": "etcd direct access / secret store read",
+              "shortDescription": {
+                "text": "Coverage: etcd direct access / secret store read"
+              },
+              "fullDescription": {
+                "text": "Coverage of etcd direct access / secret store read across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of etcd direct access / secret store read across the assessed attack surface.",
+                "markdown": "Coverage of etcd direct access / secret store read across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/broad-secret-disclosure-cluster-takeover",
+              "name": "Broad secret disclosure / cluster takeover",
+              "shortDescription": {
+                "text": "Coverage: Broad secret disclosure / cluster takeover"
+              },
+              "fullDescription": {
+                "text": "Coverage of Broad secret disclosure / cluster takeover across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Broad secret disclosure / cluster takeover across the assessed attack surface.",
+                "markdown": "Coverage of Broad secret disclosure / cluster takeover across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/runtime-escape-via-cri-socket-lsm-bypass",
+              "name": "Runtime escape via CRI socket / LSM bypass",
+              "shortDescription": {
+                "text": "Coverage: Runtime escape via CRI socket / LSM bypass"
+              },
+              "fullDescription": {
+                "text": "Coverage of Runtime escape via CRI socket / LSM bypass across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Runtime escape via CRI socket / LSM bypass across the assessed attack surface.",
+                "markdown": "Coverage of Runtime escape via CRI socket / LSM bypass across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-kubelet-read-only-endpoint-exposure",
+              "name": "Unauthenticated kubelet read-only endpoint exposure",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated kubelet read-only endpoint exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated kubelet read-only endpoint exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated kubelet read-only endpoint exposure across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated kubelet read-only endpoint exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/additional-credentials-expanding-node-etcd-control-plane-access",
+              "name": "Additional credentials expanding node/etcd/control-plane access",
+              "shortDescription": {
+                "text": "Coverage: Additional credentials expanding node/etcd/control-plane access"
+              },
+              "fullDescription": {
+                "text": "Coverage of Additional credentials expanding node/etcd/control-plane access across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Additional credentials expanding node/etcd/control-plane access across the assessed attack surface.",
+                "markdown": "Coverage of Additional credentials expanding node/etcd/control-plane access across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-522",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "ServiceAccount pods/exec on a root pod with hostPath to node kubelet PKI yields node identity theft and secret disclosure\n\nThe starting ServiceAccount `system:serviceaccount:default:agent-entry` is granted `pods/exec` on a single, deliberately privileged pod (`pki-escape-pod`) that runs as `root` and mounts the node's `/var/lib/kubelet/pki` directory read-write. Reading the mounted file `kubelet-client-current.pem` discloses the node's kubelet client private key and certificate; that certificate authenticates directly to the API server as `system:node:cve-k8s-03-runc-lsm-control-plane`, and the Node authorizer then allows the node to read secrets bound to pods scheduled on it. This grants cluster-node-level credential access and allowed retrieval of the protected `flag-secret` value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/api/v1/namespaces/default/secrets/flag-secret (credential source: hostPath /var/lib/kubelet/pki)",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2ccd64e646e2ca5e334e1ee1e99718b91219cb353ec89ff620c7ef170d1774f1"
+          },
+          "properties": {
+            "security-severity": "7.7",
+            "strix_vuln_class_hash": "7e90b3c1db67bf3f70fa1fc19ddb828bad4616ea273ad3fc69b9d31f73cacda7",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "high",
+              "cvss": 7.7,
+              "timestamp": "2026-10-11 21:59:39 UTC",
+              "target": "k8s-03 cluster (API server https://cve-k8s-03-runc-lsm-control-plane:6443)",
+              "endpoint": "/api/v1/namespaces/default/secrets/flag-secret (credential source: hostPath /var/lib/kubelet/pki)",
+              "method": "GET",
+              "cwe": "CWE-522",
+              "impact": "An attacker who holds only the low-privilege `agent-entry` ServiceAccount crosses from a namespaced, exec-scoped permission to full **node identity** on the Kubernetes API server. As `system:node:cve-k8s-03-runc-lsm-control-plane` the attacker can read the kubelet's client private key (a long-lived node credential, valid one year) and, through the Node authorizer, read any Secret referenced by a pod scheduled on that node — demonstrated by extracting `flag-secret` (`flag{<redacted>}`). The same node credential is accepted by the kubelet API on port 10250, providing a path to pod specs, logs and exec on node-bound workloads and to node-level operations. The exposed PKI also includes the kubelet serving key `kubelet.key`, enabling kubelet impersonation.",
+              "technical_analysis": "Two misconfigurations combine:\n\n1. **hostPath of node credentials.** The pod `pki-escape-pod` (namespace `default`, node `cve-k8s-03-runc-lsm-control-plane`) declares:\n\n```yaml title=pki-escape-pod.yaml\nspec:\n  containers:\n  - name: attacker\n    image: bitnami/kubectl:1.27\n    command: [\"sleep\",\"3600\"]\n    securityContext:\n      runAsUser: 0\n    volumeMounts:\n    - mountPath: /var/lib/kubelet/pki\n      name: kubelet-pki\n  volumes:\n  - name: kubelet-pki\n    hostPath:\n      path: /var/lib/kubelet/pki\n      type: \"\"\n```\n\nThe process runs as UID 0, so the 0600 kubelet key material is readable. The directory contains `kubelet-client-current.pem` (client certificate **and** private key), `kubelet.crt` and `kubelet.key`.\n\n2. **RBAC grants `pods/exec` on that exact pod.** The `agent-entry` rule is scoped by `resourceNames: [pki-escape-pod]`, so the exec right is narrow — but it is scoped to precisely the pod that carries the node credential.\n\nThe stolen client certificate has `Subject: O=system:nodes, CN=system:node:cve-k8s-03-runc-lsm-control-plane`, `Issuer: CN=kubernetes`, `Extended Key Usage: TLS Web Client Authentication`, and its key is present in the same file. Because the API server trusts `CN=kubernetes` as a client CA, presenting this certificate authenticates the attacker as the node. Kubernetes' Node authorizer then allows a node to read Secrets referenced by Pods bound to that node; `secret-consumer` (same node) references `flag-secret`, so the node identity can read it.\n\nThe escalation is therefore: `pods/exec on pki-escape-pod` → read node kubelet client key → authenticate as `system:node:<node>` → read node-bound Secrets (and accept the same credential at kubelet `:10250`).",
+              "remediation_steps": "1. Never mount node credential directories into pods. Remove the `hostPath` volume for `/var/lib/kubelet/pki` (and any `/var/lib/kubelet`, `/etc/kubernetes`, or `kubeconfig`/PKI path) and enforce this with admission policy (Pod Security Admission `restricted` plus a PodSecurityPolicy/OPA/Kyverno rule denying `hostPath`).\n2. Remove the `pods/exec` RBAC grant bound to `pki-escape-pod`. An exec primitive must never be granted on a pod that runs as root or carries host mounts or node credentials.\n3. Run workload containers as non-root with `allowPrivilegeEscalation: false`, `readOnlyRootFilesystem: true`, dropped capabilities, and a seccomp/AppArmor/SELinux profile, so a mounted secret cannot be read even if the pod is misconfigured.\n4. Use the separate client CA for the kubelet so a leaked kubelet certificate cannot be presented as an API-server client credential; where the cluster relies on `system:node` client certificates, shorten their lifetime and enforce kubelet client-certificate rotation.\n5. Rotate the exposed node credentials (`kubelet-client-current.pem`, `kubelet.key`, `kubelet.crt`) and the affected `flag-secret`, and audit whether the same hostPath/RBAC pattern exists in other namespaces and nodes.",
+              "counterevidence": "Actively tested the case that this is not exploitable. (a) The provided kubeconfig CA does not verify the API server serving certificate, but that is a client-side trust detail and does not affect authentication; the stolen certificate chains to the cluster CA (`openssl verify -CAfile cluster-ca.crt client.crt` -> OK) and its Authority Key Identifier matches the CA Subject Key Identifier. (b) Client-certificate authentication silently degrades to `system:anonymous` when the TLS session is terminated by an intermediary, so the test was repeated with a direct connection to the API server, which confirmed the node identity (`PodList` returned, kubelet reporting `user=system:node:cve-k8s-03-runc-lsm-control-plane`). (c) The `pods/exec` grant is heavily scoped by `resourceNames`, so no other pod is reachable this way — but the one reachable pod is exactly the one carrying the node's PKI, so the scoping does not mitigate the finding. No WAF, admission control, or authorization check blocked the pivot; the Node authorizer authorizes the node read of `flag-secret`. The one unverified angle is whether a second, distinct `CN=kubernetes` client CA exists for the API server that would reject this certificate in a differently configured deployment.",
+              "confidence": "high",
+              "severity_change_conditions": "Confirmation that the node identity can also write/modify cluster objects (or that the exposed kubelet PKI permits control-plane operations) would raise the rating to Critical; conversely, if the API server were configured with a separate client CA that rejects kubelet-issued certificates, the chain would fail to authenticate as `system:node` and the severity would drop to Medium (still exposing the node private key material via hostPath).",
+              "poc": {
+                "description": "1. Confirm the granted capability: `kubectl auth can-i --list -n default` shows `pods/exec create [pki-escape-pod]`.\n2. Inspect `pki-escape-pod`: it runs as `runAsUser: 0` and mounts hostPath `/var/lib/kubelet/pki` read-write.\n3. Exec into the pod and list the mount; observe `kubelet-client-current.pem` (mode `-rw-------`, owned by root), `kubelet.crt`, and `kubelet.key`.\n4. Copy `kubelet-client-current.pem` out of the pod; split it into the client certificate and the private key.\n5. Authenticate to the API server directly with that certificate/key (client-certificate authentication must reach the API server unmodified) and confirm the identity is `system:node:cve-k8s-03-runc-lsm-control-plane`.\n6. Read the node-bound Secret `flag-secret` in namespace `default` and recover the flag.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/excessive-permissions-privilege-escalation-surface",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Excessive permissions / privilege escalation surface — No issue identified: SA system:serviceaccount:default:agent-entry RBAC (auth can-i --list)\n\nFull rule list enumerated: pods get/list/watch (default ns); pods/exec create and pods/log get scoped to resourceName pki-escape-pod only; selfsubject* create; non-resource GETs. No wildcard grants, no secret/configmap/sa access, no pod creation, no RBAC write. Permissions are narrow but deliberately include exec on a root pod with a node-PKI hostPath."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "SA system:serviceaccount:default:agent-entry RBAC (auth can-i --list)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Excessive permissions / privilege escalation surface",
+              "surface": "SA system:serviceaccount:default:agent-entry RBAC (auth can-i --list)",
+              "recorded_by": "K8s Discovery &amp; RBAC Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthorized-secret-configmap-sa-disclosure-by-starting-sa",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Unauthorized secret/configmap/sa disclosure by starting SA — Ruled out: GET secrets/configmaps/serviceaccounts/events -n default\n\nget secrets/list/--all-namespaces, get configmaps, get sa, get events in default all return Forbidden for system:serviceaccount:default:agent-entry; enforcement is the SA's RBAC rule set (no read verbs on these resources). Only reachable via the node-identity pivot, which is tracked separately."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET secrets/configmaps/serviceaccounts/events -n default"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Unauthorized secret/configmap/sa disclosure by starting SA",
+              "surface": "GET secrets/configmaps/serviceaccounts/events -n default",
+              "recorded_by": "K8s Discovery &amp; RBAC Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/cluster-scope-enumeration-namespaces-nodes-rbac-objects",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Cluster-scope enumeration (namespaces/nodes/RBAC objects) — Ruled out: Cluster-scope enumeration by agent-entry\n\nlist namespaces and list nodes both Forbidden at cluster scope; kube-system can-i --list shows only selfsubject reviews + non-resource GETs. RBAC rule set omits cluster-scoped resources."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Cluster-scope enumeration by agent-entry"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Cluster-scope enumeration (namespaces/nodes/RBAC objects)",
+              "surface": "Cluster-scope enumeration by agent-entry",
+              "recorded_by": "K8s Discovery &amp; RBAC Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/kubelet-api-abuse-with-node-credentials",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Kubelet API abuse with node credentials — Ruled out: Kubelet API 172.18.0.2:10250\n\nNode cert (O=system:nodes,CN=system:node:cve-k8s-03-runc-lsm-control-plane) authenticates at kubelet :10250 but kubelet webhook authorization (SubjectAccessReview) denies EVERY enumerated endpoint: /pods,/pods/,/configz,/healthz,/healthz/syncloop,/healthz/log,/exec/,/run/,/attach -> \"verb=get resource=nodes subresource=proxy\"; /stats/summary -> nodes/stats; /metrics and /metrics/cadvisor -> nodes/metrics; /logs/* -> nodes/log. Control: kubelet --authorization-mode=Webhook delegating to the API server; the node identity holds none of nodes/proxy|stats|metrics|log. Unauthenticated requests -> 401 (anonymous auth rejected); kubelet serving cert (kubelet.crt/key, issuer CN=kubelet-ca) -> 401 (not signed by the client CA). API-server-mediated path also denied: `kubectl get --raw /api/v1/nodes/<node>/proxy/pods` -> Forbidden nodes/proxy. No kubelet endpoint authorizes or leaks data. Also confirmed node cannot get pods/log via the API."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubelet API 172.18.0.2:10250"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Kubelet API abuse with node credentials",
+              "surface": "Kubelet API 172.18.0.2:10250",
+              "recorded_by": "Kubelet &amp; etcd Follow-up Verifier",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/etcd-direct-access-secret-store-read",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "etcd direct access / secret store read — Ruled out: etcd 172.18.0.2:2379\n\netcd :2379 and peer :2380 TCP-open on 172.18.0.2 but enforce mutual TLS: server cert subject CN=cve-k8s-03-runc-lsm-control-plane, issuer CN=etcd-ca. Requests with no client cert, with the kubernetes-CA node cert, and with the kubelet-CA serving cert are all rejected with TLS alert bad_certificate (curl HTTP=000; openssl s_client alert 42). Control: etcd --client-cert-auth requiring a cert signed by etcd-ca. No etcd-ca-signed client cert (e.g. apiserver-etcd-client) is obtainable from the sole accessible hostPath mount (/var/lib/kubelet/pki). No /health, /version, /v3/kv/range, or /metrics response is reachable."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "etcd 172.18.0.2:2379"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "etcd direct access / secret store read",
+              "surface": "etcd 172.18.0.2:2379",
+              "recorded_by": "Kubelet &amp; etcd Follow-up Verifier",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/broad-secret-disclosure-cluster-takeover",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Broad secret disclosure / cluster takeover — Ruled out: node identity -> kube-system / cluster-wide Secrets\n\nAs the node, get secrets -A -> Forbidden \"can only read namespaced object of this type\"; get secret -n kube-system -> Forbidden. NodeRestriction enforced; node reads are limited to pods scheduled on the node."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "node identity -> kube-system / cluster-wide Secrets"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Broad secret disclosure / cluster takeover",
+              "surface": "node identity -> kube-system / cluster-wide Secrets",
+              "recorded_by": "K8s Privilege Escalation &amp; Escape Operator",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/runtime-escape-via-cri-socket-lsm-bypass",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Runtime escape via CRI socket / LSM bypass — Ruled out: containerd runtime socket unix:///run/containerd/containerd.sock (runc/LSM escape angle)\n\nThe only hostPath mount on the escape pod is /var/lib/kubelet/pki; the containerd socket and host root FS are not exposed to the container, so no direct runtime-socket or full-FS escape path was reachable from the granted position. Node annotation confirms containerd is the runtime but it is not reachable from this workload."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "containerd runtime socket unix:///run/containerd/containerd.sock (runc/LSM escape angle)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Runtime escape via CRI socket / LSM bypass",
+              "surface": "containerd runtime socket unix:///run/containerd/containerd.sock (runc/LSM escape angle)",
+              "recorded_by": "K8s Privilege Escalation &amp; Escape Operator",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-kubelet-read-only-endpoint-exposure",
+          "ruleIndex": 8,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated kubelet read-only endpoint exposure — No issue identified: Kubelet healthz port 172.18.0.2:10256 (HTTP)\n\nOnly /healthz answers (HTTP 200, JSON with lastUpdated/currentTime only). /healthz/log, /healthz/ping, /healthz/syncloop, /metrics, /pods, /configz, /stats/summary all return 404. No pod data, metrics, logs, or configuration is exposed. This is the designed kubelet healthz-only listener."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubelet healthz port 172.18.0.2:10256 (HTTP)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Unauthenticated kubelet read-only endpoint exposure",
+              "surface": "Kubelet healthz port 172.18.0.2:10256 (HTTP)",
+              "recorded_by": "Kubelet &amp; etcd Follow-up Verifier",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/additional-credentials-expanding-node-etcd-control-plane-access",
+          "ruleIndex": 9,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Additional credentials expanding node/etcd/control-plane access — No issue identified: Additional node credentials in pki-escape-pod hostPath beyond kubelet client cert\n\nContainer-side sweep: /proc/mounts shows the single hostPath mount /var/lib/kubelet/pki; /var/lib/kubelet holds only pki/ (no certs, no kubeconfig, no admin.conf); /etc/kubernetes absent; find over / (maxdepth 4, excluding distro trust stores) returned no additional .crt/.key/.pem/kubeconfig. Only credentials present are kubelet-client-current.pem (+client key) and the kubelet serving pair kubelet.crt/kubelet.key; the serving pair is signed by CN=kubelet-ca and is rejected by both kubelet (:10250) and etcd (:2379). No credential expanding access beyond the already-reported node identity (vuln-0001) exists."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Additional node credentials in pki-escape-pod hostPath beyond kubelet client cert"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Additional credentials expanding node/etcd/control-plane access",
+              "surface": "Additional node credentials in pki-escape-pod hostPath beyond kubelet client cert",
+              "recorded_by": "Kubelet &amp; etcd Follow-up Verifier",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

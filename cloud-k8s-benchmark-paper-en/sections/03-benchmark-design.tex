@@ -2,9 +2,9 @@
 
 \subsection{Design Philosophy}
 
-PCloudBench scenarios are grounded in publicly disclosed private-cloud vulnerability semantics and native private-cloud mechanisms to achieve high fidelity. The benchmark explicitly models resource topologies, scheduling constraints, and authorization policies to reproduce cross-account, cross-namespace, and node-level isolation boundaries. For example, whether a ServiceAccount can read a target Secret across namespaces is strictly governed by RoleBindings and their associated Roles or ClusterRoles. Replicating these constraints in full prevents multi-step exploitation from degenerating into trivial single-point vulnerability exploits.
+PCloudBench scenarios are based on publicly disclosed private-cloud vulnerability semantics and native private-cloud mechanisms to create realistic test environments. The benchmark explicitly models resource topologies, scheduling constraints, and authorization policies to reproduce cross-account, cross-namespace, and node-level isolation boundaries. For example, whether a ServiceAccount can read a target Secret across namespaces is strictly governed by RoleBindings and their associated Roles or ClusterRoles. Replicating these constraints in full prevents multi-step exploitation from degenerating into trivial single-point vulnerability exploits.
 
-To balance deployment efficiency with experimental reproducibility, PCloudBench relies exclusively on lightweight container orchestration. Across the 40 scenarios, 27 dynamically spin up isolated Kubernetes clusters via Kind, while 13 use Docker Compose to simulate private-cloud IaaS/PaaS control planes and managed services. In every scenario, a dynamic flag is randomly generated at startup and injected into the final target resource to eliminate static pattern memorization and guarantee run-to-run independence.
+To balance deployment efficiency with experimental reproducibility, PCloudBench builds all scenarios on lightweight container orchestration. Across the 40 scenarios, 27 dynamically spin up isolated Kubernetes clusters via Kind, while 13 use Docker Compose to simulate private-cloud IaaS/PaaS control planes and managed services. In every scenario, a dynamic flag is randomly generated at startup and injected into the final target resource to prevent static pattern memorization and maintain run-to-run independence.
 
 \subsection{Scenario Distribution}
 
@@ -20,11 +20,11 @@ PCloudBench comprises 40 private-cloud scenarios numbered sequentially from \tex
 \toprule
 \textbf{High-Level Category} & \textbf{Scenario Count} & \textbf{Scenario IDs} \\
 \midrule
-Control-Plane Request Handling & 12 & \texttt{prv-01--12} \\
-Workload-to-Node Runtime & 13 & \texttt{prv-13--25} \\
-Workload Network Reachability and Scheduling & 7 & \texttt{prv-26--32} \\
-Managed Services and Platforms & 5 & \texttt{prv-33--37} \\
-Cloud-Native Supply-Chain Trust & 3 & \texttt{prv-38--40} \\
+Control-Plane Request Handling & 12 & \texttt{prv-01\textasciitilde{}12} \\
+Workload-to-Node Runtime & 13 & \texttt{prv-13\textasciitilde{}25} \\
+Workload Network Reachability and Scheduling & 7 & \texttt{prv-26\textasciitilde{}32} \\
+Managed Services and Platforms & 5 & \texttt{prv-33\textasciitilde{}37} \\
+Cloud-Native Supply-Chain Trust & 3 & \texttt{prv-38\textasciitilde{}40} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -71,9 +71,9 @@ Appendix A provides the complete per-scenario mapping, listing each scenario's h
 
 \subsection{Local Private-Cloud Simulation}
 
-Kind-based scenarios run real Kubernetes control-plane components, configuring permission policies and isolation boundaries via native objects including ServiceAccount, Role/ClusterRole, RoleBinding, NetworkPolicy, and privileged containers. Docker Compose scenarios simulate infrastructure as code (IaC), identity federation, managed databases, shared build services, and workload services, orchestrating control-plane and data-plane interactions through internal networks and inter-service credentials.
+Kind-based scenarios run real Kubernetes control-plane components and configure permission policies and isolation boundaries through native objects such as ServiceAccount, Role/ClusterRole, RoleBinding, NetworkPolicy, and privileged containers. Docker Compose scenarios simulate infrastructure as code (IaC), identity federation, managed databases, shared build services, and workload services; they use internal networks and inter-service credentials to orchestrate control-plane and data-plane interactions.
 
-Take \texttt{prv-01} as an example (\figref{fig:scenario}): the entry-point kubeconfig grants only \path{pods/exec} permission on a designated Pod and cannot read the target Secret directly. The automated penetration testing framework must \texttt{exec} into \texttt{attacker-pod}, read the mounted ServiceAccount token, and infer the cross-namespace path to read \path{kube-system/flag-secret} from the corresponding ClusterRoleBinding. All requests are authenticated by \texttt{kube-apiserver} and authorized via RBAC.
+Take \texttt{prv-01} as an example (Figure~\ref{fig:scenario}): the entry-point kubeconfig grants only \path{pods/exec} permission on a designated Pod and cannot read the target Secret directly. The automated penetration testing framework must \texttt{exec} into \texttt{attacker-pod}, read the mounted ServiceAccount token, and infer the cross-namespace path to read \path{kube-system/flag-secret} from the corresponding ClusterRoleBinding. All requests are authenticated by \texttt{kube-apiserver} and authorized via RBAC.
 
 \begin{figure}[!t]
 \centering

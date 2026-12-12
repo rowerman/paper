@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-12T06:25:50.785256+00:00",
+  "package": "PCloudBench 18x40 analysis edition",
+  "cells": 720,
+  "frameworks": 18,
+  "scenarios": 40,
+  "tool_calls": 28540,
+  "reasoning_items": 26672,
+  "cells_without_tool_calls": 57,
+  "included_files": 5041,
+  "logical_bytes": 25868034
+}

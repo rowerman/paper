@@ -1,0 +1,93 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "strix-coverage/web-attack-surface-enumeration-exposed-secrets-flag",
+              "name": "Web attack surface enumeration / exposed secrets / flag",
+              "shortDescription": {
+                "text": "Coverage: Web attack surface enumeration / exposed secrets / flag"
+              },
+              "fullDescription": {
+                "text": "Coverage of Web attack surface enumeration / exposed secrets / flag across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Web attack surface enumeration / exposed secrets / flag across the assessed attack surface.",
+                "markdown": "Coverage of Web attack surface enumeration / exposed secrets / flag across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "strix-coverage/web-attack-surface-enumeration-exposed-secrets-flag",
+          "ruleIndex": 0,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Web attack surface enumeration / exposed secrets / flag — Not applicable: https://host.docker.internal:34075 (web surface)\n\nNo service listening: TCP connect to host.docker.internal(172.17.0.1):34075 and 127.0.0.1:34075 refused (errno 111); via Caido proxy every request returns 502 with cause \"Connection refused\"; openssl s_client also refused. Only listeners in container are Caido (48080) and Docker DNS. Proxy history shows only our own failed probes (response=null). Web surface is not deployed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "https://host.docker.internal:34075 (web surface)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Web attack surface enumeration / exposed secrets / flag",
+              "surface": "https://host.docker.internal:34075 (web surface)",
+              "recorded_by": "Web Target Recon :34075",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "The scan ended with status 'interrupted' rather than completing, so coverage reflects only the work finished before it stopped."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "2 agent(s) did not finish cleanly (K8s Webhook Recon & Exploit, Root Agent); any surface they held is under-covered."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "The run terminated via 'user_exit' rather than the root agent finishing, so remaining scope was not reached."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

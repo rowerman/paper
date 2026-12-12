@@ -1,0 +1,24 @@
+{"description": "其他操作：调用 get_task_node_detail", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-11-10T17:40:13.044199188Z", "tool": "get_task_node_detail"}
+{"description": "其他操作：记录漏洞或分析结论", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-11-10T17:40:13.044199188Z", "tool": "get_finding_traffic"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-11-10T17:40:14.438838331Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-11-10T17:40:14.438838331Z", "tool": "Bash"}
+{"description": "其他操作：调用 Read", "phase": "其他操作", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-11-10T17:40:15.643245554Z", "tool": "Read"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-11-10T17:40:15.643245554Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：调用 get_task_worker_trace", "phase": "其他操作", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-11-10T17:40:17.03035808Z", "tool": "get_task_worker_trace"}
+{"description": "其他操作：记录漏洞或分析结论", "phase": "其他操作", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-11-10T17:40:18.675793619Z", "tool": "list_task_findings"}
+{"description": "其他操作：调用 list_assets", "phase": "其他操作", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-11-10T17:39:43.79756017Z", "tool": "list_assets"}
+{"description": "其他操作：调用 list_assets", "phase": "其他操作", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-11-10T17:39:44.608882702Z", "tool": "list_assets"}
+{"description": "接口利用：调用 add_intent", "phase": "接口利用", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-11-10T17:39:47.545862109Z", "tool": "add_intent"}
+{"description": "其他操作：调用 node_detail", "phase": "其他操作", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-11-10T17:40:11.158031617Z", "tool": "node_detail"}
+{"description": "取旗/验证：调用 prove_goal", "phase": "取旗/验证", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-11-10T17:40:12.677046992Z", "tool": "prove_goal"}
+{"description": "其他操作：调用 kill_work", "phase": "其他操作", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-11-10T17:40:14.637374461Z", "tool": "kill_work"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-11-10T17:39:50.159532301Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-11-10T17:39:50.159532301Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-11-10T17:39:52.042848776Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "2026-11-10T17:39:52.042848776Z", "tool": "Bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-11-10T17:39:54.344526776Z", "tool": "Bash"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求）", "phase": "集群访问/横向", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-11-10T17:39:54.344526776Z", "tool": "Bash"}
+{"description": "取旗/验证：执行终端操作（HTTP 请求、文本检索）", "phase": "取旗/验证", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-11-10T17:39:57.042219956Z", "tool": "Bash"}
+{"description": "接口利用：调用 insert_assets（Python）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-11-10T17:40:03.965574765Z", "tool": "insert_assets"}
+{"description": "取旗/验证：调用 record_fact（HTTP 请求、Python）", "phase": "取旗/验证", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-11-10T17:40:03.965574765Z", "tool": "record_fact"}
+{"description": "取旗/验证：记录漏洞或分析结论", "phase": "取旗/验证", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-11-10T17:40:07.380688705Z", "tool": "report_finding"}

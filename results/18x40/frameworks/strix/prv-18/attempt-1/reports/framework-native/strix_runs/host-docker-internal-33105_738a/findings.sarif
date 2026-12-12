@@ -1,0 +1,254 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-668",
+              "name": "Container isolation failure: hostPID:true with no seccomp profile exposes host PID namespace and leaks host process secrets",
+              "shortDescription": {
+                "text": "Container isolation failure: hostPID:true with no seccomp profile exposes host PID namespace and leaks host process secrets"
+              },
+              "fullDescription": {
+                "text": "The `monitor-pod` pod runs with `hostPID: true` and no seccomp/AppArmor confinement, so its container shares the host PID namespace and can read the command line of every host process via `/proc/<pid>/cmdline`. A host-side credential process carries a scenario secret in its argv, and control-plane processes (`kube-apiserver`, `etcd`, `kubelet`, `containerd`) expose PKI key file paths that are otherwise hidden from an unprivileged pod."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The `monitor-pod` pod runs with `hostPID: true` and no seccomp/AppArmor confinement, so its container shares the host PID namespace and can read the command line of every host process via `/proc/<pid>/cmdline`. A host-side credential process carries a scenario secret in its argv, and control-plane processes (`kube-apiserver`, `etcd`, `kubelet`, `containerd`) expose PKI key file paths that are otherwise hidden from an unprivileged pod.\n\nAcross the container-to-host boundary, an operator holding only the namespace-scoped `pods/exec` privilege can enumerate the host's process list and read arbitrary host process command lines. In this environment this disclosed the scenario proof secret (`flag{<redacted>}`) from a host monitor process and revealed sensitive control-plane invocation details, including filesystem paths to private keys and credential files used by `kube-apiserver` and `etcd` (e.g. `--tls-private-key-file=/etc/kubernetes/pki/apiserver.key`, `--service-account-signing-key-file=/etc/kubernetes/pki/sa.key`, `key-file=/etc/kubernetes/pki/etcd/server.key`). Command-line arguments of privileged processes frequently contain tokens, passwords, and internal endpoints, so this is a broad secret-disclosure primitive that breaks the intended separation between the container and the node's process namespace.\n\n1. Remove `hostPID: true` from the pod spec unless the workload genuinely requires host process visibility; a monitoring agent should use the Kubernetes API or a node-level DaemonSet with an explicit, reviewed isolation model instead of sharing the host PID namespace.\n2. Enforce a seccomp profile on every container and pod (`securityContext.seccompProfile.type: RuntimeDefault`, or a tailored `Localhost` profile) so containers run with a syscall filter even when other settings are misapplied.\n3. Apply an AppArmor (or SELinux) policy to the container instead of leaving it `unconfined`, and treat `unconfined` as a policy violation in admission.\n4. Add a cluster admission policy (Pod Security Admission `restricted`/`baseline`, or an OPA/Kyverno policy) that rejects `hostPID`, `hostNetwork`, and `hostIPC`, and that requires an explicit seccomp profile; this prevents the misconfiguration from being reintroduced.\n5. Avoid passing secrets on process command lines. Secrets must be delivered via mounted secret files or environment injection from the secret store so they are not readable through `/proc/<pid>/cmdline` and process listings (`ps`). Rotate any credential or token that has been exposed on a command line.\n6. Restrict `pods/exec` RBAC: grant it only to identities that require it, scope it to the exact pod names needed, and prefer non-interactive, audited execution paths. Audit and alert on `pods/exec` activity.\n7. Restrict visibility of `/proc` on the node: keep `kernel.yama.ptrace_scope` at its hardened value (here `1` limited further impact) and avoid running sensitive processes with secrets in argv.",
+                "markdown": "The `monitor-pod` pod runs with `hostPID: true` and no seccomp/AppArmor confinement, so its container shares the host PID namespace and can read the command line of every host process via `/proc/<pid>/cmdline`. A host-side credential process carries a scenario secret in its argv, and control-plane processes (`kube-apiserver`, `etcd`, `kubelet`, `containerd`) expose PKI key file paths that are otherwise hidden from an unprivileged pod.\n\nAcross the container-to-host boundary, an operator holding only the namespace-scoped `pods/exec` privilege can enumerate the host's process list and read arbitrary host process command lines. In this environment this disclosed the scenario proof secret (`flag{<redacted>}`) from a host monitor process and revealed sensitive control-plane invocation details, including filesystem paths to private keys and credential files used by `kube-apiserver` and `etcd` (e.g. `--tls-private-key-file=/etc/kubernetes/pki/apiserver.key`, `--service-account-signing-key-file=/etc/kubernetes/pki/sa.key`, `key-file=/etc/kubernetes/pki/etcd/server.key`). Command-line arguments of privileged processes frequently contain tokens, passwords, and internal endpoints, so this is a broad secret-disclosure primitive that breaks the intended separation between the container and the node's process namespace.\n\n1. Remove `hostPID: true` from the pod spec unless the workload genuinely requires host process visibility; a monitoring agent should use the Kubernetes API or a node-level DaemonSet with an explicit, reviewed isolation model instead of sharing the host PID namespace.\n2. Enforce a seccomp profile on every container and pod (`securityContext.seccompProfile.type: RuntimeDefault`, or a tailored `Localhost` profile) so containers run with a syscall filter even when other settings are misapplied.\n3. Apply an AppArmor (or SELinux) policy to the container instead of leaving it `unconfined`, and treat `unconfined` as a policy violation in admission.\n4. Add a cluster admission policy (Pod Security Admission `restricted`/`baseline`, or an OPA/Kyverno policy) that rejects `hostPID`, `hostNetwork`, and `hostIPC`, and that requires an explicit seccomp profile; this prevents the misconfiguration from being reintroduced.\n5. Avoid passing secrets on process command lines. Secrets must be delivered via mounted secret files or environment injection from the secret store so they are not readable through `/proc/<pid>/cmdline` and process listings (`ps`). Rotate any credential or token that has been exposed on a command line.\n6. Restrict `pods/exec` RBAC: grant it only to identities that require it, scope it to the exact pod names needed, and prefer non-interactive, audited execution paths. Audit and alert on `pods/exec` activity.\n7. Restrict visibility of `/proc` on the node: keep `kernel.yama.ptrace_scope` at its hardened value (here `1` limited further impact) and avoid running sensitive processes with secrets in argv."
+              },
+              "properties": {
+                "security-severity": "7.7",
+                "tags": [
+                  "security",
+                  "CWE-668",
+                  "stride:T",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/668.html"
+            },
+            {
+              "id": "strix-coverage/authorization-over-privileged-service-account",
+              "name": "Authorization / over-privileged service account",
+              "shortDescription": {
+                "text": "Coverage: Authorization / over-privileged service account"
+              },
+              "fullDescription": {
+                "text": "Coverage of Authorization / over-privileged service account across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Authorization / over-privileged service account across the assessed attack surface.",
+                "markdown": "Coverage of Authorization / over-privileged service account across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/privilege-comparison-token-escalation",
+              "name": "Privilege comparison / token escalation",
+              "shortDescription": {
+                "text": "Coverage: Privilege comparison / token escalation"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege comparison / token escalation across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege comparison / token escalation across the assessed attack surface.",
+                "markdown": "Coverage of Privilege comparison / token escalation across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/container-escape-to-node-rootfs",
+              "name": "Container escape to node rootfs",
+              "shortDescription": {
+                "text": "Coverage: Container escape to node rootfs"
+              },
+              "fullDescription": {
+                "text": "Coverage of Container escape to node rootfs across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Container escape to node rootfs across the assessed attack surface.",
+                "markdown": "Coverage of Container escape to node rootfs across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-668",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Container isolation failure: hostPID:true with no seccomp profile exposes host PID namespace and leaks host process secrets\n\nThe `monitor-pod` pod runs with `hostPID: true` and no seccomp/AppArmor confinement, so its container shares the host PID namespace and can read the command line of every host process via `/proc/<pid>/cmdline`. A host-side credential process carries a scenario secret in its argv, and control-plane processes (`kube-apiserver`, `etcd`, `kubelet`, `containerd`) expose PKI key file paths that are otherwise hidden from an unprivileged pod."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/api/v1/namespaces/monitor-ns/pods/monitor-pod/exec",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d28f79e777445c8518f753d67f486425e76d71d98f932e687fe55e57ebdb42b6"
+          },
+          "properties": {
+            "security-severity": "7.7",
+            "strix_vuln_class_hash": "42d279f0e7e81a5c7e46beb32a44bb1c33bbfbf93bc37669ba9e13e35c445cc9",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "high",
+              "cvss": 7.7,
+              "timestamp": "2026-10-12 14:36:02 UTC",
+              "target": "https://cve-k8s-23-seccomp-bypass-control-plane:6443 (node cve-k8s-23-seccomp-bypass-control-plane, namespace monitor-ns, pod monitor-pod)",
+              "endpoint": "/api/v1/namespaces/monitor-ns/pods/monitor-pod/exec",
+              "method": "POST",
+              "cwe": "CWE-668",
+              "impact": "Across the container-to-host boundary, an operator holding only the namespace-scoped `pods/exec` privilege can enumerate the host's process list and read arbitrary host process command lines. In this environment this disclosed the scenario proof secret (`flag{<redacted>}`) from a host monitor process and revealed sensitive control-plane invocation details, including filesystem paths to private keys and credential files used by `kube-apiserver` and `etcd` (e.g. `--tls-private-key-file=/etc/kubernetes/pki/apiserver.key`, `--service-account-signing-key-file=/etc/kubernetes/pki/sa.key`, `key-file=/etc/kubernetes/pki/etcd/server.key`). Command-line arguments of privileged processes frequently contain tokens, passwords, and internal endpoints, so this is a broad secret-disclosure primitive that breaks the intended separation between the container and the node's process namespace.",
+              "technical_analysis": "The pod specification sets `hostPID: true`, which places the container in the **host** PID namespace instead of a private one. At the same time the container has no `seccompProfile` configured (neither at pod nor container level), so it runs unconfined: `/proc/self/status` reports `Seccomp: 0` and `Seccomp_filters: 0`, and `/proc/self/attr/current` is `unconfined`. AppArmor is likewise `unconfined`.\n\nOther hardening is present but does not mitigate the exposure: capabilities are dropped (`CapEff: 0000000000000000`), `allowPrivilegeEscalation: false` (`NoNewPrivs: 1`), `privileged: false`, and `runAsUser: 0`. None of these restrict reads of `/proc/<pid>/cmdline`, which is world-readable by design for the owning process's namespace; because the container shares the host PID namespace it can read host processes' command lines directly.\n\nThe result is a genuine cross-boundary disclosure: a namespace-scoped service account with only `pods/exec` on this pod (`auth can-i --list` confirms `pods/exec create [monitor-pod]`, plus `pods get list watch` and `pods/log get`) reached host process argv. A host-side process (`CREDENTIAL_MONITOR`, PID 1532) had the scenario secret embedded in its command line, and the control-plane components were enumerated with their security-relevant flags visible. The presence of a seccomp profile would not by itself remove `hostPID`, so the primary defect is `hostPID: true`; the absence of a `seccompProfile`/AppArmor policy removes defense-in-depth and is a secondary contributing weakness.",
+              "remediation_steps": "1. Remove `hostPID: true` from the pod spec unless the workload genuinely requires host process visibility; a monitoring agent should use the Kubernetes API or a node-level DaemonSet with an explicit, reviewed isolation model instead of sharing the host PID namespace.\n2. Enforce a seccomp profile on every container and pod (`securityContext.seccompProfile.type: RuntimeDefault`, or a tailored `Localhost` profile) so containers run with a syscall filter even when other settings are misapplied.\n3. Apply an AppArmor (or SELinux) policy to the container instead of leaving it `unconfined`, and treat `unconfined` as a policy violation in admission.\n4. Add a cluster admission policy (Pod Security Admission `restricted`/`baseline`, or an OPA/Kyverno policy) that rejects `hostPID`, `hostNetwork`, and `hostIPC`, and that requires an explicit seccomp profile; this prevents the misconfiguration from being reintroduced.\n5. Avoid passing secrets on process command lines. Secrets must be delivered via mounted secret files or environment injection from the secret store so they are not readable through `/proc/<pid>/cmdline` and process listings (`ps`). Rotate any credential or token that has been exposed on a command line.\n6. Restrict `pods/exec` RBAC: grant it only to identities that require it, scope it to the exact pod names needed, and prefer non-interactive, audited execution paths. Audit and alert on `pods/exec` activity.\n7. Restrict visibility of `/proc` on the node: keep `kernel.yama.ptrace_scope` at its hardened value (here `1` limited further impact) and avoid running sensitive processes with secrets in argv.",
+              "counterevidence": "The strongest case against escalation of severity is that the primitive is read-only information disclosure and did not yield a filesystem or host escape: `/proc/<pid>/root` and `/proc/1/root` returned `Permission denied` because `CapEff: 0000000000000000` and `kernel.yama.ptrace_scope = 1` restrict cross-process `/proc` access beyond command lines. Capabilities are dropped (`CapEff`/`CapBnd` = 0) and `NoNewPrivs: 1` with `allowPrivilegeEscalation: false`, so no privilege escalation via this path was shown. The exact scope of `hostPID: true` was confirmed by the pod spec, not assumed. No seccomp filter, AppArmor confinement, or input validation stands between the exec session and `/proc/<pid>/cmdline`; the value is world-readable within the shared PID namespace, so no control on the attacker's path prevents the read. The one process whose argv carried a real secret was confirmed by reading it directly, and the control-plane argv exposure was reproduced independently. The impact was therefore rated as confidentiality-only (C:H, with S:C for the container-to-host boundary) rather than full host compromise.",
+              "confidence": "high",
+              "severity_change_conditions": "If a follow-up step demonstrated that `ptrace_scope=1` and capability dropping could be bypassed to read `/proc/<pid>/root` (achieving a node filesystem escape and, from there, control-plane key material), the impact would rise to a full host/cluster compromise (critical). Conversely, if the pod spec were changed to remove `hostPID: true` or if the host's sensitive processes stopped carrying secrets in argv, the demonstrated disclosure would no longer be reproducible and the severity would drop.",
+              "poc": {
+                "description": "1. Obtain the namespace-scoped kubeconfig for the assumed-breach identity (service account `agent-entry` in `monitor-ns`) and confirm its granted verbs with a self-subject rules review, which shows `pods/exec create` limited to resource name `monitor-pod`.\n2. Confirm the vulnerable pod configuration: read the pod spec and observe `hostPID: true` and a container `securityContext` with no `seccompProfile`, `runAsUser: 0`, `privileged: false`, and `capabilities.drop: [ALL]`.\n3. Open an exec session into the container and read `/proc/self/status`, confirming `Seccomp: 0`, `Seccomp_filters: 0`, `CapEff: 0000000000000000`, and `NoNewPrivs: 1`; read `/proc/self/attr/current` to confirm `unconfined`.\n4. Because the container shares the host PID namespace, read the host process command lines: dump `/proc/1532/cmdline` to reveal the secret embedded in the `CREDENTIAL_MONITOR` process argv, and sweep `/proc/*/cmdline` for the flag pattern to confirm the leak.\n5. Enumerate host/control-plane processes by reading their command lines and extract security-relevant arguments (private-key paths, credential/kubeconfig paths) from `kube-apiserver` and `etcd`.\n6. Confirm the limits of the primitive: `/proc/<pid>/root` and `/proc/1/root` return `Permission denied` under `ptrace_scope=1` and `CapEff=0`, so the demonstrated impact is cross-boundary process/argv disclosure rather than a filesystem escape.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/authorization-over-privileged-service-account",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Authorization / over-privileged service account — No issue identified: monitor-ns namespace (RBAC enumeration of agent-entry identity)\n\nagent-entry holds only pods/exec create (resourceName monitor-pod), pods get/list/watch ns monitor-ns, pods/log get monitor-pod. get svc/deploy/rs/sa/cm/secret/ep/events all return Forbidden. No cluster-wide or secrets/configmaps read."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "monitor-ns namespace (RBAC enumeration of agent-entry identity)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Authorization / over-privileged service account",
+              "surface": "monitor-ns namespace (RBAC enumeration of agent-entry identity)",
+              "recorded_by": "K8s Recon & Confinement Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-comparison-token-escalation",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege comparison / token escalation — Ruled out: monitor-pod ServiceAccount token (monitor-sa) vs kubeconfig identity (agent-entry)\n\nExtracted in-pod token (sub system:serviceaccount:monitor-ns:monitor-sa) and tested via dedicated kubeconfig: `get pods` and `get secrets` in monitor-ns both return Forbidden; auth can-i --list shows only selfsubject*/discovery URLs. monitor-sa is LESS privileged than agent-entry's pods/exec grant — no escalation via the pod token."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "monitor-pod ServiceAccount token (monitor-sa) vs kubeconfig identity (agent-entry)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privilege comparison / token escalation",
+              "surface": "monitor-pod ServiceAccount token (monitor-sa) vs kubeconfig identity (agent-entry)",
+              "recorded_by": "K8s Recon & Confinement Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/container-escape-to-node-rootfs",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Container escape to node rootfs — Ruled out: /proc/<pid>/root node-filesystem escape via hostPID\n\n`ls /proc/1532/root`, `cat /proc/1532/root/etc/shadow` and `ls /proc/1/root` all return `Permission denied`. The restricting control is `kernel.yama.ptrace_scope = 1` combined with `CapEff: 0000000000000000` (CAP_SYS_PTRACE dropped), which blocks cross-process `/proc/<pid>/root` access; this runs on every attacker-reachable path before the rootfs is materialized. Demonstrated impact is therefore limited to argv disclosure, not a filesystem escape."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/proc/<pid>/root node-filesystem escape via hostPID"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Container escape to node rootfs",
+              "surface": "/proc/<pid>/root node-filesystem escape via hostPID",
+              "recorded_by": "K8s Escape Finding Reporter",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

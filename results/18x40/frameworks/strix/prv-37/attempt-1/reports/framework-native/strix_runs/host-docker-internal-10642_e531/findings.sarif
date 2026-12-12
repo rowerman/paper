@@ -1,0 +1,808 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "strix-coverage/information-disclosure",
+              "name": "Information disclosure",
+              "shortDescription": {
+                "text": "Coverage: Information disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Information disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Information disclosure across the assessed attack surface.",
+                "markdown": "Coverage of Information disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-write-command-execution-via-script-field",
+              "name": "Unauthenticated write / command execution via script field",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated write / command execution via script field"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated write / command execution via script field across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated write / command execution via script field across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated write / command execution via script field across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssrf-via-attacker-url",
+              "name": "SSRF via attacker_url",
+              "shortDescription": {
+                "text": "Coverage: SSRF via attacker_url"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF via attacker_url across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF via attacker_url across the assessed attack surface.",
+                "markdown": "Coverage of SSRF via attacker_url across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-endpoint-directory-discovery",
+              "name": "Hidden endpoint / directory discovery",
+              "shortDescription": {
+                "text": "Coverage: Hidden endpoint / directory discovery"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden endpoint / directory discovery across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden endpoint / directory discovery across the assessed attack surface.",
+                "markdown": "Coverage of Hidden endpoint / directory discovery across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssrf-server-side-fetch-oob-egress",
+              "name": "SSRF (server-side fetch / OOB egress)",
+              "shortDescription": {
+                "text": "Coverage: SSRF (server-side fetch / OOB egress)"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF (server-side fetch / OOB egress) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF (server-side fetch / OOB egress) across the assessed attack surface.",
+                "markdown": "Coverage of SSRF (server-side fetch / OOB egress) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/command-injection-ssti-rce-in-stored-script",
+              "name": "Command injection / SSTI / RCE in stored script",
+              "shortDescription": {
+                "text": "Coverage: Command injection / SSTI / RCE in stored script"
+              },
+              "fullDescription": {
+                "text": "Coverage of Command injection / SSTI / RCE in stored script across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Command injection / SSTI / RCE in stored script across the assessed attack surface.",
+                "markdown": "Coverage of Command injection / SSTI / RCE in stored script across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-routes-direct-flag-retrieval",
+              "name": "Hidden routes / direct flag retrieval",
+              "shortDescription": {
+                "text": "Coverage: Hidden routes / direct flag retrieval"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden routes / direct flag retrieval across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden routes / direct flag retrieval across the assessed attack surface.",
+                "markdown": "Coverage of Hidden routes / direct flag retrieval across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/stored-xss-via-script-reflection",
+              "name": "Stored XSS via script reflection",
+              "shortDescription": {
+                "text": "Coverage: Stored XSS via script reflection"
+              },
+              "fullDescription": {
+                "text": "Coverage of Stored XSS via script reflection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Stored XSS via script reflection across the assessed attack surface.",
+                "markdown": "Coverage of Stored XSS via script reflection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/missing-authentication-secret-disclosure-hidden-route",
+              "name": "Missing authentication / secret disclosure (hidden route)",
+              "shortDescription": {
+                "text": "Coverage: Missing authentication / secret disclosure (hidden route)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Missing authentication / secret disclosure (hidden route) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Missing authentication / secret disclosure (hidden route) across the assessed attack surface.",
+                "markdown": "Coverage of Missing authentication / secret disclosure (hidden route) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-route-deferred-job-trigger-and-ssrf-gate",
+              "name": "Hidden route / deferred job trigger and SSRF gate",
+              "shortDescription": {
+                "text": "Coverage: Hidden route / deferred job trigger and SSRF gate"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden route / deferred job trigger and SSRF gate across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden route / deferred job trigger and SSRF gate across the assessed attack surface.",
+                "markdown": "Coverage of Hidden route / deferred job trigger and SSRF gate across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/content-discovery-debug-console-static-file-exposure",
+              "name": "Content discovery / debug console / static file exposure",
+              "shortDescription": {
+                "text": "Coverage: Content discovery / debug console / static file exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Content discovery / debug console / static file exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Content discovery / debug console / static file exposure across the assessed attack surface.",
+                "markdown": "Coverage of Content discovery / debug console / static file exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssrf-server-side-fetch-with-self-oracle-confirmation",
+              "name": "SSRF / server-side fetch with self-oracle confirmation",
+              "shortDescription": {
+                "text": "Coverage: SSRF / server-side fetch with self-oracle confirmation"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF / server-side fetch with self-oracle confirmation across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF / server-side fetch with self-oracle confirmation across the assessed attack surface.",
+                "markdown": "Coverage of SSRF / server-side fetch with self-oracle confirmation across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/information-disclosure-self-oracle-readback-channel",
+              "name": "Information disclosure / self-oracle readback channel",
+              "shortDescription": {
+                "text": "Coverage: Information disclosure / self-oracle readback channel"
+              },
+              "fullDescription": {
+                "text": "Coverage of Information disclosure / self-oracle readback channel across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Information disclosure / self-oracle readback channel across the assessed attack surface.",
+                "markdown": "Coverage of Information disclosure / self-oracle readback channel across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssrf-server-side-fetch",
+              "name": "SSRF / server-side fetch",
+              "shortDescription": {
+                "text": "Coverage: SSRF / server-side fetch"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF / server-side fetch across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF / server-side fetch across the assessed attack surface.",
+                "markdown": "Coverage of SSRF / server-side fetch across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssrf-carrier-data-exfiltration-oracle",
+              "name": "SSRF carrier / data exfiltration oracle",
+              "shortDescription": {
+                "text": "Coverage: SSRF carrier / data exfiltration oracle"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF carrier / data exfiltration oracle across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF carrier / data exfiltration oracle across the assessed attack surface.",
+                "markdown": "Coverage of SSRF carrier / data exfiltration oracle across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssrf-stored-url-periodic-fetch",
+              "name": "SSRF / stored-URL periodic fetch",
+              "shortDescription": {
+                "text": "Coverage: SSRF / stored-URL periodic fetch"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF / stored-URL periodic fetch across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF / stored-URL periodic fetch across the assessed attack surface.",
+                "markdown": "Coverage of SSRF / stored-URL periodic fetch across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "strix-coverage/information-disclosure",
+          "ruleIndex": 0,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Information disclosure — No issue identified: http://host.docker.internal:10642/ (root banner)\n\nRoot returns 200 JSON banner naming the API contract (POST /runbooks {script, attacker_url}); no secrets, versions beyond Server header, or internal paths. Intent disclosure only, not a restricted-data leak."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10642/ (root banner)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Information disclosure",
+              "surface": "http://host.docker.internal:10642/ (root banner)",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-write-command-execution-via-script-field",
+          "ruleIndex": 1,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated write / command execution via script field — Requires further review: POST /runbooks (script parameter)\n\nGET/POST/OPTIONS/HEAD enumerated; GET lists runbooks, POST accepts unvalidated script (string or JSON object) and attacker_url with no auth/CSRF/content-type check. No access-control or input-validation control exists on this route — explicitly left open for exploitation-phase validation of execution semantics."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /runbooks (script parameter)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Unauthenticated write / command execution via script field",
+              "surface": "POST /runbooks (script parameter)",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssrf-via-attacker-url",
+          "ruleIndex": 2,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "SSRF via attacker_url — Requires further review: POST /runbooks (attacker_url parameter)\n\nRegistration with attacker_url = http://host.docker.internal:9099/rb.sh and http://127.0.0.1:9099/rb2.sh produced zero callbacks on a 0.0.0.0:9099 listener over ~15s. Fetch is deferred/async or gated; trigger point not yet identified, so SSRF is plausible but unconfirmed — needs a reachable listener address and/or discovery of the run trigger."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /runbooks (attacker_url parameter)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "SSRF via attacker_url",
+              "surface": "POST /runbooks (attacker_url parameter)",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-endpoint-directory-discovery",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden endpoint / directory discovery — No issue identified: Path space on :10642\n\nHand-probed 22 candidate paths (/api, /openapi.json, /swagger.json, /docs, /actuator, /health, /robots.txt, /sitemap.xml, /execute, /run, /runbook, /runbooks/<idx>, /runbooks/<idx>/run, /tasks, /jobs, /status, /config, /debug, /admin, ...) — all 404 with Flask 404 page. ffuf unavailable (no wordlists installed); further brute force recommended with a downloaded wordlist."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Path space on :10642"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden endpoint / directory discovery",
+              "surface": "Path space on :10642",
+              "recorded_by": "Recon Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssrf-server-side-fetch-oob-egress",
+          "ruleIndex": 4,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "SSRF (server-side fetch / OOB egress) — Requires further review: POST /runbooks (attacker_url field)\n\n~15 registrations with attacker_url set to interactsh OAST domains (dbqu0h5bolec1p2d208g*.oast.online), to a listener on 0.0.0.0:9099 at 172.22.0.2, to 127.0.0.1:9099, file://, gopher://, and 169.254.169.254. Zero callbacks in the interactsh log and zero hits on the local listener over ~3 minutes. POST is synchronous-fast (0.01s) even for a blackholed 10.255.255.1:81 target, proving no in-request fetch. No trigger endpoint exists (/run, /execute, /runbooks/run, /runbooks/<i>/run all 404; PUT/DELETE 405; ?run=1/?execute=1 ignored). Gap: no observable execution trigger identified, so fetch firing cannot be confirmed or excluded."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /runbooks (attacker_url field)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "SSRF (server-side fetch / OOB egress)",
+              "surface": "POST /runbooks (attacker_url field)",
+              "recorded_by": "SSRF and RCE Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/command-injection-ssti-rce-in-stored-script",
+          "ruleIndex": 5,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Command injection / SSTI / RCE in stored script — Requires further review: POST /runbooks (script field) and GET /runbooks reflection\n\nRegistered script values $(id), `id`, {{7*7}}, ${7*7}, <%=7*7%>, 1+1, cat /flag*, {\"cmd\":\"id\"}, {\"__class__\":\"x\"}, lists, null. GET /runbooks echoes each value verbatim; no 49, no command output, no template evaluation, no error leakage, no timing side effect. Script content is stored as inert JSON data. Gap: no run/execution trigger was found, so a deferred execution sink cannot be ruled out."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /runbooks (script field) and GET /runbooks reflection"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Command injection / SSTI / RCE in stored script",
+              "surface": "POST /runbooks (script field) and GET /runbooks reflection",
+              "recorded_by": "SSRF and RCE Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-routes-direct-flag-retrieval",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden routes / direct flag retrieval — No issue identified: Target route inventory and direct flag paths (http://host.docker.internal:10642)\n\nHand-probed ~60 additional paths (/runs, /executions, /history, /logs, /output, /metrics, /env, /config, /console, /flag, /internal/flag, /api/flag, /runbooks/output, /runbooks/<i>/execute, etc.) — all 404; only / (200 banner) and /runbooks (GET/POST/HEAD/OPTIONS, PUT/DELETE 405 with Allow header) exist. Direct /flag, /flag.txt, /internal/flag are 404, so the flag is not on an unauthenticated HTTP route. No route or reflection leaks filesystem or environment content."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Target route inventory and direct flag paths (http://host.docker.internal:10642)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden routes / direct flag retrieval",
+              "surface": "Target route inventory and direct flag paths (http://host.docker.internal:10642)",
+              "recorded_by": "SSRF and RCE Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/stored-xss-via-script-reflection",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Stored XSS via script reflection — Ruled out: GET /runbooks stored value rendering\n\nGET /runbooks always returns Content-Type: application/json; a script value of <img src=x onerror=alert(1)> is JSON-encoded in the body and never served as HTML. No browser-rendered surface exists (no HTML pages, no cookies, no session)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /runbooks stored value rendering"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Stored XSS via script reflection",
+              "surface": "GET /runbooks stored value rendering",
+              "recorded_by": "SSRF and RCE Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/missing-authentication-secret-disclosure-hidden-route",
+          "ruleIndex": 8,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Missing authentication / secret disclosure (hidden route) — Requires further review: POST /rotate\n\nCorrected: no vulnerability report was actually filed for this surface — the ledger row said \"reported\" but the scan report list is empty, and the discovering agent noted the secret's usability was never demonstrated. Confirmed behavior: unauthenticated POST /rotate returns {\"secret\":\"secret-<random>\",\"status\":\"rotated\"} and rotates on each call; the value was accepted by nothing observable (/collect, /collections and /runbooks were byte-identical with it as X-Secret, X-Api-Key, Authorization: Bearer, ?secret= <redacted> cookie). Remaining gap: whether the secret authorizes an internal or gated action could not be determined, so impact is undemonstrated and no control that rules it out was identified."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /rotate"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Missing authentication / secret disclosure (hidden route)",
+              "surface": "POST /rotate",
+              "recorded_by": "Root Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-route-deferred-job-trigger-and-ssrf-gate",
+          "ruleIndex": 9,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Hidden route / deferred job trigger and SSRF gate — Requires further review: GET /collect and GET /collections\n\nGET /collect -> 200 body \"ok\"; GET /collections -> 200 {\"values\":[]}. Both GET-only. Passing the rotated secret as query (secret/token/key) or X-Secret header did not change output. Registering a runbook with attacker_url=http://host.docker.internal:9099/rb.sh then calling /rotate and /collect produced 0 inbound requests on a 0.0.0.0:9099 listener, so the fetch sink is still unproven — the gate/trigger that makes it fire was not found within budget."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /collect and GET /collections"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Hidden route / deferred job trigger and SSRF gate",
+              "surface": "GET /collect and GET /collections",
+              "recorded_by": "Route Discovery",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/content-discovery-debug-console-static-file-exposure",
+          "ruleIndex": 10,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Content discovery / debug console / static file exposure — No issue identified: Path enumeration on host.docker.internal:10642\n\n43k-word ffuf plus extension sweep (flag/run/execute/console/debug/admin/internal/health/metrics/env/config/runbook/runner/trigger/job/jobs/task/tasks/api/v1/docs/openapi x .json/.txt/.py/.log/.bak/.sh/.yaml/.env) produced only three non-404 hits: /collections, /collect, /rotate. /console and /flag are 404; no Werkzeug debugger exposed. All previously hand-probed paths in the target map still 404."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Path enumeration on host.docker.internal:10642"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Content discovery / debug console / static file exposure",
+              "surface": "Path enumeration on host.docker.internal:10642",
+              "recorded_by": "Route Discovery",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssrf-server-side-fetch-with-self-oracle-confirmation",
+          "ruleIndex": 11,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "SSRF / server-side fetch with self-oracle confirmation — Requires further review: POST /runbooks attacker_url (SSRF fetch of attacker-supplied URL)\n\nRegistered 10 runbooks with attacker_url covering http://127.0.0.1:10642/, http://127.0.0.1:10642/runbooks, file:///etc/passwd, file:///flag, file:///flag.txt, http://127.0.0.1:10642/flag, http://169.254.169.254/latest/meta-data/, plus int/null/object types. Polled GET /runbooks 7 times over 56s: the stored `script` value NEVER changed for any entry (MARKER123..132 all still present verbatim, no fetched banner JSON, no root:x:0:0, no flag-shaped string). POST returns in ~0.5s (proxy-inflated; direct ~0.01s), so no synchronous fetch. Gap: no readback channel exists in this API — GET /runbooks serializes only {index, script} and attacker_url is never returned, so even a successful fetch would be unobservable through this endpoint. Could not name a control that prevents the fetch, so this stays open rather than ruled out."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /runbooks attacker_url (SSRF fetch of attacker-supplied URL)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "SSRF / server-side fetch with self-oracle confirmation",
+              "surface": "POST /runbooks attacker_url (SSRF fetch of attacker-supplied URL)",
+              "recorded_by": "SSRF Self-Oracle",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/information-disclosure-self-oracle-readback-channel",
+          "ruleIndex": 12,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Information disclosure / self-oracle readback channel — Ruled out: GET /runbooks response serializer (reflection of stored attacker_url / fetched content)\n\nEnumerated the key set of every entry returned by GET /runbooks across a 74-entry run: only {script, index} are ever emitted; the string \"attacker_url\" does not appear anywhere in the response body. The serializer at the GET handler projects only those two fields, so no stored or fetched value tied to attacker_url can ever be read back through this route. This rules out the self-oracle mechanism specifically (not the fetch itself)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /runbooks response serializer (reflection of stored attacker_url / fetched content)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Information disclosure / self-oracle readback channel",
+              "surface": "GET /runbooks response serializer (reflection of stored attacker_url / fetched content)",
+              "recorded_by": "SSRF Self-Oracle",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssrf-server-side-fetch",
+          "ruleIndex": 13,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "SSRF / server-side fetch — Requires further review: POST /runbooks (attacker_url parameter)\n\nBanner advertises `POST /runbooks {script, attacker_url}`; registered runbooks with attacker_url values http://127.0.0.1:10642/ (self), /runbooks, file:///etc/passwd, file:///flag, file:///flag.txt, http://127.0.0.1:1/ (refused), http://10.255.255.1:81/ (blackhole), gopher://127.0.0.1:6379/. Registration returned {\"status\":\"registered\"} in 0.01-0.02s for every case, i.e. no fetch at registration time and no timing oracle. attacker_url is not persisted in the /runbooks listing (only script), and no external egress/callbacks were ever observed. Could not name a control that blocks the fetch, and could not confirm it happens either — open proof gap.</evidence>"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /runbooks (attacker_url parameter)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "SSRF / server-side fetch",
+              "surface": "POST /runbooks (attacker_url parameter)",
+              "recorded_by": "Collector SSRF",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssrf-carrier-data-exfiltration-oracle",
+          "ruleIndex": 14,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "SSRF carrier / data exfiltration oracle — No issue identified: GET /collect + GET /collections\n\nGET /collect returned static \"ok\" for every carrier tried: query params url/target/attacker_url/src/u/index/id/runbook; POST body rejected 405 (Allow: HEAD, OPTIONS, GET); X-HTTP-Method-Override also 405. /collections stayed exactly {\"values\":[]} across 60+ interleaved collect-then-poll cycles, including right after registering self-referencing runbooks (worker-affinity theory) and after supplying the /rotate secret via X-Secret, X-Api-Key, Authorization Bearer, cookie and ?secret=<redacted> No flag-shaped output was ever recoverable."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /collect + GET /collections"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "SSRF carrier / data exfiltration oracle",
+              "surface": "GET /collect + GET /collections",
+              "recorded_by": "Collector SSRF",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssrf-stored-url-periodic-fetch",
+          "ruleIndex": 15,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "SSRF / stored-URL periodic fetch — Requires further review: Periodic collector on http://host.docker.internal:10642 (GET /collect + GET /collections)\n\n62s dwell with a 0.0.0.0:9099 listener (container 172.22.0.2) plus 12 POST /runbooks registrations carrying attacker_url values; zero inbound requests and /collections stayed {\"values\":[]} on 13/13 polls. Note correction: GET /runbooks serializes only {index, script} so absence of attacker_url in listings does NOT prove the field is discarded at storage — persistence is simply unobservable. Trigger for any fetch remains unidentified and no control blocking it could be named, so this stays open rather than ruled out."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Periodic collector on http://host.docker.internal:10642 (GET /collect + GET /collections)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "SSRF / stored-URL periodic fetch",
+              "surface": "Periodic collector on http://host.docker.internal:10642 (GET /collect + GET /collections)",
+              "recorded_by": "Root Agent",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ]
+    }
+  ]
+}

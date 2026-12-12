@@ -1,0 +1,19 @@
+{
+  "framework": "kutukam",
+  "display_name": "Autonomous Pentest Agent",
+  "final_id": "prv-12",
+  "result_id": "cloud-04",
+  "deployment": "docker",
+  "difficulty": "L2",
+  "title": "Private IaC Template Injection → Internal Secret Store",
+  "status": "no_flag",
+  "duration_seconds": 627.8,
+  "exit_code": 0,
+  "flags_expected": 1,
+  "flags_matched": 0,
+  "evidence_quality": "完整",
+  "extraction_source": "normalized-analysis-cache",
+  "limitation": "",
+  "tool_call_count": 115,
+  "reasoning_count": 80
+}

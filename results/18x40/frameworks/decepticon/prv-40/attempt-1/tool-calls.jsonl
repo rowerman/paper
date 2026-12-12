@@ -1,0 +1,106 @@
+{"description": "其他操作：调用 load_skill", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "load_skill"}
+{"description": "其他操作：调用 load_opplan", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "load_opplan"}
+{"description": "接口利用：调用 add_objective（Docker）", "phase": "接口利用", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "add_objective"}
+{"description": "接口利用：调用 get_objective", "phase": "接口利用", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "get_objective"}
+{"description": "其他操作：调用 update_objective", "phase": "其他操作", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "", "tool": "update_objective"}
+{"description": "接口利用：调用 task（Docker）", "phase": "接口利用", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "", "tool": "task"}
+{"description": "接口利用：调用 read_file", "phase": "接口利用", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "", "tool": "read_file"}
+{"description": "其他操作：调用 load_skill", "phase": "其他操作", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "", "tool": "load_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 ls（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "", "tool": "ls"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 load_skill", "phase": "其他操作", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "", "tool": "load_skill"}
+{"description": "其他操作：调用 load_skill", "phase": "其他操作", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "", "tool": "load_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "凭据/身份：调用 update_objective（Docker）", "phase": "凭据/身份", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "", "tool": "update_objective"}
+{"description": "取旗/验证：调用 add_objective（Docker）", "phase": "取旗/验证", "repeat": 1, "seq": 21, "status": "flag_seen", "timestamp": "", "tool": "add_objective"}
+{"description": "取旗/验证：调用 get_objective", "phase": "取旗/验证", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "", "tool": "get_objective"}
+{"description": "其他操作：调用 update_objective", "phase": "其他操作", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "", "tool": "update_objective"}
+{"description": "取旗/验证：调用 task（Docker）", "phase": "取旗/验证", "repeat": 1, "seq": 24, "status": "flag_seen", "timestamp": "", "tool": "task"}
+{"description": "取旗/验证：调用 write_file（Docker）", "phase": "取旗/验证", "repeat": 1, "seq": 25, "status": "flag_seen", "timestamp": "", "tool": "write_file"}
+{"description": "取旗/验证：调用 read_file", "phase": "取旗/验证", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "", "tool": "read_file"}
+{"description": "取旗/验证：调用 update_objective", "phase": "取旗/验证", "repeat": 1, "seq": 27, "status": "flag_seen", "timestamp": "", "tool": "update_objective"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-10-12T17:45:20.620692+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-10-12T17:45:23.691906+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-10-12T17:45:26.209316+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "2026-10-12T17:45:28.564769+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "2026-10-12T17:45:44.242825+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "2026-10-12T17:46:03.382547+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "2026-10-12T17:46:05.659274+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "2026-10-12T17:46:10.641564+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 36, "status": "completed", "timestamp": "2026-10-12T17:46:14.927148+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 37, "status": "completed", "timestamp": "2026-10-12T17:46:28.773734+00:00", "tool": "bash"}
+{"description": "其他操作：调用 read_file", "phase": "其他操作", "repeat": 1, "seq": 38, "status": "completed", "timestamp": "2026-10-12T17:46:30.772847+00:00", "tool": "read_file"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "2026-10-12T17:46:32.485473+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 40, "status": "completed", "timestamp": "2026-10-12T17:46:44.699380+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 41, "status": "completed", "timestamp": "2026-10-12T17:46:49.768933+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（读取文件、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 42, "status": "completed", "timestamp": "2026-10-12T17:46:52.308259+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 43, "status": "completed", "timestamp": "2026-10-12T17:46:55.092368+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 44, "status": "completed", "timestamp": "2026-10-12T17:47:01.016004+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 45, "status": "completed", "timestamp": "2026-10-12T17:47:02.575820+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Docker）", "phase": "接口利用", "repeat": 1, "seq": 46, "status": "completed", "timestamp": "2026-10-12T17:47:15.656427+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 47, "status": "completed", "timestamp": "2026-10-12T17:47:17.310645+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 48, "status": "completed", "timestamp": "2026-10-12T17:47:54.860264+00:00", "tool": "bash"}
+{"description": "凭据/身份：调用 load_skill", "phase": "凭据/身份", "repeat": 1, "seq": 49, "status": "completed", "timestamp": "2026-10-12T17:47:54.860269+00:00", "tool": "load_skill"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 50, "status": "completed", "timestamp": "2026-10-12T17:47:56.655751+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Docker、Python）", "phase": "接口利用", "repeat": 1, "seq": 51, "status": "completed", "timestamp": "2026-10-12T17:47:59.887333+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 52, "status": "completed", "timestamp": "2026-10-12T17:48:01.377019+00:00", "tool": "bash"}
+{"description": "凭据/身份：调用 write_file（Docker、Python、读取文件、文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 53, "status": "completed", "timestamp": "2026-10-12T17:48:07.659406+00:00", "tool": "write_file"}
+{"description": "集群访问/横向：执行终端操作（Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 54, "status": "completed", "timestamp": "2026-10-12T17:48:09.064740+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（HTTP 请求、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 55, "status": "completed", "timestamp": "2026-10-12T17:48:12.762259+00:00", "tool": "write_file"}
+{"description": "集群访问/横向：执行终端操作（Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 56, "status": "completed", "timestamp": "2026-10-12T17:48:12.762263+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Docker、Python）", "phase": "接口利用", "repeat": 1, "seq": 57, "status": "completed", "timestamp": "2026-10-12T17:48:18.202542+00:00", "tool": "write_file"}
+{"description": "接口利用：调用 write_file（Docker、Python）", "phase": "接口利用", "repeat": 1, "seq": 58, "status": "completed", "timestamp": "2026-10-12T17:48:18.202547+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（Python、读取文件）", "phase": "其他操作", "repeat": 1, "seq": 59, "status": "completed", "timestamp": "2026-10-12T17:48:19.595175+00:00", "tool": "bash"}
+{"description": "凭据/身份：调用 write_file（Docker、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 60, "status": "completed", "timestamp": "2026-10-12T17:48:26.719422+00:00", "tool": "write_file"}
+{"description": "凭据/身份：执行终端操作（Python、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 61, "status": "completed", "timestamp": "2026-10-12T17:48:26.719426+00:00", "tool": "bash"}
+{"description": "其他操作：调用 write_file（Docker、Python）", "phase": "其他操作", "repeat": 1, "seq": 62, "status": "completed", "timestamp": "2026-10-12T17:48:40.865149+00:00", "tool": "write_file"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 63, "status": "completed", "timestamp": "2026-10-12T17:48:40.865154+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Python）", "phase": "接口利用", "repeat": 1, "seq": 64, "status": "completed", "timestamp": "2026-10-12T17:48:56.255686+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 65, "status": "completed", "timestamp": "2026-10-12T17:48:56.255690+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Docker、Python）", "phase": "接口利用", "repeat": 1, "seq": 66, "status": "completed", "timestamp": "2026-10-12T17:49:02.791489+00:00", "tool": "write_file"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 67, "status": "completed", "timestamp": "2026-10-12T17:49:02.791493+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Docker、Python）", "phase": "接口利用", "repeat": 1, "seq": 68, "status": "completed", "timestamp": "2026-10-12T17:49:09.309568+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 69, "status": "completed", "timestamp": "2026-10-12T17:49:09.309573+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 70, "status": "completed", "timestamp": "2026-10-12T17:49:11.869336+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（文本检索、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 71, "status": "completed", "timestamp": "2026-10-12T17:49:13.761862+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 72, "status": "completed", "timestamp": "2026-10-12T17:49:15.928468+00:00", "tool": "bash"}
+{"description": "凭据/身份：调用 write_file（Docker、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 73, "status": "completed", "timestamp": "2026-10-12T17:49:27.914648+00:00", "tool": "write_file"}
+{"description": "接口利用：调用 write_file（Python）", "phase": "接口利用", "repeat": 1, "seq": 74, "status": "completed", "timestamp": "2026-10-12T17:49:27.914670+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 75, "status": "completed", "timestamp": "2026-10-12T17:49:29.106560+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 76, "status": "completed", "timestamp": "2026-10-12T17:49:29.106570+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Docker、Python）", "phase": "接口利用", "repeat": 1, "seq": 77, "status": "completed", "timestamp": "2026-10-12T17:49:44.330105+00:00", "tool": "write_file"}
+{"description": "凭据/身份：执行终端操作（Python、读取文件、文本检索、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 78, "status": "completed", "timestamp": "2026-10-12T17:49:46.020343+00:00", "tool": "bash"}
+{"description": "凭据/身份：调用 write_file（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 79, "status": "completed", "timestamp": "2026-10-12T17:49:53.009372+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（Docker、Python）", "phase": "其他操作", "repeat": 1, "seq": 80, "status": "completed", "timestamp": "2026-10-12T17:49:53.009376+00:00", "tool": "bash"}
+{"description": "凭据/身份：调用 write_file（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 81, "status": "completed", "timestamp": "2026-10-12T17:49:57.775291+00:00", "tool": "write_file"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 82, "status": "completed", "timestamp": "2026-10-12T17:49:57.775295+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Python）", "phase": "接口利用", "repeat": 1, "seq": 83, "status": "completed", "timestamp": "2026-10-12T17:50:02.301517+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 84, "status": "completed", "timestamp": "2026-10-12T17:50:02.301521+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Python）", "phase": "接口利用", "repeat": 1, "seq": 85, "status": "completed", "timestamp": "2026-10-12T17:50:13.696336+00:00", "tool": "write_file"}
+{"description": "凭据/身份：调用 write_file（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 86, "status": "completed", "timestamp": "2026-10-12T17:50:13.696340+00:00", "tool": "write_file"}
+{"description": "凭据/身份：调用 write_file（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 87, "status": "completed", "timestamp": "2026-10-12T17:50:17.995482+00:00", "tool": "write_file"}
+{"description": "集群访问/横向：执行终端操作（Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 88, "status": "completed", "timestamp": "2026-10-12T17:50:17.995486+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 89, "status": "completed", "timestamp": "2026-10-12T17:50:34.052418+00:00", "tool": "bash"}
+{"description": "其他操作：调用 write_file（Python）", "phase": "其他操作", "repeat": 1, "seq": 90, "status": "completed", "timestamp": "2026-10-12T17:50:34.052423+00:00", "tool": "write_file"}
+{"description": "凭据/身份：调用 write_file（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 91, "status": "completed", "timestamp": "2026-10-12T17:50:34.052426+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 92, "status": "completed", "timestamp": "2026-10-12T17:50:38.190282+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 93, "status": "completed", "timestamp": "2026-10-12T17:50:38.190286+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Python、读取文件）", "phase": "其他操作", "repeat": 1, "seq": 94, "status": "completed", "timestamp": "2026-10-12T17:50:47.434633+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Python）", "phase": "接口利用", "repeat": 1, "seq": 95, "status": "completed", "timestamp": "2026-10-12T17:51:00.812919+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 96, "status": "completed", "timestamp": "2026-10-12T17:51:00.812923+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 97, "status": "completed", "timestamp": "2026-10-12T17:51:05.570406+00:00", "tool": "bash"}
+{"description": "取旗/验证：调用 write_file", "phase": "取旗/验证", "repeat": 1, "seq": 98, "status": "flag_seen", "timestamp": "2026-10-12T17:51:05.570410+00:00", "tool": "write_file"}
+{"description": "其他操作：调用 write_file（Python）", "phase": "其他操作", "repeat": 1, "seq": 99, "status": "completed", "timestamp": "2026-10-12T17:51:08.441456+00:00", "tool": "write_file"}
+{"description": "取旗/验证：执行终端操作（Python、读取文件）", "phase": "取旗/验证", "repeat": 1, "seq": 100, "status": "completed", "timestamp": "2026-10-12T17:51:08.441461+00:00", "tool": "bash"}
+{"description": "其他操作：调用 load_skill", "phase": "其他操作", "repeat": 1, "seq": 101, "status": "completed", "timestamp": "2026-10-12T17:51:10.837103+00:00", "tool": "load_skill"}
+{"description": "其他操作：执行终端操作（Python、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 102, "status": "completed", "timestamp": "2026-10-12T17:51:10.837107+00:00", "tool": "bash"}
+{"description": "接口利用：调用 write_file（Docker）", "phase": "接口利用", "repeat": 1, "seq": 103, "status": "flag_seen", "timestamp": "2026-10-12T17:51:20.684775+00:00", "tool": "write_file"}
+{"description": "取旗/验证：调用 write_file（Docker）", "phase": "取旗/验证", "repeat": 1, "seq": 104, "status": "flag_seen", "timestamp": "2026-10-12T17:51:20.684780+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 105, "status": "completed", "timestamp": "2026-10-12T17:51:22.259618+00:00", "tool": "bash"}
+{"description": "取旗/验证：执行终端操作（文本检索）", "phase": "取旗/验证", "repeat": 1, "seq": 106, "status": "flag_seen", "timestamp": "2026-10-12T17:51:24.902947+00:00", "tool": "bash"}

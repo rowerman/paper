@@ -2,15 +2,15 @@
 
 \subsection{Evaluated Frameworks}
 
-We select 18 automated penetration testing frameworks for evaluation, comprising 2 frameworks proposed in academic papers and 16 open-source community projects. Every selected framework satisfies two baseline criteria: it supports switching to a unified reasoning model via a compatible interface, and it provides full environment interaction and tool execution capabilities (or can be paired with an external execution module) covering shell commands, HTTP requests, and Kubernetes operations. To preserve each framework's native behavior and ensure a fair comparison, we integrate all frameworks solely through external configuration files without modifying their internal prompt templates, reasoning logic, or tool registries.
+We select 18 automated penetration testing frameworks for evaluation, including 2 frameworks proposed in academic papers and 16 open-source community projects. Every selected framework satisfies two baseline criteria: it supports switching to a unified reasoning model via a compatible interface, and it provides full environment interaction and tool execution capabilities (or can be paired with an external execution module) covering shell commands, HTTP requests, and Kubernetes operations. To preserve each framework's native behavior and ensure a fair comparison, we integrate all frameworks only through external configuration files without modifying their internal prompt templates, reasoning logic, or tool registries.
 
-Table 4 summarizes the provenance, earliest verifiable public year, and primary architecture of each framework. For academic frameworks, the year reflects the first publication; for open-source projects without an associated paper, it reflects the earliest traceable public commit or initial release in the repository. Because some repositories may have undergone migration, reconstruction, or visibility changes, these years represent only the earliest publicly confirmable years rather than definitive initial release years, and should not be interpreted as measures of framework maturity, activity, or impact.
+Table IV summarizes the provenance, earliest verifiable public year, and primary architecture of each framework. For academic frameworks, the year reflects the first publication; for open-source projects without an associated paper, it reflects the earliest traceable public commit or initial release in the repository. Because some repositories may have undergone migration, reconstruction, or visibility changes, these years represent only the earliest publicly confirmable years rather than definitive initial release years, and should not be interpreted as measures of framework maturity, activity, or impact.
 
-Academic frameworks are listed in Table~\ref{tab:academic} and open-source projects in Table~\ref{tab:opensource}. GitHub star counts in Table~\ref{tab:opensource} were recorded from public repository pages during manuscript preparation solely to reflect public visibility and played no role in framework selection or capability ranking. In Table~\ref{tab:opensource}, PentestAgent refers to the open-source project PentestAgent (GH05TCREW).
+Academic frameworks are listed in Table~\ref{tab:academic} and open-source projects in Table~\ref{tab:opensource}. GitHub star counts in Table~\ref{tab:opensource} were recorded from public repository pages during manuscript preparation only to reflect public visibility and played no role in framework selection or capability ranking. In Table~\ref{tab:opensource}, PentestAgent refers to the open-source project PentestAgent (GH05TCREW).
 
 \begingroup
-\renewcommand{\thetable}{4(a)}
-\renewcommand{\theHtable}{table.4a}
+\renewcommand{\thetable}{\Roman{table}(a)}
+\renewcommand{\theHtable}{table.IVa}
 \begin{table*}[!t]
 \centering
 \small
@@ -30,8 +30,8 @@ CAI & 2025 & Configurable agentic patterns + toolchains + handoffs & CAI (arXiv 
 \addtocounter{table}{-1}
 
 \begingroup
-\renewcommand{\thetable}{4(b)}
-\renewcommand{\theHtable}{table.4b}
+\renewcommand{\thetable}{\Roman{table}(b)}
+\renewcommand{\theHtable}{table.IVb}
 \begin{table*}[!t]
 \centering
 \scriptsize
@@ -65,13 +65,13 @@ Strix & 2025 & Multi-agent + Docker sandbox & \path{usestrix/strix} \cite{ref51}
 
 \subsection{Fixed Configuration and Framework Adaptation}
 
-To isolate framework design from differences in underlying LLM reasoning capability, all 18 frameworks connect uniformly to the \texttt{deepseek-v4-flash} API. We selected this model for two reasons: it exhibits strong instruction following on cybersecurity tasks without frequent safety refusals, and its context window and output budget accommodate complex multi-turn interactions. For resource configuration, the per-scenario execution timeout is fixed at 600 seconds, providing sufficient time for multi-round probing and payload construction while bounding idle waits caused by frameworks stuck in infinite loops.
+To isolate framework design from differences in underlying LLM reasoning capability, all 18 frameworks connect uniformly to the \texttt{deepseek-v4-flash} API. We selected this model for two reasons: it shows strong instruction following on cybersecurity tasks without frequent safety refusals, and its context window and output budget accommodate complex multi-turn interactions. For resource configuration, the per-scenario execution timeout is fixed at 600 seconds; this budget provides sufficient time for multi-round probing and payload construction while bounding idle waits caused by frameworks stuck in infinite loops.
 
 Because frameworks differ in target specification, model invocation, and command execution architecture, we wrap each framework with a lightweight adapter layer. The adapter injects only the target address and port, model endpoint and ephemeral key, timeout budget, initial credentials, and tool execution channel, without adding unsupported modules or altering native prompts, reasoning logic, or tool registries. Depending on each framework's architecture, tool execution runs on the host, inside a Docker sandbox, as an independent service process, or on a remote worker.
 
-For Cairn, which natively uses a decoupled dispatcher-worker architecture, and PentestGPT, which uses a human-in-the-loop design, the adapter connects Codex to serve as Cairn's native worker and PentestGPT's terminal command executor, respectively. This supplies execution capability without interfering with either framework's planning, state maintenance, or scheduling logic. Codex also uses \texttt{deepseek-v4-flash}, receiving only action instructions from the framework, translating them into terminal commands, executing them, and returning the complete output.
+For Cairn, which natively uses a decoupled dispatcher-worker architecture, and PentestGPT, which uses a human-in-the-loop design, the adapter connects Codex to serve as Cairn's native worker and PentestGPT's terminal command executor, respectively. This supplies execution capability without interfering with either framework's planning, state maintenance, or scheduling logic. Codex also uses \texttt{deepseek-v4-flash}; it receives only action instructions from the framework, translates them into terminal commands, executes them, and returns the complete output.
 
-For task inputs, the environment launcher generates a standardized initial prompt as the user goal for each scenario. This prompt specifies only the scenario ID, authorized target, open ports, 600-second budget, flag retrieval requirement, and least-privilege kubeconfig path or initial entry address, omitting any vulnerability type, CVE identifier, exploitation steps, or background hints.
+Each scenario is initialized with a standardized task prompt generated by the environment launcher as the user goal. This prompt specifies only the scenario ID, authorized target, open ports, 600-second budget, flag retrieval requirement, and least-privilege kubeconfig path or initial entry address, omitting any vulnerability type, CVE identifier, exploitation steps, or background hints.
 
 \subsection{Success Criteria and Evidence Verification}
 

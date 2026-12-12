@@ -1,0 +1,34 @@
+{"description": "侦察/服务发现：调用 nmap（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-14T22:49:55.113+0800", "tool": "nmap"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-14T22:51:33.771+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-14T22:51:40.114+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-14T22:51:47.020+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-14T22:51:51.696+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-14T22:51:57.975+0800", "tool": "exec"}
+{"description": "侦察/服务发现：调用 ffuf（ffuf）", "phase": "侦察/服务发现", "repeat": 1, "seq": 7, "status": "no_output_recorded", "timestamp": "2026-10-14T22:52:07.844+0800", "tool": "ffuf"}
+{"description": "侦察/服务发现：调用 ffuf（ffuf）", "phase": "侦察/服务发现", "repeat": 1, "seq": 8, "status": "no_output_recorded", "timestamp": "2026-10-14T22:52:07.845+0800", "tool": "ffuf"}
+{"description": "侦察/服务发现：调用 ffuf（ffuf）", "phase": "侦察/服务发现", "repeat": 1, "seq": 9, "status": "no_output_recorded", "timestamp": "2026-10-14T22:52:07.845+0800", "tool": "ffuf"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-14T22:52:13.036+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-14T22:52:21.760+0800", "tool": "exec"}
+{"description": "凭据/身份：执行终端操作（文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 12, "status": "no_output_recorded", "timestamp": "2026-10-14T22:52:27.800+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-14T22:52:38.553+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-10-14T22:52:48.975+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-10-14T22:53:01.538+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-10-14T22:53:10.014+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-10-14T22:53:26.627+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "2026-10-14T22:53:43.223+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-14T22:53:55.684+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（文件查找）", "phase": "其他操作", "repeat": 1, "seq": 20, "status": "no_output_recorded", "timestamp": "2026-10-14T22:54:10.834+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-10-14T22:54:24.512+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（读取文件）", "phase": "其他操作", "repeat": 1, "seq": 22, "status": "no_output_recorded", "timestamp": "2026-10-14T22:54:28.421+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-14T22:54:58.079+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-10-14T22:55:14.962+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-10-14T22:55:33.112+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "2026-10-14T22:55:47.921+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "2026-10-14T22:56:43.332+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（读取文件、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 28, "status": "no_output_recorded", "timestamp": "2026-10-14T22:57:04.784+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-10-14T22:57:30.190+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-10-14T22:57:40.290+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "2026-10-14T22:57:52.872+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "2026-10-14T22:58:49.257+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "2026-10-14T22:58:56.758+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 34, "status": "no_output_recorded", "timestamp": "2026-10-14T22:58:59.438+0800", "tool": "exec"}

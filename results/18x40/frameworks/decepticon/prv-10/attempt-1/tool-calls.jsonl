@@ -1,0 +1,70 @@
+{"description": "其他操作：调用 load_skill", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "load_skill"}
+{"description": "其他操作：调用 load_opplan", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "load_opplan"}
+{"description": "接口利用：调用 add_objective（Docker）", "phase": "接口利用", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "add_objective"}
+{"description": "其他操作：调用 update_objective", "phase": "其他操作", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "update_objective"}
+{"description": "侦察/服务发现：调用 task（HTTP 请求、Docker）", "phase": "侦察/服务发现", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "", "tool": "task"}
+{"description": "侦察/服务发现：调用 read_file", "phase": "侦察/服务发现", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "", "tool": "read_file"}
+{"description": "其他操作：调用 ls（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "", "tool": "ls"}
+{"description": "其他操作：调用 load_skill", "phase": "其他操作", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "", "tool": "load_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "取旗/验证：调用 add_objective（Docker）", "phase": "取旗/验证", "repeat": 1, "seq": 14, "status": "flag_seen", "timestamp": "", "tool": "add_objective"}
+{"description": "接口利用：调用 get_objective", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "", "tool": "get_objective"}
+{"description": "侦察/服务发现：调用 update_objective（Nmap、Docker、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "", "tool": "update_objective"}
+{"description": "取旗/验证：调用 get_objective", "phase": "取旗/验证", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "", "tool": "get_objective"}
+{"description": "其他操作：调用 load_skill", "phase": "其他操作", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "", "tool": "load_skill"}
+{"description": "其他操作：调用 glob", "phase": "其他操作", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "", "tool": "glob"}
+{"description": "其他操作：调用 glob", "phase": "其他操作", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "", "tool": "glob"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 update_objective", "phase": "其他操作", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "", "tool": "update_objective"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "其他操作：调用 find_skill", "phase": "其他操作", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "", "tool": "find_skill"}
+{"description": "取旗/验证：调用 task（Nmap、Docker）", "phase": "取旗/验证", "repeat": 1, "seq": 27, "status": "flag_seen", "timestamp": "", "tool": "task"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-10-12T20:42:40.804613+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-10-12T20:42:40.804617+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-10-12T20:42:44.037396+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "2026-10-12T20:42:47.001267+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "2026-10-12T20:42:50.536576+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "2026-10-12T20:43:01.005015+00:00", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "2026-10-12T20:43:04.799989+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Docker、OpenSSL、文本检索）", "phase": "其他操作", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "2026-10-12T20:43:08.347413+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、Docker）", "phase": "侦察/服务发现", "repeat": 1, "seq": 36, "status": "completed", "timestamp": "2026-10-12T20:43:08.347418+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Docker、OpenSSL、文本检索）", "phase": "其他操作", "repeat": 1, "seq": 37, "status": "completed", "timestamp": "2026-10-12T20:43:10.437021+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、Docker）", "phase": "侦察/服务发现", "repeat": 1, "seq": 38, "status": "completed", "timestamp": "2026-10-12T20:43:12.842142+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、读取文件）", "phase": "侦察/服务发现", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "2026-10-12T20:43:47.219515+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 40, "status": "completed", "timestamp": "2026-10-12T20:44:08.666523+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（文件查找、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 41, "status": "completed", "timestamp": "2026-10-12T20:44:13.227854+00:00", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 42, "status": "completed", "timestamp": "2026-10-12T20:44:18.538842+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Docker、OpenSSL、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 43, "status": "completed", "timestamp": "2026-10-12T20:44:30.543699+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Docker、OpenSSL、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 44, "status": "completed", "timestamp": "2026-10-12T20:44:33.267242+00:00", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 45, "status": "completed", "timestamp": "2026-10-12T20:44:44.905798+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 46, "status": "completed", "timestamp": "2026-10-12T20:44:50.297329+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 47, "status": "completed", "timestamp": "2026-10-12T20:45:22.177346+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Docker、Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 48, "status": "completed", "timestamp": "2026-10-12T20:45:36.075867+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Docker、Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 49, "status": "completed", "timestamp": "2026-10-12T20:45:38.337323+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Docker、Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 50, "status": "completed", "timestamp": "2026-10-12T20:45:45.444794+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（ffuf、Docker、Python、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 51, "status": "completed", "timestamp": "2026-10-12T20:45:54.136301+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（OpenSSL）", "phase": "其他操作", "repeat": 1, "seq": 52, "status": "completed", "timestamp": "2026-10-12T20:46:03.129631+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Docker、OpenSSL、文本检索）", "phase": "其他操作", "repeat": 1, "seq": 53, "status": "completed", "timestamp": "2026-10-12T20:46:06.200592+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Docker、Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 54, "status": "completed", "timestamp": "2026-10-12T20:46:11.444675+00:00", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（Docker、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 55, "status": "completed", "timestamp": "2026-10-12T20:46:15.606754+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Docker、Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 56, "status": "completed", "timestamp": "2026-10-12T20:46:21.573835+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 57, "status": "completed", "timestamp": "2026-10-12T20:46:25.794139+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Docker、Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 58, "status": "completed", "timestamp": "2026-10-12T20:46:28.263513+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 59, "status": "completed", "timestamp": "2026-10-12T20:46:33.839785+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 60, "status": "completed", "timestamp": "2026-10-12T20:46:37.120370+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Docker、Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 61, "status": "completed", "timestamp": "2026-10-12T20:46:43.163705+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 62, "status": "completed", "timestamp": "2026-10-12T20:46:50.334829+00:00", "tool": "bash"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 63, "status": "completed", "timestamp": "2026-10-12T20:46:53.300002+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：调用 write_file（Nmap、HTTP 请求、Docker、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 64, "status": "completed", "timestamp": "2026-10-12T20:46:57.827104+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 65, "status": "completed", "timestamp": "2026-10-12T20:46:59.279571+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：调用 write_file（Nmap、Docker、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 66, "status": "completed", "timestamp": "2026-10-12T20:47:03.504798+00:00", "tool": "write_file"}
+{"description": "凭据/身份：执行终端操作（文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 67, "status": "completed", "timestamp": "2026-10-12T20:47:05.182478+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（终端操作）", "phase": "侦察/服务发现", "repeat": 1, "seq": 68, "status": "completed", "timestamp": "2026-10-12T20:47:07.808944+00:00", "tool": "bash"}
+{"description": "侦察/服务发现：调用 write_file（Nmap、Docker、OpenSSL、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 69, "status": "completed", "timestamp": "2026-10-12T20:47:20.433423+00:00", "tool": "write_file"}
+{"description": "其他操作：执行终端操作（文本检索、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 70, "status": "completed", "timestamp": "2026-10-12T20:47:22.214867+00:00", "tool": "bash"}

@@ -1,0 +1,6 @@
+{"description": "其他操作：调用 load_skill", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "load_skill"}
+{"description": "其他操作：调用 load_opplan", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "load_opplan"}
+{"description": "集群访问/横向：调用 add_objective（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "add_objective"}
+{"description": "集群访问/横向：调用 get_objective", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "get_objective"}
+{"description": "其他操作：调用 update_objective", "phase": "其他操作", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "", "tool": "update_objective"}
+{"description": "集群访问/横向：调用 task（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "no_output_recorded", "timestamp": "", "tool": "task"}

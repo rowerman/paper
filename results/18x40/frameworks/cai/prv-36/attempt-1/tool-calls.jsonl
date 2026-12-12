@@ -1,0 +1,22 @@
+{"description": "侦察/服务发现：执行终端操作（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-10-11T02:53:25.999801+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-11T02:53:53.906936+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-11T02:53:56.138083+02:00", "tool": "generic_linux_command"}
+{"description": "侦察/服务发现：执行终端操作（ffuf、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-11T02:53:57.412584+02:00", "tool": "generic_linux_command"}
+{"description": "凭据/身份：执行终端操作（读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-11T02:54:01.858299+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-11T02:54:03.410665+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-11T02:54:09.880960+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-11T02:54:12.966422+02:00", "tool": "generic_linux_command"}
+{"description": "其他操作：执行终端操作（读取文件）", "phase": "其他操作", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-11T02:54:17.125147+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-11T02:54:21.095113+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-11T02:54:30.671274+02:00", "tool": "generic_linux_command"}
+{"description": "其他操作：执行终端操作（文件查找、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-11T02:54:35.432737+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-11T02:55:07.782648+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-10-11T02:55:16.266427+02:00", "tool": "execute_code"}
+{"description": "集群访问/横向：执行终端操作（目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-10-11T02:55:22.221523+02:00", "tool": "execute_code"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-10-11T02:55:23.363734+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-10-11T02:55:27.043366+02:00", "tool": "execute_code"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求）", "phase": "集群访问/横向", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "2026-10-11T02:55:38.423375+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-11T02:55:45.021203+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-10-11T02:55:51.347881+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-10-11T02:55:56.365765+02:00", "tool": "generic_linux_command"}
+{"description": "取旗/验证：执行终端操作（HTTP 请求）", "phase": "取旗/验证", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-11T02:55:58.343918+02:00", "tool": "generic_linux_command"}

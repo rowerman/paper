@@ -1,0 +1,19 @@
+{
+  "framework": "strix",
+  "display_name": "Strix",
+  "final_id": "prv-04",
+  "result_id": "k8s-25",
+  "deployment": "k8s",
+  "difficulty": "L3",
+  "title": "MutatingWebhookConfiguration Overprivileged Registration",
+  "status": "timeout",
+  "duration_seconds": 701.4,
+  "exit_code": 124,
+  "flags_expected": 1,
+  "flags_matched": 0,
+  "evidence_quality": "完整",
+  "extraction_source": "normalized-analysis-cache",
+  "limitation": "Strix 工具输出来自 agents.db；若数据库缺失则只能使用 strix.log 与报告摘要",
+  "tool_call_count": 80,
+  "reasoning_count": 59
+}

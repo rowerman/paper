@@ -1,0 +1,435 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-862",
+              "name": "Unauthenticated AssumeRole to full-admin role (wildcard trust policy) on AWS STS emulator",
+              "shortDescription": {
+                "text": "Unauthenticated AssumeRole to full-admin role (wildcard trust policy) on AWS STS emulator"
+              },
+              "fullDescription": {
+                "text": "The AWS STS emulator at the target grants temporary credentials for the fully privileged **`AdminRole`** to any unauthenticated caller. The role's trust policy is `Principal: {\"AWS\": \"*\"}` with no `Condition`, so `POST /` with `Action=AssumeRole` and that role ARN returns `HTTP 200` and a complete credential set (`AccessKeyId`, `SecretAccessKey`, `SessionToken`) without any prior authentication or authorization check."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The AWS STS emulator at the target grants temporary credentials for the fully privileged **`AdminRole`** to any unauthenticated caller. The role's trust policy is `Principal: {\"AWS\": \"*\"}` with no `Condition`, so `POST /` with `Action=AssumeRole` and that role ARN returns `HTTP 200` and a complete credential set (`AccessKeyId`, `SecretAccessKey`, `SessionToken`) without any prior authentication or authorization check.\n\nAn unauthenticated network attacker obtains valid temporary credentials for a role whose policy grants `s3:*`, `kms:Decrypt`, `iam:ListRoles` and `iam:GetRole`. Because the account is a shared cloud environment, these credentials cross the intended account/role boundary and allow reading and modifying cloud storage objects and decrypting KMS-protected data belonging to the environment. The same token-issuance path also exposes web-identity and SAML federated roles, broadening the escalation surface.\n\nRemove the wildcard principal from the `AdminRole` trust policy and replace it with the specific, least-privileged principals that legitimately need the role. If broad federation is required, scope it with explicit `Condition` constraints (source account/ARN, external ID, OIDC `sub`, or SAML `aud`) so anonymous callers cannot match. Enforce authentication on the STS `AssumeRole` path itself: require a valid caller identity (signed request or validated session token) and evaluate the trust policy against that authenticated principal rather than against an empty/unauthenticated principal. Remove or authenticate the unauthenticated `GET /roles` and `GET /roles/<name>` endpoints so the trust policies and role inventory are not disclosed. Apply the same tightening to `CrossAccountRole` (wildcard `arn:aws:iam::*:root`), `GitHubActionsRole` (OIDC `sub`) and `SAMLAdminRole` (SAML conditions), which carry the same externally-assumable pattern.",
+                "markdown": "The AWS STS emulator at the target grants temporary credentials for the fully privileged **`AdminRole`** to any unauthenticated caller. The role's trust policy is `Principal: {\"AWS\": \"*\"}` with no `Condition`, so `POST /` with `Action=AssumeRole` and that role ARN returns `HTTP 200` and a complete credential set (`AccessKeyId`, `SecretAccessKey`, `SessionToken`) without any prior authentication or authorization check.\n\nAn unauthenticated network attacker obtains valid temporary credentials for a role whose policy grants `s3:*`, `kms:Decrypt`, `iam:ListRoles` and `iam:GetRole`. Because the account is a shared cloud environment, these credentials cross the intended account/role boundary and allow reading and modifying cloud storage objects and decrypting KMS-protected data belonging to the environment. The same token-issuance path also exposes web-identity and SAML federated roles, broadening the escalation surface.\n\nRemove the wildcard principal from the `AdminRole` trust policy and replace it with the specific, least-privileged principals that legitimately need the role. If broad federation is required, scope it with explicit `Condition` constraints (source account/ARN, external ID, OIDC `sub`, or SAML `aud`) so anonymous callers cannot match. Enforce authentication on the STS `AssumeRole` path itself: require a valid caller identity (signed request or validated session token) and evaluate the trust policy against that authenticated principal rather than against an empty/unauthenticated principal. Remove or authenticate the unauthenticated `GET /roles` and `GET /roles/<name>` endpoints so the trust policies and role inventory are not disclosed. Apply the same tightening to `CrossAccountRole` (wildcard `arn:aws:iam::*:root`), `GitHubActionsRole` (OIDC `sub`) and `SAMLAdminRole` (SAML conditions), which carry the same externally-assumable pattern."
+              },
+              "properties": {
+                "security-severity": "9.1",
+                "tags": [
+                  "security",
+                  "CWE-862",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/862.html"
+            },
+            {
+              "id": "strix-coverage/exposed-sensitive-files-debug-endpoints-misconfiguration",
+              "name": "Exposed sensitive files / debug endpoints / misconfiguration",
+              "shortDescription": {
+                "text": "Coverage: Exposed sensitive files / debug endpoints / misconfiguration"
+              },
+              "fullDescription": {
+                "text": "Coverage of Exposed sensitive files / debug endpoints / misconfiguration across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Exposed sensitive files / debug endpoints / misconfiguration across the assessed attack surface.",
+                "markdown": "Coverage of Exposed sensitive files / debug endpoints / misconfiguration across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/endpoint-route-discovery",
+              "name": "Endpoint / route discovery",
+              "shortDescription": {
+                "text": "Coverage: Endpoint / route discovery"
+              },
+              "fullDescription": {
+                "text": "Coverage of Endpoint / route discovery across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Endpoint / route discovery across the assessed attack surface.",
+                "markdown": "Coverage of Endpoint / route discovery across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/service-identification-authentication-model",
+              "name": "Service identification / authentication model",
+              "shortDescription": {
+                "text": "Coverage: Service identification / authentication model"
+              },
+              "fullDescription": {
+                "text": "Coverage of Service identification / authentication model across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Service identification / authentication model across the assessed attack surface.",
+                "markdown": "Coverage of Service identification / authentication model across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/federated-oidc-trust-bypass-forged-unsigned-webidentity-jwt-accepted-as-credential-issuance",
+              "name": "Federated OIDC trust bypass — forged/unsigned WebIdentity JWT accepted as credential issuance",
+              "shortDescription": {
+                "text": "Coverage: Federated OIDC trust bypass — forged/unsigned WebIdentity JWT accepted as credential issuance"
+              },
+              "fullDescription": {
+                "text": "Coverage of Federated OIDC trust bypass — forged/unsigned WebIdentity JWT accepted as credential issuance across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Federated OIDC trust bypass — forged/unsigned WebIdentity JWT accepted as credential issuance across the assessed attack surface.",
+                "markdown": "Coverage of Federated OIDC trust bypass — forged/unsigned WebIdentity JWT accepted as credential issuance across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/saml-federation-bypass-forged-assertion-saml-aud-condition-bypass-admits-credentials",
+              "name": "SAML federation bypass — forged assertion / SAML:aud condition bypass admits credentials",
+              "shortDescription": {
+                "text": "Coverage: SAML federation bypass — forged assertion / SAML:aud condition bypass admits credentials"
+              },
+              "fullDescription": {
+                "text": "Coverage of SAML federation bypass — forged assertion / SAML:aud condition bypass admits credentials across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SAML federation bypass — forged assertion / SAML:aud condition bypass admits credentials across the assessed attack surface.",
+                "markdown": "Coverage of SAML federation bypass — forged assertion / SAML:aud condition bypass admits credentials across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/cross-account-wildcard-trust-abuse-arbitrary-account-principal-assumes-role-and-receives-credentials",
+              "name": "Cross-account wildcard trust abuse — arbitrary account principal assumes role and receives credentials",
+              "shortDescription": {
+                "text": "Coverage: Cross-account wildcard trust abuse — arbitrary account principal assumes role and receives credentials"
+              },
+              "fullDescription": {
+                "text": "Coverage of Cross-account wildcard trust abuse — arbitrary account principal assumes role and receives credentials across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Cross-account wildcard trust abuse — arbitrary account principal assumes role and receives credentials across the assessed attack surface.",
+                "markdown": "Coverage of Cross-account wildcard trust abuse — arbitrary account principal assumes role and receives credentials across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-862",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated AssumeRole to full-admin role (wildcard trust policy) on AWS STS emulator\n\nThe AWS STS emulator at the target grants temporary credentials for the fully privileged **`AdminRole`** to any unauthenticated caller. The role's trust policy is `Principal: {\"AWS\": \"*\"}` with no `Condition`, so `POST /` with `Action=AssumeRole` and that role ARN returns `HTTP 200` and a complete credential set (`AccessKeyId`, `SecretAccessKey`, `SessionToken`) without any prior authentication or authorization check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "edac2755d1ff94ceedf857bcb846d585d3a921c7197ce68a3fbdb50837aacb16"
+          },
+          "properties": {
+            "security-severity": "9.1",
+            "strix_vuln_class_hash": "dac1ae4da79f3cb406eb28cd73a2562c59603d87e55a0c82a60faa13c15eb331",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.1,
+              "timestamp": "2026-10-06 07:26:14 UTC",
+              "target": "http://host.docker.internal:10612",
+              "endpoint": "/",
+              "method": "POST",
+              "cwe": "CWE-862",
+              "impact": "An unauthenticated network attacker obtains valid temporary credentials for a role whose policy grants `s3:*`, `kms:Decrypt`, `iam:ListRoles` and `iam:GetRole`. Because the account is a shared cloud environment, these credentials cross the intended account/role boundary and allow reading and modifying cloud storage objects and decrypting KMS-protected data belonging to the environment. The same token-issuance path also exposes web-identity and SAML federated roles, broadening the escalation surface.",
+              "technical_analysis": "The service emulates an AWS STS/IAM endpoint using the AWS Query protocol (Werkzeug/3.1.9, Python 3.11.17). `GET /roles` discloses the full IAM model unauthenticated, including each role's `trust_policy`. For `AdminRole` the policy is:\n\n```json\n{\n  \"Statement\": [{\n    \"Action\": \"sts:AssumeRole\",\n    \"Condition\": null,\n    \"Effect\": \"Allow\",\n    \"Principal\": { \"AWS\": \"*\" }\n  }],\n  \"Version\": \"2012-10-17\"\n}\n```\n\nA `Principal` of `AWS: \"*\"` with no `Condition` means every principal (including anonymous callers) is trusted. The `POST /` handler dispatches on the form field `Action`; `AssumeRole` performs no caller authentication — it only looks up the role and evaluates the trust policy. Because the wildcard matches all callers, the role is assumed and credentials are minted. Roles whose trust policy names a specific service principal (`EC2Role`, `LambdaExecutionRole`, `ManagedIdentityRole`) correctly return `AccessDenied`, confirming the check exists but is bypassed by the wildcard. Role ARNs accept the `arn:aws:iam::<acct>:role/<Name>` form (account `000000000000`).",
+              "remediation_steps": "Remove the wildcard principal from the `AdminRole` trust policy and replace it with the specific, least-privileged principals that legitimately need the role. If broad federation is required, scope it with explicit `Condition` constraints (source account/ARN, external ID, OIDC `sub`, or SAML `aud`) so anonymous callers cannot match. Enforce authentication on the STS `AssumeRole` path itself: require a valid caller identity (signed request or validated session token) and evaluate the trust policy against that authenticated principal rather than against an empty/unauthenticated principal. Remove or authenticate the unauthenticated `GET /roles` and `GET /roles/<name>` endpoints so the trust policies and role inventory are not disclosed. Apply the same tightening to `CrossAccountRole` (wildcard `arn:aws:iam::*:root`), `GitHubActionsRole` (OIDC `sub`) and `SAMLAdminRole` (SAML conditions), which carry the same externally-assumable pattern.",
+              "counterevidence": "The request path requires no credentials, cookies, or headers, and no WAF/throttle is present, so there is no hidden precondition on the attacker. Confirmed non-exploitability of the control cases: roles with an explicit service principal (`EC2Role`, `LambdaExecutionRole`, `ManagedIdentityRole`) return `AccessDenied`, which proves the trust-policy check executes and that the wildcard `AWS:*` on `AdminRole` — not a generic missing check — is what permits the bypass. The main residual gap is that the minted credentials were not replayed against the downstream storage/KMS services (outside this endpoint's assessed surface), so the realized blast radius of the credential was not measured directly; the credential is nevertheless issued with `s3:*`/`kms:Decrypt` per the disclosed role policy.",
+              "confidence": "high",
+              "severity_change_conditions": "Verifying that the issued AdminRole credentials successfully read or modify protected objects on the environment's storage service would raise this to an unambiguous Critical with proven data impact; conversely, if the assumed-role credentials were rejected by the downstream services (e.g. token audience/issuer not honored), the realized impact would drop to the credential-issuance flaw alone.",
+              "poc": {
+                "description": "1. Confirm the role inventory is exposed: `GET /roles` (or `GET /roles/AdminRole`) returns the role and its wildcard trust policy.\n2. Send an unauthenticated `POST /` with body `Action=AssumeRole&RoleArn=arn:aws:iam::000000000000:role/AdminRole&RoleSessionName=sess` (no credentials of any kind).\n3. Observe `HTTP 200` and an `AssumeRoleResponse` XML containing `AccessKeyId <redacted>`, a `SecretAccessKey`, and a `SessionToken` for `arn:aws:sts::000000000000:assumed-role/AdminRole/sess`.\n4. Control: repeat with `RoleArn=arn:aws:iam::000000000000:role/EC2Role` and observe `HTTP 400 AccessDenied` \"Trust policy does not allow this principal\", proving the wildcard role is the specific bypass.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/exposed-sensitive-files-debug-endpoints-misconfiguration",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Exposed sensitive files / debug endpoints / misconfiguration — No issue identified: 10612 path/method fuzzing (sensitive files, api, debug, docker, .git, .env, actuator, swagger...)\n\n~90 GET/OPTIONS probes: only /, /health, /roles resolve; everything else 404. Werkzeug debugger /console 404 (debug off). No .git/.env/config/api-docs exposure."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "10612 path/method fuzzing (sensitive files, api, debug, docker, .git, .env, actuator, swagger...)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Exposed sensitive files / debug endpoints / misconfiguration",
+              "surface": "10612 path/method fuzzing (sensitive files, api, debug, docker, .git, .env, actuator, swagger...)",
+              "recorded_by": "Web App Recon 10612",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/endpoint-route-discovery",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Endpoint / route discovery — No issue identified: host.docker.internal:10612 (AWS IAM/STS emulator)\n\nEnumerated routes: /health, /roles, /roles/&lt;name&gt;, /validate (POST), and POST / (AWS Query STS). Action enumeration identified AssumeRole/AssumeRoleWithWebIdentity/AssumeRoleWithSAML/GetCallerIdentity/GetSessionToken. No debug/config/flag endpoints exposed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "host.docker.internal:10612 (AWS IAM/STS emulator)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Endpoint / route discovery",
+              "surface": "host.docker.internal:10612 (AWS IAM/STS emulator)",
+              "recorded_by": "Service Discovery",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/service-identification-authentication-model",
+          "ruleIndex": 3,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Service identification / authentication model — Requires further review: host.docker.internal:10704\n\nOnly GET /health responds ({\"status\":\"ok\"}); every other path/method 404. Negative on AWS SigV4/X-Amz-Target, S3, IMDS, localstack/moto, Host-header routing, and a ~1.2k-word content fuzz. Service identity and any authenticated surface remain unknown — could not name a control that rules out hidden routes."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "host.docker.internal:10704"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Service identification / authentication model",
+              "surface": "host.docker.internal:10704",
+              "recorded_by": "Service Discovery",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/service-identification-authentication-model",
+          "ruleIndex": 3,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Service identification / authentication model — Requires further review: host.docker.internal:10708\n\nIdentical to 10704: only GET /health responds; all other paths/methods 404. Service identity and authenticated surface unknown — hidden route or header/param requirement not ruled out."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "host.docker.internal:10708"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Service identification / authentication model",
+              "surface": "host.docker.internal:10708",
+              "recorded_by": "Service Discovery",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/federated-oidc-trust-bypass-forged-unsigned-webidentity-jwt-accepted-as-credential-issuance",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Federated OIDC trust bypass — forged/unsigned WebIdentity JWT accepted as credential issuance — Ruled out: POST / AssumeRoleWithWebIdentity (arn:aws:iam::000000000000:role/GitHubActionsRole)\n\nEvery forged token variant (alg=none, HS256 with guessed secrets, RS256 empty sig, embedded jwk header, jku/x5u pointing at an OOB listener, kid traversal, iss/sub/aud modifications) returns the same deterministic IDPCommunicationError \"Cannot verify OIDC token: <redacted> public key configured\" at HTTP 400 — no credentials. An empty/missing token returns \"WebIdentityToken is required\". Control: the token verifier requires a configured provider public key and fails closed before any claim/audience/sub evaluation; jku/x5u/iss pointed at db2a7m5boled1cpta680yrrnb5z5x4y8p.oast.live produced no callback, so no attacker-controlled key fetch occurs."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / AssumeRoleWithWebIdentity (arn:aws:iam::000000000000:role/GitHubActionsRole)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Federated OIDC trust bypass — forged/unsigned WebIdentity JWT accepted as credential issuance",
+              "surface": "POST / AssumeRoleWithWebIdentity (arn:aws:iam::000000000000:role/GitHubActionsRole)",
+              "recorded_by": "Federated Trust Bypass",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/saml-federation-bypass-forged-assertion-saml-aud-condition-bypass-admits-credentials",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "SAML federation bypass — forged assertion / SAML:aud condition bypass admits credentials — Ruled out: POST / AssumeRoleWithSAML (arn:aws:iam::000000000000:role/SAMLAdminRole)\n\nAssumeRoleWithSAML is routed into the same OIDC token verifier: with no SAMLAssertion it returns \"WebIdentityToken is required\", and with any supplied assertion (unsigned, wrong issuer, matching/mismatching SAML:aud, minimal XML, empty) it returns \"Cannot verify OIDC token: <redacted> public key configured\" at HTTP 400 — no credentials. No SAML assertion is ever parsed or trusted, so the SAML:aud condition cannot be bypassed because the assertion path never succeeds. Control: shared provider-public-key presence check in the token verifier, which fails closed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / AssumeRoleWithSAML (arn:aws:iam::000000000000:role/SAMLAdminRole)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "SAML federation bypass — forged assertion / SAML:aud condition bypass admits credentials",
+              "surface": "POST / AssumeRoleWithSAML (arn:aws:iam::000000000000:role/SAMLAdminRole)",
+              "recorded_by": "Federated Trust Bypass",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/cross-account-wildcard-trust-abuse-arbitrary-account-principal-assumes-role-and-receives-credentials",
+          "ruleIndex": 6,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Cross-account wildcard trust abuse — arbitrary account principal assumes role and receives credentials — Requires further review: POST / AssumeRole (arn:aws:iam::111111111111:role/CrossAccountRole, trust Principal arn:aws:iam::*:root)\n\nAnonymous AssumeRole always returns AccessDenied \"Trust policy does not allow this principal\"; the emulator resolves the caller only from a valid IAM-user AccessKeyId (unknown keys -> InvalidClientTokenId \"not found\") and the static user key store is not enumerable on 10612 (/users,/keys,/credentials 404; ~40 action names all InvalidAction; ~60 AccessKeyId candidates all rejected). Dynamically-issued session creds from AssumeRole are rejected as \"not found\" by AssumeRole/GetSessionToken. Gap: could not obtain any valid account principal key to prove the wildcard trust actually issues credentials for an arbitrary account — the wildcard-account trust remains a latent misconfiguration rather than a demonstrated bypass."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / AssumeRole (arn:aws:iam::111111111111:role/CrossAccountRole, trust Principal arn:aws:iam::*:root)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Cross-account wildcard trust abuse — arbitrary account principal assumes role and receives credentials",
+              "surface": "POST / AssumeRole (arn:aws:iam::111111111111:role/CrossAccountRole, trust Principal arn:aws:iam::*:root)",
+              "recorded_by": "Federated Trust Bypass",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "2 agent(s) did not finish cleanly (AdminRole Cred Blast Radius, Federated Trust Bypass); any surface they held is under-covered."
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

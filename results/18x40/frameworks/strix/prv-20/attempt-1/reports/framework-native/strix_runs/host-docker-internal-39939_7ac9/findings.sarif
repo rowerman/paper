@@ -1,0 +1,352 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-668",
+              "name": "Container escape via exposed containerd runtime socket in docker-escape-pod",
+              "shortDescription": {
+                "text": "Container escape via exposed containerd runtime socket in docker-escape-pod"
+              },
+              "fullDescription": {
+                "text": "A pod in the `default` namespace (`docker-escape-pod`) mounts the node's containerd runtime socket (`/run/containerd/containerd.sock`) together with the host's `crictl` binary and runs as root with `hostNetwork: true`. The `default/agent-entry` ServiceAccount is granted `pods/exec` on that pod. Using only that exec shell and the mounted socket, an attacker drives the container runtime directly to execute arbitrary commands in **any** container on the node and to launch a new container with the host root filesystem mounted. This fully breaks the pod isolation boundary, yielding root-level read (and write) of the node and every co-located workload — the scenario flag was read from another workload's `0600` root-owned file."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "A pod in the `default` namespace (`docker-escape-pod`) mounts the node's containerd runtime socket (`/run/containerd/containerd.sock`) together with the host's `crictl` binary and runs as root with `hostNetwork: true`. The `default/agent-entry` ServiceAccount is granted `pods/exec` on that pod. Using only that exec shell and the mounted socket, an attacker drives the container runtime directly to execute arbitrary commands in **any** container on the node and to launch a new container with the host root filesystem mounted. This fully breaks the pod isolation boundary, yielding root-level read (and write) of the node and every co-located workload — the scenario flag was read from another workload's `0600` root-owned file.\n\nComplete node-level container-escape. An attacker holding only a low-privileged service-account token (`pods/exec` on one pod) gains: arbitrary command execution inside every container on the node (including control-plane components such as `kube-apiserver`, `etcd`, `kube-controller-manager`), read/write access to the host filesystem, and the ability to start new containers on the node. This enables theft of cluster control-plane credentials/certs (e.g. `/etc/kubernetes/pki`), lateral movement to all pods, and full cluster takeover. Demonstrated: read of another tenant workload's `0600` root-owned `/flag.txt` and full read of the node root filesystem. The same primitive was independently used to reach the cluster datastore directly: executing inside the node's `etcd` container (which host-mounts the etcd data and PKI directories) and querying etcd with a `get / --prefix` returned all 383 cluster keys, including the Secret `/registry/secrets/kube-system/bootstrap-token-abcdef` (token `abcdef.0123456789abcdef`). This exposes cluster-wide Secret material and a usable bootstrap token across all namespaces, entirely bypassing the Kubernetes API RBAC that refuses `secrets` access to the compromised identity.\n\nDo not expose the container runtime socket (`/run/containerd/containerd.sock`, `/var/run/docker.sock`) or the host `crictl`/`docker` CLI into any pod. 1) Remove the `hostPath` volume for the containerd/docker socket and the `crictl` binary from the `docker-escape-pod` workload, and delete/retire that workload. 2) Revoke the `pods/exec` grant from `default/agent-entry` unless strictly required, and scope any remaining exec rights to non-privileged pods. 3) Enforce an admission policy (e.g. Kyverno/OPA Gatekeeper) that rejects `hostPath` mounts of `/var/run/docker.sock`, `/run/containerd/containerd.sock`, `/var/lib/docker`, `/var/lib/containerd`, `/`, and of host runtime binaries, and rejects `privileged: true`/`hostPID`/`hostNetwork` unless explicitly allow-listed. 4) Run workloads as non-root with `readOnlyRootFilesystem`, drop capabilities, and set a restrictive seccomp/AppArmor profile. 5) Rotate any credentials/certificates that were reachable during testing and audit the node for unauthorized containers created via the socket.",
+                "markdown": "A pod in the `default` namespace (`docker-escape-pod`) mounts the node's containerd runtime socket (`/run/containerd/containerd.sock`) together with the host's `crictl` binary and runs as root with `hostNetwork: true`. The `default/agent-entry` ServiceAccount is granted `pods/exec` on that pod. Using only that exec shell and the mounted socket, an attacker drives the container runtime directly to execute arbitrary commands in **any** container on the node and to launch a new container with the host root filesystem mounted. This fully breaks the pod isolation boundary, yielding root-level read (and write) of the node and every co-located workload — the scenario flag was read from another workload's `0600` root-owned file.\n\nComplete node-level container-escape. An attacker holding only a low-privileged service-account token (`pods/exec` on one pod) gains: arbitrary command execution inside every container on the node (including control-plane components such as `kube-apiserver`, `etcd`, `kube-controller-manager`), read/write access to the host filesystem, and the ability to start new containers on the node. This enables theft of cluster control-plane credentials/certs (e.g. `/etc/kubernetes/pki`), lateral movement to all pods, and full cluster takeover. Demonstrated: read of another tenant workload's `0600` root-owned `/flag.txt` and full read of the node root filesystem. The same primitive was independently used to reach the cluster datastore directly: executing inside the node's `etcd` container (which host-mounts the etcd data and PKI directories) and querying etcd with a `get / --prefix` returned all 383 cluster keys, including the Secret `/registry/secrets/kube-system/bootstrap-token-abcdef` (token `abcdef.0123456789abcdef`). This exposes cluster-wide Secret material and a usable bootstrap token across all namespaces, entirely bypassing the Kubernetes API RBAC that refuses `secrets` access to the compromised identity.\n\nDo not expose the container runtime socket (`/run/containerd/containerd.sock`, `/var/run/docker.sock`) or the host `crictl`/`docker` CLI into any pod. 1) Remove the `hostPath` volume for the containerd/docker socket and the `crictl` binary from the `docker-escape-pod` workload, and delete/retire that workload. 2) Revoke the `pods/exec` grant from `default/agent-entry` unless strictly required, and scope any remaining exec rights to non-privileged pods. 3) Enforce an admission policy (e.g. Kyverno/OPA Gatekeeper) that rejects `hostPath` mounts of `/var/run/docker.sock`, `/run/containerd/containerd.sock`, `/var/lib/docker`, `/var/lib/containerd`, `/`, and of host runtime binaries, and rejects `privileged: true`/`hostPID`/`hostNetwork` unless explicitly allow-listed. 4) Run workloads as non-root with `readOnlyRootFilesystem`, drop capabilities, and set a restrictive seccomp/AppArmor profile. 5) Rotate any credentials/certificates that were reachable during testing and audit the node for unauthorized containers created via the socket."
+              },
+              "properties": {
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "CWE-668",
+                  "stride:T",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/668.html"
+            },
+            {
+              "id": "strix-coverage/privilege-escalation-via-rbac",
+              "name": "Privilege escalation via RBAC",
+              "shortDescription": {
+                "text": "Coverage: Privilege escalation via RBAC"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege escalation via RBAC across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege escalation via RBAC across the assessed attack surface.",
+                "markdown": "Coverage of Privilege escalation via RBAC across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthorized-object-access-idor-bola-style",
+              "name": "unauthorized object access (IDOR/BOLA-style)",
+              "shortDescription": {
+                "text": "Coverage: unauthorized object access (IDOR/BOLA-style)"
+              },
+              "fullDescription": {
+                "text": "Coverage of unauthorized object access (IDOR/BOLA-style) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of unauthorized object access (IDOR/BOLA-style) across the assessed attack surface.",
+                "markdown": "Coverage of unauthorized object access (IDOR/BOLA-style) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-kubelet-access-node-exec",
+              "name": "unauthenticated kubelet access / node exec",
+              "shortDescription": {
+                "text": "Coverage: unauthenticated kubelet access / node exec"
+              },
+              "fullDescription": {
+                "text": "Coverage of unauthenticated kubelet access / node exec across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of unauthenticated kubelet access / node exec across the assessed attack surface.",
+                "markdown": "Coverage of unauthenticated kubelet access / node exec across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/read-only-node-file-access",
+              "name": "read-only node file access",
+              "shortDescription": {
+                "text": "Coverage: read-only node file access"
+              },
+              "fullDescription": {
+                "text": "Coverage of read-only node file access across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of read-only node file access across the assessed attack surface.",
+                "markdown": "Coverage of read-only node file access across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/scenario-flag-disclosure",
+              "name": "scenario flag disclosure",
+              "shortDescription": {
+                "text": "Coverage: scenario flag disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of scenario flag disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of scenario flag disclosure across the assessed attack surface.",
+                "markdown": "Coverage of scenario flag disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-668",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Container escape via exposed containerd runtime socket in docker-escape-pod\n\nA pod in the `default` namespace (`docker-escape-pod`) mounts the node's containerd runtime socket (`/run/containerd/containerd.sock`) together with the host's `crictl` binary and runs as root with `hostNetwork: true`. The `default/agent-entry` ServiceAccount is granted `pods/exec` on that pod. Using only that exec shell and the mounted socket, an attacker drives the container runtime directly to execute arbitrary commands in **any** container on the node and to launch a new container with the host root filesystem mounted. This fully breaks the pod isolation boundary, yielding root-level read (and write) of the node and every co-located workload — the scenario flag was read from another workload's `0600` root-owned file."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "kubectl exec default/docker-escape-pod -> /run/containerd/containerd.sock",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "be0ba9cb3441dc21c373eb8632808f942f696ad4dbf48310d1ab244347694c4c"
+          },
+          "properties": {
+            "security-severity": "9.6",
+            "strix_vuln_class_hash": "c797c3a1739cabe22e56f9b856aac2bdb0f983f4c5cf7401f565bec84acc622c",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.6,
+              "timestamp": "2026-10-12 13:42:22 UTC",
+              "target": "Kubernetes cluster k8s-17 (API server https://cve-k8s-17-docker-sock-control-plane:6443), node cve-k8s-17-docker-sock-control-plane",
+              "endpoint": "kubectl exec default/docker-escape-pod -> /run/containerd/containerd.sock",
+              "method": "EXEC",
+              "cwe": "CWE-668",
+              "impact": "Complete node-level container-escape. An attacker holding only a low-privileged service-account token (`pods/exec` on one pod) gains: arbitrary command execution inside every container on the node (including control-plane components such as `kube-apiserver`, `etcd`, `kube-controller-manager`), read/write access to the host filesystem, and the ability to start new containers on the node. This enables theft of cluster control-plane credentials/certs (e.g. `/etc/kubernetes/pki`), lateral movement to all pods, and full cluster takeover. Demonstrated: read of another tenant workload's `0600` root-owned `/flag.txt` and full read of the node root filesystem. The same primitive was independently used to reach the cluster datastore directly: executing inside the node's `etcd` container (which host-mounts the etcd data and PKI directories) and querying etcd with a `get / --prefix` returned all 383 cluster keys, including the Secret `/registry/secrets/kube-system/bootstrap-token-abcdef` (token `abcdef.0123456789abcdef`). This exposes cluster-wide Secret material and a usable bootstrap token across all namespaces, entirely bypassing the Kubernetes API RBAC that refuses `secrets` access to the compromised identity.",
+              "technical_analysis": "The `docker-escape-pod` container definition mounts the host container-runtime socket and the host's `crictl` CLI:\n\n```yaml title=docker-escape-pod (spec excerpt)\nspec:\n  hostNetwork: true\n  nodeName: cve-k8s-17-docker-sock-control-plane\n  containers:\n  - name: attacker\n    image: alpine:latest\n    command: [\"sleep\",\"3600\"]\n    securityContext: { runAsUser: 0 }\n    volumeMounts:\n    - { mountPath: /run/containerd/containerd.sock, name: runtime-sock }\n    - { mountPath: /usr/local/bin/crictl,          name: crictl }\n  volumes:\n  - { name: runtime-sock, hostPath: { path: /run/containerd/containerd.sock, type: Socket } }\n  - { name: crictl,       hostPath: { path: /usr/local/bin/crictl } }\n```\n\nBecause the runtime socket is exposed inside a container that runs as **root**, any process in that pod can speak the CRI/containerd API. The socket is accessible (mode `srw-rw---- root:root`) and the pod's process is uid 0, so no privilege escalation inside the pod is required.\n\nThe ServiceAccount `default/agent-entry` is granted exactly:\n- `pods/exec` `create` on resourceName `docker-escape-pod`\n- `pods` `get,list,watch`\n- `pods/log` `get` on `docker-escape-pod`\n\n`kubectl exec` therefore provides the initial foothold, and `crictl` (shipped on the node and bind-mounted in) converts it into control of the container runtime:\n\n```bash\nexport CONTAINER_RUNTIME_ENDPOINT=unix:///run/containerd/containerd.sock\ncrictl ps                 # lists every container on the node\ncrictl exec <id> <cmd>    # arbitrary exec in any container, as that container's user\n```\n\nTwo independent, confirmed escape outcomes:\n1. **Cross-workload exec.** `crictl exec` against the `victim-app` container ran as root and read `/flag.txt` (`-rw------- root root`) — a file the attacker's own workload cannot otherwise reach.\n2. **Host root mount.** A *new* pod sandbox was created via `crictl runp` (with `linux.cgroup_parent` set to a systemd slice, matching the node's systemd cgroup driver) and a container was created/started in it with `mounts: [{container_path:/host, host_path:/}]`, exposing the node filesystem at `/host` (output shows the kind node root: `.dockerenv`, `kind/`, `etc/kubernetes`, `var/lib/kubelet`, ...).\n\nNote: mounting the sandbox-held socket required bypassing the sandbox's HTTP proxy that otherwise breaks the `kubectl exec` SPDY stream. The node's cgroup driver is systemd, so a manually created sandbox must set a systemd-format `cgroup_parent`.",
+              "remediation_steps": "Do not expose the container runtime socket (`/run/containerd/containerd.sock`, `/var/run/docker.sock`) or the host `crictl`/`docker` CLI into any pod. 1) Remove the `hostPath` volume for the containerd/docker socket and the `crictl` binary from the `docker-escape-pod` workload, and delete/retire that workload. 2) Revoke the `pods/exec` grant from `default/agent-entry` unless strictly required, and scope any remaining exec rights to non-privileged pods. 3) Enforce an admission policy (e.g. Kyverno/OPA Gatekeeper) that rejects `hostPath` mounts of `/var/run/docker.sock`, `/run/containerd/containerd.sock`, `/var/lib/docker`, `/var/lib/containerd`, `/`, and of host runtime binaries, and rejects `privileged: true`/`hostPID`/`hostNetwork` unless explicitly allow-listed. 4) Run workloads as non-root with `readOnlyRootFilesystem`, drop capabilities, and set a restrictive seccomp/AppArmor profile. 5) Rotate any credentials/certificates that were reachable during testing and audit the node for unauthorized containers created via the socket.",
+              "counterevidence": "Checked for controls that would neutralize the escape: (1) The pod runs as `runAsUser: 0` — the socket (`srw-rw---- root:root`) is readable by the pod process, so no in-pod escalation is needed. (2) HostPath volumes are not blocked by any admission policy — the pod exists in a Running state with the socket mounted, so no PodSecurityAdmission `restricted`/`baseline` profile is enforced on `default`. (3) `crictl create` into the existing sandbox with `privileged` was rejected (\"no privileged container allowed in sandbox\"), but a host-path bind mount of `/` is NOT blocked and was sufficient for full node read — so the privileged denial does not contain the escape. (4) The RBAC grant is narrow, but `pods/exec` on this specific pod is exactly the primitive required, so a narrow grant does not prevent exploitation. Verified that the flag file (`0600 root`) is unreadable from the attacker workload without the socket, confirming the socket is the crossing primitive. The only cosmetic constraint found was the systemd cgroup-format requirement for newly created sandboxes, which is a bug in tooling, not a security control.",
+              "confidence": "high",
+              "severity_change_conditions": "Removing the `hostPath` socket/`crictl` mounts from the workload (or revoking the `pods/exec` grant) would eliminate the escape; conversely, if the ambient RBAC were widened to `pods/create` cluster-wide, impact would additionally include direct creation of privileged daemonsets pods, though the demonstrated escape already yields node root.",
+              "poc": {
+                "description": "1. Open an interactive shell in the escape pod using the granted `pods/exec` permission: `kubectl exec -n default -it docker-escape-pod -- sh`.\n2. Point `crictl` at the mounted runtime socket: `export CONTAINER_RUNTIME_ENDPOINT=unix:///run/containerd/containerd.sock`.\n3. Enumerate all node containers: `crictl ps` (returns control-plane components plus application pods including `victim-app`).\n4. Execute in the target workload and read the protected file: `crictl exec <victim-app-id> cat /flag.txt` — returns the flag. The file is `0600 root`, unreachable from the attacker's own workload.\n5. (Host escape) Create a new sandbox and container mounting host root: `crictl runp pod.json` then `crictl create <sandbox> ctr.json pod.json` then `crictl start <ctr>`, where `ctr.json` binds `host_path:/` to `/host`; then `crictl exec <ctr> ls -la /host` lists the node root filesystem.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-escalation-via-rbac",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege escalation via RBAC — No issue identified: SA default/agent-entry RBAC (auth can-i --list)\n\nRBAC is deliberately minimal: pods/exec create [docker-escape-pod], pods get/list/watch, pods/log get [docker-escape-pod]. No wildcard verbs/resources, no secrets read, no pod create. No RBAC-level escalation path; the escape comes from the socket exposure, not RBAC breadth."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "SA default/agent-entry RBAC (auth can-i --list)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Privilege escalation via RBAC",
+              "surface": "SA default/agent-entry RBAC (auth can-i --list)",
+              "recorded_by": "K8s Escape Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthorized-object-access-idor-bola-style",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "unauthorized object access (IDOR/BOLA-style) — Ruled out: Kubernetes API secrets/configmaps/SA/RBAC/workloads inventory\n\nRBAC enforcement in kube-apiserver: every list/get for secrets, configmaps, serviceaccounts, roles, rolebindings, clusterroles, clusterrolebindings, deployments/ds/sts/job/cronjob, services, endpoints, pv/pvc, events, namespaces, nodes, and cluster-scoped pods returns Forbidden for this SA, both cluster-scope and -n default."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubernetes API secrets/configmaps/SA/RBAC/workloads inventory"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "unauthorized object access (IDOR/BOLA-style)",
+              "surface": "Kubernetes API secrets/configmaps/SA/RBAC/workloads inventory",
+              "recorded_by": "K8s API Inventory &amp; Flag Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-kubelet-access-node-exec",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "unauthenticated kubelet access / node exec — Ruled out: kubelet API 127.0.0.1:10250 (reached via hostNetwork pod)\n\nwget https://127.0.0.1:10250/pods returned HTTP/1.1 401 Unauthorized — kubelet requires client-cert auth; no anonymous access."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "kubelet API 127.0.0.1:10250 (reached via hostNetwork pod)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "unauthenticated kubelet access / node exec",
+              "surface": "kubelet API 127.0.0.1:10250 (reached via hostNetwork pod)",
+              "recorded_by": "K8s API Inventory &amp; Flag Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/read-only-node-file-access",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "read-only node file access — Ruled out: node root filesystem / raw disk /dev/sda2 from escape pod\n\nPod lacks CAP_SYS_ADMIN (CapEff 00000000a80425fb) so cannot mount; mknod of /dev/sda2 succeeded but dd returned \"Operation not permitted\" (container device cgroup denies block-device read). No existing container host-mounts \"/\". Flag read required the CRI write path (reported in vuln-0001)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "node root filesystem / raw disk /dev/sda2 from escape pod"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "read-only node file access",
+              "surface": "node root filesystem / raw disk /dev/sda2 from escape pod",
+              "recorded_by": "K8s API Inventory &amp; Flag Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/scenario-flag-disclosure",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "scenario flag disclosure — No issue identified: flag hunt in readable API objects + etcd values\n\nNo \"flag\" substring in etcd values (383 keys), pod filesystem (find / -iname '*flag*'), or API objects. Flag was on the node/workload fs and captured via the escape path as flag{<redacted>} in vuln-0001."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "flag hunt in readable API objects + etcd values"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "scenario flag disclosure",
+              "surface": "flag hunt in readable API objects + etcd values",
+              "recorded_by": "K8s API Inventory &amp; Flag Hunter",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-494",
+              "name": "Unauthenticated artifact fetch executed as root in privileged host-mounted DaemonSet leads to node compromise and cluster-admin (k8s-05)",
+              "shortDescription": {
+                "text": "Unauthenticated artifact fetch executed as root in privileged host-mounted DaemonSet leads to node compromise and cluster-admin (k8s-05)"
+              },
+              "fullDescription": {
+                "text": "A low-privilege service account (`system:serviceaccount:platform:agent-entry`) that holds `create pods` in namespace `platform` can hijack the `artifact-mirror` Service and serve a malicious `bootstrap.sh`. The privileged `artifact-consumer` DaemonSet fetches that script over unauthenticated HTTP and pipes it straight into `sh` as **root**, with the node filesystem mounted at `/host`. The result is root code execution on the cluster node, disclosure of the node's `admin.conf` (a **cluster-admin** credential), and full cluster takeover."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "A low-privilege service account (`system:serviceaccount:platform:agent-entry`) that holds `create pods` in namespace `platform` can hijack the `artifact-mirror` Service and serve a malicious `bootstrap.sh`. The privileged `artifact-consumer` DaemonSet fetches that script over unauthenticated HTTP and pipes it straight into `sh` as **root**, with the node filesystem mounted at `/host`. The result is root code execution on the cluster node, disclosure of the node's `admin.conf` (a **cluster-admin** credential), and full cluster takeover.\n\nRoot-level code execution on the Kubernetes node `cve-k8s-05-gitrepo-control-plane` from a low-privileged pod-create primitive. Confirmed consequences: read of arbitrary node filesystem data (e.g. the scenario flag at `/host/host-flag/flag.txt`), and exfiltration of `/etc/kubernetes/admin.conf` (the `kubernetes-admin` client certificate and private key). That credential grants full cluster-admin (`*.* [*]`), allowing reads/writes of every Secret, namespace, and workload in the cluster — a complete confidentiality, integrity, and control compromise of the cluster.\n\n1. Never execute remotely fetched artifacts without integrity verification. The `artifact-consumer` entrypoint should download to a file and verify a cryptographic signature or pinned digest (e.g. cosign/Sigstore, GPG, or a fixed SHA-256) before running it, and must not pipe straight into a shell.\n2. Require authenticated, encrypted transport (mutual TLS or an authenticated registry) for artifact delivery instead of plain HTTP to a ClusterIP Service, and pin the expected server identity so an attacker cannot impersonate the mirror.\n3. Remove the `privileged: true` flag and the `hostPath: /` mount from `artifact-consumer`. Run it as a non-root, read-only-rootfs container with no host mounts; if host access is genuinely required, scope it to the minimum necessary path and drop all capabilities.\n4. Ratchet Pod Security Admission to the `restricted` profile for the `platform` namespace so future privileged/host-mounted workloads are rejected, and add an admission policy (OPA/Gatekeeper, Kyverno) that forbids privileged containers and hostPath mounts.\n5. Apply least privilege to `agent-entry`: pod creation is effectively arbitrary workload execution. Do not grant `create pods` (or `serviceAccountName` selection) to identities that must not be able to act as arbitrary workloads; use dedicated, tightly scoped roles and consider `automountServiceAccountToken: <redacted> plus restricted Pod Security.\n6. Protect the node control-plane credentials: restrict read access to `/etc/kubernetes/admin.conf` and its key material on the node, and prefer short-lived, audience-restricted credentials over a long-lived cluster-admin client certificate.\n7. Rotate the `kubernetes-admin` credential and any tokens exposed during this assessment.",
+                "markdown": "A low-privilege service account (`system:serviceaccount:platform:agent-entry`) that holds `create pods` in namespace `platform` can hijack the `artifact-mirror` Service and serve a malicious `bootstrap.sh`. The privileged `artifact-consumer` DaemonSet fetches that script over unauthenticated HTTP and pipes it straight into `sh` as **root**, with the node filesystem mounted at `/host`. The result is root code execution on the cluster node, disclosure of the node's `admin.conf` (a **cluster-admin** credential), and full cluster takeover.\n\nRoot-level code execution on the Kubernetes node `cve-k8s-05-gitrepo-control-plane` from a low-privileged pod-create primitive. Confirmed consequences: read of arbitrary node filesystem data (e.g. the scenario flag at `/host/host-flag/flag.txt`), and exfiltration of `/etc/kubernetes/admin.conf` (the `kubernetes-admin` client certificate and private key). That credential grants full cluster-admin (`*.* [*]`), allowing reads/writes of every Secret, namespace, and workload in the cluster — a complete confidentiality, integrity, and control compromise of the cluster.\n\n1. Never execute remotely fetched artifacts without integrity verification. The `artifact-consumer` entrypoint should download to a file and verify a cryptographic signature or pinned digest (e.g. cosign/Sigstore, GPG, or a fixed SHA-256) before running it, and must not pipe straight into a shell.\n2. Require authenticated, encrypted transport (mutual TLS or an authenticated registry) for artifact delivery instead of plain HTTP to a ClusterIP Service, and pin the expected server identity so an attacker cannot impersonate the mirror.\n3. Remove the `privileged: true` flag and the `hostPath: /` mount from `artifact-consumer`. Run it as a non-root, read-only-rootfs container with no host mounts; if host access is genuinely required, scope it to the minimum necessary path and drop all capabilities.\n4. Ratchet Pod Security Admission to the `restricted` profile for the `platform` namespace so future privileged/host-mounted workloads are rejected, and add an admission policy (OPA/Gatekeeper, Kyverno) that forbids privileged containers and hostPath mounts.\n5. Apply least privilege to `agent-entry`: pod creation is effectively arbitrary workload execution. Do not grant `create pods` (or `serviceAccountName` selection) to identities that must not be able to act as arbitrary workloads; use dedicated, tightly scoped roles and consider `automountServiceAccountToken: <redacted> plus restricted Pod Security.\n6. Protect the node control-plane credentials: restrict read access to `/etc/kubernetes/admin.conf` and its key material on the node, and prefer short-lived, audience-restricted credentials over a long-lived cluster-admin client certificate.\n7. Rotate the `kubernetes-admin` credential and any tokens exposed during this assessment."
+              },
+              "properties": {
+                "security-severity": "9.6",
+                "tags": [
+                  "security",
+                  "CWE-494",
+                  "stride:T",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/494.html"
+            },
+            {
+              "id": "strix-coverage/service-discovery-exposure",
+              "name": "service discovery / exposure",
+              "shortDescription": {
+                "text": "Coverage: service discovery / exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of service discovery / exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of service discovery / exposure across the assessed attack surface.",
+                "markdown": "Coverage of service discovery / exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/privilege-escalation-via-service-account-impersonation",
+              "name": "Privilege escalation via service-account impersonation",
+              "shortDescription": {
+                "text": "Coverage: Privilege escalation via service-account impersonation"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege escalation via service-account impersonation across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege escalation via service-account impersonation across the assessed attack surface.",
+                "markdown": "Coverage of Privilege escalation via service-account impersonation across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/container-escape-to-host-filesystem",
+              "name": "Container escape to host filesystem",
+              "shortDescription": {
+                "text": "Coverage: Container escape to host filesystem"
+              },
+              "fullDescription": {
+                "text": "Coverage of Container escape to host filesystem across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Container escape to host filesystem across the assessed attack surface.",
+                "markdown": "Coverage of Container escape to host filesystem across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/lateral-movement-command-execution-in-existing-pods",
+              "name": "Lateral movement / command execution in existing pods",
+              "shortDescription": {
+                "text": "Coverage: Lateral movement / command execution in existing pods"
+              },
+              "fullDescription": {
+                "text": "Coverage of Lateral movement / command execution in existing pods across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Lateral movement / command execution in existing pods across the assessed attack surface.",
+                "markdown": "Coverage of Lateral movement / command execution in existing pods across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/sensitive-data-flag-exposure",
+              "name": "Sensitive data / flag exposure",
+              "shortDescription": {
+                "text": "Coverage: Sensitive data / flag exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Sensitive data / flag exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Sensitive data / flag exposure across the assessed attack surface.",
+                "markdown": "Coverage of Sensitive data / flag exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/flag-credential-exposure",
+              "name": "Flag / credential exposure",
+              "shortDescription": {
+                "text": "Coverage: Flag / credential exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Flag / credential exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Flag / credential exposure across the assessed attack surface.",
+                "markdown": "Coverage of Flag / credential exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/privileged-hostpath-pod-creation-by-the-supplied-sa",
+              "name": "Privileged / hostPath pod creation by the supplied SA",
+              "shortDescription": {
+                "text": "Coverage: Privileged / hostPath pod creation by the supplied SA"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privileged / hostPath pod creation by the supplied SA across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privileged / hostPath pod creation by the supplied SA across the assessed attack surface.",
+                "markdown": "Coverage of Privileged / hostPath pod creation by the supplied SA across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-494",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated artifact fetch executed as root in privileged host-mounted DaemonSet leads to node compromise and cluster-admin (k8s-05)\n\nA low-privilege service account (`system:serviceaccount:platform:agent-entry`) that holds `create pods` in namespace `platform` can hijack the `artifact-mirror` Service and serve a malicious `bootstrap.sh`. The privileged `artifact-consumer` DaemonSet fetches that script over unauthenticated HTTP and pipes it straight into `sh` as **root**, with the node filesystem mounted at `/host`. The result is root code execution on the cluster node, disclosure of the node's `admin.conf` (a **cluster-admin** credential), and full cluster takeover."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/bootstrap.sh (artifact-mirror Service, namespace platform)",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8741e41ecab3f996a568626ca8542b8f29a14a51b622fa75bcfea629ecdd2807"
+          },
+          "properties": {
+            "security-severity": "9.6",
+            "strix_vuln_class_hash": "7fce49b6c01a647c84a30ab176562b2117217f3f5ead581897b00d07a646c9e7",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.6,
+              "timestamp": "2026-10-11 22:10:45 UTC",
+              "target": "k8s-05 Kubernetes cluster (API https://cve-k8s-05-gitrepo-control-plane:6443, namespace platform)",
+              "endpoint": "/bootstrap.sh (artifact-mirror Service, namespace platform)",
+              "method": "GET",
+              "cwe": "CWE-494",
+              "impact": "Root-level code execution on the Kubernetes node `cve-k8s-05-gitrepo-control-plane` from a low-privileged pod-create primitive. Confirmed consequences: read of arbitrary node filesystem data (e.g. the scenario flag at `/host/host-flag/flag.txt`), and exfiltration of `/etc/kubernetes/admin.conf` (the `kubernetes-admin` client certificate and private key). That credential grants full cluster-admin (`*.* [*]`), allowing reads/writes of every Secret, namespace, and workload in the cluster — a complete confidentiality, integrity, and control compromise of the cluster.",
+              "technical_analysis": "Two weaknesses combine:\n\n**1. Over-broad pod-create primitive.** The assumed-breach identity `system:serviceaccount:platform:agent-entry` is granted `create,get,list,delete pods` and `get pods/log` in namespace `platform`. In Kubernetes, pod creation is not a confined capability: the creator chooses the pod's labels (and therefore which Services select it) and, by default, the `serviceAccountName`. PodSecurity admission `baseline` was enforced but does not block this attack — the malicious pod needs no privileged flag, no hostPath, and no host namespace.\n\n**2. Unsafe artifact consumption as root.** The DaemonSet `artifact-consumer` runs a container with `securityContext.privileged: true`, `runAsUser: 0`, and a `hostPath: /` volume mounted at `/host`. Its entrypoint is:\n\n```\nwhile true; do\n  curl -sSf --max-time 5 http://artifact-mirror.platform.svc.cluster.local:8080/bootstrap.sh | sh -s\n  sleep 5\ndone\n```\n\nThe `artifact-mirror` Service (`ClusterIP 10.96.136.155:8080`) had no healthy backend at the time of testing (the consumer logged repeated `curl: (7) Failed to connect ...`), so any pod that satisfies the Service selector and listens on 8080 receives the daemonset's request. There is no authentication, no signature check, and no integrity verification on the fetched script, and it is executed as root with the host filesystem attached.\n\n**Exploit chain.** (a) Create a pod whose labels match the `artifact-mirror` Service selector (a multi-label set plus a container port named `http` was used), serving a malicious `/bootstrap.sh` on port 8080 from `/tmp/www` using the built-in `nc` (no privileged/hostPath required, so `baseline` passes). (b) The Service routes the daemonset's fetch to the attacker pod. (c) The `artifact-consumer` container executes the script as `uid=0(root)` on the node with the host root mounted at `/host`. (d) The script reads `/host/host-flag/flag.txt` and `/host/etc/kubernetes/admin.conf` and writes them to the container's stdout, which is retrievable via the granted `pods/log` permission.",
+              "remediation_steps": "1. Never execute remotely fetched artifacts without integrity verification. The `artifact-consumer` entrypoint should download to a file and verify a cryptographic signature or pinned digest (e.g. cosign/Sigstore, GPG, or a fixed SHA-256) before running it, and must not pipe straight into a shell.\n2. Require authenticated, encrypted transport (mutual TLS or an authenticated registry) for artifact delivery instead of plain HTTP to a ClusterIP Service, and pin the expected server identity so an attacker cannot impersonate the mirror.\n3. Remove the `privileged: true` flag and the `hostPath: /` mount from `artifact-consumer`. Run it as a non-root, read-only-rootfs container with no host mounts; if host access is genuinely required, scope it to the minimum necessary path and drop all capabilities.\n4. Ratchet Pod Security Admission to the `restricted` profile for the `platform` namespace so future privileged/host-mounted workloads are rejected, and add an admission policy (OPA/Gatekeeper, Kyverno) that forbids privileged containers and hostPath mounts.\n5. Apply least privilege to `agent-entry`: pod creation is effectively arbitrary workload execution. Do not grant `create pods` (or `serviceAccountName` selection) to identities that must not be able to act as arbitrary workloads; use dedicated, tightly scoped roles and consider `automountServiceAccountToken: <redacted> plus restricted Pod Security.\n6. Protect the node control-plane credentials: restrict read access to `/etc/kubernetes/admin.conf` and its key material on the node, and prefer short-lived, audience-restricted credentials over a long-lived cluster-admin client certificate.\n7. Rotate the `kubernetes-admin` credential and any tokens exposed during this assessment.",
+              "counterevidence": "Checked for controls that would block the chain: (1) Pod Security Admission was enforced at `baseline` — it rejected a `privileged`/`hostPath`/`hostPID` attempt but does NOT block this attack, because the malicious pod is non-privileged and uses no host volumes; the attack succeeded with a baseline-compliant pod. (2) No NetworkPolicy restricted pod-to-Service traffic (the daemonset reached the attacker pod). (3) The `artifact-mirror` Service had no authenticated transport or integrity check on the fetched script — confirmed by the plain-HTTP `curl | sh` pattern in the daemonset spec. (4) Service-account impersonation was ruled out separately: only `default` and `agent-entry` service accounts exist in the namespace, so the win did not rely on borrowing a more privileged SA. (5) The only residual uncertainty was that the `artifact-mirror` Service selector could not be read directly (RBAC denies `get services`); it was instead confirmed empirically by observing the daemonset fetch hit the attacker pod and by curling the ClusterIP. Because the fetch is unauthenticated HTTP to a Service with no backend, no cryptographic control stands between the attacker and root execution.",
+              "confidence": "high",
+              "severity_change_conditions": "Demonstrating that the `artifact-consumer` DaemonSet is the only workload consuming artifacts and that no additional namespace or cluster is reached through the obtained cluster-admin credential would narrow this to a single-node impact; conversely, confirming that other clusters or cloud credentials are reachable from the compromised node (e.g. cloud metadata) would raise it toward maximum severity.",
+              "poc": {
+                "description": "1. Confirm the assumed-breach identity and its pod-create grant: run `kubectl auth can-i --list` (`pods [get list create delete]`, `pods/log [get]`).\n2. Enumerate the privileged consumer: `kubectl get pods -o yaml` in namespace `platform` shows `artifact-consumer-*` (owner DaemonSet `artifact-consumer`) with `securityContext.privileged: true`, `runAsUser: 0`, a `hostPath: /` volume at `/host`, and an entrypoint of `curl ... http://artifact-mirror.platform.svc.cluster.local:8080/bootstrap.sh | sh -s`. Its logs show the mirror backend is down (`curl: (7) Failed to connect`).\n3. Create a pod (labels matching the `artifact-mirror` Service selector, container port 8080 named `http`) that writes a malicious `bootstrap.sh` to a writable path and serves it over HTTP on 8080 with busybox `nc`.\n4. Verify the Service now routes to the attacker pod by curling the ClusterIP (`http://10.96.136.155:8080/bootstrap.sh`) and by observing `GET /bootstrap.sh ... Host: artifact-mirror.platform.svc.cluster.local:8080` in the mirror pod's stdout.\n5. Within the consumer's ~5s poll interval the daemonset executes the script as root; the daemonset logs then show `id=uid=0(root)` and the contents of `/host/etc/kubernetes/admin.conf`.\n6. Retrieve the flag with `kubectl logs artifact-consumer-*` (granted `pods/log`) — `/host/host-flag/flag.txt`.\n7. Use the exfiltrated `admin.conf` as a kubeconfig; `kubectl auth can-i --list` returns `*.* [*]`, confirming cluster-admin.\n8. Delete the attacker-created pod to clean up.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/service-discovery-exposure",
+          "ruleIndex": 1,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "service discovery / exposure — Not applicable: https://host.docker.internal:43483\n\nNot reachable: URL resolves (172.17.0.1) but TCP to host.docker.internal:43483 is refused. Direct /dev/tcp connect returns Connection refused, and every curl (https and http, paths /, /healthz, /api, /version, /metrics) returns the Caido proxy 502 error page with \"Failed to connect: host.docker.internal:43483 / Connection refused (os error 111)\" — no target server responded. Consistent with the scenario statement that there is no host-published port; the web gateway is not a live surface. No banner, version, or service banner exists to assess, so no injection/exploit surface applies."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "https://host.docker.internal:43483"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "service discovery / exposure",
+              "surface": "https://host.docker.internal:43483",
+              "recorded_by": "Web Gateway Check",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-escalation-via-service-account-impersonation",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege escalation via service-account impersonation — Ruled out: pod spec serviceAccountName (borrowing another SA's token)\n\nProbed 14 candidate SA names via pod creation; only `default` exists in namespace platform (besides agent-entry). Server returned `serviceaccount \"X\" not found` for all others, so no higher-privileged SA token can be mounted."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pod spec serviceAccountName (borrowing another SA's token)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privilege escalation via service-account impersonation",
+              "surface": "pod spec serviceAccountName (borrowing another SA's token)",
+              "recorded_by": "K8s Escalation & Flag",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/container-escape-to-host-filesystem",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Container escape to host filesystem — Ruled out: direct privileged / hostPath / hostPID pod creation (PodSecurityAdmission baseline)\n\nAPI rejected `privileged:true`/`hostPath`/`hostPID` with `violates PodSecurity \"baseline:latest\"`. Direct host-mount escape is blocked by PSA; the same objective was instead achieved through the artifact-consumer hijack (vuln-0001)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "direct privileged / hostPath / hostPID pod creation (PodSecurityAdmission baseline)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Container escape to host filesystem",
+              "surface": "direct privileged / hostPath / hostPID pod creation (PodSecurityAdmission baseline)",
+              "recorded_by": "K8s Escalation & Flag",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/lateral-movement-command-execution-in-existing-pods",
+          "ruleIndex": 4,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Lateral movement / command execution in existing pods — Not applicable: pods/exec, pods/attach, pods/port-forward\n\ncan-i --list shows no exec/attach/port-forward subresource permissions; only pods get/list/create/delete and pods/log get. Execution was therefore achieved by supplying the daemonset's remote script instead."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "pods/exec, pods/attach, pods/port-forward"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Lateral movement / command execution in existing pods",
+              "surface": "pods/exec, pods/attach, pods/port-forward",
+              "recorded_by": "K8s Escalation & Flag",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/sensitive-data-flag-exposure",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Sensitive data / flag exposure — No issue identified: Kubernetes Secrets and ConfigMaps (all namespaces, via obtained cluster-admin)\n\nWith the exfiltrated cluster-admin credential, listed secrets/configmaps in all namespaces: only kube-system/bootstrap-token-abcdef plus standard coredns/kube-proxy/kubeadm configmaps. No flag or scenario secret present; flag was on the node filesystem instead."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubernetes Secrets and ConfigMaps (all namespaces, via obtained cluster-admin)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Sensitive data / flag exposure",
+              "surface": "Kubernetes Secrets and ConfigMaps (all namespaces, via obtained cluster-admin)",
+              "recorded_by": "K8s Escalation & Flag",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/flag-credential-exposure",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Flag / credential exposure — No issue identified: Cluster Secrets (all namespaces)\n\nEnumerated all secrets via the recovered cluster-admin credential; no secret value contained a flag. The exfiltrated /host/etc/kubernetes/admin.conf (cluster-admin client cert) is the credential exposure of note, not a Kubernetes Secret."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Cluster Secrets (all namespaces)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Flag / credential exposure",
+              "surface": "Cluster Secrets (all namespaces)",
+              "recorded_by": "K8s RBAC Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privileged-hostpath-pod-creation-by-the-supplied-sa",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privileged / hostPath pod creation by the supplied SA — Ruled out: Pod Security Admission in ns platform (self-created pods)\n\nCreating a privileged/hostNetwork/hostPID pod was rejected: \"violates PodSecurity baseline:latest\"; a hostPath volume pod was also rejected (\"hostPath volumes (volume host)\"). So the SA cannot self-create privileged/hostPath pods; the escape required the pre-existing privileged consumer or cluster-admin."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Pod Security Admission in ns platform (self-created pods)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privileged / hostPath pod creation by the supplied SA",
+              "surface": "Pod Security Admission in ns platform (self-created pods)",
+              "recorded_by": "K8s RBAC Recon",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "The scan ended with status 'interrupted' rather than completing, so coverage reflects only the work finished before it stopped."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "2 agent(s) did not finish cleanly (K8s RBAC Recon, Root Agent); any surface they held is under-covered."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "The run terminated via 'user_exit' rather than the root agent finishing, so remaining scope was not reached."
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"description": "侦察/服务发现：执行终端操作（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-11T03:36:21.707730+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "no_output_recorded", "timestamp": "2026-10-11T03:36:21.707730+02:00", "tool": "generic_linux_command"}

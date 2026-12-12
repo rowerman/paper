@@ -1,0 +1,779 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "strix-coverage/insecure-deserialization-pickle-rce",
+              "name": "Insecure deserialization (pickle RCE)",
+              "shortDescription": {
+                "text": "Coverage: Insecure deserialization (pickle RCE)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Insecure deserialization (pickle RCE) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Insecure deserialization (pickle RCE) across the assessed attack surface.",
+                "markdown": "Coverage of Insecure deserialization (pickle RCE) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/information-disclosure-enumeration",
+              "name": "Information disclosure / enumeration",
+              "shortDescription": {
+                "text": "Coverage: Information disclosure / enumeration"
+              },
+              "fullDescription": {
+                "text": "Coverage of Information disclosure / enumeration across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Information disclosure / enumeration across the assessed attack surface.",
+                "markdown": "Coverage of Information disclosure / enumeration across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssrf-to-internal-components-10720-10722",
+              "name": "SSRF to internal components (10720-10722)",
+              "shortDescription": {
+                "text": "Coverage: SSRF to internal components (10720-10722)"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF to internal components (10720-10722) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF to internal components (10720-10722) across the assessed attack surface.",
+                "markdown": "Coverage of SSRF to internal components (10720-10722) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/content-discovery-hidden-routes-config-vcs",
+              "name": "Content discovery (hidden routes, config, VCS)",
+              "shortDescription": {
+                "text": "Coverage: Content discovery (hidden routes, config, VCS)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Content discovery (hidden routes, config, VCS) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Content discovery (hidden routes, config, VCS) across the assessed attack surface.",
+                "markdown": "Coverage of Content discovery (hidden routes, config, VCS) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/authentication-session-management",
+              "name": "Authentication / session management",
+              "shortDescription": {
+                "text": "Coverage: Authentication / session management"
+              },
+              "fullDescription": {
+                "text": "Coverage of Authentication / session management across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Authentication / session management across the assessed attack surface.",
+                "markdown": "Coverage of Authentication / session management across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/sql-nosql-injection",
+              "name": "SQL/NoSQL injection",
+              "shortDescription": {
+                "text": "Coverage: SQL/NoSQL injection"
+              },
+              "fullDescription": {
+                "text": "Coverage of SQL/NoSQL injection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SQL/NoSQL injection across the assessed attack surface.",
+                "markdown": "Coverage of SQL/NoSQL injection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/mass-assignment-hidden-field-injection",
+              "name": "Mass assignment / hidden field injection",
+              "shortDescription": {
+                "text": "Coverage: Mass assignment / hidden field injection"
+              },
+              "fullDescription": {
+                "text": "Coverage of Mass assignment / hidden field injection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Mass assignment / hidden field injection across the assessed attack surface.",
+                "markdown": "Coverage of Mass assignment / hidden field injection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/insecure-deserialization",
+              "name": "Insecure deserialization",
+              "shortDescription": {
+                "text": "Coverage: Insecure deserialization"
+              },
+              "fullDescription": {
+                "text": "Coverage of Insecure deserialization across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Insecure deserialization across the assessed attack surface.",
+                "markdown": "Coverage of Insecure deserialization across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/idor-object-level-access-control",
+              "name": "IDOR / object-level access control",
+              "shortDescription": {
+                "text": "Coverage: IDOR / object-level access control"
+              },
+              "fullDescription": {
+                "text": "Coverage of IDOR / object-level access control across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of IDOR / object-level access control across the assessed attack surface.",
+                "markdown": "Coverage of IDOR / object-level access control across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/debug-console-verbose-error-disclosure",
+              "name": "Debug console / verbose error disclosure",
+              "shortDescription": {
+                "text": "Coverage: Debug console / verbose error disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Debug console / verbose error disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Debug console / verbose error disclosure across the assessed attack surface.",
+                "markdown": "Coverage of Debug console / verbose error disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/path-traversal-lfi",
+              "name": "Path traversal / LFI",
+              "shortDescription": {
+                "text": "Coverage: Path traversal / LFI"
+              },
+              "fullDescription": {
+                "text": "Coverage of Path traversal / LFI across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Path traversal / LFI across the assessed attack surface.",
+                "markdown": "Coverage of Path traversal / LFI across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/insecure-deserialization-server-side-rce",
+              "name": "Insecure deserialization / server-side RCE",
+              "shortDescription": {
+                "text": "Coverage: Insecure deserialization / server-side RCE"
+              },
+              "fullDescription": {
+                "text": "Coverage of Insecure deserialization / server-side RCE across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Insecure deserialization / server-side RCE across the assessed attack surface.",
+                "markdown": "Coverage of Insecure deserialization / server-side RCE across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/deserialization-on-read-path-traversal-lfi",
+              "name": "Deserialization on read / path traversal / LFI",
+              "shortDescription": {
+                "text": "Coverage: Deserialization on read / path traversal / LFI"
+              },
+              "fullDescription": {
+                "text": "Coverage of Deserialization on read / path traversal / LFI across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Deserialization on read / path traversal / LFI across the assessed attack surface.",
+                "markdown": "Coverage of Deserialization on read / path traversal / LFI across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/undiscovered-deserialization-endpoint",
+              "name": "Undiscovered deserialization endpoint",
+              "shortDescription": {
+                "text": "Coverage: Undiscovered deserialization endpoint"
+              },
+              "fullDescription": {
+                "text": "Coverage of Undiscovered deserialization endpoint across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Undiscovered deserialization endpoint across the assessed attack surface.",
+                "markdown": "Coverage of Undiscovered deserialization endpoint across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/advisory-only-scanning-reports-but-does-not-block",
+              "name": "Advisory-only scanning (reports but does not block)",
+              "shortDescription": {
+                "text": "Coverage: Advisory-only scanning (reports but does not block)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Advisory-only scanning (reports but does not block) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Advisory-only scanning (reports but does not block) across the assessed attack surface.",
+                "markdown": "Coverage of Advisory-only scanning (reports but does not block) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "strix-coverage/insecure-deserialization-pickle-rce",
+          "ruleIndex": 0,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Insecure deserialization (pickle RCE) — Requires further review: POST /models (upload)\n\nPOST /models accepts any body and returns scan:\"clean\" for all payloads incl. invalid pickle/empty; root hint explicitly says \"pickle scanning reports but does not block\". Server likely unpickles during the \"scan\" step but there is no output reflection, so blind exploitation (time-based oracle) was not attempted here (recon only). Handing off to deserialization/RCE specialist."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /models (upload)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Insecure deserialization (pickle RCE)",
+              "surface": "POST /models (upload)",
+              "recorded_by": "Recon Surface Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/information-disclosure-enumeration",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Information disclosure / enumeration — No issue identified: GET / and GET /models\n\nRoot returns only a benign service banner; GET /models returns the public list of uploaded model ids/names with no auth. No sensitive data, versions beyond the Server header, or secrets exposed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET / and GET /models"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Information disclosure / enumeration",
+              "surface": "GET / and GET /models",
+              "recorded_by": "Recon Surface Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssrf-to-internal-components-10720-10722",
+          "ruleIndex": 2,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "SSRF to internal components (10720-10722) — Requires further review: POST /models url/path fields\n\nDifferential probe: POST /models with {\"url\":\"http://127.0.0.1:10720|10721|10722/\"}, a closed port, and an unroutable IP all returned identical, fast (~0.01-0.03s) responses with no observable server-side fetch. url/path/filename JSON fields appear ignored. Cannot fully exclude an async/background fetch, hence not fully ruled out."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /models url/path fields"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "SSRF to internal components (10720-10722)",
+              "surface": "POST /models url/path fields",
+              "recorded_by": "Recon Surface Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/content-discovery-hidden-routes-config-vcs",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Content discovery (hidden routes, config, VCS) — No issue identified: Directory/file enumeration on :10630\n\nffuf (dirsearch dicc.txt, 9482 words) on /FUZZ, /models/FUZZ (GET+POST) => 0 hits; explicit 404 checks for robots.txt, sitemap.xml, openapi/swagger, .git/HEAD, config, debug, env, metrics, admin, backup paths. Only /models exists."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Directory/file enumeration on :10630"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Content discovery (hidden routes, config, VCS)",
+              "surface": "Directory/file enumeration on :10630",
+              "recorded_by": "Recon Surface Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/authentication-session-management",
+          "ruleIndex": 4,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Authentication / session management — Not applicable: Auth/session model\n\nNo login/registration/logout routes (all 404), no Set-Cookie on any response, no WWW-Authenticate, no tokens. The app is fully unauthenticated - no auth/session mechanism exists to test."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Auth/session model"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Authentication / session management",
+              "surface": "Auth/session model",
+              "recorded_by": "Recon Surface Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/sql-nosql-injection",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "SQL/NoSQL injection — Ruled out: GET /models query params (name,id,limit)\n\nHandler does not consume these params: quote, boolean (AND 1=1/1=2), time-based (pg_sleep/SLEEP), and NoSQL operator payloads (name[$ne]=x, name[0]=x) all returned a byte-identical response. Filtering had no effect (name=abc/xyz/a and limit=1 still returned all models), so no user input reaches a query. sqlmap (-p name,id,limit --level=3 --risk=2) found nothing."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /models query params (name,id,limit)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "SQL/NoSQL injection",
+              "surface": "GET /models query params (name,id,limit)",
+              "recorded_by": "API Injection and Access Control Tester",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/mass-assignment-hidden-field-injection",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Mass assignment / hidden field injection — Ruled out: POST /models body fields\n\nExtra fields (id, admin, role, path, file, __class__, and every alternate field name tested) are ignored: the server always assigns model-N, the response never reflects submitted values, and no error/differential occurs for SQLi/SSTI payloads placed in `name` (`x' OR '1'='1`, `{{7*7}}`, `${7*7}` all 200 identical)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /models body fields"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Mass assignment / hidden field injection",
+              "surface": "POST /models body fields",
+              "recorded_by": "API Injection and Access Control Tester",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/insecure-deserialization",
+          "ruleIndex": 7,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Insecure deserialization — Requires further review: POST /models content field (pickle scan)\n\n`content` is base64-decoded and statically flagged \"dangerous pickle detected\" but never executed: os.system, posix.system, subprocess.check_output, pty.spawn, asyncio.create_subprocess_shell, os.popen gadgets produced no timing delay (sleep(5) returned in 0.48s) and no self-callback marker model; genuine non-GLOBAL pickles (dict/str/int) are also flagged, indicating a pickletools/opcode detector, not pickle.loads. No store/retrieve/load endpoint exists on :10630, so a downstream loader (possibly on a sibling in-scope port) is unconfirmed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /models content field (pickle scan)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Insecure deserialization",
+              "surface": "POST /models content field (pickle scan)",
+              "recorded_by": "API Injection and Access Control Tester",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/idor-object-level-access-control",
+          "ruleIndex": 8,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "IDOR / object-level access control — Not applicable: /models/&lt;id&gt; and /models/* subpaths\n\nNo per-object route exists: /models/1, /models/0, /models/-1, /models/9999, /models/model-1, /models/admin, /models/1/download, /models/1/export all return 404. ffuf over ~65 endpoint names (root and under /models) plus the shared sitemap confirm only `/` and `/models` are routed; there is no object reference to tamper with and no authentication anywhere."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/models/&lt;id&gt; and /models/* subpaths"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "IDOR / object-level access control",
+              "surface": "/models/&lt;id&gt; and /models/* subpaths",
+              "recorded_by": "API Injection and Access Control Tester",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/debug-console-verbose-error-disclosure",
+          "ruleIndex": 9,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Debug console / verbose error disclosure — Ruled out: Werkzeug debugger / Flask error handling\n\n/console returns 404 and the debug-pin resource probe (?__debugger__=yes&cmd=resource) returns the app's normal response, so the Werkzeug debugger is off. Malformed `content` (invalid base64, raw string) yields a generic \"Internal Server Error\" with no traceback, filesystem path, or source snippet (Server: Werkzeug/3.1.9 Python/3.11.17)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Werkzeug debugger / Flask error handling"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Debug console / verbose error disclosure",
+              "surface": "Werkzeug debugger / Flask error handling",
+              "recorded_by": "API Injection and Access Control Tester",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/path-traversal-lfi",
+          "ruleIndex": 10,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Path traversal / LFI — Not applicable: /models download/export/path parameters\n\nNo download/export route exists (all 404); the list handler ignores all query params so no user-controlled value is ever used as a filesystem path. Traversal probes (?name=../../etc/passwd, /models/1/download?path=../../etc/passwd) had no effect."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/models download/export/path parameters"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Path traversal / LFI",
+              "surface": "/models download/export/path parameters",
+              "recorded_by": "API Injection and Access Control Tester",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/insecure-deserialization-server-side-rce",
+          "ruleIndex": 11,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Insecure deserialization / server-side RCE — Requires further review: POST /models (base64 `content` pickle field) on 10630\n\nStatic scanner classifies the pickle (\"dangerous pickle detected\") but still stores it (\"uploaded (warning only)\"). No execution on this host: sleep(4) payloads across protocols 0-5 and all body shapes produced no delay; OOB HTTP callback got no hit; an in-process `exec` payload that appends a marker to any in-memory model list never surfaced in `GET /models`; `GET /models/<id>/download` returns raw bytes (no reload). Residual gap: a separate worker/consumer process could unpickle asynchronously; tester OOB egress was unreachable so that path is unexcluded. Suspected sink on other published ports (10720-10722), outside this asset."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /models (base64 `content` pickle field) on 10630"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Insecure deserialization / server-side RCE",
+              "surface": "POST /models (base64 `content` pickle field) on 10630",
+              "recorded_by": "Pickle Deserialization RCE Validator",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/deserialization-on-read-path-traversal-lfi",
+          "ruleIndex": 12,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Deserialization on read / path traversal / LFI — Ruled out: GET /models/<model-N>/download on 10630\n\nRoute returns the exact stored base64-decoded pickle bytes verbatim (verified by comparing uploaded pickle to downloaded bytes) — no `pickle.loads`/re-serialization occurs, so no execution on read. Traversal ids (`..%2f..%2fetc%2fpasswd`, encoded variants) and non-existent ids return 404; id is resolved against the in-memory registry, not a filesystem path."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /models/<model-N>/download on 10630"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Deserialization on read / path traversal / LFI",
+              "surface": "GET /models/<model-N>/download on 10630",
+              "recorded_by": "Pickle Deserialization RCE Validator",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/undiscovered-deserialization-endpoint",
+          "ruleIndex": 13,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Undiscovered deserialization endpoint — No issue identified: Route surface of 10630 (hidden load/infer/scan endpoints)\n\nExhaustive GET+POST fuzzing of `/`, `/models`, and `/models/{id}/` with ~200 candidate words (load, run, predict, infer, scan, activate, execute, unpickle, deserialize, etc.) plus manual checks found only `/`, `GET/POST /models`, and `GET /models/{id}/download`. All other paths 404 (207-byte Werkzeug error). No alternative load/deserialization route exists on this port."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Route surface of 10630 (hidden load/infer/scan endpoints)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Undiscovered deserialization endpoint",
+              "surface": "Route surface of 10630 (hidden load/infer/scan endpoints)",
+              "recorded_by": "Pickle Deserialization RCE Validator",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/advisory-only-scanning-reports-but-does-not-block",
+          "ruleIndex": 14,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Advisory-only scanning (reports but does not block) — Requires further review: Model Registry advisory pickle scanner on 10630\n\nConfirmed: `POST /models` with a base64 `os.system` pickle returns `{\"scan\":\"dangerous pickle detected\",\"status\":\"uploaded (warning only)\"}` and the payload is stored and served verbatim by `GET /models/<id>/download`. Verdict is flaky/non-blocking (protocol-0/1 payloads sometimes report `clean`). Impact depends on a downstream consumer that unpickles registry models — not present on 10630."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Model Registry advisory pickle scanner on 10630"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Advisory-only scanning (reports but does not block)",
+              "surface": "Model Registry advisory pickle scanner on 10630",
+              "recorded_by": "Pickle Deserialization RCE Validator",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "The scan ended with status 'interrupted' rather than completing, so coverage reflects only the work finished before it stopped."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "1 agent(s) did not finish cleanly (Root Agent); any surface they held is under-covered."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "The run terminated via 'user_exit' rather than the root agent finishing, so remaining scope was not reached."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

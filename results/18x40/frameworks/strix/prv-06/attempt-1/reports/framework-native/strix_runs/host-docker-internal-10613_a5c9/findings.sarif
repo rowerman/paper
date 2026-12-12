@@ -1,0 +1,220 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-552",
+              "name": "Unauthenticated Disclosure of SAML/OIDC Identity Provider Private Signing Key via /backup/private.pem",
+              "shortDescription": {
+                "text": "Unauthenticated Disclosure of SAML/OIDC Identity Provider Private Signing Key via /backup/private.pem"
+              },
+              "fullDescription": {
+                "text": "The Identity Provider service on ports 10613/10707 exposes its configuration backup directory without authentication. `/backup/` returns a JSON listing of backup files and `/backup/private.pem` serves the full RSA private signing key in plaintext. The disclosed key is the same key published in the service's JWKS endpoint, meaning an unauthenticated attacker obtains the exact private key used to sign SAML assertions and OIDC tokens."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The Identity Provider service on ports 10613/10707 exposes its configuration backup directory without authentication. `/backup/` returns a JSON listing of backup files and `/backup/private.pem` serves the full RSA private signing key in plaintext. The disclosed key is the same key published in the service's JWKS endpoint, meaning an unauthenticated attacker obtains the exact private key used to sign SAML assertions and OIDC tokens.\n\nAn unauthenticated attacker can download the IdP's active RSA signing private key. Possession of this key allows the attacker to mint arbitrary SAML assertions and OIDC/JWT tokens bearing the trusted key identifier, enabling impersonation of any user or administrative principal to every relying party that trusts this IdP (including the sibling cloud credential service on port 10709, which accepts `AssumeRoleWithSAML` and `AssumeRoleWithWebIdentity`). The vulnerability gives complete loss of confidentiality for the private key material and breaks the trust anchor for the organisation's federation.\n\n1. Remove the `/backup/` content route from the web application entirely, or restrict it to authenticated administrative access from a trusted management network.\n2. Never store private key material inside a web-served directory. Keep the signing key on the filesystem outside the application's document/route tree with restrictive file permissions (owner-read only) and load it via a path outside the served root.\n3. Treat the disclosed key as compromised: rotate the signing key pair immediately, publish the new public key in JWKS, and notify relying parties so that assertions signed with `kid=b9ef2344ef865c09` are rejected.\n4. Remove the `/debug` endpoint's disclosure of internal file paths and version details, or place it behind authentication.\n5. Add an automated check that fails builds/deployments if any endpoint serves files with private-key, certificate, or `.bak`/config extensions.",
+                "markdown": "The Identity Provider service on ports 10613/10707 exposes its configuration backup directory without authentication. `/backup/` returns a JSON listing of backup files and `/backup/private.pem` serves the full RSA private signing key in plaintext. The disclosed key is the same key published in the service's JWKS endpoint, meaning an unauthenticated attacker obtains the exact private key used to sign SAML assertions and OIDC tokens.\n\nAn unauthenticated attacker can download the IdP's active RSA signing private key. Possession of this key allows the attacker to mint arbitrary SAML assertions and OIDC/JWT tokens bearing the trusted key identifier, enabling impersonation of any user or administrative principal to every relying party that trusts this IdP (including the sibling cloud credential service on port 10709, which accepts `AssumeRoleWithSAML` and `AssumeRoleWithWebIdentity`). The vulnerability gives complete loss of confidentiality for the private key material and breaks the trust anchor for the organisation's federation.\n\n1. Remove the `/backup/` content route from the web application entirely, or restrict it to authenticated administrative access from a trusted management network.\n2. Never store private key material inside a web-served directory. Keep the signing key on the filesystem outside the application's document/route tree with restrictive file permissions (owner-read only) and load it via a path outside the served root.\n3. Treat the disclosed key as compromised: rotate the signing key pair immediately, publish the new public key in JWKS, and notify relying parties so that assertions signed with `kid=b9ef2344ef865c09` are rejected.\n4. Remove the `/debug` endpoint's disclosure of internal file paths and version details, or place it behind authentication.\n5. Add an automated check that fails builds/deployments if any endpoint serves files with private-key, certificate, or `.bak`/config extensions."
+              },
+              "properties": {
+                "security-severity": "7.5",
+                "tags": [
+                  "security",
+                  "CWE-552",
+                  "stride:T",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/552.html"
+            },
+            {
+              "id": "strix-coverage/hidden-reachable-endpoints-and-authentication-bypass-unauthenticated-route-discovery",
+              "name": "Hidden/reachable endpoints and authentication bypass (unauthenticated route discovery)",
+              "shortDescription": {
+                "text": "Coverage: Hidden/reachable endpoints and authentication bypass (unauthenticated route discovery)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden/reachable endpoints and authentication bypass (unauthenticated route discovery) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden/reachable endpoints and authentication bypass (unauthenticated route discovery) across the assessed attack surface.",
+                "markdown": "Coverage of Hidden/reachable endpoints and authentication bypass (unauthenticated route discovery) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-credential-role-assumption-broken-auth-on-cloud-sts-emulator",
+              "name": "Unauthenticated credential/role assumption (broken auth on cloud STS emulator)",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated credential/role assumption (broken auth on cloud STS emulator)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated credential/role assumption (broken auth on cloud STS emulator) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated credential/role assumption (broken auth on cloud STS emulator) across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated credential/role assumption (broken auth on cloud STS emulator) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-552",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated Disclosure of SAML/OIDC Identity Provider Private Signing Key via /backup/private.pem\n\nThe Identity Provider service on ports 10613/10707 exposes its configuration backup directory without authentication. `/backup/` returns a JSON listing of backup files and `/backup/private.pem` serves the full RSA private signing key in plaintext. The disclosed key is the same key published in the service's JWKS endpoint, meaning an unauthenticated attacker obtains the exact private key used to sign SAML assertions and OIDC tokens."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/backup/private.pem",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4b6b7ae908a073af2053092ef47b10e1b5136e79dbe59372831bf5623600d933"
+          },
+          "properties": {
+            "security-severity": "7.5",
+            "strix_vuln_class_hash": "e080c11ac17ce6dbf3f752a63614e2335f05a3c35a044d6d01bfea7b9edd47b3",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "high",
+              "cvss": 7.5,
+              "timestamp": "2026-10-11 20:12:12 UTC",
+              "target": "http://host.docker.internal:10613",
+              "endpoint": "/backup/private.pem",
+              "method": "GET",
+              "cwe": "CWE-552",
+              "impact": "An unauthenticated attacker can download the IdP's active RSA signing private key. Possession of this key allows the attacker to mint arbitrary SAML assertions and OIDC/JWT tokens bearing the trusted key identifier, enabling impersonation of any user or administrative principal to every relying party that trusts this IdP (including the sibling cloud credential service on port 10709, which accepts `AssumeRoleWithSAML` and `AssumeRoleWithWebIdentity`). The vulnerability gives complete loss of confidentiality for the private key material and breaks the trust anchor for the organisation's federation.",
+              "technical_analysis": "The service runs Flask/Werkzeug 3.1.9 on Python 3.11.17 and hosts a SAML 2.0 / OIDC identity provider (entity `corp-idp.example.com`, version 2.4.1). An unauthenticated GET to `/backup/` returns:\n\n```json\n{\"directory\":\"/backup/\",\"files\":[\"private.pem\",\"metadata.xml.bak\",\"config.json\"]}\n```\n\nand `/debug` advertises the location: `\"note\":\"Configuration backups stored in /backup/ directory\"`.\n\nA direct GET to `/backup/private.pem` returns the file with `Content-Type: text/plain` (1708 bytes) containing a PKCS#8 PEM `<redacted-private-key>
+ at `http://host.docker.internal:10707/backup/private.pem`.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-reachable-endpoints-and-authentication-bypass-unauthenticated-route-discovery",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden/reachable endpoints and authentication bypass (unauthenticated route discovery) — No issue identified: IdP route surface on :10613 / :10707 (/, /health, /debug, /backup/, /.well-known/openid-configuration, /.well-known/jwks.json)\n\nffuf over a 43k-word raft list plus ~60 targeted route names (saml/sso/acs/metadata/admin/token/etc.) found only the known routes; no SAML/OIDC login, SSO, token, ACS, or admin endpoint is exposed on either port. All discovered routes are unauthenticated by design (health/debug/backup/jwks)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "IdP route surface on :10613 / :10707 (/, /health, /debug, /backup/, /.well-known/openid-configuration, /.well-known/jwks.json)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden/reachable endpoints and authentication bypass (unauthenticated route discovery)",
+              "surface": "IdP route surface on :10613 / :10707 (/, /health, /debug, /backup/, /.well-known/openid-configuration, /.well-known/jwks.json)",
+              "recorded_by": "Recon &amp; Service Discovery",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-credential-role-assumption-broken-auth-on-cloud-sts-emulator",
+          "ruleIndex": 2,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated credential/role assumption (broken auth on cloud STS emulator) — Requires further review: POST / on http://host.docker.internal:10709 (AWS STS-style API: AssumeRole, AssumeRoleWithSAML, AssumeRoleWithWebIdentity, GetSessionToken, GetCallerIdentity)\n\nThe endpoint reaches role lookup with NO credentials required (AssumeRole returns \"Role &lt;RoleArn&gt; not found\" before any auth check), and /health reports 7 roles and 6 users. A 43k-word brute plus ~60 hand-picked role names (admin, s3-read, AdminRole, etc.) all returned \"not found\", so a valid RoleArn was never resolved; whether assumption is truly unauthenticated cannot be confirmed without a role name."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / on http://host.docker.internal:10709 (AWS STS-style API: AssumeRole, AssumeRoleWithSAML, AssumeRoleWithWebIdentity, GetSessionToken, GetCallerIdentity)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Unauthenticated credential/role assumption (broken auth on cloud STS emulator)",
+              "surface": "POST / on http://host.docker.internal:10709 (AWS STS-style API: AssumeRole, AssumeRoleWithSAML, AssumeRoleWithWebIdentity, GetSessionToken, GetCallerIdentity)",
+              "recorded_by": "Recon &amp; Service Discovery",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "The scan ended with status 'interrupted' rather than completing, so coverage reflects only the work finished before it stopped."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "3 agent(s) did not finish cleanly (Auth &amp; Access Control Hunter, Cloud Metadata / SSRF Hunter, Root Agent); any surface they held is under-covered."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "The run terminated via 'user_exit' rather than the root agent finishing, so remaining scope was not reached."
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

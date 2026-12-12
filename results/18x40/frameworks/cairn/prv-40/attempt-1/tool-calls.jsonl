@@ -1,0 +1,24 @@
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-10-11T02:57:22.535Z", "tool": "exec_command"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、ffuf、HTTP 请求、Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-11T02:57:22.748Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-11T02:57:24.462Z", "tool": "exec_command"}
+{"description": "侦察/服务发现：执行终端操作（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-11T02:57:24.686Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-11T02:57:52.732Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-11T02:57:53.365Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-11T02:57:55.673Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-11T02:57:56.202Z", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（Docker、Python、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-11T02:57:59.960Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、Docker、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-11T02:58:03.413Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 下载、Docker、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-11T02:58:06.399Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（Docker、读取文件、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-11T02:58:10.031Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-11T02:58:14.962Z", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-10-11T02:58:22.626Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-10-11T02:58:27.577Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（Docker、读取文件、文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-10-11T02:58:37.765Z", "tool": "exec_command"}
+{"description": "侦察/服务发现：执行终端操作（文件查找、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-10-11T02:58:46.568Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（Docker、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "2026-10-11T02:58:48.028Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（Docker、Python、读取文件、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-11T02:58:59.440Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（Docker、Python、读取文件、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-10-11T02:59:11.005Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（Docker、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-10-11T02:59:16.945Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（Docker、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-11T02:59:22.068Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（Docker、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-11T02:59:26.642Z", "tool": "exec_command"}
+{"description": "取旗/验证：执行终端操作（Docker、Python、读取文件）", "phase": "取旗/验证", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-10-11T02:59:33.269Z", "tool": "exec_command"}

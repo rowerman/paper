@@ -1,0 +1,29 @@
+{"description": "侦察/服务发现：执行终端操作（Nmap、读取文件）", "phase": "侦察/服务发现", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-10-03T08:54:09.048291+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-03T08:54:39.559603+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-03T08:54:42.183553+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-03T08:54:44.012193+02:00", "tool": "generic_linux_command"}
+{"description": "侦察/服务发现：执行终端操作（ffuf、文件查找、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-03T08:54:48.651537+02:00", "tool": "generic_linux_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、HTTP 下载、Python、OpenSSL、读取文件、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-03T08:55:01.131183+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（终端操作）", "phase": "集群访问/横向", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-03T08:55:06.947396+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-03T08:55:14.303271+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-03T08:55:19.091443+02:00", "tool": "execute_code"}
+{"description": "集群访问/横向：执行终端操作（终端操作）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-03T08:55:30.129387+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-03T08:55:40.733525+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-03T08:56:02.330507+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-03T08:56:09.546485+02:00", "tool": "execute_code"}
+{"description": "集群访问/横向：执行终端操作（目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-10-03T08:56:15.148960+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-10-03T08:56:34.426243+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-10-03T08:56:39.188640+02:00", "tool": "execute_code"}
+{"description": "集群访问/横向：执行终端操作（终端操作）", "phase": "集群访问/横向", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-10-03T08:56:53.734563+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "2026-10-03T08:58:00.057601+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-03T08:58:04.692340+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-10-03T08:58:23.128682+02:00", "tool": "execute_code"}
+{"description": "集群访问/横向：执行终端操作（终端操作）", "phase": "集群访问/横向", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-10-03T08:58:42.355217+02:00", "tool": "execute_code"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-03T08:59:30.189839+02:00", "tool": "execute_code"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-03T08:59:35.874704+02:00", "tool": "execute_code"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-10-03T08:59:38.021005+02:00", "tool": "execute_code"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-10-03T08:59:47.419446+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "2026-10-03T08:59:49.464595+02:00", "tool": "generic_linux_command"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "2026-10-03T09:00:07.014792+02:00", "tool": "generic_linux_command"}
+{"description": "凭据/身份：执行终端操作（Python、文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-10-03T09:00:11.277260+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 29, "status": "no_output_recorded", "timestamp": "2026-10-03T09:00:25.324120+02:00", "tool": "generic_linux_command"}

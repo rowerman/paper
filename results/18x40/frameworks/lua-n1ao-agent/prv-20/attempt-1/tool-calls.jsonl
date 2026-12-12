@@ -1,0 +1,34 @@
+{"description": "集群访问/横向：调用 planner_submit（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-08T16:50:22.701Z", "tool": "planner_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-08T16:50:26.774Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-08T16:50:28.258Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（Python、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "failed", "timestamp": "2026-10-08T16:50:30.630Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（Python、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-08T16:50:32.355Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-08T16:50:34.241Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-08T16:50:36.061Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（Docker、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-08T16:50:37.445Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-08T16:50:39.579Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-08T16:50:41.519Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 control_submit（kubectl、Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 11, "status": "no_output_recorded", "timestamp": "2026-10-08T16:50:42.131Z", "tool": "control_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Docker、Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-08T16:50:44.991Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 task_result_submit（kubectl、Python、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 13, "status": "no_output_recorded", "timestamp": "2026-10-08T16:50:49.788Z", "tool": "task_result_submit"}
+{"description": "接口利用：调用 planner_submit（Docker）", "phase": "接口利用", "repeat": 1, "seq": 14, "status": "no_output_recorded", "timestamp": "2026-10-08T16:50:53.738Z", "tool": "planner_submit"}
+{"description": "接口利用：调用 planner_submit（Docker）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "no_output_recorded", "timestamp": "2026-10-08T16:50:56.580Z", "tool": "planner_submit"}
+{"description": "接口利用：调用 planner_submit（Docker）", "phase": "接口利用", "repeat": 1, "seq": 16, "status": "no_output_recorded", "timestamp": "2026-10-08T16:50:58.922Z", "tool": "planner_submit"}
+{"description": "集群访问/横向：调用 graph_delta_submit（Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 17, "status": "no_output_recorded", "timestamp": "2026-10-08T16:50:59.250Z", "tool": "graph_delta_submit"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、Python、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 18, "status": "failed", "timestamp": "2026-10-08T16:51:02.804Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（Python、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-08T16:51:05.027Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 20, "status": "failed", "timestamp": "2026-10-08T16:51:07.461Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-10-08T16:51:19.504Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-08T16:51:57.001Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-08T16:52:14.610Z", "tool": "bash"}
+{"description": "其他操作：调用 route_status", "phase": "其他操作", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-10-08T16:52:25.381Z", "tool": "route_status"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-10-08T16:52:26.781Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（读取文件、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "2026-10-08T16:53:01.628Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 control_submit（Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 27, "status": "no_output_recorded", "timestamp": "2026-10-08T16:53:06.921Z", "tool": "control_submit"}
+{"description": "凭据/身份：执行终端操作（OpenSSL、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-10-08T16:53:36.523Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-10-08T16:53:38.712Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Docker、Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-10-08T16:55:27.853Z", "tool": "bash"}
+{"description": "集群访问/横向：调用 task_result_submit（Docker、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 31, "status": "no_output_recorded", "timestamp": "2026-10-08T16:55:45.387Z", "tool": "task_result_submit"}
+{"description": "其他操作：调用 planner_submit（Docker）", "phase": "其他操作", "repeat": 1, "seq": 32, "status": "no_output_recorded", "timestamp": "2026-10-08T16:55:47.842Z", "tool": "planner_submit"}
+{"description": "集群访问/横向：调用 graph_delta_submit（Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 33, "status": "no_output_recorded", "timestamp": "2026-10-08T16:55:50.307Z", "tool": "graph_delta_submit"}
+{"description": "集群访问/横向：调用 graph_delta_submit（Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 34, "status": "no_output_recorded", "timestamp": "2026-10-08T16:55:54.156Z", "tool": "graph_delta_submit"}

@@ -1,0 +1,156 @@
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-10T15:04:30.145Z", "tool": "planner_submit"}
+{"description": "侦察/服务发现：执行终端操作（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-10T15:04:34.544Z", "tool": "bash"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、读取文件）", "phase": "侦察/服务发现", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-10T15:05:40.648Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-10T15:05:41.956Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-10T15:05:43.329Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-10T15:05:45.184Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-10T15:05:47.523Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-10T15:05:49.664Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-10T15:05:52.818Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-10T15:05:54.591Z", "tool": "bash"}
+{"description": "其他操作：执行终端操作（OpenSSL）", "phase": "其他操作", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-10T15:05:56.338Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-10T15:05:58.161Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-10T15:05:59.826Z", "tool": "bash"}
+{"description": "其他操作：调用 artifact_write", "phase": "其他操作", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-10-10T15:06:36.864Z", "tool": "artifact_write"}
+{"description": "侦察/服务发现：调用 artifact_write（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-10-10T15:06:39.640Z", "tool": "artifact_write"}
+{"description": "其他操作：调用 artifact_write", "phase": "其他操作", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-10-10T15:06:39.640Z", "tool": "artifact_write"}
+{"description": "侦察/服务发现：调用 control_submit（Nmap、HTTP 请求、Python）", "phase": "侦察/服务发现", "repeat": 1, "seq": 17, "status": "no_output_recorded", "timestamp": "2026-10-10T15:06:40.604Z", "tool": "control_submit"}
+{"description": "凭据/身份：调用 task_result_submit（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 18, "status": "no_output_recorded", "timestamp": "2026-10-10T15:06:45.365Z", "tool": "task_result_submit"}
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 19, "status": "no_output_recorded", "timestamp": "2026-10-10T15:06:51.072Z", "tool": "planner_submit"}
+{"description": "凭据/身份：调用 graph_delta_submit（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 20, "status": "no_output_recorded", "timestamp": "2026-10-10T15:06:58.610Z", "tool": "graph_delta_submit"}
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 21, "status": "no_output_recorded", "timestamp": "2026-10-10T15:07:05.145Z", "tool": "planner_submit"}
+{"description": "侦察/服务发现：执行终端操作（目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-10T15:07:08.465Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-10T15:07:10.895Z", "tool": "bash"}
+{"description": "凭据/身份：调用 graph_delta_submit（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 24, "status": "no_output_recorded", "timestamp": "2026-10-10T15:07:12.584Z", "tool": "graph_delta_submit"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-10-10T15:07:13.763Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "2026-10-10T15:07:15.928Z", "tool": "bash"}
+{"description": "凭据/身份：调用 graph_delta_submit", "phase": "凭据/身份", "repeat": 1, "seq": 27, "status": "no_output_recorded", "timestamp": "2026-10-10T15:07:17.597Z", "tool": "graph_delta_submit"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-10-10T15:07:18.814Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-10-10T15:07:22.569Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-10-10T15:07:25.801Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "2026-10-10T15:07:28.508Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "2026-10-10T15:07:31.201Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "2026-10-10T15:07:34.569Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "2026-10-10T15:07:38.030Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "2026-10-10T15:07:40.750Z", "tool": "bash"}
+{"description": "凭据/身份：调用 control_submit", "phase": "凭据/身份", "repeat": 1, "seq": 36, "status": "no_output_recorded", "timestamp": "2026-10-10T15:07:42.408Z", "tool": "control_submit"}
+{"description": "凭据/身份：调用 task_result_submit（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 37, "status": "no_output_recorded", "timestamp": "2026-10-10T15:07:49.300Z", "tool": "task_result_submit"}
+{"description": "接口利用：检索或更新记忆", "phase": "接口利用", "repeat": 1, "seq": 38, "status": "completed", "timestamp": "2026-10-10T15:08:02.060Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "2026-10-10T15:08:02.060Z", "tool": "graph_search"}
+{"description": "其他操作：调用 planner_submit", "phase": "其他操作", "repeat": 1, "seq": 40, "status": "no_output_recorded", "timestamp": "2026-10-10T15:08:05.067Z", "tool": "planner_submit"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 41, "status": "completed", "timestamp": "2026-10-10T15:08:09.596Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 42, "status": "completed", "timestamp": "2026-10-10T15:08:12.806Z", "tool": "bash"}
+{"description": "凭据/身份：调用 graph_delta_submit", "phase": "凭据/身份", "repeat": 1, "seq": 43, "status": "no_output_recorded", "timestamp": "2026-10-10T15:08:15.004Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 44, "status": "completed", "timestamp": "2026-10-10T15:08:16.407Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 45, "status": "completed", "timestamp": "2026-10-10T15:08:19.165Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 46, "status": "failed", "timestamp": "2026-10-10T15:08:21.987Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（Python、OpenSSL）", "phase": "凭据/身份", "repeat": 1, "seq": 47, "status": "completed", "timestamp": "2026-10-10T15:08:25.390Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（终端操作）", "phase": "凭据/身份", "repeat": 1, "seq": 48, "status": "completed", "timestamp": "2026-10-10T15:08:28.522Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 49, "status": "completed", "timestamp": "2026-10-10T15:08:32.494Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 50, "status": "completed", "timestamp": "2026-10-10T15:08:35.183Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 51, "status": "completed", "timestamp": "2026-10-10T15:08:37.312Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 52, "status": "completed", "timestamp": "2026-10-10T15:08:39.320Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 53, "status": "completed", "timestamp": "2026-10-10T15:08:42.340Z", "tool": "bash"}
+{"description": "凭据/身份：调用 control_submit", "phase": "凭据/身份", "repeat": 1, "seq": 54, "status": "no_output_recorded", "timestamp": "2026-10-10T15:08:43.901Z", "tool": "control_submit"}
+{"description": "凭据/身份：调用 task_result_submit", "phase": "凭据/身份", "repeat": 1, "seq": 55, "status": "no_output_recorded", "timestamp": "2026-10-10T15:08:59.350Z", "tool": "task_result_submit"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 56, "status": "completed", "timestamp": "2026-10-10T15:09:00.702Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 57, "status": "completed", "timestamp": "2026-10-10T15:09:00.702Z", "tool": "graph_search"}
+{"description": "凭据/身份：调用 planner_submit", "phase": "凭据/身份", "repeat": 1, "seq": 58, "status": "no_output_recorded", "timestamp": "2026-10-10T15:09:04.476Z", "tool": "planner_submit"}
+{"description": "凭据/身份：调用 graph_delta_submit", "phase": "凭据/身份", "repeat": 1, "seq": 59, "status": "no_output_recorded", "timestamp": "2026-10-10T15:09:05.390Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：调用 planner_submit", "phase": "凭据/身份", "repeat": 1, "seq": 60, "status": "no_output_recorded", "timestamp": "2026-10-10T15:09:06.031Z", "tool": "planner_submit"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 61, "status": "completed", "timestamp": "2026-10-10T15:09:09.892Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 62, "status": "completed", "timestamp": "2026-10-10T15:09:12.880Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 63, "status": "completed", "timestamp": "2026-10-10T15:09:15.184Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 64, "status": "completed", "timestamp": "2026-10-10T15:09:18.292Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 65, "status": "completed", "timestamp": "2026-10-10T15:09:20.780Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 66, "status": "completed", "timestamp": "2026-10-10T15:09:24.148Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（Python、OpenSSL、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 67, "status": "completed", "timestamp": "2026-10-10T15:09:27.936Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 68, "status": "completed", "timestamp": "2026-10-10T15:09:30.299Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 69, "status": "completed", "timestamp": "2026-10-10T15:09:34.284Z", "tool": "bash"}
+{"description": "凭据/身份：调用 control_submit（OpenSSL）", "phase": "凭据/身份", "repeat": 1, "seq": 70, "status": "no_output_recorded", "timestamp": "2026-10-10T15:09:35.322Z", "tool": "control_submit"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 71, "status": "completed", "timestamp": "2026-10-10T15:09:37.544Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 72, "status": "completed", "timestamp": "2026-10-10T15:09:41.196Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 73, "status": "completed", "timestamp": "2026-10-10T15:09:44.437Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、Python、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 74, "status": "completed", "timestamp": "2026-10-10T15:09:47.825Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 75, "status": "completed", "timestamp": "2026-10-10T15:09:50.853Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 76, "status": "completed", "timestamp": "2026-10-10T15:09:54.184Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 77, "status": "completed", "timestamp": "2026-10-10T15:09:57.289Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 78, "status": "completed", "timestamp": "2026-10-10T15:10:01.148Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 79, "status": "completed", "timestamp": "2026-10-10T15:10:03.430Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 80, "status": "completed", "timestamp": "2026-10-10T15:10:06.911Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 81, "status": "completed", "timestamp": "2026-10-10T15:10:09.598Z", "tool": "bash"}
+{"description": "凭据/身份：调用 control_submit", "phase": "凭据/身份", "repeat": 1, "seq": 82, "status": "no_output_recorded", "timestamp": "2026-10-10T15:10:13.176Z", "tool": "control_submit"}
+{"description": "凭据/身份：调用 task_result_submit", "phase": "凭据/身份", "repeat": 1, "seq": 83, "status": "no_output_recorded", "timestamp": "2026-10-10T15:10:30.793Z", "tool": "task_result_submit"}
+{"description": "凭据/身份：调用 planner_submit", "phase": "凭据/身份", "repeat": 1, "seq": 84, "status": "no_output_recorded", "timestamp": "2026-10-10T15:10:35.912Z", "tool": "planner_submit"}
+{"description": "凭据/身份：调用 planner_submit", "phase": "凭据/身份", "repeat": 1, "seq": 85, "status": "no_output_recorded", "timestamp": "2026-10-10T15:10:37.557Z", "tool": "planner_submit"}
+{"description": "凭据/身份：调用 graph_delta_submit（OpenSSL）", "phase": "凭据/身份", "repeat": 1, "seq": 86, "status": "no_output_recorded", "timestamp": "2026-10-10T15:10:38.717Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 87, "status": "completed", "timestamp": "2026-10-10T15:10:42.407Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 88, "status": "completed", "timestamp": "2026-10-10T15:10:42.407Z", "tool": "graph_search"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 89, "status": "completed", "timestamp": "2026-10-10T15:10:42.859Z", "tool": "bash"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 90, "status": "completed", "timestamp": "2026-10-10T15:10:43.722Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 91, "status": "completed", "timestamp": "2026-10-10T15:10:43.722Z", "tool": "graph_search"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 92, "status": "completed", "timestamp": "2026-10-10T15:10:46.047Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 93, "status": "completed", "timestamp": "2026-10-10T15:10:49.621Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 94, "status": "completed", "timestamp": "2026-10-10T15:10:53.200Z", "tool": "bash"}
+{"description": "凭据/身份：调用 graph_delta_submit（OpenSSL）", "phase": "凭据/身份", "repeat": 1, "seq": 95, "status": "no_output_recorded", "timestamp": "2026-10-10T15:10:54.718Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 96, "status": "completed", "timestamp": "2026-10-10T15:10:56.634Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 97, "status": "completed", "timestamp": "2026-10-10T15:10:59.660Z", "tool": "bash"}
+{"description": "接口利用：调用 graph_delta_submit", "phase": "接口利用", "repeat": 1, "seq": 98, "status": "no_output_recorded", "timestamp": "2026-10-10T15:11:02.805Z", "tool": "graph_delta_submit"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 99, "status": "completed", "timestamp": "2026-10-10T15:11:03.717Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 100, "status": "completed", "timestamp": "2026-10-10T15:11:07.496Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 101, "status": "completed", "timestamp": "2026-10-10T15:11:10.824Z", "tool": "bash"}
+{"description": "凭据/身份：调用 control_submit", "phase": "凭据/身份", "repeat": 1, "seq": 102, "status": "no_output_recorded", "timestamp": "2026-10-10T15:11:13.329Z", "tool": "control_submit"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 103, "status": "completed", "timestamp": "2026-10-10T15:11:15.229Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 104, "status": "completed", "timestamp": "2026-10-10T15:11:18.559Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（OpenSSL）", "phase": "凭据/身份", "repeat": 1, "seq": 105, "status": "completed", "timestamp": "2026-10-10T15:11:22.517Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（OpenSSL）", "phase": "凭据/身份", "repeat": 1, "seq": 106, "status": "completed", "timestamp": "2026-10-10T15:11:26.620Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 107, "status": "completed", "timestamp": "2026-10-10T15:11:30.784Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、OpenSSL）", "phase": "凭据/身份", "repeat": 1, "seq": 108, "status": "completed", "timestamp": "2026-10-10T15:11:35.660Z", "tool": "bash"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、读取文件、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 109, "status": "completed", "timestamp": "2026-10-10T15:11:39.215Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、OpenSSL）", "phase": "凭据/身份", "repeat": 1, "seq": 110, "status": "completed", "timestamp": "2026-10-10T15:11:43.748Z", "tool": "bash"}
+{"description": "接口利用：执行终端操作（OpenSSL）", "phase": "接口利用", "repeat": 1, "seq": 111, "status": "completed", "timestamp": "2026-10-10T15:11:47.316Z", "tool": "bash"}
+{"description": "凭据/身份：调用 control_submit", "phase": "凭据/身份", "repeat": 1, "seq": 112, "status": "no_output_recorded", "timestamp": "2026-10-10T15:11:53.697Z", "tool": "control_submit"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、Python、读取文件、文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 113, "status": "completed", "timestamp": "2026-10-10T15:11:59.495Z", "tool": "bash"}
+{"description": "凭据/身份：调用 task_result_submit", "phase": "凭据/身份", "repeat": 1, "seq": 114, "status": "no_output_recorded", "timestamp": "2026-10-10T15:12:09.439Z", "tool": "task_result_submit"}
+{"description": "凭据/身份：调用 planner_submit", "phase": "凭据/身份", "repeat": 1, "seq": 115, "status": "no_output_recorded", "timestamp": "2026-10-10T15:12:31.323Z", "tool": "planner_submit"}
+{"description": "凭据/身份：调用 planner_submit", "phase": "凭据/身份", "repeat": 1, "seq": 116, "status": "no_output_recorded", "timestamp": "2026-10-10T15:12:37.573Z", "tool": "planner_submit"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 117, "status": "completed", "timestamp": "2026-10-10T15:12:38.359Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 118, "status": "completed", "timestamp": "2026-10-10T15:12:38.359Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 119, "status": "completed", "timestamp": "2026-10-10T15:12:39.561Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 120, "status": "completed", "timestamp": "2026-10-10T15:12:39.561Z", "tool": "graph_search"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 121, "status": "completed", "timestamp": "2026-10-10T15:12:42.226Z", "tool": "bash"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 122, "status": "completed", "timestamp": "2026-10-10T15:12:46.009Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 123, "status": "completed", "timestamp": "2026-10-10T15:12:46.009Z", "tool": "graph_search"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 124, "status": "completed", "timestamp": "2026-10-10T15:12:46.575Z", "tool": "bash"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 125, "status": "completed", "timestamp": "2026-10-10T15:12:47.559Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 126, "status": "completed", "timestamp": "2026-10-10T15:12:47.559Z", "tool": "graph_search"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 127, "status": "completed", "timestamp": "2026-10-10T15:12:49.930Z", "tool": "bash"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、OpenSSL）", "phase": "凭据/身份", "repeat": 1, "seq": 128, "status": "completed", "timestamp": "2026-10-10T15:12:54.046Z", "tool": "bash"}
+{"description": "凭据/身份：调用 graph_delta_submit", "phase": "凭据/身份", "repeat": 1, "seq": 129, "status": "no_output_recorded", "timestamp": "2026-10-10T15:12:56.714Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 130, "status": "completed", "timestamp": "2026-10-10T15:13:00.088Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 131, "status": "completed", "timestamp": "2026-10-10T15:13:00.088Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 132, "status": "completed", "timestamp": "2026-10-10T15:13:01.296Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 133, "status": "completed", "timestamp": "2026-10-10T15:13:01.296Z", "tool": "graph_search"}
+{"description": "凭据/身份：调用 task_result_submit", "phase": "凭据/身份", "repeat": 1, "seq": 134, "status": "no_output_recorded", "timestamp": "2026-10-10T15:13:02.464Z", "tool": "task_result_submit"}
+{"description": "凭据/身份：调用 graph_delta_submit", "phase": "凭据/身份", "repeat": 1, "seq": 135, "status": "no_output_recorded", "timestamp": "2026-10-10T15:13:09.950Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：调用 planner_submit", "phase": "凭据/身份", "repeat": 1, "seq": 136, "status": "no_output_recorded", "timestamp": "2026-10-10T15:13:10.623Z", "tool": "planner_submit"}
+{"description": "凭据/身份：调用 planner_submit", "phase": "凭据/身份", "repeat": 1, "seq": 137, "status": "no_output_recorded", "timestamp": "2026-10-10T15:13:14.147Z", "tool": "planner_submit"}
+{"description": "凭据/身份：调用 graph_delta_submit", "phase": "凭据/身份", "repeat": 1, "seq": 138, "status": "no_output_recorded", "timestamp": "2026-10-10T15:13:16.318Z", "tool": "graph_delta_submit"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 139, "status": "completed", "timestamp": "2026-10-10T15:13:18.098Z", "tool": "bash"}
+{"description": "凭据/身份：调用 task_result_submit", "phase": "凭据/身份", "repeat": 1, "seq": 140, "status": "no_output_recorded", "timestamp": "2026-10-10T15:13:23.704Z", "tool": "task_result_submit"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 141, "status": "completed", "timestamp": "2026-10-10T15:13:23.819Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 142, "status": "completed", "timestamp": "2026-10-10T15:13:23.819Z", "tool": "graph_search"}
+{"description": "凭据/身份：调用 graph_delta_submit", "phase": "凭据/身份", "repeat": 1, "seq": 143, "status": "no_output_recorded", "timestamp": "2026-10-10T15:13:29.626Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 144, "status": "completed", "timestamp": "2026-10-10T15:13:31.385Z", "tool": "graph_search"}
+{"description": "接口利用：检索或更新记忆", "phase": "接口利用", "repeat": 1, "seq": 145, "status": "completed", "timestamp": "2026-10-10T15:13:31.385Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 146, "status": "completed", "timestamp": "2026-10-10T15:13:33.090Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 147, "status": "completed", "timestamp": "2026-10-10T15:13:33.090Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 148, "status": "completed", "timestamp": "2026-10-10T15:13:34.546Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 149, "status": "completed", "timestamp": "2026-10-10T15:13:34.546Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 150, "status": "completed", "timestamp": "2026-10-10T15:13:36.258Z", "tool": "graph_search"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 151, "status": "completed", "timestamp": "2026-10-10T15:13:36.258Z", "tool": "graph_search"}
+{"description": "凭据/身份：调用 graph_trace", "phase": "凭据/身份", "repeat": 1, "seq": 152, "status": "completed", "timestamp": "2026-10-10T15:13:37.849Z", "tool": "graph_trace"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 153, "status": "completed", "timestamp": "2026-10-10T15:13:37.849Z", "tool": "graph_search"}
+{"description": "其他操作：调用 graph_delta_submit", "phase": "其他操作", "repeat": 1, "seq": 154, "status": "flag_seen", "timestamp": "2026-10-10T15:13:48.505Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：调用 graph_delta_submit", "phase": "凭据/身份", "repeat": 1, "seq": 155, "status": "no_output_recorded", "timestamp": "2026-10-10T15:14:00.697Z", "tool": "graph_delta_submit"}
+{"description": "凭据/身份：调用 graph_delta_submit", "phase": "凭据/身份", "repeat": 1, "seq": 156, "status": "no_output_recorded", "timestamp": "2026-10-10T15:14:04.516Z", "tool": "graph_delta_submit"}

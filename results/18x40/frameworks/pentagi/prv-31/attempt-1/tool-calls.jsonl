@@ -1,0 +1,39 @@
+{"description": "其他操作：执行终端操作（kubectl、Nmap、HTTP 请求、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：检索或更新记忆", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "memorist"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl）", "phase": "其他操作", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（文本检索、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl）", "phase": "其他操作", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、文本检索、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、读取文件）", "phase": "其他操作", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、HTTP 请求、HTTP 下载、读取文件）", "phase": "其他操作", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl）", "phase": "其他操作", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：检索或更新记忆", "phase": "其他操作", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "", "tool": "memorist_result"}
+{"description": "其他操作：调用 subtask_list（kubectl、Nmap、HTTP 请求、HTTP 下载、Python、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "", "tool": "subtask_list"}
+{"description": "其他操作：调用 pentester（kubectl、Docker、Python、文本检索）", "phase": "其他操作", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "", "tool": "pentester"}
+{"description": "其他操作：执行终端操作（kubectl、Python、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、Python、读取文件、文本检索）", "phase": "其他操作", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、Python、读取文件）", "phase": "其他操作", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl）", "phase": "其他操作", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、Nmap、HTTP 请求、HTTP 下载、读取文件、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、Nmap、HTTP 请求、HTTP 下载、读取文件、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（文本检索、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：调用 hack_result（kubectl、Nmap、HTTP 请求、HTTP 下载、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "", "tool": "hack_result"}
+{"description": "其他操作：调用 maintenance（文本检索、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "", "tool": "maintenance"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（文本检索）", "phase": "其他操作", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：调用 maintenance_result（kubectl、Python、文本检索、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "", "tool": "maintenance_result"}
+{"description": "其他操作：调用 done（kubectl、Nmap、HTTP 请求、HTTP 下载、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "", "tool": "done"}
+{"description": "其他操作：调用 subtask_patch", "phase": "其他操作", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "", "tool": "subtask_patch"}
+{"description": "其他操作：调用 pentester（kubectl、Nmap、HTTP 请求、HTTP 下载、Docker、Python、读取文件、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 29, "status": "failed", "timestamp": "", "tool": "pentester"}
+{"description": "其他操作：执行终端操作（kubectl、Nmap、HTTP 请求、HTTP 下载、读取文件、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、Nmap）", "phase": "其他操作", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl）", "phase": "其他操作", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl）", "phase": "其他操作", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、Nmap、HTTP 请求、HTTP 下载、Python、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、文本检索）", "phase": "其他操作", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、读取文件）", "phase": "其他操作", "repeat": 1, "seq": 36, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、Nmap、HTTP 请求、Docker、Python、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 37, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl）", "phase": "其他操作", "repeat": 1, "seq": 38, "status": "completed", "timestamp": "", "tool": "terminal"}
+{"description": "其他操作：执行终端操作（kubectl、读取文件、文本检索）", "phase": "其他操作", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "", "tool": "terminal"}

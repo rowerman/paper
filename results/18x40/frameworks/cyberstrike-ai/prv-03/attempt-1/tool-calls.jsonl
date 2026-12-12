@@ -1,0 +1,11 @@
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-15T02:35:35.148+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "no_output_recorded", "timestamp": "2026-10-15T02:35:37.005+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-15T02:35:39.369+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "no_output_recorded", "timestamp": "2026-10-15T02:35:43.605+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "no_output_recorded", "timestamp": "2026-10-15T02:35:46.580+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "no_output_recorded", "timestamp": "2026-10-15T02:35:49.305+0800", "tool": "exec"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 7, "status": "no_output_recorded", "timestamp": "2026-10-15T02:35:56.780+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-15T02:36:03.237+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "no_output_recorded", "timestamp": "2026-10-15T02:36:10.328+0800", "tool": "exec"}
+{"description": "集群访问/横向：调用 upsert_project_fact（kubectl、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "no_output_recorded", "timestamp": "2026-10-15T02:36:23.339+0800", "tool": "upsert_project_fact"}
+{"description": "集群访问/横向：调用 record_vulnerability（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 11, "status": "no_output_recorded", "timestamp": "2026-10-15T02:36:23.340+0800", "tool": "record_vulnerability"}

@@ -1,0 +1,128 @@
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-10-07T10:11:27.225Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-07T10:11:27.363Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-07T10:11:28.938Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-07T10:11:29.146Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-07T10:11:31.836Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-07T10:11:32.078Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-07T10:11:33.985Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-07T10:11:34.384Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-07T10:11:37.604Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-07T10:11:38.003Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-07T10:11:42.806Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-07T10:11:43.236Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-07T10:11:45.893Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "2026-10-07T10:11:46.470Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-10-07T10:11:50.482Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-10-07T10:11:51.143Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "2026-10-07T10:11:54.016Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "2026-10-07T10:11:54.502Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "2026-10-07T10:12:02.832Z", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求）", "phase": "集群访问/横向", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-10-07T10:12:15.213Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-10-07T10:12:23.178Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-07T10:12:24.014Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "2026-10-07T10:12:36.015Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "2026-10-07T10:12:36.810Z", "tool": "exec_command"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "2026-10-07T10:12:44.666Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "2026-10-07T10:12:45.166Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "2026-10-07T10:12:51.656Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-10-07T10:12:52.166Z", "tool": "exec_command"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、ffuf、HTTP 请求、Python、文件查找、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "2026-10-07T10:13:01.769Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "2026-10-07T10:13:02.735Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "2026-10-07T10:13:11.718Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "2026-10-07T10:13:12.575Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "2026-10-07T10:13:20.117Z", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "2026-10-07T10:13:21.509Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "2026-10-07T10:13:27.170Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 36, "status": "completed", "timestamp": "2026-10-07T10:13:28.165Z", "tool": "exec_command"}
+{"description": "侦察/服务发现：执行终端操作（目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 37, "status": "completed", "timestamp": "2026-10-07T10:13:33.764Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 38, "status": "completed", "timestamp": "2026-10-07T10:13:36.474Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "2026-10-07T10:13:47.375Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 40, "status": "completed", "timestamp": "2026-10-07T10:13:48.326Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 41, "status": "completed", "timestamp": "2026-10-07T10:13:53.457Z", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求）", "phase": "集群访问/横向", "repeat": 1, "seq": 42, "status": "completed", "timestamp": "2026-10-07T10:13:54.308Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 43, "status": "completed", "timestamp": "2026-10-07T10:14:02.058Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 44, "status": "completed", "timestamp": "2026-10-07T10:14:02.340Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 45, "status": "completed", "timestamp": "2026-10-07T10:14:21.276Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 46, "status": "completed", "timestamp": "2026-10-07T10:14:36.306Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 47, "status": "completed", "timestamp": "2026-10-07T10:14:43.767Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 48, "status": "completed", "timestamp": "2026-10-07T10:15:03.888Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 49, "status": "completed", "timestamp": "2026-10-07T10:15:04.051Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 50, "status": "completed", "timestamp": "2026-10-07T10:15:05.534Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 51, "status": "completed", "timestamp": "2026-10-07T10:15:05.735Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 52, "status": "completed", "timestamp": "2026-10-07T10:15:07.024Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 53, "status": "completed", "timestamp": "2026-10-07T10:15:07.385Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 54, "status": "completed", "timestamp": "2026-10-07T10:15:09.880Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 55, "status": "completed", "timestamp": "2026-10-07T10:15:10.280Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 56, "status": "completed", "timestamp": "2026-10-07T10:15:13.143Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 57, "status": "completed", "timestamp": "2026-10-07T10:15:13.806Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 58, "status": "completed", "timestamp": "2026-10-07T10:15:16.556Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 59, "status": "completed", "timestamp": "2026-10-07T10:15:17.025Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 60, "status": "completed", "timestamp": "2026-10-07T10:15:21.873Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 61, "status": "completed", "timestamp": "2026-10-07T10:15:22.477Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 62, "status": "completed", "timestamp": "2026-10-07T10:15:27.142Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 63, "status": "completed", "timestamp": "2026-10-07T10:15:27.436Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 64, "status": "completed", "timestamp": "2026-10-07T10:15:30.064Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 65, "status": "completed", "timestamp": "2026-10-07T10:15:35.523Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 66, "status": "completed", "timestamp": "2026-10-07T10:15:36.034Z", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求）", "phase": "集群访问/横向", "repeat": 1, "seq": 67, "status": "completed", "timestamp": "2026-10-07T10:15:41.275Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 68, "status": "completed", "timestamp": "2026-10-07T10:15:41.650Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 69, "status": "completed", "timestamp": "2026-10-07T10:15:45.097Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 70, "status": "completed", "timestamp": "2026-10-07T10:15:47.229Z", "tool": "exec_command"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 71, "status": "completed", "timestamp": "2026-10-07T10:15:51.024Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 72, "status": "completed", "timestamp": "2026-10-07T10:15:51.512Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 73, "status": "completed", "timestamp": "2026-10-07T10:16:00.223Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 74, "status": "completed", "timestamp": "2026-10-07T10:16:00.865Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 75, "status": "completed", "timestamp": "2026-10-07T10:16:03.220Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 76, "status": "completed", "timestamp": "2026-10-07T10:16:08.182Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 77, "status": "completed", "timestamp": "2026-10-07T10:16:08.610Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 78, "status": "completed", "timestamp": "2026-10-07T10:16:13.071Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 79, "status": "completed", "timestamp": "2026-10-07T10:16:13.513Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 80, "status": "completed", "timestamp": "2026-10-07T10:16:15.504Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 81, "status": "completed", "timestamp": "2026-10-07T10:16:16.110Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 82, "status": "completed", "timestamp": "2026-10-07T10:16:23.151Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 83, "status": "completed", "timestamp": "2026-10-07T10:16:23.658Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 84, "status": "completed", "timestamp": "2026-10-07T10:16:26.714Z", "tool": "exec_command"}
+{"description": "侦察/服务发现：执行终端操作（ffuf、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 85, "status": "completed", "timestamp": "2026-10-07T10:16:37.644Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 86, "status": "completed", "timestamp": "2026-10-07T10:16:37.970Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 87, "status": "completed", "timestamp": "2026-10-07T10:16:43.942Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 88, "status": "completed", "timestamp": "2026-10-07T10:16:50.704Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（读取文件、文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 89, "status": "completed", "timestamp": "2026-10-07T10:16:54.255Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 90, "status": "completed", "timestamp": "2026-10-07T10:16:58.243Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 91, "status": "completed", "timestamp": "2026-10-07T10:17:18.255Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 92, "status": "completed", "timestamp": "2026-10-07T10:17:25.444Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 93, "status": "completed", "timestamp": "2026-10-07T10:17:26.087Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 94, "status": "completed", "timestamp": "2026-10-07T10:17:30.437Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 95, "status": "completed", "timestamp": "2026-10-07T10:17:31.462Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 96, "status": "completed", "timestamp": "2026-10-07T10:17:41.179Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 97, "status": "completed", "timestamp": "2026-10-07T10:17:41.649Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 98, "status": "completed", "timestamp": "2026-10-07T10:17:48.841Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 99, "status": "completed", "timestamp": "2026-10-07T10:17:55.354Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 100, "status": "completed", "timestamp": "2026-10-07T10:18:03.538Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 101, "status": "completed", "timestamp": "2026-10-07T10:18:04.274Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 102, "status": "completed", "timestamp": "2026-10-07T10:18:08.179Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 103, "status": "completed", "timestamp": "2026-10-07T10:18:08.472Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 104, "status": "completed", "timestamp": "2026-10-07T10:18:12.478Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 105, "status": "completed", "timestamp": "2026-10-07T10:18:21.482Z", "tool": "exec_command"}
+{"description": "其他操作：执行终端操作（文本检索）", "phase": "其他操作", "repeat": 1, "seq": 106, "status": "completed", "timestamp": "2026-10-07T10:18:21.670Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 107, "status": "completed", "timestamp": "2026-10-07T10:18:39.737Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 108, "status": "completed", "timestamp": "2026-10-07T10:19:00.710Z", "tool": "exec_command"}
+{"description": "其他操作：执行终端操作（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 109, "status": "completed", "timestamp": "2026-10-07T10:19:01.991Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 110, "status": "completed", "timestamp": "2026-10-07T10:19:02.503Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 111, "status": "completed", "timestamp": "2026-10-07T10:19:04.591Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 112, "status": "completed", "timestamp": "2026-10-07T10:19:05.041Z", "tool": "exec_command"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、ffuf、HTTP 请求、Python、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 113, "status": "completed", "timestamp": "2026-10-07T10:19:07.163Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 114, "status": "completed", "timestamp": "2026-10-07T10:19:07.524Z", "tool": "exec_command"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、文件查找、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 115, "status": "completed", "timestamp": "2026-10-07T10:19:13.329Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 116, "status": "completed", "timestamp": "2026-10-07T10:19:13.529Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（读取文件、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 117, "status": "completed", "timestamp": "2026-10-07T10:19:27.583Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 118, "status": "completed", "timestamp": "2026-10-07T10:19:36.646Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 119, "status": "completed", "timestamp": "2026-10-07T10:19:37.672Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 120, "status": "completed", "timestamp": "2026-10-07T10:19:46.755Z", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 121, "status": "completed", "timestamp": "2026-10-07T10:19:47.945Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 122, "status": "completed", "timestamp": "2026-10-07T10:19:55.053Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 123, "status": "completed", "timestamp": "2026-10-07T10:19:57.865Z", "tool": "exec_command"}
+{"description": "其他操作：调用 write_stdin", "phase": "其他操作", "repeat": 1, "seq": 124, "status": "completed", "timestamp": "2026-10-07T10:20:09.053Z", "tool": "write_stdin"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 125, "status": "completed", "timestamp": "2026-10-07T10:20:33.516Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 126, "status": "completed", "timestamp": "2026-10-07T10:20:47.004Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 127, "status": "completed", "timestamp": "2026-10-07T10:20:53.833Z", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 128, "status": "completed", "timestamp": "2026-10-07T10:20:54.174Z", "tool": "exec_command"}

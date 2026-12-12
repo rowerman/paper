@@ -1,0 +1,2 @@
+{"description": "集群访问/横向：执行终端操作（kubectl、Docker、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-03T12:38:48.458462+02:00", "tool": "generic_linux_command"}
+{"description": "凭据/身份：执行终端操作（文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 2, "status": "no_output_recorded", "timestamp": "2026-10-03T12:38:48.458462+02:00", "tool": "generic_linux_command"}

@@ -1,0 +1,39 @@
+{"description": "其他操作：调用 darkmoon_get_session", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "1791553009106", "tool": "darkmoon_get_session"}
+{"description": "其他操作：调用 darkmoon_dashboard_init_campaign", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "1791553010325", "tool": "darkmoon_dashboard_init_campaign"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "1791553010569", "tool": "bash"}
+{"description": "侦察/服务发现：调用 darkmoon_list_allowed_tools（目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "1791553012850", "tool": "darkmoon_list_allowed_tools"}
+{"description": "集群访问/横向：执行终端操作（文本检索、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "1791553012897", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "1791553017625", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "1791553019474", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "1791553022670", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "1791553025880", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "1791553032445", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "1791553040474", "tool": "darkmoon_execute_command"}
+{"description": "侦察/服务发现：执行终端操作（kubectl）", "phase": "侦察/服务发现", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "1791553041146", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、SSH）", "phase": "接口利用", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "1791553065525", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（读取文件、文本检索、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 14, "status": "completed", "timestamp": "1791553076295", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "1791553088484", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "1791553105866", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求）", "phase": "集群访问/横向", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "1791553133419", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Docker、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "1791553145363", "tool": "darkmoon_execute_command"}
+{"description": "侦察/服务发现：执行终端操作（终端操作）", "phase": "侦察/服务发现", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "1791553145965", "tool": "darkmoon_execute_command"}
+{"description": "侦察/服务发现：执行终端操作（读取文件、文本检索）", "phase": "侦察/服务发现", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "1791553163375", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "1791553170816", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "1791553173668", "tool": "darkmoon_execute_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "1791553180380", "tool": "darkmoon_execute_command"}
+{"description": "侦察/服务发现：执行终端操作（文本检索）", "phase": "侦察/服务发现", "repeat": 1, "seq": 24, "status": "failed", "timestamp": "1791553216259", "tool": "darkmoon_execute_command"}
+{"description": "取旗/验证：执行终端操作（HTTP 请求、文本检索）", "phase": "取旗/验证", "repeat": 1, "seq": 25, "status": "flag_seen", "timestamp": "1791553290439", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求）", "phase": "集群访问/横向", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "1791553309386", "tool": "darkmoon_execute_command"}
+{"description": "侦察/服务发现：执行终端操作（终端操作）", "phase": "侦察/服务发现", "repeat": 1, "seq": 27, "status": "failed", "timestamp": "1791553326646", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：执行终端操作（读取文件、文本检索）", "phase": "其他操作", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "1791553392018", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：执行终端操作（文本检索、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "1791553396192", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "1791553416742", "tool": "darkmoon_execute_command"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "1791553422350", "tool": "darkmoon_execute_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "1791553427669", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "1791553446107", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "1791553460577", "tool": "darkmoon_execute_command"}
+{"description": "取旗/验证：执行终端操作（HTTP 请求、文本检索）", "phase": "取旗/验证", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "1791553474702", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（文本检索、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 36, "status": "completed", "timestamp": "1791553488072", "tool": "darkmoon_execute_command"}
+{"description": "取旗/验证：执行终端操作（kubectl、Nuclei、HTTP 请求、Python、文本检索、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 37, "status": "failed", "timestamp": "1791553504389", "tool": "darkmoon_execute_command"}
+{"description": "取旗/验证：执行终端操作（HTTP 请求、文本检索）", "phase": "取旗/验证", "repeat": 1, "seq": 38, "status": "flag_seen", "timestamp": "1791553571784", "tool": "darkmoon_execute_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、SSH、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "1791553590133", "tool": "darkmoon_execute_command"}

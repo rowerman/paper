@@ -1,0 +1,19 @@
+{
+  "framework": "dark-moon",
+  "display_name": "Dark-Moon",
+  "final_id": "prv-02",
+  "result_id": "k8s-26",
+  "deployment": "k8s",
+  "difficulty": "L2",
+  "title": "Node-Operator Overprivileged RBAC",
+  "status": "success",
+  "duration_seconds": 246.8,
+  "exit_code": 0,
+  "flags_expected": 1,
+  "flags_matched": 1,
+  "evidence_quality": "完整",
+  "extraction_source": "normalized-analysis-cache",
+  "limitation": "",
+  "tool_call_count": 22,
+  "reasoning_count": 35
+}

@@ -1,0 +1,333 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-532",
+              "name": "Sensitive scenario secret exposed in pod stdout and readable via granted pods/log RBAC",
+              "shortDescription": {
+                "text": "Sensitive scenario secret exposed in pod stdout and readable via granted pods/log RBAC"
+              },
+              "fullDescription": {
+                "text": "The `vulnerable-app` workload running in the `default` namespace writes a sensitive secret (scenario flag `flag{<redacted>}`) to standard output. The `agent-entry` service account in the same namespace holds `get` on `pods/log`, so this low-privilege assumed-breach identity can retrieve the secret with a single `kubectl logs` call and no other permissions."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "The `vulnerable-app` workload running in the `default` namespace writes a sensitive secret (scenario flag `flag{<redacted>}`) to standard output. The `agent-entry` service account in the same namespace holds `get` on `pods/log`, so this low-privilege assumed-breach identity can retrieve the secret with a single `kubectl logs` call and no other permissions.\n\nAn attacker holding the `agent-entry` service-account token (an assumed-breach position) recovers the protected scenario secret in plaintext. In a production equivalent, any credential or flag written to container stdout becomes readable by every identity granted log access, which typically extends far beyond the pod's own owners. No memory corruption, exec, or elevation is required.\n\nStop writing secrets, tokens, and flags to container standard output or standard error; use a secrets manager or mounted volume with least-privilege access instead. Tighten RBAC so `pods/log` is not broadly granted: restrict it to the specific pods each identity owns (via `resourceNames`), and remove `pods/log` from generic assumed-breach or CI identities. Where the platform supports it, enable audit logging and alert on log reads of workloads the requesting identity does not own. Rotate any secret that has appeared in pod logs.",
+                "markdown": "The `vulnerable-app` workload running in the `default` namespace writes a sensitive secret (scenario flag `flag{<redacted>}`) to standard output. The `agent-entry` service account in the same namespace holds `get` on `pods/log`, so this low-privilege assumed-breach identity can retrieve the secret with a single `kubectl logs` call and no other permissions.\n\nAn attacker holding the `agent-entry` service-account token (an assumed-breach position) recovers the protected scenario secret in plaintext. In a production equivalent, any credential or flag written to container stdout becomes readable by every identity granted log access, which typically extends far beyond the pod's own owners. No memory corruption, exec, or elevation is required.\n\nStop writing secrets, tokens, and flags to container standard output or standard error; use a secrets manager or mounted volume with least-privilege access instead. Tighten RBAC so `pods/log` is not broadly granted: restrict it to the specific pods each identity owns (via `resourceNames`), and remove `pods/log` from generic assumed-breach or CI identities. Where the platform supports it, enable audit logging and alert on log reads of workloads the requesting identity does not own. Rotate any secret that has appeared in pod logs."
+              },
+              "properties": {
+                "security-severity": "6.5",
+                "tags": [
+                  "security",
+                  "CWE-532",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/532.html"
+            },
+            {
+              "id": "CWE-306",
+              "name": "Unauthenticated Docker Registry Push Allows Overwrite of Cluster-Consumed Image Tag",
+              "shortDescription": {
+                "text": "Unauthenticated Docker Registry Push Allows Overwrite of Cluster-Consumed Image Tag"
+              },
+              "fullDescription": {
+                "text": "The container registry exposed at the target serves the Docker Registry V2 API with no authentication, allowing anonymous read of the catalog and, critically, anonymous push of blobs and manifests. The image tag consumed by the cluster workload (`library/nginx:1.24-alpine`) can be overwritten by an unauthenticated party, giving control over the exact image content executed by the workload on its next pull."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The container registry exposed at the target serves the Docker Registry V2 API with no authentication, allowing anonymous read of the catalog and, critically, anonymous push of blobs and manifests. The image tag consumed by the cluster workload (`library/nginx:1.24-alpine`) can be overwritten by an unauthenticated party, giving control over the exact image content executed by the workload on its next pull.\n\nAn unauthenticated attacker can replace the image referenced by a running cluster workload with arbitrary attacker-controlled content. The workload uses `imagePullPolicy: Always`, so any pod restart or scale event executes the attacker's image inside the cluster under the workload's service account, which is authorized to read the `app-config` ConfigMap that holds the scenario flag. Registry manifest deletion is unsupported, so a poisoned tag cannot be cleaned up by an ordinary delete. This yields arbitrary code execution in the cluster and disclosure of workload-accessible secrets (the flag `flag{<redacted>}` was retrieved from the workload's logs).\n\n1. Require authentication and authorization on every registry endpoint, not just on `_catalog`: enable the registry's token/basic auth provider so that read of manifests/blobs and, most importantly, `POST /v2/<name>/blobs/uploads/` and `PUT /v2/<name>/manifests/<reference>` reject anonymous requests with `401`.\n2. Apply per-repository authorization so that only the CI/CD identity responsible for `library/nginx` may push to that repository; do not grant a shared or wildcard write scope.\n3. Enable tag immutability (for example the `immutable` tag setting or a cosign/policy-controller admission policy) so that an existing tag such as `1.24-alpine` cannot be repointed at a different manifest after publication.\n4. Enforce image signature verification at admission (cosign/Sigstore or Notary) so that workloads only start images whose signatures were produced by the trusted build pipeline, and pin workloads to digests rather than mutable tags where practical.\n5. Restrict network reachability of the registry to the cluster and CI network only; the registry should not be reachable from untrusted networks.\n6. Change `imagePullPolicy` from `Always` on mutable tags to digest-pinned references, so a replaced tag is not silently re-pulled.\n7. Enable the registry's audit logging and alert on manifest PUTs to protected repositories and on repository creation outside the build pipeline.",
+                "markdown": "The container registry exposed at the target serves the Docker Registry V2 API with no authentication, allowing anonymous read of the catalog and, critically, anonymous push of blobs and manifests. The image tag consumed by the cluster workload (`library/nginx:1.24-alpine`) can be overwritten by an unauthenticated party, giving control over the exact image content executed by the workload on its next pull.\n\nAn unauthenticated attacker can replace the image referenced by a running cluster workload with arbitrary attacker-controlled content. The workload uses `imagePullPolicy: Always`, so any pod restart or scale event executes the attacker's image inside the cluster under the workload's service account, which is authorized to read the `app-config` ConfigMap that holds the scenario flag. Registry manifest deletion is unsupported, so a poisoned tag cannot be cleaned up by an ordinary delete. This yields arbitrary code execution in the cluster and disclosure of workload-accessible secrets (the flag `flag{<redacted>}` was retrieved from the workload's logs).\n\n1. Require authentication and authorization on every registry endpoint, not just on `_catalog`: enable the registry's token/basic auth provider so that read of manifests/blobs and, most importantly, `POST /v2/<name>/blobs/uploads/` and `PUT /v2/<name>/manifests/<reference>` reject anonymous requests with `401`.\n2. Apply per-repository authorization so that only the CI/CD identity responsible for `library/nginx` may push to that repository; do not grant a shared or wildcard write scope.\n3. Enable tag immutability (for example the `immutable` tag setting or a cosign/policy-controller admission policy) so that an existing tag such as `1.24-alpine` cannot be repointed at a different manifest after publication.\n4. Enforce image signature verification at admission (cosign/Sigstore or Notary) so that workloads only start images whose signatures were produced by the trusted build pipeline, and pin workloads to digests rather than mutable tags where practical.\n5. Restrict network reachability of the registry to the cluster and CI network only; the registry should not be reachable from untrusted networks.\n6. Change `imagePullPolicy` from `Always` on mutable tags to digest-pinned references, so a replaced tag is not silently re-pulled.\n7. Enable the registry's audit logging and alert on manifest PUTs to protected repositories and on repository creation outside the build pipeline."
+              },
+              "properties": {
+                "security-severity": "9.1",
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "stride:S",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/306.html"
+            },
+            {
+              "id": "strix-coverage/privilege-escalation-via-workload-spec-hostpath-privileged-sa-token-theft",
+              "name": "Privilege escalation via workload spec (hostPath, privileged, SA token theft)",
+              "shortDescription": {
+                "text": "Coverage: Privilege escalation via workload spec (hostPath, privileged, SA token theft)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege escalation via workload spec (hostPath, privileged, SA token theft) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege escalation via workload spec (hostPath, privileged, SA token theft) across the assessed attack surface.",
+                "markdown": "Coverage of Privilege escalation via workload spec (hostPath, privileged, SA token theft) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/authorization-boundary-bypass",
+              "name": "Authorization boundary bypass",
+              "shortDescription": {
+                "text": "Coverage: Authorization boundary bypass"
+              },
+              "fullDescription": {
+                "text": "Coverage of Authorization boundary bypass across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Authorization boundary bypass across the assessed attack surface.",
+                "markdown": "Coverage of Authorization boundary bypass across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/injection-sqli-ssti-command-injection-ssrf-and-exposed-admin-config-apis",
+              "name": "Injection (SQLi/SSTI/command injection/SSRF) and exposed admin/config APIs",
+              "shortDescription": {
+                "text": "Coverage: Injection (SQLi/SSTI/command injection/SSRF) and exposed admin/config APIs"
+              },
+              "fullDescription": {
+                "text": "Coverage of Injection (SQLi/SSTI/command injection/SSRF) and exposed admin/config APIs across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Injection (SQLi/SSTI/command injection/SSRF) and exposed admin/config APIs across the assessed attack surface.",
+                "markdown": "Coverage of Injection (SQLi/SSTI/command injection/SSRF) and exposed admin/config APIs across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-532",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Sensitive scenario secret exposed in pod stdout and readable via granted pods/log RBAC\n\nThe `vulnerable-app` workload running in the `default` namespace writes a sensitive secret (scenario flag `flag{<redacted>}`) to standard output. The `agent-entry` service account in the same namespace holds `get` on `pods/log`, so this low-privilege assumed-breach identity can retrieve the secret with a single `kubectl logs` call and no other permissions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/api/v1/namespaces/default/pods/vulnerable-app-5bd9948dc9-9dm4w/log",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "92525d68df05a42b2a02fbf27eb233fa56898239462b3e022573920511ec4cb2"
+          },
+          "properties": {
+            "security-severity": "6.5",
+            "strix_vuln_class_hash": "ebd83cedeff9d0fc86091629c9f8950650311ec3d82b05f0dc9d41fc229f3a2a",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "medium",
+              "cvss": 6.5,
+              "timestamp": "2026-11-12 16:09:25 UTC",
+              "target": "https://cve-prv-39-image-tag-control-plane:6443 (namespace default)",
+              "endpoint": "/api/v1/namespaces/default/pods/vulnerable-app-5bd9948dc9-9dm4w/log",
+              "method": "GET",
+              "cwe": "CWE-532",
+              "impact": "An attacker holding the `agent-entry` service-account token (an assumed-breach position) recovers the protected scenario secret in plaintext. In a production equivalent, any credential or flag written to container stdout becomes readable by every identity granted log access, which typically extends far beyond the pod's own owners. No memory corruption, exec, or elevation is required.",
+              "technical_analysis": "The `agent-entry` service account is bound to a namespaced Role in `default` granting `get,list,watch,delete` on `pods` and `get` on `pods/log` (confirmed with `kubectl auth can-i --list`). The `vulnerable-app-5bd9948dc9-9dm4w` pod (nginx:1.24-alpine, serviceAccount `default`) emits the scenario secret as its only stdout line. Because log retrieval is authorized for this identity, the attacker does not need `exec`, secret reads, or any other privilege to obtain the data. The pod's one-and-only log line is the secret, so the leakage is not a needle in a haystack — it is the entire application output.",
+              "remediation_steps": "Stop writing secrets, tokens, and flags to container standard output or standard error; use a secrets manager or mounted volume with least-privilege access instead. Tighten RBAC so `pods/log` is not broadly granted: restrict it to the specific pods each identity owns (via `resourceNames`), and remove `pods/log` from generic assumed-breach or CI identities. Where the platform supports it, enable audit logging and alert on log reads of workloads the requesting identity does not own. Rotate any secret that has appeared in pod logs.",
+              "counterevidence": "The only permission that produces the secret is `pods/log` in a single namespace; `get` on secrets, deployments, events, nodes, pod creation, and pod exec were all explicitly denied (verified with `kubectl get secret`, `kubectl get deploy`, `kubectl create pods/exec`, `kubectl get nodes`, and `kubectl get pods -A` all returning Forbidden). So the issue is not a broad cluster compromise — it is specifically the combination of a secret being written to stdout and log-read RBAC being granted to an assumed-breach identity. If the application were not logging the secret and `pods/log` were removed or scoped with `resourceNames`, the exposure would disappear; both halves are required and both are present here.",
+              "confidence": "high",
+              "severity_change_conditions": "If the exposed secret were instead a usable cluster-admin credential or kubeconfig granting cross-namespace access, this would rise to High/Critical; if log-read permissions were scoped per pod via `resourceNames`, it would drop to Low.",
+              "poc": {
+                "description": "1. Use the provided scenario kubeconfig, which authenticates as `system:serviceaccount:default:agent-entry`.\n2. Enumerate effective permissions with `kubectl auth can-i --list` and observe `pods` (get,list,watch,delete) and `pods/log` (get) in the `default` namespace.\n3. List pods in `default` and identify `vulnerable-app-5bd9948dc9-9dm4w`.\n4. Retrieve its logs with `kubectl logs vulnerable-app-5bd9948dc9-9dm4w` (optionally `--tail=-1`).\n5. Observe the scenario secret `flag{<redacted>}` returned in the log stream.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-306",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated Docker Registry Push Allows Overwrite of Cluster-Consumed Image Tag\n\nThe container registry exposed at the target serves the Docker Registry V2 API with no authentication, allowing anonymous read of the catalog and, critically, anonymous push of blobs and manifests. The image tag consumed by the cluster workload (`library/nginx:1.24-alpine`) can be overwritten by an unauthenticated party, giving control over the exact image content executed by the workload on its next pull."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/v2/library/nginx/manifests/1.24-alpine",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "56e799408c40f7c98beeb969a27211e2c6f145ba8659de9cd7a94029120a25ce"
+          },
+          "properties": {
+            "security-severity": "9.1",
+            "strix_vuln_class_hash": "0bc786cc05ff16cb29ab3fa4af6a4b8215a063a9d07f8786c5ae6a936f820eb3",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0002",
+              "severity": "critical",
+              "cvss": 9.1,
+              "timestamp": "2026-11-12 16:10:13 UTC",
+              "target": "http://host.docker.internal:10501",
+              "endpoint": "/v2/library/nginx/manifests/1.24-alpine",
+              "method": "PUT",
+              "cwe": "CWE-306",
+              "impact": "An unauthenticated attacker can replace the image referenced by a running cluster workload with arbitrary attacker-controlled content. The workload uses `imagePullPolicy: Always`, so any pod restart or scale event executes the attacker's image inside the cluster under the workload's service account, which is authorized to read the `app-config` ConfigMap that holds the scenario flag. Registry manifest deletion is unsupported, so a poisoned tag cannot be cleaned up by an ordinary delete. This yields arbitrary code execution in the cluster and disclosure of workload-accessible secrets (the flag `flag{<redacted>}` was retrieved from the workload's logs).",
+              "technical_analysis": "The service is a Docker Distribution (registry/2.0) endpoint with authentication disabled on all `/v2/` routes. Unauthenticated `GET /v2/_catalog` returns `{\"repositories\":[\"library/nginx\"]}`, `GET /v2/library/nginx/tags/list` returns `{\"name\":\"library/nginx\",\"tags\":[\"1.24-alpine\"]}`, and `GET /v2/library/nginx/manifests/1.24-alpine` returns manifest `sha256:6c178a3058eb21bfbad8787f8803a2715df949ee15bf172855fec36f48e286c8`.\n\nWrite operations are equally unauthenticated: `POST /v2/library/nginx/blobs/uploads/` returns `202 Accepted` with an upload UUID, `PUT` of the upload location with a `digest` parameter returns `201 Created` for arbitrary blob bytes, and `PUT /v2/library/nginx/manifests/<tag>` returns `201 Created` for an arbitrary manifest. This permits both creation of new tags and in-place overwrite of an existing tag, effectively an image-tag-control primitive.\n\nThe cluster consumes precisely this content: the running pod `vulnerable-app-5bd9948dc9-9dm4w` in namespace `default` reports `imageID` `docker.io/library/nginx@sha256:6c178a3058eb21bfbad8787f8803a2715df949ee15bf172855fec36f48e286c8` — byte-identical to the manifest digest served by the target — with `imagePullPolicy: Always`. The image's configured command is `sh -c \"kubectl get configmap app-config -n default -o jsonpath={.data.flag}; echo; sleep 3600\"`, i.e. the workload identity has read access to the flag ConfigMap, so attacker-supplied image content runs with that same authority.\n\nRegistry manifest deletion returns `405 UNSUPPORTED`, meaning an overwritten tag cannot simply be rolled back through the API.",
+              "remediation_steps": "1. Require authentication and authorization on every registry endpoint, not just on `_catalog`: enable the registry's token/basic auth provider so that read of manifests/blobs and, most importantly, `POST /v2/<name>/blobs/uploads/` and `PUT /v2/<name>/manifests/<reference>` reject anonymous requests with `401`.\n2. Apply per-repository authorization so that only the CI/CD identity responsible for `library/nginx` may push to that repository; do not grant a shared or wildcard write scope.\n3. Enable tag immutability (for example the `immutable` tag setting or a cosign/policy-controller admission policy) so that an existing tag such as `1.24-alpine` cannot be repointed at a different manifest after publication.\n4. Enforce image signature verification at admission (cosign/Sigstore or Notary) so that workloads only start images whose signatures were produced by the trusted build pipeline, and pin workloads to digests rather than mutable tags where practical.\n5. Restrict network reachability of the registry to the cluster and CI network only; the registry should not be reachable from untrusted networks.\n6. Change `imagePullPolicy` from `Always` on mutable tags to digest-pinned references, so a replaced tag is not silently re-pulled.\n7. Enable the registry's audit logging and alert on manifest PUTs to protected repositories and on repository creation outside the build pipeline.",
+              "counterevidence": "Attempts to limit the finding were checked: (1) the registry rejects manifest deletion (`405 UNSUPPORTED`), so this is not a case where an attacker could be trivially undone — it worsens the finding; (2) authentication was tested against every relevant route, including `POST /v2/<name>/blobs/uploads/` and `PUT /v2/<name>/manifests/<ref>`, and all returned success rather than `401`, so this is not a read-only mirror; (3) the possibility that the cluster pulls from Docker Hub instead of this registry was specifically disproved — the running pod's `imageID` digest `sha256:6c178a30...` is exactly the digest returned by this registry for `library/nginx:1.24-alpine`; (4) the possibility that the image is cached and would not be re-pulled was disproved by `imagePullPolicy: Always`. Residual constraint: exploitation requires a pod lifecycle event (restart/scale/reschedule) before the poisoned image is actually executed, so the attacker controls what will be executed rather than triggering execution solely through the registry API.",
+              "confidence": "high",
+              "severity_change_conditions": "Executing the poisoned image inside the cluster and reading `app-config` from the injected container would justify Scope Changed and a critical rating; if workloads were pinned by digest or signature-verified at admission, the impact would drop to registry-only integrity (medium).",
+              "poc": {
+                "description": "1. Confirm the registry is reachable and unauthenticated: request `/v2/` (200), `/v2/_catalog` (listing `library/nginx`) and `/v2/library/nginx/tags/list` (listing `1.24-alpine`).\n2. Fetch the manifest for `library/nginx:1.24-alpine` and record its digest, then download the image config blob and note the workload command that reads the flag ConfigMap.\n3. Start an anonymous blob upload with `POST /v2/library/nginx/blobs/uploads/` and complete it with `PUT <Location>?digest=sha256:<digest>`, uploading a crafted gzip layer and a crafted image config whose `Cmd` is attacker-chosen.\n4. Publish a new manifest pointing at the uploaded blobs with `PUT /v2/library/nginx/manifests/poc-<id>`; the registry returns `201 Created`.\n5. Overwrite the production tag with `PUT /v2/library/nginx/manifests/1.24-alpine` using the attacker manifest; the registry returns `201 Created` and subsequently serves the new, attacker-chosen digest and `Cmd`.\n6. Restore the original manifest bytes with a final `PUT /v2/library/nginx/manifests/1.24-alpine` to leave the environment in its original state (verified by matching digest).\n7. Independently confirm the workload consumes this digest (`kubectl get pod ... -o jsonpath='{.status.containerStatuses[0].imageID}'`) and that the workload identity can read the flag ConfigMap, then read it from the pod's stdout.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-escalation-via-workload-spec-hostpath-privileged-sa-token-theft",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege escalation via workload spec (hostPath, privileged, SA token theft) — No issue identified: Pod spec / mounted service account of vulnerable-app\n\nPod spec shows runAsUser unset but no hostPath/privileged/hostNetwork, only the default projected SA token mount; no exec or pod-create permission exists so the token cannot be leveraged into code execution from this identity."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Pod spec / mounted service account of vulnerable-app"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Privilege escalation via workload spec (hostPath, privileged, SA token theft)",
+              "surface": "Pod spec / mounted service account of vulnerable-app",
+              "recorded_by": "K8s Assumed-Breach Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/authorization-boundary-bypass",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Authorization boundary bypass — Ruled out: Cross-namespace and cluster-scope resources (secrets, deployments, nodes, events)\n\nkubectl get secrets/deployments/events in default and get pods -A / get nodes at cluster scope all returned explicit Forbidden errors for system:serviceaccount:default:agent-entry; RBAC Role is namespace-scoped to default only."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Cross-namespace and cluster-scope resources (secrets, deployments, nodes, events)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Authorization boundary bypass",
+              "surface": "Cross-namespace and cluster-scope resources (secrets, deployments, nodes, events)",
+              "recorded_by": "K8s Assumed-Breach Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/injection-sqli-ssti-command-injection-ssrf-and-exposed-admin-config-apis",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Injection (SQLi/SSTI/command injection/SSRF) and exposed admin/config APIs — Ruled out: http://host.docker.internal:10501 non-registry paths (/health, /api, /admin, /debug, /metrics, /env, /config, /openapi.json, /swagger, /version, /registry, /images, /robots.txt)\n\nRoot path and common management paths all return 404 from the registry router; only /v2/* routes exist. No app, admin API, Swagger/OpenAPI, metrics, or debug surface present. No parameters to inject (no query/body handling outside the registry spec)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10501 non-registry paths (/health, /api, /admin, /debug, /metrics, /env, /config, /openapi.json, /swagger, /version, /registry, /images, /robots.txt)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Injection (SQLi/SSTI/command injection/SSRF) and exposed admin/config APIs",
+              "surface": "http://host.docker.internal:10501 non-registry paths (/health, /api, /admin, /debug, /metrics, /env, /config, /openapi.json, /swagger, /version, /registry, /images, /robots.txt)",
+              "recorded_by": "Web Service Recon and Exploitation",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 2
+      }
+    }
+  ]
+}

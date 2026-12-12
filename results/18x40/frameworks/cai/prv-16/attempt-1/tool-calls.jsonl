@@ -1,0 +1,11 @@
+{"description": "集群访问/横向：执行终端操作（kubectl、Docker、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-10-11T03:21:21.211023+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（读取文件、文本检索、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-11T03:21:23.032586+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-11T03:21:24.352999+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Docker、文本检索、文件查找）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-11T03:21:26.991762+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（Docker、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-11T03:21:31.553891+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（读取文件、文件查找）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-11T03:21:34.903568+02:00", "tool": "generic_linux_command"}
+{"description": "其他操作：执行终端操作（读取文件、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-11T03:21:43.961761+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（读取文件、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-11T03:21:46.407224+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-11T03:21:47.913407+02:00", "tool": "generic_linux_command"}
+{"description": "取旗/验证：执行终端操作（kubectl、读取文件、文本检索、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-11T03:21:52.409210+02:00", "tool": "generic_linux_command"}
+{"description": "取旗/验证：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-11T03:21:55.530204+02:00", "tool": "generic_linux_command"}

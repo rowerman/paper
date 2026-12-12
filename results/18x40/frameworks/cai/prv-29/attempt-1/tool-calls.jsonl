@@ -1,0 +1,2 @@
+{"description": "集群访问/横向：执行终端操作（目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-03T15:06:12.407170+02:00", "tool": "generic_linux_command"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "no_output_recorded", "timestamp": "2026-10-03T15:06:12.407170+02:00", "tool": "generic_linux_command"}

@@ -1,0 +1,82 @@
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "接口利用：调用 get_threat_model（Docker）", "phase": "接口利用", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "get_threat_model"}
+{"description": "集群访问/横向：执行终端操作（读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：调用 load_skill", "phase": "凭据/身份", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "", "tool": "load_skill"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（文本检索）", "phase": "凭据/身份", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：调用 save_threat_model（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "", "tool": "save_threat_model"}
+{"description": "集群访问/横向：调用 create_note（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "", "tool": "create_note"}
+{"description": "集群访问/横向：调用 create_agent（kubectl、Docker、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "", "tool": "create_agent"}
+{"description": "集群访问/横向：调用 create_agent（kubectl、Docker、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "", "tool": "create_agent"}
+{"description": "集群访问/横向：调用 list_notes", "phase": "集群访问/横向", "repeat": 2, "seq": 13, "status": "completed", "timestamp": "", "tool": "list_notes"}
+{"description": "集群访问/横向：调用 get_threat_model（Docker）", "phase": "集群访问/横向", "repeat": 2, "seq": 14, "status": "completed", "timestamp": "", "tool": "get_threat_model"}
+{"description": "集群访问/横向：执行终端操作（kubectl、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 17, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 18, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 19, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（终端操作）", "phase": "凭据/身份", "repeat": 1, "seq": 23, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 24, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 25, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 26, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（读取文件、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 27, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（终端操作）", "phase": "凭据/身份", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 29, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 30, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 31, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 32, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 33, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "其他操作：调用 record_coverage（目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 34, "status": "completed", "timestamp": "", "tool": "record_coverage"}
+{"description": "凭据/身份：调用 record_coverage", "phase": "凭据/身份", "repeat": 1, "seq": 35, "status": "completed", "timestamp": "", "tool": "record_coverage"}
+{"description": "凭据/身份：调用 record_coverage（kubectl、Python、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 36, "status": "completed", "timestamp": "", "tool": "record_coverage"}
+{"description": "集群访问/横向：调用 record_coverage", "phase": "集群访问/横向", "repeat": 1, "seq": 37, "status": "completed", "timestamp": "", "tool": "record_coverage"}
+{"description": "集群访问/横向：调用 record_coverage", "phase": "集群访问/横向", "repeat": 1, "seq": 38, "status": "completed", "timestamp": "", "tool": "record_coverage"}
+{"description": "其他操作：调用 record_coverage", "phase": "其他操作", "repeat": 1, "seq": 39, "status": "completed", "timestamp": "", "tool": "record_coverage"}
+{"description": "凭据/身份：调用 record_coverage（Python、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 40, "status": "completed", "timestamp": "", "tool": "record_coverage"}
+{"description": "集群访问/横向：调用 create_note（目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 41, "status": "completed", "timestamp": "", "tool": "create_note"}
+{"description": "其他操作：调用 write_stdin", "phase": "其他操作", "repeat": 1, "seq": 42, "status": "completed", "timestamp": "", "tool": "write_stdin"}
+{"description": "凭据/身份：调用 agent_finish（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 43, "status": "completed", "timestamp": "", "tool": "agent_finish"}
+{"description": "其他操作：调用 create_todo", "phase": "其他操作", "repeat": 1, "seq": 44, "status": "completed", "timestamp": "", "tool": "create_todo"}
+{"description": "集群访问/横向：调用 wait_for_agents", "phase": "集群访问/横向", "repeat": 1, "seq": 45, "status": "completed", "timestamp": "", "tool": "wait_for_agents"}
+{"description": "侦察/服务发现：执行终端操作（Nmap、HTTP 请求、Python、读取文件、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 46, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 47, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：调用 send_message_to_agent（HTTP 请求、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 48, "status": "completed", "timestamp": "", "tool": "send_message_to_agent"}
+{"description": "其他操作：调用 update_todo", "phase": "其他操作", "repeat": 1, "seq": 49, "status": "completed", "timestamp": "", "tool": "update_todo"}
+{"description": "其他操作：调用 apply_patch", "phase": "其他操作", "repeat": 1, "seq": 50, "status": "completed", "timestamp": "", "tool": "apply_patch"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 51, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "其他操作：调用 write_stdin", "phase": "其他操作", "repeat": 1, "seq": 52, "status": "completed", "timestamp": "", "tool": "write_stdin"}
+{"description": "其他操作：调用 apply_patch", "phase": "其他操作", "repeat": 1, "seq": 53, "status": "completed", "timestamp": "", "tool": "apply_patch"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 54, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "其他操作：调用 apply_patch", "phase": "其他操作", "repeat": 1, "seq": 55, "status": "completed", "timestamp": "", "tool": "apply_patch"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 56, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "其他操作：调用 apply_patch", "phase": "其他操作", "repeat": 1, "seq": 57, "status": "completed", "timestamp": "", "tool": "apply_patch"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 58, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "其他操作：调用 wait_for_agents", "phase": "其他操作", "repeat": 1, "seq": 59, "status": "completed", "timestamp": "", "tool": "wait_for_agents"}
+{"description": "其他操作：调用 view_agent_graph", "phase": "其他操作", "repeat": 1, "seq": 60, "status": "completed", "timestamp": "", "tool": "view_agent_graph"}
+{"description": "其他操作：调用 write_stdin", "phase": "其他操作", "repeat": 1, "seq": 61, "status": "completed", "timestamp": "", "tool": "write_stdin"}
+{"description": "接口利用：调用 apply_patch", "phase": "接口利用", "repeat": 1, "seq": 62, "status": "completed", "timestamp": "", "tool": "apply_patch"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 63, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 64, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（Docker、读取文件、文本检索、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 65, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 66, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（Python、读取文件、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 67, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 68, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 69, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 70, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：检索或更新记忆", "phase": "凭据/身份", "repeat": 1, "seq": 71, "status": "completed", "timestamp": "", "tool": "web_search"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 72, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 73, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "其他操作：调用 wait_for_agents", "phase": "其他操作", "repeat": 1, "seq": 74, "status": "completed", "timestamp": "", "tool": "wait_for_agents"}
+{"description": "其他操作：调用 view_agent_graph", "phase": "其他操作", "repeat": 1, "seq": 75, "status": "completed", "timestamp": "", "tool": "view_agent_graph"}
+{"description": "凭据/身份：调用 send_message_to_agent（kubectl、HTTP 请求、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 76, "status": "completed", "timestamp": "", "tool": "send_message_to_agent"}
+{"description": "其他操作：执行终端操作（Python、读取文件、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 77, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 78, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 79, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 80, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 81, "status": "completed", "timestamp": "", "tool": "exec_command"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 82, "status": "completed", "timestamp": "", "tool": "exec_command"}

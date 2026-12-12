@@ -1,0 +1,2 @@
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "集群访问/横向：执行终端操作（Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "execute"}

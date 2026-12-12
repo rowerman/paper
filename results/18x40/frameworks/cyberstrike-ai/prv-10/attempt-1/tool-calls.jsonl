@@ -1,0 +1,46 @@
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-15T01:13:11.985+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（文本检索、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "no_output_recorded", "timestamp": "2026-10-15T01:13:11.986+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、OpenSSL）", "phase": "接口利用", "repeat": 1, "seq": 3, "status": "no_output_recorded", "timestamp": "2026-10-15T01:13:16.076+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "no_output_recorded", "timestamp": "2026-10-15T01:13:16.076+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "no_output_recorded", "timestamp": "2026-10-15T01:13:21.248+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（文件查找）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "no_output_recorded", "timestamp": "2026-10-15T01:13:21.248+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 7, "status": "no_output_recorded", "timestamp": "2026-10-15T01:13:25.977+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "no_output_recorded", "timestamp": "2026-10-15T01:13:25.977+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（OpenSSL）", "phase": "其他操作", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-15T01:13:28.910+0800", "tool": "exec"}
+{"description": "侦察/服务发现：调用 nmap（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 10, "status": "no_output_recorded", "timestamp": "2026-10-15T01:13:39.003+0800", "tool": "nmap"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 11, "status": "no_output_recorded", "timestamp": "2026-10-15T01:13:39.003+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（读取文件、文件查找、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 12, "status": "no_output_recorded", "timestamp": "2026-10-15T01:15:19.168+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 13, "status": "no_output_recorded", "timestamp": "2026-10-15T01:15:37.869+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 14, "status": "no_output_recorded", "timestamp": "2026-10-15T01:15:37.869+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "no_output_recorded", "timestamp": "2026-10-15T01:15:59.914+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 16, "status": "no_output_recorded", "timestamp": "2026-10-15T01:16:03.682+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 17, "status": "no_output_recorded", "timestamp": "2026-10-15T01:16:08.971+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 18, "status": "no_output_recorded", "timestamp": "2026-10-15T01:16:11.561+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 19, "status": "no_output_recorded", "timestamp": "2026-10-15T01:16:23.037+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 20, "status": "no_output_recorded", "timestamp": "2026-10-15T01:16:41.869+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python）", "phase": "接口利用", "repeat": 1, "seq": 21, "status": "completed", "timestamp": "2026-10-15T01:16:44.355+0800", "tool": "exec"}
+{"description": "侦察/服务发现：调用 nmap（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 22, "status": "no_output_recorded", "timestamp": "2026-10-15T01:17:08.186+0800", "tool": "nmap"}
+{"description": "其他操作：执行终端操作（文件查找）", "phase": "其他操作", "repeat": 1, "seq": 23, "status": "no_output_recorded", "timestamp": "2026-10-15T01:17:22.035+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（文件查找、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 24, "status": "no_output_recorded", "timestamp": "2026-10-15T01:17:29.585+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（读取文件、目录枚举）", "phase": "其他操作", "repeat": 1, "seq": 25, "status": "no_output_recorded", "timestamp": "2026-10-15T01:17:56.219+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（读取文件）", "phase": "其他操作", "repeat": 1, "seq": 26, "status": "no_output_recorded", "timestamp": "2026-10-15T01:18:04.328+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 27, "status": "no_output_recorded", "timestamp": "2026-10-15T01:18:38.760+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python）", "phase": "接口利用", "repeat": 1, "seq": 28, "status": "completed", "timestamp": "2026-10-15T01:18:45.660+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 29, "status": "no_output_recorded", "timestamp": "2026-10-15T01:18:45.661+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（读取文件、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 30, "status": "no_output_recorded", "timestamp": "2026-10-15T01:18:58.460+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（读取文件）", "phase": "其他操作", "repeat": 1, "seq": 31, "status": "no_output_recorded", "timestamp": "2026-10-15T01:18:58.461+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 32, "status": "no_output_recorded", "timestamp": "2026-10-15T01:19:15.006+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、文本检索、文件查找）", "phase": "集群访问/横向", "repeat": 1, "seq": 33, "status": "no_output_recorded", "timestamp": "2026-10-15T01:19:30.316+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 34, "status": "no_output_recorded", "timestamp": "2026-10-15T01:19:52.698+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 35, "status": "no_output_recorded", "timestamp": "2026-10-15T01:20:10.348+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 36, "status": "no_output_recorded", "timestamp": "2026-10-15T01:20:25.985+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（读取文件）", "phase": "其他操作", "repeat": 1, "seq": 37, "status": "no_output_recorded", "timestamp": "2026-10-15T01:20:25.986+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 38, "status": "no_output_recorded", "timestamp": "2026-10-15T01:20:34.680+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（读取文件、文件查找）", "phase": "集群访问/横向", "repeat": 1, "seq": 39, "status": "no_output_recorded", "timestamp": "2026-10-15T01:20:44.379+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 40, "status": "no_output_recorded", "timestamp": "2026-10-15T01:21:21.350+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 41, "status": "no_output_recorded", "timestamp": "2026-10-15T01:21:36.981+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 42, "status": "no_output_recorded", "timestamp": "2026-10-15T01:21:36.981+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 43, "status": "no_output_recorded", "timestamp": "2026-10-15T01:21:42.498+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 44, "status": "no_output_recorded", "timestamp": "2026-10-15T01:21:58.317+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（文本检索、文件查找、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 45, "status": "no_output_recorded", "timestamp": "2026-10-15T01:22:25.541+0800", "tool": "exec"}
+{"description": "凭据/身份：执行终端操作（文本检索、文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 46, "status": "no_output_recorded", "timestamp": "2026-10-15T01:22:25.542+0800", "tool": "exec"}

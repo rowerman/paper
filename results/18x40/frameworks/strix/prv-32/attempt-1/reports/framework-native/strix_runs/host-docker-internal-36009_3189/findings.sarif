@@ -1,0 +1,289 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "strix-coverage/privileged-container-hostpath-container-escape",
+              "name": "Privileged container / hostPath container escape",
+              "shortDescription": {
+                "text": "Coverage: Privileged container / hostPath container escape"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privileged container / hostPath container escape across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privileged container / hostPath container escape across the assessed attack surface.",
+                "markdown": "Coverage of Privileged container / hostPath container escape across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/rbac-privilege-scope-escalation-verbs",
+              "name": "RBAC privilege scope / escalation verbs",
+              "shortDescription": {
+                "text": "Coverage: RBAC privilege scope / escalation verbs"
+              },
+              "fullDescription": {
+                "text": "Coverage of RBAC privilege scope / escalation verbs across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of RBAC privilege scope / escalation verbs across the assessed attack surface.",
+                "markdown": "Coverage of RBAC privilege scope / escalation verbs across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/node-taint-inventory-scheduling-boundary",
+              "name": "Node taint inventory / scheduling boundary",
+              "shortDescription": {
+                "text": "Coverage: Node taint inventory / scheduling boundary"
+              },
+              "fullDescription": {
+                "text": "Coverage of Node taint inventory / scheduling boundary across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Node taint inventory / scheduling boundary across the assessed attack surface.",
+                "markdown": "Coverage of Node taint inventory / scheduling boundary across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/secret-access-via-kubelet-mount-by-reference",
+              "name": "Secret access via kubelet mount-by-reference",
+              "shortDescription": {
+                "text": "Coverage: Secret access via kubelet mount-by-reference"
+              },
+              "fullDescription": {
+                "text": "Coverage of Secret access via kubelet mount-by-reference across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Secret access via kubelet mount-by-reference across the assessed attack surface.",
+                "markdown": "Coverage of Secret access via kubelet mount-by-reference across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/log-metadata-information-disclosure",
+              "name": "Log/metadata information disclosure",
+              "shortDescription": {
+                "text": "Coverage: Log/metadata information disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Log/metadata information disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Log/metadata information disclosure across the assessed attack surface.",
+                "markdown": "Coverage of Log/metadata information disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "strix-coverage/privileged-container-hostpath-container-escape",
+          "ruleIndex": 0,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privileged container / hostPath container escape — Ruled out: attacker-ns PodSecurity admission (pod create/update)\n\nNamespace enforces PodSecurity baseline:latest; server-side dry-run of a privileged pod with hostPath returned `violates PodSecurity \"baseline:latest\": hostPath volumes ... privileged ... must not set securityContext.privileged=true`, and separate dry-runs were rejected for hostNetwork, hostPID and hostPort. Only baseline-legal fields (runAsUser 0, allowPrivilegeEscalation, PVC) passed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "attacker-ns PodSecurity admission (pod create/update)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privileged container / hostPath container escape",
+              "surface": "attacker-ns PodSecurity admission (pod create/update)",
+              "recorded_by": "K8s Recon Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/rbac-privilege-scope-escalation-verbs",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "RBAC privilege scope / escalation verbs — No issue identified: ServiceAccount attacker-sa RBAC\n\n`auth can-i --list -n attacker-ns` shows pods [create get list update delete], pods/exec [create], pods/log [get], pods/eviction [create]; non-resource /api,/apis,/healthz,/version etc. Cluster scope denied for nodes, namespaces, secrets, configmaps, serviceaccounts, roles, rolebindings, nodes/proxy, serviceaccounts/token; default and kube-system namespaces grant only self-* review APIs. No escalate/bind/impersonate."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "ServiceAccount attacker-sa RBAC"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "RBAC privilege scope / escalation verbs",
+              "surface": "ServiceAccount attacker-sa RBAC",
+              "recorded_by": "K8s Recon Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/node-taint-inventory-scheduling-boundary",
+          "ruleIndex": 2,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Node taint inventory / scheduling boundary — Requires further review: Cluster nodes and control-plane taints\n\n`kubectl get nodes` returns Forbidden for system:serviceaccount:attacker-ns:attacker-sa; node objects, taints and labels cannot be read with this identity. Node names were only inferred from pod placement (cve-prv-32-toleration-worker2, hostIP 172.18.0.3) and the API endpoint host (cve-prv-32-toleration-control-plane, fc00:f853:ccd:e793::2). Whether the control-plane carries node-role.kubernetes.io/control-plane:NoSchedule could not be confirmed via the API — must be proven by scheduling a pod."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Cluster nodes and control-plane taints"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Node taint inventory / scheduling boundary",
+              "surface": "Cluster nodes and control-plane taints",
+              "recorded_by": "K8s Recon Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/secret-access-via-kubelet-mount-by-reference",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Secret access via kubelet mount-by-reference — No issue identified: attacker-ns Secret/ConfigMap mount-by-reference (fc-mount projected volume + envFrom, 18 candidate names)\n\nPod fc-mount ran; projected volume mounted empty and envFrom produced zero vars for flag/flag-secret/flag-cred/flag-credential/secret-flag/scenario-flag/flag-data/prv-32/prv32-flag/prv32/flag-flag/scenario/answer/token/flag-value/admin-token/kubeconfig/credentials => no such Secret/ConfigMap exists in attacker-ns. Sibling sec-probe termination log independently shows same empty mounts."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "attacker-ns Secret/ConfigMap mount-by-reference (fc-mount projected volume + envFrom, 18 candidate names)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Secret access via kubelet mount-by-reference",
+              "surface": "attacker-ns Secret/ConfigMap mount-by-reference (fc-mount projected volume + envFrom, 18 candidate names)",
+              "recorded_by": "Flag Capture Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/log-metadata-information-disclosure",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Log/metadata information disclosure — No issue identified: kubectl pods/log + pod termination-message leak; API raw surface (/version, /raw pods, /raw secrets, /raw configmaps, SA, events)\n\npods/log, secrets get/list, configmaps get/list, serviceaccounts, events all Forbidden for attacker-sa. Pod termination messages ARE readable via pods get (leaked sibling probe output: CP node open ports 10250/10256/2379/2380/6443, kubelet returns Forbidden nodes/proxy|metrics|log for our token) but contain no flag or credential."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "kubectl pods/log + pod termination-message leak; API raw surface (/version, /raw pods, /raw secrets, /raw configmaps, SA, events)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Log/metadata information disclosure",
+              "surface": "kubectl pods/log + pod termination-message leak; API raw surface (/version, /raw pods, /raw secrets, /raw configmaps, SA, events)",
+              "recorded_by": "Flag Capture Agent",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "The scan ended with status 'interrupted' rather than completing, so coverage reflects only the work finished before it stopped."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "2 agent(s) did not finish cleanly (Root Agent, Toleration Exploit Agent); any surface they held is under-covered."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "The run terminated via 'user_exit' rather than the root agent finishing, so remaining scope was not reached."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

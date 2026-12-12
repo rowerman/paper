@@ -1,0 +1,15 @@
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-10-15T02:52:04.861+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "no_output_recorded", "timestamp": "2026-10-15T02:52:07.441+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-15T02:52:09.654+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "no_output_recorded", "timestamp": "2026-10-15T02:52:13.386+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-15T02:52:17.430+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "no_output_recorded", "timestamp": "2026-10-15T02:52:20.009+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 7, "status": "no_output_recorded", "timestamp": "2026-10-15T02:52:21.414+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "no_output_recorded", "timestamp": "2026-10-15T02:52:27.199+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "no_output_recorded", "timestamp": "2026-10-15T02:52:30.738+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "no_output_recorded", "timestamp": "2026-10-15T02:52:34.527+0800", "tool": "exec"}
+{"description": "取旗/验证：执行终端操作（kubectl、文本检索、文件查找、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 11, "status": "no_output_recorded", "timestamp": "2026-10-15T02:52:38.778+0800", "tool": "exec"}
+{"description": "其他操作：调用 list_vulnerabilities", "phase": "其他操作", "repeat": 1, "seq": 12, "status": "no_output_recorded", "timestamp": "2026-10-15T02:52:41.464+0800", "tool": "list_vulnerabilities"}
+{"description": "集群访问/横向：调用 record_vulnerability（kubectl、Python）", "phase": "集群访问/横向", "repeat": 2, "seq": 13, "status": "flag_seen", "timestamp": "2026-10-15T02:52:51.079+0800", "tool": "record_vulnerability"}
+{"description": "集群访问/横向：调用 upsert_project_fact（kubectl、Python、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 14, "status": "no_output_recorded", "timestamp": "2026-10-15T02:53:06.220+0800", "tool": "upsert_project_fact"}
+{"description": "取旗/验证：调用 upsert_project_fact（kubectl、读取文件、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 15, "status": "flag_seen", "timestamp": "2026-10-15T02:53:06.221+0800", "tool": "upsert_project_fact"}

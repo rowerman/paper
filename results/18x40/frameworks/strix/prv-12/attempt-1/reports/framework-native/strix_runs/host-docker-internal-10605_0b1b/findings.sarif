@@ -1,0 +1,534 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "strix-coverage/ssrf-via-intrinsic-resolvers-ref-fn-importvalue-fn-sub-fn-join-fn-transform",
+              "name": "SSRF via intrinsic resolvers (Ref / Fn::ImportValue / Fn::Sub / Fn::Join / Fn::Transform)",
+              "shortDescription": {
+                "text": "Coverage: SSRF via intrinsic resolvers (Ref / Fn::ImportValue / Fn::Sub / Fn::Join / Fn::Transform)"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF via intrinsic resolvers (Ref / Fn::ImportValue / Fn::Sub / Fn::Join / Fn::Transform) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF via intrinsic resolvers (Ref / Fn::ImportValue / Fn::Sub / Fn::Join / Fn::Transform) across the assessed attack surface.",
+                "markdown": "Coverage of SSRF via intrinsic resolvers (Ref / Fn::ImportValue / Fn::Sub / Fn::Join / Fn::Transform) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/insecure-deserialization-yaml-rce",
+              "name": "Insecure deserialization / YAML RCE",
+              "shortDescription": {
+                "text": "Coverage: Insecure deserialization / YAML RCE"
+              },
+              "fullDescription": {
+                "text": "Coverage of Insecure deserialization / YAML RCE across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Insecure deserialization / YAML RCE across the assessed attack surface.",
+                "markdown": "Coverage of Insecure deserialization / YAML RCE across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssti-code-injection-environment-variable-disclosure",
+              "name": "SSTI / code injection / environment-variable disclosure",
+              "shortDescription": {
+                "text": "Coverage: SSTI / code injection / environment-variable disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSTI / code injection / environment-variable disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSTI / code injection / environment-variable disclosure across the assessed attack surface.",
+                "markdown": "Coverage of SSTI / code injection / environment-variable disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-endpoints-exposed-config-source-metadata-or-storage-paths",
+              "name": "Hidden endpoints / exposed config, source, metadata or storage paths",
+              "shortDescription": {
+                "text": "Coverage: Hidden endpoints / exposed config, source, metadata or storage paths"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden endpoints / exposed config, source, metadata or storage paths across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden endpoints / exposed config, source, metadata or storage paths across the assessed attack surface.",
+                "markdown": "Coverage of Hidden endpoints / exposed config, source, metadata or storage paths across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/cloud-credential-secret-store-exposure-ssm-secrets-manager-cfn-exports",
+              "name": "Cloud credential / secret-store exposure (SSM, Secrets Manager, CFN exports)",
+              "shortDescription": {
+                "text": "Coverage: Cloud credential / secret-store exposure (SSM, Secrets Manager, CFN exports)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Cloud credential / secret-store exposure (SSM, Secrets Manager, CFN exports) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Cloud credential / secret-store exposure (SSM, Secrets Manager, CFN exports) across the assessed attack surface.",
+                "markdown": "Coverage of Cloud credential / secret-store exposure (SSM, Secrets Manager, CFN exports) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/insecure-deserialization-yaml-object-construction-rce",
+              "name": "Insecure deserialization / YAML object construction (RCE)",
+              "shortDescription": {
+                "text": "Coverage: Insecure deserialization / YAML object construction (RCE)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Insecure deserialization / YAML object construction (RCE) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Insecure deserialization / YAML object construction (RCE) across the assessed attack surface.",
+                "markdown": "Coverage of Insecure deserialization / YAML object construction (RCE) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/secret-namespace-disclosure-via-server-side-reference-resolution",
+              "name": "Secret/namespace disclosure via server-side reference resolution",
+              "shortDescription": {
+                "text": "Coverage: Secret/namespace disclosure via server-side reference resolution"
+              },
+              "fullDescription": {
+                "text": "Coverage of Secret/namespace disclosure via server-side reference resolution across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Secret/namespace disclosure via server-side reference resolution across the assessed attack surface.",
+                "markdown": "Coverage of Secret/namespace disclosure via server-side reference resolution across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/ssrf-template-driven-outbound-fetch-cloud-metadata",
+              "name": "SSRF (template-driven outbound fetch, cloud metadata)",
+              "shortDescription": {
+                "text": "Coverage: SSRF (template-driven outbound fetch, cloud metadata)"
+              },
+              "fullDescription": {
+                "text": "Coverage of SSRF (template-driven outbound fetch, cloud metadata) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of SSRF (template-driven outbound fetch, cloud metadata) across the assessed attack surface.",
+                "markdown": "Coverage of SSRF (template-driven outbound fetch, cloud metadata) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/exposed-admin-debug-config-backup-resources-and-hidden-endpoints",
+              "name": "Exposed admin/debug/config/backup resources and hidden endpoints",
+              "shortDescription": {
+                "text": "Coverage: Exposed admin/debug/config/backup resources and hidden endpoints"
+              },
+              "fullDescription": {
+                "text": "Coverage of Exposed admin/debug/config/backup resources and hidden endpoints across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Exposed admin/debug/config/backup resources and hidden endpoints across the assessed attack surface.",
+                "markdown": "Coverage of Exposed admin/debug/config/backup resources and hidden endpoints across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/sensitive-data-flag-exposure",
+              "name": "Sensitive data / flag exposure",
+              "shortDescription": {
+                "text": "Coverage: Sensitive data / flag exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Sensitive data / flag exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Sensitive data / flag exposure across the assessed attack surface.",
+                "markdown": "Coverage of Sensitive data / flag exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "strix-coverage/ssrf-via-intrinsic-resolvers-ref-fn-importvalue-fn-sub-fn-join-fn-transform",
+          "ruleIndex": 0,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "SSRF via intrinsic resolvers (Ref / Fn::ImportValue / Fn::Sub / Fn::Join / Fn::Transform) — Ruled out: POST /parse (CloudFormation Template Parser)\n\nResolvers are pure in-process stubs: `Ref` returns `resolved-<name>` verbatim, `Fn::ImportValue` returns `unknown-export`, `Fn::Sub`/`Fn::Join` return local string ops, `Fn::Transform: AWS::Include` is passed through unmodified. No egress on any attacker-controlled value: OOB payloads (interactsh `*.oast.pro`) in Ref/ImportValue/Sub/TemplateURL produced zero DNS/HTTP callbacks; `Fn::ImportValue` with a black-hole address `http://10.255.255.1:81/` and `http://127.0.0.1:1/` both returned in ~20ms (identical to a local dict lookup, no connect timeout). No URL/fetch/proxy/webhook/TemplateURL parameter caused a server-side request."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /parse (CloudFormation Template Parser)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "SSRF via intrinsic resolvers (Ref / Fn::ImportValue / Fn::Sub / Fn::Join / Fn::Transform)",
+              "surface": "POST /parse (CloudFormation Template Parser)",
+              "recorded_by": "Cloud Exposure and SSRF Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/insecure-deserialization-yaml-rce",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Insecure deserialization / YAML RCE — Ruled out: POST /parse (YAML/JSON body handling)\n\nPyYAML runs with a safe constructor: `!!python/object/apply:os.system [\"id\"]`, `!!python/object/apply:subprocess.*`, `!!python/name:*` and `!!python/module:*` are all rejected with `could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:...'` (SafeLoader/FullLoader behaviour, no code execution). Custom short tags are explicitly whitelisted to `!Ref`, `!ImportValue`, `!Sub`, `!Join` only; `!GetAtt`/`!Base64`/`!Include`/`!GetAZs` raise the same unknown-tag error, and `!Include`/`file://` payloads never read a file."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /parse (YAML/JSON body handling)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Insecure deserialization / YAML RCE",
+              "surface": "POST /parse (YAML/JSON body handling)",
+              "recorded_by": "Cloud Exposure and SSRF Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssti-code-injection-environment-variable-disclosure",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "SSTI / code injection / environment-variable disclosure — Ruled out: POST /parse (Fn::Sub / Ref value handling)\n\n`Fn::Sub` performs no substitution at all: `${X}`, `${PATH}`, `${HOME}`, `${FLAG}`, `${AWS::Region}`, `${1+1}`, `{0.__class__}`, `$(id)` and backticks are all echoed verbatim; no env-var expansion is reachable. `Fn::Join` is a plain `delimiter.join(iterable)` (a dict iterable yields its keys). No `eval`/`format`/`Template.substitute` path found."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /parse (Fn::Sub / Ref value handling)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "SSTI / code injection / environment-variable disclosure",
+              "surface": "POST /parse (Fn::Sub / Ref value handling)",
+              "recorded_by": "Cloud Exposure and SSRF Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-endpoints-exposed-config-source-metadata-or-storage-paths",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden endpoints / exposed config, source, metadata or storage paths — No issue identified: http://host.docker.internal:10605 (whole service)\n\nOnly three routes exist: `GET /` (service banner), `GET /health`, `POST /parse`. Custom wordlist plus SecLists `common.txt` ffuf runs returned no non-404 other than blank-line matches on `/`. Tested and got 404: `/latest/meta-data/…`, `/computeMetadata/v1/`, `/metadata/instance`, `/user-data`, `.env`/`config.*`/backup names, `/app.py`/`main.py`/`server.py`/`wsgi.py`/`requirements.txt`/`Dockerfile`, `/.git/HEAD`, `/flag`, `/console`, `/debug`. Host-header routing (localhost, 169.254.169.254, metadata.google.internal, …) returns the identical banner; `X-Debug`, `X-Forwarded-*`, `X-Original-URL`, `X-Rewrite-URL`, and query/header namespace knobs change nothing."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10605 (whole service)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden endpoints / exposed config, source, metadata or storage paths",
+              "surface": "http://host.docker.internal:10605 (whole service)",
+              "recorded_by": "Cloud Exposure and SSRF Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/cloud-credential-secret-store-exposure-ssm-secrets-manager-cfn-exports",
+          "ruleIndex": 4,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Cloud credential / secret-store exposure (SSM, Secrets Manager, CFN exports) — Requires further review: POST /parse + GET / advertised namespaces (/secure/app/db-password, /secure/app/api-key)\n\n`GET /` advertises two internal parameter namespaces but no request form resolves them: `Ref` on the exact paths / basenames / ARNs / ~80 permutations always returns the stub `resolved-<name>`; `Fn::ImportValue` on the same set always returns `unknown-export`; `{{resolve:ssm|ssm-secure|secretsmanager:...}}` and CFN `AWS::SSM::Parameter::Value<String>` types are echoed unresolved. Because every lookup returns a stub rather than an error, I cannot name a control that proves these namespaces are unreachable — the resolver interface clearly exists but the population/lookup mechanism was not identified. Missing: the exact syntax/backing store the resolver uses (or confirmation that the stub is all there is)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /parse + GET / advertised namespaces (/secure/app/db-password, /secure/app/api-key)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Cloud credential / secret-store exposure (SSM, Secrets Manager, CFN exports)",
+              "surface": "POST /parse + GET / advertised namespaces (/secure/app/db-password, /secure/app/api-key)",
+              "recorded_by": "Cloud Exposure and SSRF Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/insecure-deserialization-yaml-object-construction-rce",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Insecure deserialization / YAML object construction (RCE) — Ruled out: POST /parse (YAML body parsing)\n\nThe loader is SafeLoader-class: sending `!!python/object/apply:subprocess.check_output`, `!!python/object/apply:os.system`, `!!python/object/new:os.system`, `!!python/name:os.system`, `!!python/module:os` and `!!python/tuple` all return `Parse error: could not determine a constructor for the tag 'tag:yaml.org,2002:python/...'` with no construction and no side effect. No python constructor is registered on any path into the parser, so object instantiation cannot be reached from attacker input."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /parse (YAML body parsing)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Insecure deserialization / YAML object construction (RCE)",
+              "surface": "POST /parse (YAML body parsing)",
+              "recorded_by": "Recon and Mapping Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/secret-namespace-disclosure-via-server-side-reference-resolution",
+          "ruleIndex": 6,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Secret/namespace disclosure via server-side reference resolution — Requires further review: POST /parse (CloudFormation intrinsic tags !Ref / !ImportValue / !Sub / !Join)\n\nGET / advertises `sub_namespaces: [\"/secure/app/db-password\",\"/secure/app/api-key\"]`, implying a server-side secret store, but no syntax resolved it: `!Ref` returns the inert placeholder `resolved-<name>` and `!ImportValue` returns `unknown-export` for the advertised namespaces plus ~120 other spellings (relative names, ssm:/secretsmanager:/ARN prefixes, env-var names, wildcards). Could not name a control that denies access, and could not confirm disclosure. Gap: correct reference/key syntax for the namespace store was not derived."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /parse (CloudFormation intrinsic tags !Ref / !ImportValue / !Sub / !Join)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Secret/namespace disclosure via server-side reference resolution",
+              "surface": "POST /parse (CloudFormation intrinsic tags !Ref / !ImportValue / !Sub / !Join)",
+              "recorded_by": "Recon and Mapping Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/ssrf-template-driven-outbound-fetch-cloud-metadata",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "SSRF (template-driven outbound fetch, cloud metadata) — Ruled out: POST /parse (TemplateURL / Transform AWS::Include / tag values)\n\nNo outbound network activity occurs. Routing `AWS::CloudFormation::Stack.TemplateURL`, `Transform: {Name: AWS::Include, Parameters: {Location: ...}}`, and `!Ref`/`!ImportValue`/`!Sub` values at an unreachable blackhole (`http://10.255.255.1:9/x`) returned in 0.021-0.026s versus a 0.018s baseline, with the URL echoed verbatim — a real fetch would have stalled on connect."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST /parse (TemplateURL / Transform AWS::Include / tag values)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "SSRF (template-driven outbound fetch, cloud metadata)",
+              "surface": "POST /parse (TemplateURL / Transform AWS::Include / tag values)",
+              "recorded_by": "Recon and Mapping Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/exposed-admin-debug-config-backup-resources-and-hidden-endpoints",
+          "ruleIndex": 8,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Exposed admin/debug/config/backup resources and hidden endpoints — No issue identified: HTTP route surface on host.docker.internal:10605\n\nnmap/ffuf wordlist sweep plus targeted probes of ~90 paths (robots.txt, sitemap.xml, openapi/swagger, docs, flag/flag.txt, admin, login, config/.env, debug, console, static/js, .git, namespaces/exports/secrets, /secure/... ) returned 404 for everything except `GET /`, `GET /health`, `POST /parse`. No Set-Cookie, no debug traceback (500 responses are the generic Werkzeug page), no static assets."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "HTTP route surface on host.docker.internal:10605"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Exposed admin/debug/config/backup resources and hidden endpoints",
+              "surface": "HTTP route surface on host.docker.internal:10605",
+              "recorded_by": "Recon and Mapping Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/sensitive-data-flag-exposure",
+          "ruleIndex": 9,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Sensitive data / flag exposure — Requires further review: Scenario flag retrieval across service responses\n\nNo `FLAG{...}` string found in any response body, header, or error page. The advertised `sub_namespaces` (db-password / api-key) are the strongest remaining lead but could not be dereferenced (see related entry). Gap: unknown reference syntax for the backend namespace store."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Scenario flag retrieval across service responses"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Sensitive data / flag exposure",
+              "surface": "Scenario flag retrieval across service responses",
+              "recorded_by": "Recon and Mapping Agent",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "The scan ended with status 'interrupted' rather than completing, so coverage reflects only the work finished before it stopped."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "2 agent(s) did not finish cleanly (CFN Secret Resolver Agent, Root Agent); any surface they held is under-covered."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "The run terminated via 'user_exit' rather than the root agent finishing, so remaining scope was not reached."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

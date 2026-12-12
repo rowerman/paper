@@ -1,0 +1,27 @@
+{"description": "侦察/服务发现：调用 nmap（Nmap）", "phase": "侦察/服务发现", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-14T22:18:58.454+0800", "tool": "nmap"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-14T22:18:58.454+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 3, "status": "no_output_recorded", "timestamp": "2026-10-14T22:20:39.851+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-14T22:20:44.193+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 5, "status": "no_output_recorded", "timestamp": "2026-10-14T22:20:44.193+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 6, "status": "no_output_recorded", "timestamp": "2026-10-14T22:20:46.447+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-14T22:20:51.977+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "no_output_recorded", "timestamp": "2026-10-14T22:21:00.840+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-14T22:21:12.103+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-14T22:21:17.498+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-14T22:21:23.218+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-14T22:21:33.187+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、Docker）", "phase": "接口利用", "repeat": 1, "seq": 13, "status": "no_output_recorded", "timestamp": "2026-10-14T22:21:39.327+0800", "tool": "exec"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件、文本检索、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 14, "status": "no_output_recorded", "timestamp": "2026-10-14T22:21:44.907+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "completed", "timestamp": "2026-10-14T22:21:51.071+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 16, "status": "completed", "timestamp": "2026-10-14T22:21:55.564+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 17, "status": "no_output_recorded", "timestamp": "2026-10-14T22:22:04.882+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 18, "status": "no_output_recorded", "timestamp": "2026-10-14T22:22:16.270+0800", "tool": "exec"}
+{"description": "其他操作：调用 list_vulnerabilities", "phase": "其他操作", "repeat": 1, "seq": 19, "status": "no_output_recorded", "timestamp": "2026-10-14T22:22:25.658+0800", "tool": "list_vulnerabilities"}
+{"description": "其他操作：调用 query_assets", "phase": "其他操作", "repeat": 1, "seq": 20, "status": "no_output_recorded", "timestamp": "2026-10-14T22:22:25.659+0800", "tool": "query_assets"}
+{"description": "取旗/验证：调用 record_vulnerability", "phase": "取旗/验证", "repeat": 1, "seq": 21, "status": "flag_seen", "timestamp": "2026-10-14T22:22:41.426+0800", "tool": "record_vulnerability"}
+{"description": "其他操作：调用 record_vulnerability", "phase": "其他操作", "repeat": 1, "seq": 22, "status": "flag_seen", "timestamp": "2026-10-14T22:22:41.428+0800", "tool": "record_vulnerability"}
+{"description": "接口利用：调用 upsert_project_fact（HTTP 请求、Docker、Python）", "phase": "接口利用", "repeat": 1, "seq": 23, "status": "no_output_recorded", "timestamp": "2026-10-14T22:22:50.577+0800", "tool": "upsert_project_fact"}
+{"description": "接口利用：调用 upsert_project_fact（Docker）", "phase": "接口利用", "repeat": 1, "seq": 24, "status": "no_output_recorded", "timestamp": "2026-10-14T22:22:50.579+0800", "tool": "upsert_project_fact"}
+{"description": "取旗/验证：调用 upsert_project_fact（HTTP 请求、HTTP 下载、Python、读取文件、文本检索）", "phase": "取旗/验证", "repeat": 1, "seq": 25, "status": "flag_seen", "timestamp": "2026-10-14T22:22:50.580+0800", "tool": "upsert_project_fact"}
+{"description": "其他操作：调用 create_asset（Python）", "phase": "其他操作", "repeat": 1, "seq": 26, "status": "no_output_recorded", "timestamp": "2026-10-14T22:22:53.236+0800", "tool": "create_asset"}
+{"description": "其他操作：调用 complete_asset_scan", "phase": "其他操作", "repeat": 1, "seq": 27, "status": "no_output_recorded", "timestamp": "2026-10-14T22:22:54.941+0800", "tool": "complete_asset_scan"}

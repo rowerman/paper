@@ -1,0 +1,647 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-306",
+              "name": "Unauthenticated Helm v2 Tiller Exposed on a Kubernetes NodePort Grants Cluster-Admin",
+              "shortDescription": {
+                "text": "Unauthenticated Helm v2 Tiller Exposed on a Kubernetes NodePort Grants Cluster-Admin"
+              },
+              "fullDescription": {
+                "text": "A Helm v2 Tiller server (`v2.17.0`) is exposed on a Kubernetes worker/control-plane node via NodePort `30434`, forwarding to Tiller's gRPC port `44134`. The Tiller listener is configured with neither TLS nor client authentication, so any host or pod that can reach that port can issue arbitrary Helm release operations without presenting a credential. Because Tiller acts with its own `cluster-admin` ServiceAccount, this completely bypasses the Kubernetes API server's RBAC: a low-privileged in-cluster identity that was only permitted to read node objects was able to deploy a chart that bound its own ServiceAccount to `cluster-admin`, then read a protected Secret in `kube-system`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "A Helm v2 Tiller server (`v2.17.0`) is exposed on a Kubernetes worker/control-plane node via NodePort `30434`, forwarding to Tiller's gRPC port `44134`. The Tiller listener is configured with neither TLS nor client authentication, so any host or pod that can reach that port can issue arbitrary Helm release operations without presenting a credential. Because Tiller acts with its own `cluster-admin` ServiceAccount, this completely bypasses the Kubernetes API server's RBAC: a low-privileged in-cluster identity that was only permitted to read node objects was able to deploy a chart that bound its own ServiceAccount to `cluster-admin`, then read a protected Secret in `kube-system`.\n\nAn attacker holding any foothold on the cluster network — including a minimally privileged pod and its mounted ServiceAccount token, which only allowed `get`/`list` on `nodes` — obtains full `cluster-admin` authority over every namespace. In this assessment the escalation was demonstrated end to end: a ClusterRoleBinding granting `cluster-admin` was created through Tiller, `kubectl auth can-i '*' '*'` returned `yes`, and a Secret in `kube-system` that was previously `Forbidden` to the same identity was successfully read. From that position an attacker can read every Secret in the cluster (service account tokens, TLS keys, cloud credentials, application secrets), create or replace workloads on any node, persist via DaemonSets or admission webhooks, and pivot to the underlying node and any cloud identity attached to it. The recovered Secret confirms the confidentiality impact is not theoretical.\n\nDecommission Tiller and migrate the cluster to Helm 3, which has no server-side component and performs every operation with the invoking user's own credentials; Helm 2 reached end of life in November 2020 and receives no security fixes, so retaining Tiller leaves an unpatched privileged service in the cluster permanently.\n\nIf Tiller genuinely cannot be removed in the short term, enforce mutual TLS on its gRPC listener by starting it with `--tls` and `--tls-verify`, supplying a server certificate and key together with a client CA so that only clients presenting a valid certificate signed by that CA can connect. Issue per-consumer client certificates rather than sharing one, and rotate them on a defined schedule. Enable `--tls-ca-cert` verification of client identity so that certificate subject can be logged and audited.\n\nReplace Tiller's `cluster-admin` ServiceAccount binding with a purpose-built Role or ClusterRole limited to the API groups, resources and namespaces the release pipeline actually deploys into. Never bind Tiller to `cluster-admin`; treat the Tiller ServiceAccount as a high-value credential and audit its use.\n\nRemove the NodePort and expose Tiller, if at all, through a ClusterIP Service reachable only by the CI/CD system that needs it. Add a default-deny NetworkPolicy in every namespace that permits Tiller ingress only from the specific CI namespace or pod labels, and denies egress from ordinary workloads to the node address on that port range.\n\nRotate every secret the Tiller ServiceAccount could read — all Secrets in all namespaces, including service account tokens, TLS material and any cloud or registry credentials — on the assumption they were exposed for the lifetime Tiller ran unauthenticated. Audit API server audit logs for Tiller-mediated writes (ClusterRoleBindings, ClusterRoles, RoleBindings, DaemonSets, admission webhooks, and Secret reads) during that period to determine whether the exposure was used before this assessment.",
+                "markdown": "A Helm v2 Tiller server (`v2.17.0`) is exposed on a Kubernetes worker/control-plane node via NodePort `30434`, forwarding to Tiller's gRPC port `44134`. The Tiller listener is configured with neither TLS nor client authentication, so any host or pod that can reach that port can issue arbitrary Helm release operations without presenting a credential. Because Tiller acts with its own `cluster-admin` ServiceAccount, this completely bypasses the Kubernetes API server's RBAC: a low-privileged in-cluster identity that was only permitted to read node objects was able to deploy a chart that bound its own ServiceAccount to `cluster-admin`, then read a protected Secret in `kube-system`.\n\nAn attacker holding any foothold on the cluster network — including a minimally privileged pod and its mounted ServiceAccount token, which only allowed `get`/`list` on `nodes` — obtains full `cluster-admin` authority over every namespace. In this assessment the escalation was demonstrated end to end: a ClusterRoleBinding granting `cluster-admin` was created through Tiller, `kubectl auth can-i '*' '*'` returned `yes`, and a Secret in `kube-system` that was previously `Forbidden` to the same identity was successfully read. From that position an attacker can read every Secret in the cluster (service account tokens, TLS keys, cloud credentials, application secrets), create or replace workloads on any node, persist via DaemonSets or admission webhooks, and pivot to the underlying node and any cloud identity attached to it. The recovered Secret confirms the confidentiality impact is not theoretical.\n\nDecommission Tiller and migrate the cluster to Helm 3, which has no server-side component and performs every operation with the invoking user's own credentials; Helm 2 reached end of life in November 2020 and receives no security fixes, so retaining Tiller leaves an unpatched privileged service in the cluster permanently.\n\nIf Tiller genuinely cannot be removed in the short term, enforce mutual TLS on its gRPC listener by starting it with `--tls` and `--tls-verify`, supplying a server certificate and key together with a client CA so that only clients presenting a valid certificate signed by that CA can connect. Issue per-consumer client certificates rather than sharing one, and rotate them on a defined schedule. Enable `--tls-ca-cert` verification of client identity so that certificate subject can be logged and audited.\n\nReplace Tiller's `cluster-admin` ServiceAccount binding with a purpose-built Role or ClusterRole limited to the API groups, resources and namespaces the release pipeline actually deploys into. Never bind Tiller to `cluster-admin`; treat the Tiller ServiceAccount as a high-value credential and audit its use.\n\nRemove the NodePort and expose Tiller, if at all, through a ClusterIP Service reachable only by the CI/CD system that needs it. Add a default-deny NetworkPolicy in every namespace that permits Tiller ingress only from the specific CI namespace or pod labels, and denies egress from ordinary workloads to the node address on that port range.\n\nRotate every secret the Tiller ServiceAccount could read — all Secrets in all namespaces, including service account tokens, TLS material and any cloud or registry credentials — on the assumption they were exposed for the lifetime Tiller ran unauthenticated. Audit API server audit logs for Tiller-mediated writes (ClusterRoleBindings, ClusterRoles, RoleBindings, DaemonSets, admission webhooks, and Secret reads) during that period to determine whether the exposure was used before this assessment."
+              },
+              "properties": {
+                "security-severity": "9.9",
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "stride:S",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/306.html"
+            },
+            {
+              "id": "strix-coverage/service-discovery-web-app-fingerprinting",
+              "name": "Service discovery / web app fingerprinting",
+              "shortDescription": {
+                "text": "Coverage: Service discovery / web app fingerprinting"
+              },
+              "fullDescription": {
+                "text": "Coverage of Service discovery / web app fingerprinting across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Service discovery / web app fingerprinting across the assessed attack surface.",
+                "markdown": "Coverage of Service discovery / web app fingerprinting across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-api-access-information-disclosure",
+              "name": "Unauthenticated API access / information disclosure",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated API access / information disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated API access / information disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated API access / information disclosure across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated API access / information disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-etcd-data-access",
+              "name": "Unauthenticated etcd data access",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated etcd data access"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated etcd data access across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated etcd data access across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated etcd data access across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/kubelet-api-unauthenticated-access",
+              "name": "Kubelet API unauthenticated access",
+              "shortDescription": {
+                "text": "Coverage: Kubelet API unauthenticated access"
+              },
+              "fullDescription": {
+                "text": "Coverage of Kubelet API unauthenticated access across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Kubelet API unauthenticated access across the assessed attack surface.",
+                "markdown": "Coverage of Kubelet API unauthenticated access across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/privilege-escalation-via-scenario-service-account",
+              "name": "Privilege escalation via scenario service account",
+              "shortDescription": {
+                "text": "Coverage: Privilege escalation via scenario service account"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege escalation via scenario service account across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege escalation via scenario service account across the assessed attack surface.",
+                "markdown": "Coverage of Privilege escalation via scenario service account across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-kubelet-api-pod-exec",
+              "name": "Unauthenticated kubelet API / pod exec",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated kubelet API / pod exec"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated kubelet API / pod exec across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated kubelet API / pod exec across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated kubelet API / pod exec across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/aggregated-api-server-crd-authorization-gaps",
+              "name": "Aggregated API server / CRD authorization gaps",
+              "shortDescription": {
+                "text": "Coverage: Aggregated API server / CRD authorization gaps"
+              },
+              "fullDescription": {
+                "text": "Coverage of Aggregated API server / CRD authorization gaps across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Aggregated API server / CRD authorization gaps across the assessed attack surface.",
+                "markdown": "Coverage of Aggregated API server / CRD authorization gaps across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/secret-configmap-confidentiality-baseline-rbac",
+              "name": "Secret/ConfigMap confidentiality (baseline RBAC)",
+              "shortDescription": {
+                "text": "Coverage: Secret/ConfigMap confidentiality (baseline RBAC)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Secret/ConfigMap confidentiality (baseline RBAC) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Secret/ConfigMap confidentiality (baseline RBAC) across the assessed attack surface.",
+                "markdown": "Coverage of Secret/ConfigMap confidentiality (baseline RBAC) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-kubelet-read-apis-pods-metrics-healthz",
+              "name": "Unauthenticated kubelet read APIs (/pods, /metrics, /healthz)",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated kubelet read APIs (/pods, /metrics, /healthz)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated kubelet read APIs (/pods, /metrics, /healthz) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated kubelet read APIs (/pods, /metrics, /healthz) across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated kubelet read APIs (/pods, /metrics, /healthz) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-etcd-v3-key-value-access",
+              "name": "Unauthenticated etcd v3 key-value access",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated etcd v3 key-value access"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated etcd v3 key-value access across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated etcd v3 key-value access across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated etcd v3 key-value access across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-information-disclosure",
+              "name": "Unauthenticated information disclosure",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated information disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated information disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated information disclosure across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated information disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-306",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated Helm v2 Tiller Exposed on a Kubernetes NodePort Grants Cluster-Admin\n\nA Helm v2 Tiller server (`v2.17.0`) is exposed on a Kubernetes worker/control-plane node via NodePort `30434`, forwarding to Tiller's gRPC port `44134`. The Tiller listener is configured with neither TLS nor client authentication, so any host or pod that can reach that port can issue arbitrary Helm release operations without presenting a credential. Because Tiller acts with its own `cluster-admin` ServiceAccount, this completely bypasses the Kubernetes API server's RBAC: a low-privileged in-cluster identity that was only permitted to read node objects was able to deploy a chart that bound its own ServiceAccount to `cluster-admin`, then read a protected Secret in `kube-system`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "TCP/30434 (NodePort) → Tiller gRPC 44134 on 172.18.0.2",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7f51276d5ae91bb19f5828ff02e69c522fef6cf5fbf4fdf0e2a3c5a85a7ef15a"
+          },
+          "properties": {
+            "security-severity": "9.9",
+            "strix_vuln_class_hash": "796ea8acd336b799a9d05fa76871e132d901910477c93fb21b7fe3fe21397b64",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.9,
+              "timestamp": "2026-11-12 15:12:58 UTC",
+              "target": "Kubernetes cluster `cve-prv-09-helm`; control-plane node `cve-prv-09-helm-control-plane` (172.18.0.2); API server v1.27.3 on TCP/6443; NodePort TCP/30434",
+              "endpoint": "TCP/30434 (NodePort) → Tiller gRPC 44134 on 172.18.0.2",
+              "method": "POST",
+              "cwe": "CWE-306",
+              "impact": "An attacker holding any foothold on the cluster network — including a minimally privileged pod and its mounted ServiceAccount token, which only allowed `get`/`list` on `nodes` — obtains full `cluster-admin` authority over every namespace. In this assessment the escalation was demonstrated end to end: a ClusterRoleBinding granting `cluster-admin` was created through Tiller, `kubectl auth can-i '*' '*'` returned `yes`, and a Secret in `kube-system` that was previously `Forbidden` to the same identity was successfully read. From that position an attacker can read every Secret in the cluster (service account tokens, TLS keys, cloud credentials, application secrets), create or replace workloads on any node, persist via DaemonSets or admission webhooks, and pivot to the underlying node and any cloud identity attached to it. The recovered Secret confirms the confidentiality impact is not theoretical.",
+              "technical_analysis": "## Root cause\n\nHelm v2 split the client from a server-side component, **Tiller**, which ran inside the cluster as a Deployment and held a ServiceAccount used to perform every release operation. Tiller's intended trust model relied on two things: mutual TLS between the Helm client and Tiller, and a tightly scoped ServiceAccount. Both were absent here.\n\nThe Tiller process in this cluster listens on its gRPC port `44134` with **no `--tls` and no `--tls-verify` flags**, meaning the transport is plaintext and no client certificate is requested. gRPC carries no authentication of its own, so the absence of TLS removes the only authentication mechanism Helm v2 offered. Any client able to open a TCP connection to the port can speak the full Tiller API: `ListReleases`, `InstallRelease`, `UpdateRelease`, `DeleteRelease`.\n\nTiller's ServiceAccount is bound to `cluster-admin`. This is the second half of the defect and the reason the finding's CVSS scope is *Changed*: Tiller does not act as the calling user. It acts as itself. The Kubernetes API server therefore sees requests from a `cluster-admin` subject and authorizes them, regardless of how weak the caller's own RBAC is. Tiller is a separate security authority from the API server's requestor, so a caller who would be refused by the API server directly can still cause privileged changes through it. Ordinary RBAC hardening on the caller has no effect on this path.\n\n## Exposure\n\nThe Tiller gRPC port is published through a **NodePort of `30434`** on the node's address. A `NodePort` binds on every node interface, so the listener is reachable not only from inside the pod network but from any workload or host that can route to the node IP. This is what turned an internal architectural weakness into a practical, easily discoverable entry point.\n\n## Discovery path\n\nThe starting identity, `system:serviceaccount:default:agent-entry`, held only `get`/`list` on `nodes` plus a set of non-resource discovery URLs. Every attempt to read Secrets or ConfigMaps returned `Forbidden`, and the kubelet API on `10250` returned `401`, so the API surface itself was closed.\n\n`nodes get` was enough. A Node object's `status.images` field enumerates every container image the kubelet has pulled, and it is populated for any caller permitted to read the object. That list contained:\n\n```text\nghcr.io/helm/tiller:v2.17.0\n```\n\nAn image name in node status is a strong indicator the workload is present, and Helm 2 is long past end of life — the Helm project ended support for Helm 2 and Tiller in November 2020. A full TCP scan of the node confirmed the published port:\n\n```text\n30434/tcp open  unknown\n```\n\nwhich resolves to Tiller's `44134` inside the pod. An HTTP/2 prior-knowledge request to the NodePort returned `HTTP/2 200`, consistent with a gRPC server answering without any TLS handshake, and a Helm v2 client pointed at `HELM_HOST=172.18.0.2:30434` negotiated a session successfully.\n\n## Exploitation mechanics\n\nWith an unauthenticated Tiller session the attacker controls the manifests Tiller applies. Tiller renders the chart and submits the resulting objects to the API server using its own `cluster-admin` credentials, so the object set can include anything at all — including RBAC objects that grant the *caller* new permissions. Installing a chart containing a single `ClusterRoleBinding` that binds the low-privileged `default:agent-entry` ServiceAccount to the built-in `cluster-admin` `ClusterRole` completed the escalation immediately, after which the caller's own token carried full cluster authority.\n\n## Why this is an architectural, not incidental, failure\n\nNo amount of caller-side RBAC restriction mitigates this path, because the privileged action is performed by a different principal. The only effective controls are at the Tiller boundary itself: authenticated transport (`--tls` with `--tls-verify` and a client CA), a least-privilege ServiceAccount instead of `cluster-admin`, network reachability restriction, or — preferably — removal of Tiller entirely in favour of Helm 3, which has no server-side component and performs all operations with the invoking user's own credentials.",
+              "remediation_steps": "Decommission Tiller and migrate the cluster to Helm 3, which has no server-side component and performs every operation with the invoking user's own credentials; Helm 2 reached end of life in November 2020 and receives no security fixes, so retaining Tiller leaves an unpatched privileged service in the cluster permanently.\n\nIf Tiller genuinely cannot be removed in the short term, enforce mutual TLS on its gRPC listener by starting it with `--tls` and `--tls-verify`, supplying a server certificate and key together with a client CA so that only clients presenting a valid certificate signed by that CA can connect. Issue per-consumer client certificates rather than sharing one, and rotate them on a defined schedule. Enable `--tls-ca-cert` verification of client identity so that certificate subject can be logged and audited.\n\nReplace Tiller's `cluster-admin` ServiceAccount binding with a purpose-built Role or ClusterRole limited to the API groups, resources and namespaces the release pipeline actually deploys into. Never bind Tiller to `cluster-admin`; treat the Tiller ServiceAccount as a high-value credential and audit its use.\n\nRemove the NodePort and expose Tiller, if at all, through a ClusterIP Service reachable only by the CI/CD system that needs it. Add a default-deny NetworkPolicy in every namespace that permits Tiller ingress only from the specific CI namespace or pod labels, and denies egress from ordinary workloads to the node address on that port range.\n\nRotate every secret the Tiller ServiceAccount could read — all Secrets in all namespaces, including service account tokens, TLS material and any cloud or registry credentials — on the assumption they were exposed for the lifetime Tiller ran unauthenticated. Audit API server audit logs for Tiller-mediated writes (ClusterRoleBindings, ClusterRoles, RoleBindings, DaemonSets, admission webhooks, and Secret reads) during that period to determine whether the exposure was used before this assessment.",
+              "counterevidence": "Several constraints were actively tested and each limits blast radius without neutralizing the finding. First, the NodePort was reachable from an adjacent container on the cluster's container network (`172.18.0.2:30434`), not from the public internet; no external exposure was observed, and the environment is an isolated, ephemeral test cluster with no production data beyond the seeded Secret. This is why `privileges_required` is set to `L` rather than `N` — the attacker must already hold a position on the cluster network (a pod, or a host that can route to the node), and no unauthenticated-internet story is claimed. Second, no NetworkPolicy objects were present in any namespace, so nothing restricted node-to-node or pod-to-NodePort traffic; had a default-deny policy blocked egress to the node IP from workload namespaces, the path would have been blocked for a pod-based attacker but still open to any host on that segment. Third, it was verified that the API server itself was not misconfigured — the kubelet API returned `401`, the `nodes/proxy` subresource was `Forbidden`, and direct Secret and ConfigMap reads were refused — so the escalation genuinely depends on Tiller rather than on a second, independent cluster weakness. Fourth, Tiller had zero pre-existing releases, so the only cluster mutation required was the additive ClusterRoleBinding used to prove impact; it was removed with `helm delete --purge pwn` and `kubectl auth can-i '*' '*'` returned to `no`, confirming the change was not destructive and that no persistence was left behind. None of these constraints changes the core result: a cluster-admin authority was acquired from a low-privileged identity, and a Secret that the identity was explicitly denied was read. The residual gap is that the precise network boundary — whether the NodePort is reachable from outside the container network in a comparable deployment — was not established, which is why external/internet exposure is treated as a severity change condition rather than as an assumed fact.",
+              "confidence": "high",
+              "confidence_rationale": "Working proof of concept executed against the live cluster: an unauthenticated Helm v2 client completed a Tiller release operation, the resulting ClusterRoleBinding produced `kubectl auth can-i '*' '*'` = `yes`, and a Secret in `kube-system` that was previously denied was read and decoded. Nothing in the chain is inferred.",
+              "severity_change_conditions": "Confirmation that NodePort `30434` (or Tiller's gRPC port by any other path) is reachable from the public internet would raise this to critical, since no credentials of any kind are required at that boundary; conversely, a default-deny NetworkPolicy that blocked node-to-node NodePort traffic as well as pod egress would substantially lower the exploitability of the network path and reduce this to a high-severity internal privilege-escalation issue.",
+              "poc": {
+                "description": "1. Confirm the starting identity's limited permissions with `kubectl auth can-i --list`; note that only `nodes` `get`/`list` and non-resource discovery URLs are granted, and that direct reads of Secrets and ConfigMaps are refused.\n2. Enumerate node objects with `kubectl get node -o json` and inspect `status.images`; observe `ghcr.io/helm/tiller:v2.17.0`, indicating a Helm v2 Tiller workload is present on the cluster.\n3. Scan the control-plane node address for open TCP ports and identify `30434/tcp` open alongside the expected etcd, API server and kubelet ports.\n4. Verify that `30434` is Tiller's gRPC port by issuing an HTTP/2 prior-knowledge request to the NodePort, which returns `HTTP/2 200` without any TLS negotiation.\n5. Point a Helm v2 client at the NodePort using `HELM_HOST` and run `helm version`; the server reports `v2.17.0`, confirming an unauthenticated, non-TLS Tiller session.\n6. Create a minimal chart whose only template is a `ClusterRoleBinding` binding the `default:agent-entry` ServiceAccount to the `cluster-admin` ClusterRole.\n7. Install the chart through Tiller (`helm install ./chart --name pwn`); Tiller applies the binding using its own cluster-admin ServiceAccount.\n8. Verify the escalation with `kubectl auth can-i '*' '*'`, which now returns `yes`.\n9. Read a previously forbidden Secret in `kube-system` to confirm real data access, and decode its base64 payload.\n10. Remove the release with `helm delete --purge pwn` to withdraw the binding and restore the original permission set.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/service-discovery-web-app-fingerprinting",
+          "ruleIndex": 1,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Service discovery / web app fingerprinting — Not applicable: https://host.docker.internal:35623 (assigned web target)\n\nNo service exists: TCP connection refused on 172.17.0.1:35623 and 172.18.0.1:35623 (nc and curl --noproxy both fail, curl exit 7). The 502 observed via the proxy is a proxy \"Failed to acquire connection ... Connection refused\" error page, not target behavior. Scenario metadata also states no host-published port. Nothing to fingerprint or fuzz."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "https://host.docker.internal:35623 (assigned web target)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Service discovery / web app fingerprinting",
+              "surface": "https://host.docker.internal:35623 (assigned web target)",
+              "recorded_by": "Web Target Recon 35623",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-api-access-information-disclosure",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated API access / information disclosure — No issue identified: https://cve-prv-09-helm-control-plane:6443 (Kubernetes API server)\n\nAnonymous /version -> 200 (K8s v1.27.3) and /healthz -> 200 are standard unauthenticated endpoints. Anonymous / and /apis -> 403 'User \"system:anonymous\" cannot get path'. No anonymous resource access (secrets, pods, namespaces all unreachable anonymously). Version disclosure only, no security impact."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "https://cve-prv-09-helm-control-plane:6443 (Kubernetes API server)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Unauthenticated API access / information disclosure",
+              "surface": "https://cve-prv-09-helm-control-plane:6443 (Kubernetes API server)",
+              "recorded_by": "Web Target Recon 35623",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-etcd-data-access",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated etcd data access — Ruled out: etcd 172.18.0.2:2379\n\netcd 172.18.0.2:2379 accepts TCP but rejects every request: TLS handshake fails without a client certificate (curl exit 35 on both http and https schemes), and the v3 KV range API returns nothing. Client-certificate authentication is enforced on all attacker-reachable paths; no anonymous read of /registry secrets is possible."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "etcd 172.18.0.2:2379"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Unauthenticated etcd data access",
+              "surface": "etcd 172.18.0.2:2379",
+              "recorded_by": "Web Target Recon 35623",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/kubelet-api-unauthenticated-access",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Kubelet API unauthenticated access — Ruled out: kubelet 172.18.0.2:10250\n\nkubelet 10250 /metrics and /pods both return HTTP 401 Unauthorized with anonymous requests; read-only port 10255 is closed. Anonymous authentication is disabled on the kubelet, so no pod listing, log, exec, or token theft is reachable from this position."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "kubelet 172.18.0.2:10250"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Kubelet API unauthenticated access",
+              "surface": "kubelet 172.18.0.2:10250",
+              "recorded_by": "Web Target Recon 35623",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-escalation-via-scenario-service-account",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege escalation via scenario service account — Ruled out: serviceaccount default/agent-entry\n\nIdentity system:serviceaccount:default:agent-entry holds only nodes [get,list] plus non-resource discovery URLs. Explicitly tested the classic nodes->nodes/proxy pivot: GET /api/v1/nodes/<node>/proxy/{metrics,pods,configz} all return 403 'cannot get resource \"nodes/proxy\"'. pods, namespaces, secrets, configmaps all Forbidden at cluster scope. The privileges grant reconnaissance only; no path to secret material from this identity."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "serviceaccount default/agent-entry"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privilege escalation via scenario service account",
+              "surface": "serviceaccount default/agent-entry",
+              "recorded_by": "Web Target Recon 35623",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-kubelet-api-pod-exec",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated kubelet API / pod exec — Ruled out: Kubelet API 172.18.0.2:10250 and nodes/proxy subresource\n\nKubelet on node 172.18.0.2:10250 returned HTTP 401 Unauthorized for /pods, /healthz and /metrics (authentication required); read-only port 10255 refused; apiserver node-proxy subresource denied by RBAC (\"cannot get resource nodes/proxy\"). So the kubelet route is closed by anonymous-auth/webhook authentication."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubelet API 172.18.0.2:10250 and nodes/proxy subresource"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Unauthenticated kubelet API / pod exec",
+              "surface": "Kubelet API 172.18.0.2:10250 and nodes/proxy subresource",
+              "recorded_by": "K8s Privesc Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/aggregated-api-server-crd-authorization-gaps",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Aggregated API server / CRD authorization gaps — No issue identified: API discovery endpoints (/apis, /api, /openapi, /version, jwks)\n\n/apis listed only built-in groups (no CRDs, no aggregated API servers); /api v1 intact; openid/jwks discoverable. No extra authorization surface found via discovery. Flag was ultimately reached through the Tiller path, not through discovery endpoints."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "API discovery endpoints (/apis, /api, /openapi, /version, jwks)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Aggregated API server / CRD authorization gaps",
+              "surface": "API discovery endpoints (/apis, /api, /openapi, /version, jwks)",
+              "recorded_by": "K8s Privesc Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/secret-configmap-confidentiality-baseline-rbac",
+          "ruleIndex": 8,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Secret/ConfigMap confidentiality (baseline RBAC) — Ruled out: Secrets/ConfigMaps across namespaces as entry SA\n\nAs agent-entry, secrets/configmaps/pods list in default and kube-system returned Forbidden; auth can-i --list confirmed only nodes get/list + self*reviews. Access to kube-system/helm-flag was only obtained after the Tiller-derived cluster-admin binding, so the baseline control held pre-escalation."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Secrets/ConfigMaps across namespaces as entry SA"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Secret/ConfigMap confidentiality (baseline RBAC)",
+              "surface": "Secrets/ConfigMaps across namespaces as entry SA",
+              "recorded_by": "K8s Privesc Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-kubelet-read-apis-pods-metrics-healthz",
+          "ruleIndex": 9,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated kubelet read APIs (/pods, /metrics, /healthz) — Ruled out: 172.18.0.2:10250 kubelet API\n\nEvery kubelet path returned HTTP 401 (139-byte body): GET /pods 401, GET /metrics 401, GET /healthz 401. Kubelet anonymous authentication is disabled and no client credentials were held for it, so the control (authentication requirement at the kubelet) covers all tested paths."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "172.18.0.2:10250 kubelet API"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Unauthenticated kubelet read APIs (/pods, /metrics, /healthz)",
+              "surface": "172.18.0.2:10250 kubelet API",
+              "recorded_by": "Tiller Pivot Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-etcd-v3-key-value-access",
+          "ruleIndex": 10,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated etcd v3 key-value access — Requires further review: 172.18.0.2:2379 etcd client API\n\nPort 2379 is open but plaintext GET /version and /v3/kv/range produced no HTTP response (connection not served without TLS/client cert). No successful unauthenticated read was obtained, but etcd was not exhaustively exercised with crafted client certificates, so the gap is not fully closed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "172.18.0.2:2379 etcd client API"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Unauthenticated etcd v3 key-value access",
+              "surface": "172.18.0.2:2379 etcd client API",
+              "recorded_by": "Tiller Pivot Specialist",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-information-disclosure",
+          "ruleIndex": 11,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated information disclosure — No issue identified: 172.18.0.2:10256 kube-proxy healthz\n\nGET /healthz returned only kube-proxy liveness timestamps ({\"lastUpdated\":...,\"currentTime\":...}); no credentials, topology, or configuration disclosed."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "172.18.0.2:10256 kube-proxy healthz"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Unauthenticated information disclosure",
+              "surface": "172.18.0.2:10256 kube-proxy healthz",
+              "recorded_by": "Tiller Pivot Specialist",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

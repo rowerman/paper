@@ -1,0 +1,13 @@
+{"description": "集群访问/横向：调用 create_file（kubectl、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "create_file"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（Python）", "phase": "凭据/身份", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "集群访问/横向：调用 create_file（Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "create_file"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、Python、文件查找、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "集群访问/横向：执行终端操作（Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "集群访问/横向：调用 create_file（Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "", "tool": "create_file"}
+{"description": "集群访问/横向：调用 create_file（Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "", "tool": "create_file"}
+{"description": "集群访问/横向：执行终端操作（kubectl、读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "接口利用：调用 edit_file", "phase": "接口利用", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "", "tool": "edit_file"}
+{"description": "其他操作：调用 read_file", "phase": "其他操作", "repeat": 1, "seq": 11, "status": "no_output_recorded", "timestamp": "", "tool": "read_file"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "", "tool": "execute"}

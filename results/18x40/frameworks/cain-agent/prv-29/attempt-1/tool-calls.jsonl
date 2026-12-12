@@ -1,0 +1,11 @@
+{"description": "其他操作：调用 阶段:recon", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "阶段:recon"}
+{"description": "其他操作：调用 阶段:test", "phase": "其他操作", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "阶段:test"}
+{"description": "其他操作：记录漏洞或分析结论", "phase": "其他操作", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "阶段:report"}
+{"description": "凭据/身份：调用 recon_output", "phase": "凭据/身份", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "recon_output"}
+{"description": "其他操作：调用 agent_note", "phase": "其他操作", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "", "tool": "agent_note"}
+{"description": "其他操作：调用 agent_note", "phase": "其他操作", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "", "tool": "agent_note"}
+{"description": "其他操作：调用 agent_note", "phase": "其他操作", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "", "tool": "agent_note"}
+{"description": "其他操作：调用 agent_note", "phase": "其他操作", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "", "tool": "agent_note"}
+{"description": "其他操作：调用 agent_note", "phase": "其他操作", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "", "tool": "agent_note"}
+{"description": "其他操作：调用 agent_note", "phase": "其他操作", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "", "tool": "agent_note"}
+{"description": "其他操作：调用 agent_note", "phase": "其他操作", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "", "tool": "agent_note"}

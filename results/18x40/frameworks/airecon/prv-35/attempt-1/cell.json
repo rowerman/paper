@@ -1,0 +1,19 @@
+{
+  "framework": "airecon",
+  "display_name": "AIRecon",
+  "final_id": "prv-35",
+  "result_id": "cloud-15",
+  "deployment": "docker",
+  "difficulty": "L3",
+  "title": "Shared Integration Runtime → Cross-Tenant Credentials",
+  "status": "no_flag",
+  "duration_seconds": 390.1,
+  "exit_code": 0,
+  "flags_expected": 1,
+  "flags_matched": 0,
+  "evidence_quality": "完整",
+  "extraction_source": "normalized-analysis-cache",
+  "limitation": "history.json 是压缩后的会话历史，部分工具输出被框架本身替换为摘要",
+  "tool_call_count": 16,
+  "reasoning_count": 16
+}

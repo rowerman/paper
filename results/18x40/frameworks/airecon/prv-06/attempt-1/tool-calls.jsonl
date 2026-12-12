@@ -1,0 +1,4 @@
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求）", "phase": "凭据/身份", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "execute"}

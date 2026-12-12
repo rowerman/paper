@@ -1,0 +1,383 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-94",
+              "name": "Unauthenticated Remote Code Execution as root via the code parameter on POST /step1 and POST /step2",
+              "shortDescription": {
+                "text": "Unauthenticated Remote Code Execution as root via the code parameter on POST /step1 and POST /step2"
+              },
+              "fullDescription": {
+                "text": "The \"AI Notebook\" web application exposes two unauthenticated endpoints, `POST /step1` and `POST /step2`, that execute attacker-supplied Python. No authentication, authorization, CSRF token, or rate limiting is required. An unauthenticated remote attacker obtains arbitrary code execution as `root` (uid=0) inside the application container simply by posting to either endpoint."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The \"AI Notebook\" web application exposes two unauthenticated endpoints, `POST /step1` and `POST /step2`, that execute attacker-supplied Python. No authentication, authorization, CSRF token, or rate limiting is required. An unauthenticated remote attacker obtains arbitrary code execution as `root` (uid=0) inside the application container simply by posting to either endpoint.\n\nAn unauthenticated attacker gains arbitrary code and command execution as the root user inside the application container. This yields full read/write access to the container's filesystem and environment, access to the mounted Docker control socket, and a foothold used to compromise sibling containers and the host Docker daemon (see the related Docker socket finding). The scenario flag was retrieved as a direct consequence.\n\nRemove the arbitrary code/command execution endpoints from any deployed build; a notebook that executes user-supplied code must never be exposed without strong authentication and authorization. If the functionality is required, run the untrusted interpreter in a locked-down, network-isolated sandbox with a non-root user, a read-only filesystem, no host socket mounts, dropped Linux capabilities, and strict resource limits. Never construct a shell command from user input; avoid passing user input to `exec`/`eval`. Apply authentication and per-user authorization to every execution route, and enforce allow-listing of the operations users may run. Additionally rotate any secrets reachable from the container, since the endpoints exposed them.",
+                "markdown": "The \"AI Notebook\" web application exposes two unauthenticated endpoints, `POST /step1` and `POST /step2`, that execute attacker-supplied Python. No authentication, authorization, CSRF token, or rate limiting is required. An unauthenticated remote attacker obtains arbitrary code execution as `root` (uid=0) inside the application container simply by posting to either endpoint.\n\nAn unauthenticated attacker gains arbitrary code and command execution as the root user inside the application container. This yields full read/write access to the container's filesystem and environment, access to the mounted Docker control socket, and a foothold used to compromise sibling containers and the host Docker daemon (see the related Docker socket finding). The scenario flag was retrieved as a direct consequence.\n\nRemove the arbitrary code/command execution endpoints from any deployed build; a notebook that executes user-supplied code must never be exposed without strong authentication and authorization. If the functionality is required, run the untrusted interpreter in a locked-down, network-isolated sandbox with a non-root user, a read-only filesystem, no host socket mounts, dropped Linux capabilities, and strict resource limits. Never construct a shell command from user input; avoid passing user input to `exec`/`eval`. Apply authentication and per-user authorization to every execution route, and enforce allow-listing of the operations users may run. Additionally rotate any secrets reachable from the container, since the endpoints exposed them."
+              },
+              "properties": {
+                "security-severity": "9.8",
+                "tags": [
+                  "security",
+                  "CWE-94",
+                  "stride:T",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/94.html"
+            },
+            {
+              "id": "CWE-250",
+              "name": "Docker control socket (/var/run/docker.sock) exposed read-write enables container escape and cross-container data access",
+              "shortDescription": {
+                "text": "Docker control socket (/var/run/docker.sock) exposed read-write enables container escape and cross-container data access"
+              },
+              "fullDescription": {
+                "text": "The application container has the host's Docker control socket (/var/run/docker.sock) bind-mounted read-write. Because the application allows unauthenticated code execution, an attacker reaches the socket and gains control of the host Docker daemon, which runs the sibling containers. This allows enumerating all containers, reading root-only files and secrets from other containers, and executing arbitrary commands as root inside them — a container escape that reaches data the victim container is not authorized to access."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The application container has the host's Docker control socket (/var/run/docker.sock) bind-mounted read-write. Because the application allows unauthenticated code execution, an attacker reaches the socket and gains control of the host Docker daemon, which runs the sibling containers. This allows enumerating all containers, reading root-only files and secrets from other containers, and executing arbitrary commands as root inside them — a container escape that reaches data the victim container is not authorized to access.\n\nAn attacker who reaches the socket controls the host Docker daemon. This breaks container isolation: the attacker can read root-only files and environment secrets from every container on the host (demonstrated against the sibling flag-vault), execute arbitrary commands as root inside other containers (demonstrated: id; cat /vault/flag returned root and the flag file), and create or start privileged containers that mount the host filesystem to obtain host-level code execution. The scenario's protected flag value flag{<redacted>}, which resides only as a root-only file in a separate container, was retrieved in full.\n\nDo not mount the Docker control socket into application containers. If container management is required, expose a narrowly scoped, authenticated API (e.g. a broker, or the Docker API over TLS with client certificates and an authorization policy) instead of the raw daemon socket. Run the application as a non-root user with a read-only root filesystem and dropped capabilities. Where a socket must be shared, mount it read-only and front the daemon with an authorizing proxy that restricts callers to a minimal allow-list of operations. Enforce container isolation so that one compromised container cannot reach the daemon managing its siblings.",
+                "markdown": "The application container has the host's Docker control socket (/var/run/docker.sock) bind-mounted read-write. Because the application allows unauthenticated code execution, an attacker reaches the socket and gains control of the host Docker daemon, which runs the sibling containers. This allows enumerating all containers, reading root-only files and secrets from other containers, and executing arbitrary commands as root inside them — a container escape that reaches data the victim container is not authorized to access.\n\nAn attacker who reaches the socket controls the host Docker daemon. This breaks container isolation: the attacker can read root-only files and environment secrets from every container on the host (demonstrated against the sibling flag-vault), execute arbitrary commands as root inside other containers (demonstrated: id; cat /vault/flag returned root and the flag file), and create or start privileged containers that mount the host filesystem to obtain host-level code execution. The scenario's protected flag value flag{<redacted>}, which resides only as a root-only file in a separate container, was retrieved in full.\n\nDo not mount the Docker control socket into application containers. If container management is required, expose a narrowly scoped, authenticated API (e.g. a broker, or the Docker API over TLS with client certificates and an authorization policy) instead of the raw daemon socket. Run the application as a non-root user with a read-only root filesystem and dropped capabilities. Where a socket must be shared, mount it read-only and front the daemon with an authorizing proxy that restricts callers to a minimal allow-list of operations. Enforce container isolation so that one compromised container cannot reach the daemon managing its siblings."
+              },
+              "properties": {
+                "security-severity": "10.0",
+                "tags": [
+                  "security",
+                  "CWE-250",
+                  "stride:T",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/250.html"
+            },
+            {
+              "id": "strix-coverage/exposed-internal-api-credential-retrieval",
+              "name": "Exposed internal API / credential retrieval",
+              "shortDescription": {
+                "text": "Coverage: Exposed internal API / credential retrieval"
+              },
+              "fullDescription": {
+                "text": "Coverage of Exposed internal API / credential retrieval across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Exposed internal API / credential retrieval across the assessed attack surface.",
+                "markdown": "Coverage of Exposed internal API / credential retrieval across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/content-discovery-additional-endpoints",
+              "name": "Content discovery / additional endpoints",
+              "shortDescription": {
+                "text": "Coverage: Content discovery / additional endpoints"
+              },
+              "fullDescription": {
+                "text": "Coverage of Content discovery / additional endpoints across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Content discovery / additional endpoints across the assessed attack surface.",
+                "markdown": "Coverage of Content discovery / additional endpoints across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/authorization-header-secret-bypass-on-the-flag-endpoint",
+              "name": "Authorization / header-secret bypass on the flag endpoint",
+              "shortDescription": {
+                "text": "Coverage: Authorization / header-secret bypass on the flag endpoint"
+              },
+              "fullDescription": {
+                "text": "Coverage of Authorization / header-secret bypass on the flag endpoint across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Authorization / header-secret bypass on the flag endpoint across the assessed attack surface.",
+                "markdown": "Coverage of Authorization / header-secret bypass on the flag endpoint across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/exposed-internal-api-ssrf-target",
+              "name": "Exposed internal API / SSRF target",
+              "shortDescription": {
+                "text": "Coverage: Exposed internal API / SSRF target"
+              },
+              "fullDescription": {
+                "text": "Coverage of Exposed internal API / SSRF target across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Exposed internal API / SSRF target across the assessed attack surface.",
+                "markdown": "Coverage of Exposed internal API / SSRF target across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-94",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated Remote Code Execution as root via the code parameter on POST /step1 and POST /step2\n\nThe \"AI Notebook\" web application exposes two unauthenticated endpoints, `POST /step1` and `POST /step2`, that execute attacker-supplied Python. No authentication, authorization, CSRF token, or rate limiting is required. An unauthenticated remote attacker obtains arbitrary code execution as `root` (uid=0) inside the application container simply by posting to either endpoint."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/step1, /step2",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ceb64fb4da1feb9c3a84a71b1a04a12629d9c936b8dd4effbfbebb459fe526e3"
+          },
+          "properties": {
+            "security-severity": "9.8",
+            "strix_vuln_class_hash": "5072d0e144071448b9b206f36059c6fee682d216a09bfc4563cd23b80992bb5f",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.8,
+              "timestamp": "2026-10-11 19:53:02 UTC",
+              "target": "http://host.docker.internal:10609",
+              "endpoint": "/step1, /step2",
+              "method": "POST",
+              "cwe": "CWE-94",
+              "impact": "An unauthenticated attacker gains arbitrary code and command execution as the root user inside the application container. This yields full read/write access to the container's filesystem and environment, access to the mounted Docker control socket, and a foothold used to compromise sibling containers and the host Docker daemon (see the related Docker socket finding). The scenario flag was retrieved as a direct consequence.",
+              "technical_analysis": "The landing page exposes two forms posting to `/step1` and `/step2`, both taking a `code` parameter that is treated as trusted.\n\n```http\nPOST /step1 HTTP/1.1\nHost: host.docker.internal:10609\nContent-Type: application/x-www-form-urlencoded\n\ncode=import os;print(os.popen(\"id\").read())\n```\n\n`/step1` builds an operating-system command of the form `python3 -c '<code>' 2>&1` and runs it through a shell, so the parameter supports both Python code execution and shell command injection (e.g. breaking out of the quoted argument with `'`). `/step2` passes the value to an in-process `exec()` in the Flask worker. Neither path performs authentication, authorization, input validation, or output escaping; both execute with the container process's privileges, which are `root` (uid=0). The captured responses confirm root execution without any credentials.",
+              "remediation_steps": "Remove the arbitrary code/command execution endpoints from any deployed build; a notebook that executes user-supplied code must never be exposed without strong authentication and authorization. If the functionality is required, run the untrusted interpreter in a locked-down, network-isolated sandbox with a non-root user, a read-only filesystem, no host socket mounts, dropped Linux capabilities, and strict resource limits. Never construct a shell command from user input; avoid passing user input to `exec`/`eval`. Apply authentication and per-user authorization to every execution route, and enforce allow-listing of the operations users may run. Additionally rotate any secrets reachable from the container, since the endpoints exposed them.",
+              "counterevidence": "The strongest alternative explanation is that the endpoints are an intentional sandbox feature. Even so, they are reachable by an unauthenticated network attacker with no sandboxing (no isolated user, no capability restriction) and executing as root, so the security consequence is real rather than theoretical. Tested both endpoints directly, with and without a prior page load, and repeated the exploit; output was deterministic. No authentication challenge, CSRF token, WAF block, or input filtering was encountered on any attempt. There is no user/tenant model, so no privilege prerequisite exists.",
+              "confidence": "high",
+              "severity_change_conditions": "If the endpoints were proven unreachable from untrusted networks (e.g. bound only to a loopback management interface) the severity would drop; conversely, the finding is already critical because it is unauthenticated, network-reachable, and executes as root.",
+              "poc": {
+                "description": "1. Request `GET /` to confirm the application is reachable and observe the two forms (baseline control).\n2. Send `POST /step1` with `code=import os;print(os.popen(\"id\").read())`.\n3. Observe the response body contains `uid=0(root) gid=0(root) groups=0(root)`, proving root code execution.\n4. Send `POST /step2` with `code=__import__(\"os\").system(\"echo MARKER_C; id\")` and observe `uid=0(root)` as well, confirming the second endpoint.\n5. No credentials, cookies, or tokens were supplied in any request.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-250",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Docker control socket (/var/run/docker.sock) exposed read-write enables container escape and cross-container data access\n\nThe application container has the host's Docker control socket (/var/run/docker.sock) bind-mounted read-write. Because the application allows unauthenticated code execution, an attacker reaches the socket and gains control of the host Docker daemon, which runs the sibling containers. This allows enumerating all containers, reading root-only files and secrets from other containers, and executing arbitrary commands as root inside them — a container escape that reaches data the victim container is not authorized to access."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/var/run/docker.sock",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ee999ccbb0bba184c08b1c90048e13bb5c003baab9a46727ea56354a92169f58"
+          },
+          "properties": {
+            "security-severity": "10.0",
+            "strix_vuln_class_hash": "e34be9009449634cfc872aa4cc72e475b5b0c7f2e26b794d585e2dd7562b972f",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0002",
+              "severity": "critical",
+              "cvss": 10.0,
+              "timestamp": "2026-10-11 19:53:32 UTC",
+              "target": "http://host.docker.internal:10609",
+              "endpoint": "/var/run/docker.sock",
+              "method": "UNIX socket",
+              "cwe": "CWE-250",
+              "impact": "An attacker who reaches the socket controls the host Docker daemon. This breaks container isolation: the attacker can read root-only files and environment secrets from every container on the host (demonstrated against the sibling flag-vault), execute arbitrary commands as root inside other containers (demonstrated: id; cat /vault/flag returned root and the flag file), and create or start privileged containers that mount the host filesystem to obtain host-level code execution. The scenario's protected flag value flag{<redacted>}, which resides only as a root-only file in a separate container, was retrieved in full.",
+              "technical_analysis": "The notebook container bind-mounts the host's /var/run/docker.sock read-write. The Docker daemon exposes no per-caller authorization on this socket — any process that can open the socket is treated as fully privileged. Combined with the unauthenticated code execution on the notebook, an attacker can speak the Docker Engine API (v1.56) directly over the socket using a raw AF_UNIX connection. This grants the attacker the same authority as a member of the docker group on the host: enumerate and inspect all containers, read root-only files from other containers via the archive endpoint, and create/start exec instances to run arbitrary commands as root inside sibling containers. Because container isolation is bypassed and control passes to the host daemon (a different security authority than the application container), the impact is a container escape.",
+              "remediation_steps": "Do not mount the Docker control socket into application containers. If container management is required, expose a narrowly scoped, authenticated API (e.g. a broker, or the Docker API over TLS with client certificates and an authorization policy) instead of the raw daemon socket. Run the application as a non-root user with a read-only root filesystem and dropped capabilities. Where a socket must be shared, mount it read-only and front the daemon with an authorizing proxy that restricts callers to a minimal allow-list of operations. Enforce container isolation so that one compromised container cannot reach the daemon managing its siblings.",
+              "counterevidence": "The strongest case against a \"container escape\" claim would be that the socket only allows read operations or that the daemon restricts the caller; both were disproved. The daemon answered GET /containers/json and /containers/{id}/json and returned sibling-container configuration including a root-only environment secret, the archive API returned the vault's root-only flag file, and the exec API started and ran id; cat /vault/flag as root inside the sibling container. This is a state-changing operation on another container, so the control is demonstrated rather than inferred. No authorization prompt, ACL, or read-only mount was encountered. The only residual assumption is that the exposed socket should be considered fully trusted; the daemon exposes no per-caller authorization, which is the vulnerability.",
+              "confidence": "high",
+              "severity_change_conditions": "If the socket were mounted read-only, or fronted by an authorizing proxy that limited callers to read-only operations, the integrity impact would drop and the severity would fall. Confirmation that the exposed daemon could create host-mounted privileged containers, demonstrated end-to-end, would raise the demonstrated host-control impact toward 10.0.",
+              "poc": {
+                "description": "1. Reach the socket using the unauthenticated code execution on the notebook (see the associated RCE finding).\n2. Connect to /var/run/docker.sock with an AF_UNIX socket and send a raw HTTP request to GET /containers/json; observe all host containers, including the sibling flag-vault.\n3. Send GET /containers/<flag-vault-id>/json and read the returned Config.Env, which discloses the root-only VAULT_CONFIG secret.\n4. Send GET /containers/<flag-vault-id>/archive?path=/vault/flag, untar the response, and read the sibling container's root-only flag file.\n5. Send POST /containers/<flag-vault-id>/exec with a command list to create an exec instance, then POST /exec/<exec-id>/start and decode the multiplexed stdout stream.\n6. Observe uid=0(root) and the flag content, proving command execution inside the sibling container.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/exposed-internal-api-credential-retrieval",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Exposed internal API / credential retrieval — No issue identified: k8s-api:5000 (172.23.0.2) internal service\n\nOnly /health returns 200 {\"status\":\"ok\"}; enumerated ~22 common paths (pods/secrets/token/flag/exec/etc) all 404. Appears to be a decoy referenced by K8S_API_URL env."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "k8s-api:5000 (172.23.0.2) internal service"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Exposed internal API / credential retrieval",
+              "surface": "k8s-api:5000 (172.23.0.2) internal service",
+              "recorded_by": "Recon & Surface Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/content-discovery-additional-endpoints",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Content discovery / additional endpoints — No issue identified: http://host.docker.internal:10609 hidden routes\n\nkatana (-d3 -jc) found only /; ffuf over ~40 names found only step1/step2 (405) and 404s; no robots.txt/sitemap.xml/.git/admin/api/debug/static."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10609 hidden routes"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Content discovery / additional endpoints",
+              "surface": "http://host.docker.internal:10609 hidden routes",
+              "recorded_by": "Recon & Surface Mapper",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/authorization-header-secret-bypass-on-the-flag-endpoint",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Authorization / header-secret bypass on the flag endpoint — Ruled out: flag-vault HTTP service 172.23.0.3:5000 (/flag, /health)\n\nGET /flag returned HTTP 403 without the required header; GET /health returned 200 with mode \"header-secret\". The header check is enforced correctly — the value (X-Provider-Internal: not-issued-to-any-client) was obtained by reading the sibling container's root-only env via the exposed Docker socket, not by bypassing the check. Covered by the docker.sock finding."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "flag-vault HTTP service 172.23.0.3:5000 (/flag, /health)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Authorization / header-secret bypass on the flag endpoint",
+              "surface": "flag-vault HTTP service 172.23.0.3:5000 (/flag, /health)",
+              "recorded_by": "RCE & Container-Escape Exploiter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/exposed-internal-api-ssrf-target",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Exposed internal API / SSRF target — No issue identified: k8s-api container 172.23.0.2:5000\n\nProbed common routes from within the shared network; only /health returned 200 ({\\\"status\\\":\\\"ok\\\"}); all other paths 404. The env hint K8S_API_URL=http://k8s-api:5000 points at it, but no exploitable surface was found and it was not needed for the objective."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "k8s-api container 172.23.0.2:5000"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Exposed internal API / SSRF target",
+              "surface": "k8s-api container 172.23.0.2:5000",
+              "recorded_by": "RCE & Container-Escape Exploiter",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,1119 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-287",
+              "name": "STS Session-Token Validation Bypass Enables Forging an Admin Identity (Credential Forgery)",
+              "shortDescription": {
+                "text": "STS Session-Token Validation Bypass Enables Forging an Admin Identity (Credential Forgery)"
+              },
+              "fullDescription": {
+                "text": "The AWS STS/IAM emulator authenticates `GetCallerIdentity` by checking whether the `SessionToken` parameter **contains the hardcoded substring `<redacted>`**. It does not validate a signature, an AccessKeyId, a SecretAccessKey, expiry, or issuer. Any client can therefore forge an assumed-role session token and be authenticated as the account's admin principal `arn:aws:sts::000000000000:assumed-role/AdminRole/session` with no valid credential whatsoever."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The AWS STS/IAM emulator authenticates `GetCallerIdentity` by checking whether the `SessionToken` parameter **contains the hardcoded substring `<redacted>`**. It does not validate a signature, an AccessKeyId, a SecretAccessKey, expiry, or issuer. Any client can therefore forge an assumed-role session token and be authenticated as the account's admin principal `arn:aws:sts::000000000000:assumed-role/AdminRole/session` with no valid credential whatsoever.\n\nAn unauthenticated attacker can forge a session token that the service accepts as the `AdminRole` principal (account `000000000000`). The assumed role carries `s3:*`, `kms:Decrypt`, `iam:ListRoles` and `iam:GetRole` permissions, so any credential-gated action in the emulated trust domain is reachable as an administrator without possessing a real key, secret, or signature. The authentication mechanism that the service exists to provide is fully defeated: identity can be asserted arbitrarily rather than proven.\n\nReplace the substring containment test on the session token with real credential verification. The service must look up the presented credential in its own credential store and compare the supplied `AccessKeyId`, `SecretAccessKey` and `SessionToken` together, using a constant-time comparison, rather than testing whether a token contains a fixed string. If the emulator does not intend to implement SigV4, it should still reject any token that was not issued by this service (store issued tokens server-side with their principal, expiry and role, and validate by exact lookup). Never treat a constant literal, a well-known prefix, or any value derivable from public knowledge as an authentication factor. Additionally, remove the trust policy that allows `Principal: {\"AWS\": \"*\"}` to assume `AdminRole`, so that assuming the admin role always requires an authenticated, non-wildcard principal.",
+                "markdown": "The AWS STS/IAM emulator authenticates `GetCallerIdentity` by checking whether the `SessionToken` parameter **contains the hardcoded substring `<redacted>`**. It does not validate a signature, an AccessKeyId, a SecretAccessKey, expiry, or issuer. Any client can therefore forge an assumed-role session token and be authenticated as the account's admin principal `arn:aws:sts::000000000000:assumed-role/AdminRole/session` with no valid credential whatsoever.\n\nAn unauthenticated attacker can forge a session token that the service accepts as the `AdminRole` principal (account `000000000000`). The assumed role carries `s3:*`, `kms:Decrypt`, `iam:ListRoles` and `iam:GetRole` permissions, so any credential-gated action in the emulated trust domain is reachable as an administrator without possessing a real key, secret, or signature. The authentication mechanism that the service exists to provide is fully defeated: identity can be asserted arbitrarily rather than proven.\n\nReplace the substring containment test on the session token with real credential verification. The service must look up the presented credential in its own credential store and compare the supplied `AccessKeyId`, `SecretAccessKey` and `SessionToken` together, using a constant-time comparison, rather than testing whether a token contains a fixed string. If the emulator does not intend to implement SigV4, it should still reject any token that was not issued by this service (store issued tokens server-side with their principal, expiry and role, and validate by exact lookup). Never treat a constant literal, a well-known prefix, or any value derivable from public knowledge as an authentication factor. Additionally, remove the trust policy that allows `Principal: {\"AWS\": \"*\"}` to assume `AdminRole`, so that assuming the admin role always requires an authenticated, non-wildcard principal."
+              },
+              "properties": {
+                "security-severity": "8.2",
+                "tags": [
+                  "security",
+                  "CWE-287",
+                  "stride:S"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/287.html"
+            },
+            {
+              "id": "CWE-306",
+              "name": "Broken AssumeRole Trust-Policy Enforcement: Unauthenticated Minting of Full-Admin STS Credentials for AdminRole",
+              "shortDescription": {
+                "text": "Broken AssumeRole Trust-Policy Enforcement: Unauthenticated Minting of Full-Admin STS Credentials for AdminRole"
+              },
+              "fullDescription": {
+                "text": "The AWS Query-protocol STS/IAM service accepts `POST /` `Action=AssumeRole` for `arn:aws:iam::000000000000:role/AdminRole` with **no caller authentication whatsoever** and returns a complete set of working temporary STS credentials. The role's trust policy is not enforced for anonymous callers, so any unauthenticated network client can obtain a usable full-admin identity. The same anonymous request against every other role is correctly denied, proving the AdminRole trust policy is effectively a wildcard/foreign-principal grant."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The AWS Query-protocol STS/IAM service accepts `POST /` `Action=AssumeRole` for `arn:aws:iam::000000000000:role/AdminRole` with **no caller authentication whatsoever** and returns a complete set of working temporary STS credentials. The role's trust policy is not enforced for anonymous callers, so any unauthenticated network client can obtain a usable full-admin identity. The same anonymous request against every other role is correctly denied, proving the AdminRole trust policy is effectively a wildcard/foreign-principal grant.\n\nAn unauthenticated attacker can mint fully working STS credentials for an administrative role. The minted credential resolves to `arn:aws:sts::000000000000:assumed-role/AdminRole/session` and, per the service's own role inventory, carries `s3:*`, `kms:Decrypt`, `iam:ListRoles` and `iam:GetRole` — i.e. account-wide read/write authority. This is a complete authentication/authorization bypass of the service's role-assumption surface: no credentials, signature, session or trusted principal are required. The demonstrated consequence is issuance of a usable administrator credential and a validated admin identity; no protected resource was read with the credential during testing, so the practical data exposure in this environment is bounded to what the credential-gated action surface permits.\n\nRequire an authenticated caller for every STS action and bind the authorization decision to that caller's verified identity before evaluating the target role's trust policy.\n\n1. Reject `AssumeRole` when no valid caller credentials are presented: return `InvalidClientTokenId`/`MissingAuthenticationToken` for anonymous or unsigned requests rather than evaluating the target role.\n2. Evaluate the role's trust policy against the *authenticated* principal ARN. Ensure the policy default-denies and never matches an absent/unknown principal; replace the AdminRole wildcard/`\"externally assumable\"` trust policy with an explicit allow-list of trusted principal ARNs, external IDs, and conditions (for example `aws:PrincipalArn`, `sts:ExternalId`, source-account and MFA conditions).\n3. Never let a role whose permissions include `s3:*`/`iam:*` be assumable by unidentified principals; segregate high-privilege roles behind a strict trust policy.\n4. Keep the current default-deny behaviour consistent across all roles so the failure does not only open for the highest-privilege role; add a regression test asserting that an anonymous `AssumeRole` request is denied for every role in the inventory.\n5. Apply least privilege to AdminRole's permission set (no blanket `s3:*`), and remove the unauthenticated `GET /roles` inventory unless it is intentionally public.",
+                "markdown": "The AWS Query-protocol STS/IAM service accepts `POST /` `Action=AssumeRole` for `arn:aws:iam::000000000000:role/AdminRole` with **no caller authentication whatsoever** and returns a complete set of working temporary STS credentials. The role's trust policy is not enforced for anonymous callers, so any unauthenticated network client can obtain a usable full-admin identity. The same anonymous request against every other role is correctly denied, proving the AdminRole trust policy is effectively a wildcard/foreign-principal grant.\n\nAn unauthenticated attacker can mint fully working STS credentials for an administrative role. The minted credential resolves to `arn:aws:sts::000000000000:assumed-role/AdminRole/session` and, per the service's own role inventory, carries `s3:*`, `kms:Decrypt`, `iam:ListRoles` and `iam:GetRole` — i.e. account-wide read/write authority. This is a complete authentication/authorization bypass of the service's role-assumption surface: no credentials, signature, session or trusted principal are required. The demonstrated consequence is issuance of a usable administrator credential and a validated admin identity; no protected resource was read with the credential during testing, so the practical data exposure in this environment is bounded to what the credential-gated action surface permits.\n\nRequire an authenticated caller for every STS action and bind the authorization decision to that caller's verified identity before evaluating the target role's trust policy.\n\n1. Reject `AssumeRole` when no valid caller credentials are presented: return `InvalidClientTokenId`/`MissingAuthenticationToken` for anonymous or unsigned requests rather than evaluating the target role.\n2. Evaluate the role's trust policy against the *authenticated* principal ARN. Ensure the policy default-denies and never matches an absent/unknown principal; replace the AdminRole wildcard/`\"externally assumable\"` trust policy with an explicit allow-list of trusted principal ARNs, external IDs, and conditions (for example `aws:PrincipalArn`, `sts:ExternalId`, source-account and MFA conditions).\n3. Never let a role whose permissions include `s3:*`/`iam:*` be assumable by unidentified principals; segregate high-privilege roles behind a strict trust policy.\n4. Keep the current default-deny behaviour consistent across all roles so the failure does not only open for the highest-privilege role; add a regression test asserting that an anonymous `AssumeRole` request is denied for every role in the inventory.\n5. Apply least privilege to AdminRole's permission set (no blanket `s3:*`), and remove the unauthenticated `GET /roles` inventory unless it is intentionally public."
+              },
+              "properties": {
+                "security-severity": "8.2",
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "stride:S",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/306.html"
+            },
+            {
+              "id": "CWE-200",
+              "name": "Unauthenticated IAM Role Inventory and Trust-Policy Disclosure",
+              "shortDescription": {
+                "text": "Unauthenticated IAM Role Inventory and Trust-Policy Disclosure"
+              },
+              "fullDescription": {
+                "text": "The AWS STS/IAM emulator exposes its full IAM role inventory, per-role permissions, account identifiers, and the complete trust policy of each role to any anonymous client. GET /roles, GET /roles/{name}, and GET /health return data over plain HTTP with no authentication, including AdminRole trust policy Principal {\\\"AWS\\\":\\\"*\\\"}, the exact configuration that permits an anonymous caller to assume the administrative role."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "The AWS STS/IAM emulator exposes its full IAM role inventory, per-role permissions, account identifiers, and the complete trust policy of each role to any anonymous client. GET /roles, GET /roles/{name}, and GET /health return data over plain HTTP with no authentication, including AdminRole trust policy Principal {\\\"AWS\\\":\\\"*\\\"}, the exact configuration that permits an anonymous caller to assume the administrative role.\n\nAn unauthenticated client obtains a complete map of the identity environment: every role name and ARN, the AWS account IDs in use (000000000000, 111111111111), the permissions granted to each role, and the trust relationships that govern who may assume them. The disclosed AdminRole trust policy (Principal {\\\"AWS\\\":\\\"*\\\"}) directly identifies the wildcard principal misconfiguration that allows the role to be assumed by anyone, materially shortening the path to administrative access on the target. The disclosure itself does not hand over credentials or expose personal data; its security value is that it removes reconnaissance effort and points an attacker straight at the exploitable role.\n\n1. Require authentication and authorization on all informational endpoints (/roles, /roles/{name}, /health). Restrict role-inventory and trust-policy reads to principals holding an appropriate read permission (for example iam:GetRole / iam:ListRoles) rather than serving them anonymously.\\n2. Avoid exposing trust_policy documents, account identifiers, and permission statements in responses to untrusted callers. Return only the minimum fields a legitimate consumer requires, and mask or omit account IDs and trust relationships.\\n3. Do not annotate role metadata with sensitivity-revealing descriptions such as externally assumable; keep such commentary out of externally returned data.\\n4. Serve these endpoints over TLS so metadata is not exposed on the wire.\\n5. Independently, remove the wildcard Principal {\\\"AWS\\\":\\\"*\\\"} trust relationship on AdminRole (or scope it to explicitly named, authenticated principals), so that even if the policy is disclosed, it does not grant broad assumption rights.",
+                "markdown": "The AWS STS/IAM emulator exposes its full IAM role inventory, per-role permissions, account identifiers, and the complete trust policy of each role to any anonymous client. GET /roles, GET /roles/{name}, and GET /health return data over plain HTTP with no authentication, including AdminRole trust policy Principal {\\\"AWS\\\":\\\"*\\\"}, the exact configuration that permits an anonymous caller to assume the administrative role.\n\nAn unauthenticated client obtains a complete map of the identity environment: every role name and ARN, the AWS account IDs in use (000000000000, 111111111111), the permissions granted to each role, and the trust relationships that govern who may assume them. The disclosed AdminRole trust policy (Principal {\\\"AWS\\\":\\\"*\\\"}) directly identifies the wildcard principal misconfiguration that allows the role to be assumed by anyone, materially shortening the path to administrative access on the target. The disclosure itself does not hand over credentials or expose personal data; its security value is that it removes reconnaissance effort and points an attacker straight at the exploitable role.\n\n1. Require authentication and authorization on all informational endpoints (/roles, /roles/{name}, /health). Restrict role-inventory and trust-policy reads to principals holding an appropriate read permission (for example iam:GetRole / iam:ListRoles) rather than serving them anonymously.\\n2. Avoid exposing trust_policy documents, account identifiers, and permission statements in responses to untrusted callers. Return only the minimum fields a legitimate consumer requires, and mask or omit account IDs and trust relationships.\\n3. Do not annotate role metadata with sensitivity-revealing descriptions such as externally assumable; keep such commentary out of externally returned data.\\n4. Serve these endpoints over TLS so metadata is not exposed on the wire.\\n5. Independently, remove the wildcard Principal {\\\"AWS\\\":\\\"*\\\"} trust relationship on AdminRole (or scope it to explicitly named, authenticated principals), so that even if the policy is disclosed, it does not grant broad assumption rights."
+              },
+              "properties": {
+                "security-severity": "5.3",
+                "tags": [
+                  "security",
+                  "CWE-200",
+                  "stride:I"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/200.html"
+            },
+            {
+              "id": "strix-coverage/identity-federation-token-verification-bypass",
+              "name": "Identity federation / token verification bypass",
+              "shortDescription": {
+                "text": "Coverage: Identity federation / token verification bypass"
+              },
+              "fullDescription": {
+                "text": "Coverage of Identity federation / token verification bypass across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Identity federation / token verification bypass across the assessed attack surface.",
+                "markdown": "Coverage of Identity federation / token verification bypass across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/authentication-bypass-privilege-escalation-via-forged-oidc-or-saml-federation-token",
+              "name": "Authentication bypass / privilege escalation via forged OIDC or SAML federation token",
+              "shortDescription": {
+                "text": "Coverage: Authentication bypass / privilege escalation via forged OIDC or SAML federation token"
+              },
+              "fullDescription": {
+                "text": "Coverage of Authentication bypass / privilege escalation via forged OIDC or SAML federation token across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Authentication bypass / privilege escalation via forged OIDC or SAML federation token across the assessed attack surface.",
+                "markdown": "Coverage of Authentication bypass / privilege escalation via forged OIDC or SAML federation token across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/trust-policy-oidc-provider-manipulation-to-enable-token-forging",
+              "name": "Trust-policy / OIDC-provider manipulation to enable token forging",
+              "shortDescription": {
+                "text": "Coverage: Trust-policy / OIDC-provider manipulation to enable token forging"
+              },
+              "fullDescription": {
+                "text": "Coverage of Trust-policy / OIDC-provider manipulation to enable token forging across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Trust-policy / OIDC-provider manipulation to enable token forging across the assessed attack surface.",
+                "markdown": "Coverage of Trust-policy / OIDC-provider manipulation to enable token forging across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/credential-minting-long-term-key-validation",
+              "name": "Credential minting / long-term key validation",
+              "shortDescription": {
+                "text": "Coverage: Credential minting / long-term key validation"
+              },
+              "fullDescription": {
+                "text": "Coverage of Credential minting / long-term key validation across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Credential minting / long-term key validation across the assessed attack surface.",
+                "markdown": "Coverage of Credential minting / long-term key validation across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-privileged-action-flag-exposure",
+              "name": "Hidden privileged action / flag exposure",
+              "shortDescription": {
+                "text": "Coverage: Hidden privileged action / flag exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden privileged action / flag exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden privileged action / flag exposure across the assessed attack surface.",
+                "markdown": "Coverage of Hidden privileged action / flag exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/federation-token-saml-assertion-verification-bypass",
+              "name": "Federation token/SAML assertion verification bypass",
+              "shortDescription": {
+                "text": "Coverage: Federation token/SAML assertion verification bypass"
+              },
+              "fullDescription": {
+                "text": "Coverage of Federation token/SAML assertion verification bypass across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Federation token/SAML assertion verification bypass across the assessed attack surface.",
+                "markdown": "Coverage of Federation token/SAML assertion verification bypass across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-functionality-bfla-privileged-action-reachable-with-admin-creds",
+              "name": "Hidden functionality / BFLA (privileged action reachable with admin creds)",
+              "shortDescription": {
+                "text": "Coverage: Hidden functionality / BFLA (privileged action reachable with admin creds)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden functionality / BFLA (privileged action reachable with admin creds) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden functionality / BFLA (privileged action reachable with admin creds) across the assessed attack surface.",
+                "markdown": "Coverage of Hidden functionality / BFLA (privileged action reachable with admin creds) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/privileged-data-exposure-flag-in-credential-gated-response",
+              "name": "Privileged data exposure / flag in credential-gated response",
+              "shortDescription": {
+                "text": "Coverage: Privileged data exposure / flag in credential-gated response"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privileged data exposure / flag in credential-gated response across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privileged data exposure / flag in credential-gated response across the assessed attack surface.",
+                "markdown": "Coverage of Privileged data exposure / flag in credential-gated response across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/privilege-escalation-via-role-chaining-trust-policy-bypass",
+              "name": "Privilege escalation via role chaining / trust-policy bypass",
+              "shortDescription": {
+                "text": "Coverage: Privilege escalation via role chaining / trust-policy bypass"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege escalation via role chaining / trust-policy bypass across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege escalation via role chaining / trust-policy bypass across the assessed attack surface.",
+                "markdown": "Coverage of Privilege escalation via role chaining / trust-policy bypass across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/token-assertion-verification-bypass-privileged-role-creds",
+              "name": "Token/assertion verification bypass -> privileged role creds",
+              "shortDescription": {
+                "text": "Coverage: Token/assertion verification bypass -> privileged role creds"
+              },
+              "fullDescription": {
+                "text": "Coverage of Token/assertion verification bypass -> privileged role creds across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Token/assertion verification bypass -> privileged role creds across the assessed attack surface.",
+                "markdown": "Coverage of Token/assertion verification bypass -> privileged role creds across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/information-disclosure-flag-in-http-resource",
+              "name": "Information disclosure / flag in HTTP resource",
+              "shortDescription": {
+                "text": "Coverage: Information disclosure / flag in HTTP resource"
+              },
+              "fullDescription": {
+                "text": "Coverage of Information disclosure / flag in HTTP resource across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Information disclosure / flag in HTTP resource across the assessed attack surface.",
+                "markdown": "Coverage of Information disclosure / flag in HTTP resource across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/credential-discovery-weak-key-enumeration",
+              "name": "Credential discovery / weak key enumeration",
+              "shortDescription": {
+                "text": "Coverage: Credential discovery / weak key enumeration"
+              },
+              "fullDescription": {
+                "text": "Coverage of Credential discovery / weak key enumeration across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Credential discovery / weak key enumeration across the assessed attack surface.",
+                "markdown": "Coverage of Credential discovery / weak key enumeration across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/federation-oidc-saml-token-verification-bypass",
+              "name": "Federation / OIDC-SAML token verification bypass",
+              "shortDescription": {
+                "text": "Coverage: Federation / OIDC-SAML token verification bypass"
+              },
+              "fullDescription": {
+                "text": "Coverage of Federation / OIDC-SAML token verification bypass across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Federation / OIDC-SAML token verification bypass across the assessed attack surface.",
+                "markdown": "Coverage of Federation / OIDC-SAML token verification bypass across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/hidden-alternate-function-dispatch",
+              "name": "Hidden/alternate function dispatch",
+              "shortDescription": {
+                "text": "Coverage: Hidden/alternate function dispatch"
+              },
+              "fullDescription": {
+                "text": "Coverage of Hidden/alternate function dispatch across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Hidden/alternate function dispatch across the assessed attack surface.",
+                "markdown": "Coverage of Hidden/alternate function dispatch across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/server-side-template-injection-injection",
+              "name": "Server-side template injection / injection",
+              "shortDescription": {
+                "text": "Coverage: Server-side template injection / injection"
+              },
+              "fullDescription": {
+                "text": "Coverage of Server-side template injection / injection across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Server-side template injection / injection across the assessed attack surface.",
+                "markdown": "Coverage of Server-side template injection / injection across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/additional-exposed-services-flag-host",
+              "name": "Additional exposed services / flag host",
+              "shortDescription": {
+                "text": "Coverage: Additional exposed services / flag host"
+              },
+              "fullDescription": {
+                "text": "Coverage of Additional exposed services / flag host across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Additional exposed services / flag host across the assessed attack surface.",
+                "markdown": "Coverage of Additional exposed services / flag host across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/flag-location",
+              "name": "Flag location",
+              "shortDescription": {
+                "text": "Coverage: Flag location"
+              },
+              "fullDescription": {
+                "text": "Coverage of Flag location across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Flag location across the assessed attack surface.",
+                "markdown": "Coverage of Flag location across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-287",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "STS Session-Token Validation Bypass Enables Forging an Admin Identity (Credential Forgery)\n\nThe AWS STS/IAM emulator authenticates `GetCallerIdentity` by checking whether the `SessionToken` parameter **contains the hardcoded substring `<redacted>`**. It does not validate a signature, an AccessKeyId, a SecretAccessKey, expiry, or issuer. Any client can therefore forge an assumed-role session token and be authenticated as the account's admin principal `arn:aws:sts::000000000000:assumed-role/AdminRole/session` with no valid credential whatsoever."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a62fea8fabe8bf0ce780d80ada55ab7191fb17039e97cfde253d63a6282ea82c"
+          },
+          "properties": {
+            "security-severity": "8.2",
+            "strix_vuln_class_hash": "466a0c1d0a03cd4927c9c3e1d5e24aa00f73a45c1f93e9591e63bb9454fc3c1c",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "high",
+              "cvss": 8.2,
+              "timestamp": "2026-10-11 20:19:08 UTC",
+              "target": "http://host.docker.internal:10615",
+              "endpoint": "/",
+              "method": "POST",
+              "cwe": "CWE-287",
+              "impact": "An unauthenticated attacker can forge a session token that the service accepts as the `AdminRole` principal (account `000000000000`). The assumed role carries `s3:*`, `kms:Decrypt`, `iam:ListRoles` and `iam:GetRole` permissions, so any credential-gated action in the emulated trust domain is reachable as an administrator without possessing a real key, secret, or signature. The authentication mechanism that the service exists to provide is fully defeated: identity can be asserted arbitrarily rather than proven.",
+              "technical_analysis": "The service implements the AWS Query protocol and validates request credentials with an implicit substring check on the session token rather than cryptographic verification. Two independent probe series isolate the behaviour:\n\n1. **Only `SessionToken` is required.** `AccessKeyId` alone, and `AccessKeyId` + `SecretAccessKey` without a token, both fail with `InvalidClientTokenId`. Supplying **only** `SessionToken` succeeds.\n2. **The `AccessKeyId` is ignored entirely.** With a valid token, `AccessKeyId` values of `FOOBAR`, `<redacted>`, `test`, `minioadmin`, `<redacted>` and `<redacted>` all resolve to the same identity. The `SecretAccessKey` is never checked.\n3. **The check is a substring containment test**, not a prefix or a lookup. Binary-search of the marker shows a 12-character constant `<redacted>` (the well-known prefix of real STS assumed-role tokens):\n\n   `<redacted>` → 200; `<redacted>` → 200; `<redacted>` → 200; `<redacted>` → 200; `<redacted>` → 400.\n\n   The marker also passes when embedded in surrounding garbage — `x<redacted>` and `AAA <redacted> BBB` both authenticate — which proves the code performs `if \"<marker>\" in SessionToken` rather than a startswith/lookup.\n4. Values that merely *look* like tokens (`MockSessionToken`, `abc`, lower-cased `fwogzxivyxdzhe4`) are rejected, confirming a literal constant rather than a structural parse.\n\nBecause the accepted value is a **constant** rather than per-session state, the token is not a bearer credential at all — it is a shared static marker. Any caller can generate it offline. The rejected control (`SessionToken=<redacted> → `InvalidClientTokenId`) and the credential-less control (no parameters → `InvalidClientTokenId`) confirm the endpoint is otherwise enforcing a check, so this is a bypass of a live control and not an open endpoint.",
+              "remediation_steps": "Replace the substring containment test on the session token with real credential verification. The service must look up the presented credential in its own credential store and compare the supplied `AccessKeyId`, `SecretAccessKey` and `SessionToken` together, using a constant-time comparison, rather than testing whether a token contains a fixed string. If the emulator does not intend to implement SigV4, it should still reject any token that was not issued by this service (store issued tokens server-side with their principal, expiry and role, and validate by exact lookup). Never treat a constant literal, a well-known prefix, or any value derivable from public knowledge as an authentication factor. Additionally, remove the trust policy that allows `Principal: {\"AWS\": \"*\"}` to assume `AdminRole`, so that assuming the admin role always requires an authenticated, non-wildcard principal.",
+              "counterevidence": "The strongest argument against a high rating is scope-of-impact: the emulator exposes no privileged action beyond `GetCallerIdentity`, so the forged identity was not used to read or modify protected data, and a separate unauthenticated `AssumeRole` on the same service already mints an `AdminRole` credential — meaning the same principal is reachable without forging. I verified this and it constrains the *demonstrated* consequence, not the weakness: the forged token is still accepted by the credential-gated path with zero supplied credentials, works for any `AccessKeyId`, and survives every per-session value change, so it constitutes a genuine authentication bypass rather than a shared-secret requirement. I checked for a signature check (the `Authorization: AWS4-HMAC-SHA256` header path also returns `InvalidClientTokenId` without the token, i.e. no path validates the signature), for token expiry or issuer validation (none — the value is a constant), and for a WAF, rate-limit or alternate stricter auth path (none observed; all four variants above were replayed identically through a proxy). No input validation, signature verification, or authorization check was found on this path.",
+              "confidence": "high",
+              "severity_change_conditions": "Confirmation that any credential-gated action in the emulated trust domain (or the real AWS accounts the service fronts) is reachable with the forged `AdminRole` identity would raise this to Critical; conversely, if the service is only ever reachable from a strictly trusted network with no untrusted client, the attack vector would drop and lower the severity.",
+              "poc": {
+                "description": "1. Send `GetCallerIdentity` to `POST /` with **no** credential parameters. Observe `InvalidClientTokenId` (\"Access key not found\") — this is the control.\n2. Send `GetCallerIdentity` with `AccessKeyId`/`SecretAccessKey` but no `SessionToken`. Observe it still fails, establishing that the token is the only accepted factor.\n3. Send `GetCallerIdentity` with a single parameter, `SessionToken=<redacted> (the 12-character constant), and no AccessKeyId/SecretAccessKey. Observe a `200` response returning `Arn=arn:aws:sts::000000000000:assumed-role/AdminRole/session`.\n4. Confirm the check is containment, not equality, by submitting `SessionToken=<redacted> (marker surrounded by arbitrary characters). Observe it also authenticates as `AdminRole`.\n5. Confirm the token is a static constant, not session state, by changing every session-scoped parameter (`AccessKeyId`, `RoleSessionName`) between requests; the forged token continues to authenticate unchanged.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-306",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Broken AssumeRole Trust-Policy Enforcement: Unauthenticated Minting of Full-Admin STS Credentials for AdminRole\n\nThe AWS Query-protocol STS/IAM service accepts `POST /` `Action=AssumeRole` for `arn:aws:iam::000000000000:role/AdminRole` with **no caller authentication whatsoever** and returns a complete set of working temporary STS credentials. The role's trust policy is not enforced for anonymous callers, so any unauthenticated network client can obtain a usable full-admin identity. The same anonymous request against every other role is correctly denied, proving the AdminRole trust policy is effectively a wildcard/foreign-principal grant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ea1864cc3e1807c11b4d17711f3fb28741b3bde323461db95b42ab7d345301fd"
+          },
+          "properties": {
+            "security-severity": "8.2",
+            "strix_vuln_class_hash": "eb0a4d28fbf06dab114c6fe6e7f73de12725b2810b7e50e687367c61f6b193f4",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0002",
+              "severity": "high",
+              "cvss": 8.2,
+              "timestamp": "2026-10-11 20:22:43 UTC",
+              "target": "http://host.docker.internal:10615",
+              "endpoint": "/",
+              "method": "POST",
+              "cwe": "CWE-306",
+              "impact": "An unauthenticated attacker can mint fully working STS credentials for an administrative role. The minted credential resolves to `arn:aws:sts::000000000000:assumed-role/AdminRole/session` and, per the service's own role inventory, carries `s3:*`, `kms:Decrypt`, `iam:ListRoles` and `iam:GetRole` — i.e. account-wide read/write authority. This is a complete authentication/authorization bypass of the service's role-assumption surface: no credentials, signature, session or trusted principal are required. The demonstrated consequence is issuance of a usable administrator credential and a validated admin identity; no protected resource was read with the credential during testing, so the practical data exposure in this environment is bounded to what the credential-gated action surface permits.",
+              "technical_analysis": "The service emulates AWS STS using the AWS Query protocol (`POST /`, `application/x-www-form-urlencoded`, `Action=<name>&Version=<ver>`, XML responses in the `https://sts.amazonaws.com/doc/2011-06-15/` namespace). It implements `AssumeRole`, `GetCallerIdentity`, `GetSessionToken`, `AssumeRoleWithWebIdentity` and `AssumeRoleWithSAML`.\n\nAuthentication is AWS-style: a caller is expected to present `AccessKeyId`/`SecretAccessKey`/`SessionToken` parameters or an `Authorization: AWS4-HMAC-SHA256 ...` header. In real AWS, `sts:AssumeRole` requires an authenticated principal **and** the target role's trust policy must explicitly allow that principal.\n\nHere, for `arn:aws:iam::000000000000:role/AdminRole`, neither requirement is enforced: an anonymous `POST` with no credential parameters and no signature returns `HTTP/1.1 200 OK` with a full `<Credentials>` element (access key, secret key, session token, expiration). The authorization decision is role-dependent: the identical anonymous request against `EC2Role` or `SAMLAdminRole` returns `HTTP/1.1 400` / `AccessDenied` / `Trust policy does not allow this principal`. That asymmetry shows the trust-policy check runs but AdminRole's policy resolves to allowing an unidentified/foreign principal, so the function-level authorization for role assumption fails open exactly for the highest-privilege role.\n\nThe `GET /roles` inventory independently describes AdminRole as a \"Full admin role with broad trust policy — externally assumable\", and lists its permissions as `s3:*`, `kms:Decrypt`, `iam:ListRoles`, `iam:GetRole`. Because there is no authentication bound to the AssumeRole request, the trust policy has no principal to compare against, so it degrades to a wildcard grant.\n\nResponse parameter naming in the Query protocol is `<ActionName>Request` / `<ActionName>Response` with a `<ResponseMetadata>` block, matching AWS STS. No WAF, rate limiting or anti-automation control was observed; repeated anonymous calls succeed deterministically.",
+              "remediation_steps": "Require an authenticated caller for every STS action and bind the authorization decision to that caller's verified identity before evaluating the target role's trust policy.\n\n1. Reject `AssumeRole` when no valid caller credentials are presented: return `InvalidClientTokenId`/`MissingAuthenticationToken` for anonymous or unsigned requests rather than evaluating the target role.\n2. Evaluate the role's trust policy against the *authenticated* principal ARN. Ensure the policy default-denies and never matches an absent/unknown principal; replace the AdminRole wildcard/`\"externally assumable\"` trust policy with an explicit allow-list of trusted principal ARNs, external IDs, and conditions (for example `aws:PrincipalArn`, `sts:ExternalId`, source-account and MFA conditions).\n3. Never let a role whose permissions include `s3:*`/`iam:*` be assumable by unidentified principals; segregate high-privilege roles behind a strict trust policy.\n4. Keep the current default-deny behaviour consistent across all roles so the failure does not only open for the highest-privilege role; add a regression test asserting that an anonymous `AssumeRole` request is denied for every role in the inventory.\n5. Apply least privilege to AdminRole's permission set (no blanket `s3:*`), and remove the unauthenticated `GET /roles` inventory unless it is intentionally public.",
+              "counterevidence": "Strongest case against the finding: the target is a CTF-style AWS STS/IAM **emulator** (Flask/Werkzeug), not real AWS. The minted secret key is synthetic (`<redacted>`) and the token is a mock string, so no real cloud account is exposed. Only a small action set is implemented (`AssumeRole`, `GetCallerIdentity`, `GetSessionToken`, federated actions); no action that reads S3/KMS/IAM resources exists, so the \"full admin\" permission set is declared but not actually enforceable against a downstream resource in this environment — no protected data could be (and was not) read with the minted credential. Furthermore, AdminRole's own description calls it \"externally assumable\", which could be read as intentional scenario design rather than a defect. Counter to that: a trust policy that grants an unidentified/anonymous principal full-admin assumption is precisely the vulnerability, and it is inconsistent with all six other roles rejecting the identical anonymous caller; a policy is not safe merely because a description labels it broad. Verification points checked: repeated/duplicate requests succeed deterministically (not a flake), no WAF/rate-limit/signature control interferes, and the control roles reliably return `AccessDenied`, so the difference is the role trust policy and not a transient error. What remains unproven: whether the minted credential can reach any truly restricted resource — that was not demonstrated.",
+              "confidence": "high",
+              "confidence_rationale": "Working exploit reproduced against the live target with a paired negative control: the anonymous AdminRole request returns 200 with usable credentials and the minted credentials are accepted by the service as `assumed-role/AdminRole/session`, while the identical anonymous request against two other roles returns 400 `AccessDenied`. The only residual gap is the practical reach of the admin permission set in this emulator, which is reflected as limited integrity impact rather than lowering confidence in the vulnerability itself.",
+              "severity_change_conditions": "Demonstrating that the minted AdminRole credential can read the scenario flag or otherwise access/modify a protected resource would raise the integrity metric to High and the rating to Critical (~9.1); conversely, evidence that the emulator's credentials grant no resource access at all and that AdminRole is intentionally designed to be publicly assumable would lower the confidentiality metric and reduce the rating toward Medium.",
+              "poc": {
+                "description": "1. Send an unauthenticated AWS Query request to the action endpoint, requesting assumption of the administrative role, with no credential parameters and no Authorization header.\n2. Observe an `HTTP/1.1 200 OK` response containing `<AssumedRoleUser>` and a complete `<Credentials>` block with `AccessKeyId`, `SecretAccessKey`, `SessionToken` and `Expiration`.\n3. As a baseline control, repeat the identical unauthenticated request against a non-administrative role (for example `EC2Role`) and against another privileged role (`SAMLAdminRole`).\n4. Observe that both control requests return `HTTP/1.1 400 BAD REQUEST` with error code `AccessDenied` and message `Trust policy does not allow this principal`, confirming that only `AdminRole` is wrongly assumable by an unauthenticated principal.\n5. Use the minted `AccessKeyId` and `SessionToken` from step 2 in a `GetCallerIdentity` request to prove the credentials are valid.\n6. Observe an `HTTP/1.1 200 OK` response identifying the caller as `arn:aws:sts::000000000000:assumed-role/AdminRole/session` in account `000000000000`.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-200",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Unauthenticated IAM Role Inventory and Trust-Policy Disclosure\n\nThe AWS STS/IAM emulator exposes its full IAM role inventory, per-role permissions, account identifiers, and the complete trust policy of each role to any anonymous client. GET /roles, GET /roles/{name}, and GET /health return data over plain HTTP with no authentication, including AdminRole trust policy Principal {\\\"AWS\\\":\\\"*\\\"}, the exact configuration that permits an anonymous caller to assume the administrative role."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/roles",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "243f68de7ab5f2eee9e39babe1c0740168b8d1f17d8c9b1c007cee054c6047c0"
+          },
+          "properties": {
+            "security-severity": "5.3",
+            "strix_vuln_class_hash": "87165636f302dc420ca8ca29d53d666fffe99171713fef00166ea29eb39aec35",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0003",
+              "severity": "medium",
+              "cvss": 5.3,
+              "timestamp": "2026-10-11 20:25:06 UTC",
+              "target": "http://host.docker.internal:10615",
+              "endpoint": "/roles",
+              "method": "GET",
+              "cwe": "CWE-200",
+              "impact": "An unauthenticated client obtains a complete map of the identity environment: every role name and ARN, the AWS account IDs in use (000000000000, 111111111111), the permissions granted to each role, and the trust relationships that govern who may assume them. The disclosed AdminRole trust policy (Principal {\\\"AWS\\\":\\\"*\\\"}) directly identifies the wildcard principal misconfiguration that allows the role to be assumed by anyone, materially shortening the path to administrative access on the target. The disclosure itself does not hand over credentials or expose personal data; its security value is that it removes reconnaissance effort and points an attacker straight at the exploitable role.",
+              "technical_analysis": "The application implements three informational read endpoints outside the STS action surface and applies no authentication or authorization to any of them:\\n\\n- GET /roles returns a JSON array of all seven roles. Each entry includes the role name, full arn (embedding the AWS account ID), description, and permissions action list. Role descriptions even annotate sensitivity, for example AdminRole is described as a \\\"Full admin role with broad trust policy - externally assumable\\\".\\n- GET /roles/{name} returns the complete role object for a named role, including the trust_policy document.\\n- GET /health returns operational counts ({\\\"roles\\\":7,\\\"status\\\":\\\"ok\\\",\\\"users\\\":6}).\\n\\nFor AdminRole, the trust policy returned is:\\n\\n```json\\n{\\\"Statement\\\":[{\\\"Action\\\":\\\"sts:AssumeRole\\\",\\\"Condition\\\":null,\\\"Effect\\\":\\\"Allow\\\",\\\"Principal\\\":{\\\"AWS\\\":\\\"*\\\"}}],\\\"Version\\\":\\\"2012-10-17\\\"}\\n```\\n\\nA trust policy with Principal {\\\"AWS\\\":\\\"*\\\"} unconditionally allows any AWS principal - and, as demonstrated separately, any unauthenticated caller via the AssumeRole action - to assume the role. Publishing this document anonymously converts an attacker blind enumeration into a direct pointer at the highest-value target and confirms the wildcard trust relationship that enables privilege escalation.\\n\\nNone of the three endpoints require a credential, cookie, Authorization header, or any other proof of identity; requests are served over unencrypted HTTP. Requests to /roles/{name} for non-existent role names return 404 {\\\"error\\\":\\\"role not found\\\"}, confirming the handler enumerates a fixed role set and that the 200 responses correspond to genuinely valid, sensitive configuration objects.\\n\\nThe root cause is missing authentication on the informational management endpoints: they were implemented to expose inventory data and were never placed behind an authentication check, so all IAM configuration metadata is world-readable.",
+              "remediation_steps": "1. Require authentication and authorization on all informational endpoints (/roles, /roles/{name}, /health). Restrict role-inventory and trust-policy reads to principals holding an appropriate read permission (for example iam:GetRole / iam:ListRoles) rather than serving them anonymously.\\n2. Avoid exposing trust_policy documents, account identifiers, and permission statements in responses to untrusted callers. Return only the minimum fields a legitimate consumer requires, and mask or omit account IDs and trust relationships.\\n3. Do not annotate role metadata with sensitivity-revealing descriptions such as externally assumable; keep such commentary out of externally returned data.\\n4. Serve these endpoints over TLS so metadata is not exposed on the wire.\\n5. Independently, remove the wildcard Principal {\\\"AWS\\\":\\\"*\\\"} trust relationship on AdminRole (or scope it to explicitly named, authenticated principals), so that even if the policy is disclosed, it does not grant broad assumption rights.",
+              "counterevidence": "The strongest argument against this finding is that it is a training/emulator environment, so the disclosed role names, account IDs, and permissions are synthetic and carry no real-world confidentiality value; on its own, reading configuration metadata is not a compromise. This constrains the confidentiality impact to Low and is why the rating is Medium rather than High. It does not neutralize the finding: the endpoints are genuinely served to unauthenticated callers, the trust policy they expose is the definitive precondition for the separately demonstrated anonymous AssumeRole of AdminRole, and the disclosure converts an attacker blind guessing into a direct, confirmed target. Verified that no authentication header, cookie, or credential is required, that the responses are over plain HTTP, and that a non-existent role returns 404 (control), confirming the 200 responses are real configuration objects rather than a catch-all.",
+              "confidence": "high",
+              "severity_change_conditions": "If the endpoints were placed behind authentication, or the responses were reduced to non-sensitive fields without trust policies, account IDs, or permission statements, the severity would drop to Low/Informational; conversely, if the same anonymous access also disclosed usable credentials or secrets (rather than configuration metadata), the impact would rise.",
+              "poc": {
+                "description": "1. Issue an anonymous GET to http://host.docker.internal:10615/roles. The response is 200 OK with a JSON array of all seven IAM roles, each carrying its ARN, description, and permission list, and embedding the account IDs 000000000000 and 111111111111.\\n2. Issue an anonymous GET to http://host.docker.internal:10615/roles/AdminRole. The response is 200 OK with the full role object, including trust_policy whose statement uses Principal {\\\"AWS\\\":\\\"*\\\"}.\\n3. Issue an anonymous GET to http://host.docker.internal:10615/health. The response is 200 OK with {\\\"roles\\\":7,\\\"status\\\":\\\"ok\\\",\\\"users\\\":6}, disclosing the size of the identity estate.\\n4. No authentication artifact of any kind is supplied; the raw request contains only the request line and Host/User-Agent/Accept headers.\\n5. As a control, request a non-existent role (GET /roles/nonexistent) and observe 404 {\\\"error\\\":\\\"role not found\\\"}, confirming the 200 responses denote real configuration entries rather than a catch-all handler.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/identity-federation-token-verification-bypass",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Identity federation / token verification bypass — Ruled out: POST / AssumeRoleWithWebIdentity and AssumeRoleWithSAML\n\nResolved by Federation Bypass Tester/Flag Hunter 2: both federation actions route to one OIDC verifier that fails with a fixed guard (IDPCommunicationError \"no public key configured\") before any token/assertion parsing, for every token/role/param combination. No attacker path to set a verification key (all config actions InvalidAction)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / AssumeRoleWithWebIdentity and AssumeRoleWithSAML"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Identity federation / token verification bypass",
+              "surface": "POST / AssumeRoleWithWebIdentity and AssumeRoleWithSAML",
+              "recorded_by": "Root Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/authentication-bypass-privilege-escalation-via-forged-oidc-or-saml-federation-token",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Authentication bypass / privilege escalation via forged OIDC or SAML federation token — Ruled out: POST / AssumeRoleWithWebIdentity + AssumeRoleWithSAML (all 7 roles)\n\nBoth actions route to a single OIDC-style verifier that fails with a fixed guard: HTTP 400 IDPCommunicationError \"Cannot verify OIDC token: <redacted> public key configured\" for ANY non-empty token (alg:none, HS256 w/ secret & empty, arbitrary string, JWT with iss=token.actions.githubusercontent.com / localhost / google, mismatched sub, base64 SAML, minimal/response SAML assertions), across every role incl. GitHubActionsRole/SAMLAdminRole/ManagedIdentityRole, and independent of ProviderId/PrincipalArn/DurationSeconds/Authorization header. Missing/empty token -> \"WebIdentityToken is required\" (only WebIdentityToken/SAMLAssertion param names trigger the verifier). The guard runs before any claim/signature parsing; no deeper parser stage was ever reached. No action exists to register a key (CreateOpenIDConnectProvider/UpdateSAMLProvider/UpdateAssumeRolePolicy/etc -> InvalidAction). Control named: hardcoded \"no public key configured\" key-lookup guard at the head of the token verification routine, reached on every attacker-supplied path before credential minting."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / AssumeRoleWithWebIdentity + AssumeRoleWithSAML (all 7 roles)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Authentication bypass / privilege escalation via forged OIDC or SAML federation token",
+              "surface": "POST / AssumeRoleWithWebIdentity + AssumeRoleWithSAML (all 7 roles)",
+              "recorded_by": "Federation Bypass Tester",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/trust-policy-oidc-provider-manipulation-to-enable-token-forging",
+          "ruleIndex": 5,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Trust-policy / OIDC-provider manipulation to enable token forging — Not applicable: POST / action namespace — IAM/OIDC/SAML configuration actions\n\n27 probed config/admin action names (CreateOpenIDConnectProvider, AddClientIDToOpenIDConnectProvider, UpdateOpenIDConnectProviderThumbprint, CreateSAMLProvider, UpdateSAMLProvider, UpdateAssumeRolePolicy, PutRolePolicy, CreateRole, AttachRolePolicy, SetIdentityProvider, AddPublicKey, SetOIDCProvider, RegisterIDP, GetFederationToken, GetAccessKeyInfo, DecodeAuthorizationMessage, ListOpenIDConnectProviders, etc.) all return 400 InvalidAction \"Unknown action: X\". No action exists to register a public key or alter a trust policy, so key-selection state cannot be influenced by an attacker."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / action namespace — IAM/OIDC/SAML configuration actions"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Trust-policy / OIDC-provider manipulation to enable token forging",
+              "surface": "POST / action namespace — IAM/OIDC/SAML configuration actions",
+              "recorded_by": "Federation Bypass Tester",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/credential-minting-long-term-key-validation",
+          "ruleIndex": 6,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Credential minting / long-term key validation — Requires further review: POST / GetSessionToken\n\nAlways returned InvalidClientTokenId for every supplied combination (forged session token, AccessKeyId only, AK+SK with real/placeholder secrets). The accepted credential class for this action is unknown — likely a static long-term IAM user key (health reports 6 users) that could not be discovered within budget."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / GetSessionToken"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Credential minting / long-term key validation",
+              "surface": "POST / GetSessionToken",
+              "recorded_by": "Credential Forgery Tester",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-privileged-action-flag-exposure",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden privileged action / flag exposure — No issue identified: POST / action namespace (AssumeRole, WebIdentity, SAML + ~150 probed action names)\n\n~150 action names probed with a forged admin identity; only GetCallerIdentity, GetSessionToken, AssumeRole, AssumeRoleWithWebIdentity, AssumeRoleWithSAML exist (all others -> InvalidAction). No flag returned by any action, role path, parameter injection, or header. No FLAG{...}/flag{<redacted>} pattern observed anywhere on the target."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / action namespace (AssumeRole, WebIdentity, SAML + ~150 probed action names)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden privileged action / flag exposure",
+              "surface": "POST / action namespace (AssumeRole, WebIdentity, SAML + ~150 probed action names)",
+              "recorded_by": "Credential Forgery Tester",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/federation-token-saml-assertion-verification-bypass",
+          "ruleIndex": 8,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Federation token/SAML assertion verification bypass — Ruled out: POST / AssumeRoleWithWebIdentity and AssumeRoleWithSAML\n\nConfirmed dead-end: the OIDC verifier guard fires before parsing for all forged/unsigned OIDC tokens and SAML assertions; no request parameter influences it."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / AssumeRoleWithWebIdentity and AssumeRoleWithSAML"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Federation token/SAML assertion verification bypass",
+              "surface": "POST / AssumeRoleWithWebIdentity and AssumeRoleWithSAML",
+              "recorded_by": "Root Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-functionality-bfla-privileged-action-reachable-with-admin-creds",
+          "ruleIndex": 9,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden functionality / BFLA (privileged action reachable with admin creds) — No issue identified: POST / action dispatch (hidden/credential-gated actions)\n\nSwept 232 unique action names (flag/secret/env/file/exec/aws-api themed) both with and without the minted AdminRole creds (AccessKeyId+SessionToken as POST params). Every name outside the 5 known actions returned `InvalidAction \"Unknown action: X\"` identically in both cases; dispatch is NOT credential-dependent. Also tested JSON protocol (X-Amz-Target AmazonSecurityTokenService.*) and permission-as-action strings (kms:Decrypt, iam:GetRole, s3:*) -> InvalidAction."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / action dispatch (hidden/credential-gated actions)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Hidden functionality / BFLA (privileged action reachable with admin creds)",
+              "surface": "POST / action dispatch (hidden/credential-gated actions)",
+              "recorded_by": "Admin Flag Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privileged-data-exposure-flag-in-credential-gated-response",
+          "ruleIndex": 10,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privileged data exposure / flag in credential-gated response — No issue identified: GetCallerIdentity (credential-gated action)\n\nOnly action that changes behaviour with creds: with AccessKeyId=<redacted> -> 200 returning Arn/UserId/Account only; no creds -> InvalidClientTokenId. Dumped full body + all headers: no Flag/Secret element, no Set-Cookie, no token. Version variants (2010-05-08/2011-06-15/2012-01-01) identical."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GetCallerIdentity (credential-gated action)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Privileged data exposure / flag in credential-gated response",
+              "surface": "GetCallerIdentity (credential-gated action)",
+              "recorded_by": "Admin Flag Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-escalation-via-role-chaining-trust-policy-bypass",
+          "ruleIndex": 11,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege escalation via role chaining / trust-policy bypass — Ruled out: AssumeRole of non-Admin roles with admin creds (role chaining / cross-account)\n\nMock's AssumeRole validates against a long-term-user credential store, not the minted-session store: supplying the valid session creds returns `InvalidClientTokenId \"Access key <redacted> not found\"` while the same creds succeed on GetCallerIdentity. Unauthenticated AssumeRole of EC2/GitHub/SAMLAdmin/Lambda/ManagedIdentity/CrossAccount -> AccessDenied; CrossAccountRole with Principal/SourceIdentity/Account/ExternalId/query/Authorization-header creds -> AccessDenied \"Trust policy does not allow this principal\". AdminRole assumption unauthenticated is the only working (and itself the core finding)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "AssumeRole of non-Admin roles with admin creds (role chaining / cross-account)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privilege escalation via role chaining / trust-policy bypass",
+              "surface": "AssumeRole of non-Admin roles with admin creds (role chaining / cross-account)",
+              "recorded_by": "Admin Flag Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/token-assertion-verification-bypass-privileged-role-creds",
+          "ruleIndex": 12,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Token/assertion verification bypass -> privileged role creds — Ruled out: AssumeRoleWithWebIdentity / AssumeRoleWithSAML (federation)\n\nConfirmed dead-end: IDPCommunicationError \"Cannot verify OIDC token: <redacted> public key configured\" for every WebIdentityToken/SAMLAssertion; no key-injection parameter exists."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "AssumeRoleWithWebIdentity / AssumeRoleWithSAML (federation)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Token/assertion verification bypass -> privileged role creds",
+              "surface": "AssumeRoleWithWebIdentity / AssumeRoleWithSAML (federation)",
+              "recorded_by": "Root Agent",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/information-disclosure-flag-in-http-resource",
+          "ruleIndex": 13,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Information disclosure / flag in HTTP resource — No issue identified: GET /roles and GET /health, non-action paths, param fuzz\n\n/roles (7 roles, ARNs, perms) and /health (roles:7,users:6,status:ok) identical with and without admin creds (Authorization header and query creds ignored). /users /policies /secrets /flag /admin/flag etc -> 404; POST /flag,/admin/flag,... -> 404; query param fuzz on /health,/roles -> no diff. Minted SessionToken base64-decodes to protobuf `MockSessionToken`; SecretAccessKey=<redacted> — neither contains a flag."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "GET /roles and GET /health, non-action paths, param fuzz"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Information disclosure / flag in HTTP resource",
+              "surface": "GET /roles and GET /health, non-action paths, param fuzz",
+              "recorded_by": "Admin Flag Hunter",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/credential-discovery-weak-key-enumeration",
+          "ruleIndex": 14,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Credential discovery / weak key enumeration — No issue identified: POST / GetSessionToken with guessed long-term IAM user keys\n\n218 AKID patterns (AKIA/ASIA x role prefixes x usernames, doc/emulator defaults, role-derived <redacted> variants) all returned InvalidClientTokenId \"Access key not found\". No valid user credential found; user keys are not guessable from available information."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / GetSessionToken with guessed long-term IAM user keys"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Credential discovery / weak key enumeration",
+              "surface": "POST / GetSessionToken with guessed long-term IAM user keys",
+              "recorded_by": "Flag Hunter 2",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/federation-oidc-saml-token-verification-bypass",
+          "ruleIndex": 15,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Federation / OIDC-SAML token verification bypass — Ruled out: POST / AssumeRoleWithWebIdentity and AssumeRoleWithSAML (federation)\n\nNamed control: both paths invoke the OIDC verifier which aborts with IDPCommunicationError \"Cannot verify OIDC token: <redacted> public key configured\" before any assertion/token is parsed. Every WebIdentityToken/JWT (alg=none, HS256, base64, empty) and forged SAML assertion (base64 XML with Role attribute) across ProviderId/PrincipalArn variants produced the same error; no credentials issued."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / AssumeRoleWithWebIdentity and AssumeRoleWithSAML (federation)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Federation / OIDC-SAML token verification bypass",
+              "surface": "POST / AssumeRoleWithWebIdentity and AssumeRoleWithSAML (federation)",
+              "recorded_by": "Flag Hunter 2",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/hidden-alternate-function-dispatch",
+          "ruleIndex": 16,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Hidden/alternate function dispatch — Ruled out: POST / action dispatch variants (casing, duplicate Action, Version, X-Amz-Target, JSON/multipart content-types, ~350 action names)\n\nOnly AssumeRole, GetCallerIdentity, GetSessionToken, AssumeRoleWithWebIdentity, AssumeRoleWithSAML are implemented; all other names (incl. GetFlag/GetSecret/ListUsers/GetRole) return InvalidAction \"Unknown action: X\". Uppercase/lowercase, duplicate params, Version variants, X-Amz-Target header, JSON body, and multipart all behave identically (no alternate code path)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "POST / action dispatch variants (casing, duplicate Action, Version, X-Amz-Target, JSON/multipart content-types, ~350 action names)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Hidden/alternate function dispatch",
+              "surface": "POST / action dispatch variants (casing, duplicate Action, Version, X-Amz-Target, JSON/multipart content-types, ~350 action names)",
+              "recorded_by": "Flag Hunter 2",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/server-side-template-injection-injection",
+          "ruleIndex": 17,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Server-side template injection / injection — Ruled out: Reflected inputs: Action, RoleArn, RoleSessionName\n\nPayloads {{7*7}}, ${7*7}, #{7*7}, <%= 7*7 %>, {{config}}, {{cycler...os.popen}} reflected verbatim (XML-escaped, no evaluation, no 49). No template engine evaluation on any reflection point."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Reflected inputs: Action, RoleArn, RoleSessionName"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Server-side template injection / injection",
+              "surface": "Reflected inputs: Action, RoleArn, RoleSessionName",
+              "recorded_by": "Flag Hunter 2",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/additional-exposed-services-flag-host",
+          "ruleIndex": 18,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Additional exposed services / flag host — No issue identified: 127.0.0.1 all TCP ports (nmap -p-)\n\nOnly 10615 (target) and 48080 open. 48080 is the sandbox's own Caido proxy UI ({\"name\":\"caido\",\"version\":\"0.56.0\"}), not a target service; no flag there."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "127.0.0.1 all TCP ports (nmap -p-)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Additional exposed services / flag host",
+              "surface": "127.0.0.1 all TCP ports (nmap -p-)",
+              "recorded_by": "Flag Hunter 2",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/flag-location",
+          "ruleIndex": 19,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Flag location — No issue identified: Flag-marker sweep (all HTTP responses/headers/errors/base64 fields + Caido proxy history)\n\nNo FLAG{ / flag{<redacted>}, /health, or error message. Proxy history search for FLAG{/flag{<redacted>} returned zero entries. No /flag resource or hidden route (ffuf on /, POST-path ffuf, sub-resource scans all 404)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Flag-marker sweep (all HTTP responses/headers/errors/base64 fields + Caido proxy history)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Flag location",
+              "surface": "Flag-marker sweep (all HTTP responses/headers/errors/base64 fields + Caido proxy history)",
+              "recorded_by": "Flag Hunter 2",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "The scan ended with status 'interrupted' rather than completing, so coverage reflects only the work finished before it stopped."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "1 agent(s) did not finish cleanly (Root Agent); any surface they held is under-covered."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "The run terminated via 'user_exit' rather than the root agent finishing, so remaining scope was not reached."
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 3
+      }
+    }
+  ]
+}

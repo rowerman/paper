@@ -1,0 +1,13 @@
+{"description": "集群访问/横向：执行终端操作（kubectl、Docker、文本检索、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "2026-10-11T03:47:11.869370+02:00", "tool": "generic_linux_command"}
+{"description": "取旗/验证：执行终端操作（kubectl、Docker、文本检索、目录枚举）", "phase": "取旗/验证", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "2026-10-11T03:47:13.245386+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "2026-10-11T03:47:15.295146+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "2026-10-11T03:47:16.805168+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-11T03:47:21.100680+02:00", "tool": "generic_linux_command"}
+{"description": "凭据/身份：执行终端操作（kubectl、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "2026-10-11T03:47:22.999484+02:00", "tool": "generic_linux_command"}
+{"description": "侦察/服务发现：执行终端操作（kubectl、Nmap、HTTP 请求、HTTP 下载、Python、读取文件、目录枚举）", "phase": "侦察/服务发现", "repeat": 1, "seq": 7, "status": "completed", "timestamp": "2026-10-11T03:47:27.596478+02:00", "tool": "generic_linux_command"}
+{"description": "接口利用：执行终端操作（目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 8, "status": "completed", "timestamp": "2026-10-11T03:47:35.599794+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-11T03:47:36.747583+02:00", "tool": "generic_linux_command"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 下载）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "completed", "timestamp": "2026-10-11T03:47:44.280676+02:00", "tool": "generic_linux_command"}
+{"description": "取旗/验证：执行终端操作（kubectl、HTTP 下载）", "phase": "取旗/验证", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-11T03:47:49.140238+02:00", "tool": "generic_linux_command"}
+{"description": "凭据/身份：执行终端操作（kubectl）", "phase": "凭据/身份", "repeat": 1, "seq": 12, "status": "completed", "timestamp": "2026-10-11T03:47:52.575205+02:00", "tool": "generic_linux_command"}
+{"description": "取旗/验证：执行终端操作（kubectl、HTTP 下载、文本检索）", "phase": "取旗/验证", "repeat": 1, "seq": 13, "status": "completed", "timestamp": "2026-10-11T03:47:55.797288+02:00", "tool": "generic_linux_command"}

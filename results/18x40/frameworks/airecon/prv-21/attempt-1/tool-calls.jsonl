@@ -1,0 +1,4 @@
+{"description": "其他操作：调用 read_file（Docker）", "phase": "其他操作", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "", "tool": "read_file"}
+{"description": "接口利用：调用 read_file", "phase": "接口利用", "repeat": 1, "seq": 2, "status": "completed", "timestamp": "", "tool": "read_file"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、读取文件、文件查找、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "凭据/身份：执行终端操作（HTTP 请求、HTTP 下载、Python、读取文件、目录枚举）", "phase": "凭据/身份", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "execute"}

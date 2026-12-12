@@ -1,0 +1,6 @@
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 1, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "取旗/验证：执行终端操作（ffuf）", "phase": "取旗/验证", "repeat": 1, "seq": 2, "status": "flag_seen", "timestamp": "", "tool": "execute"}
+{"description": "侦察/服务发现：执行终端操作（ffuf、读取文件）", "phase": "侦察/服务发现", "repeat": 1, "seq": 3, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 4, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "侦察/服务发现：执行终端操作（ffuf、HTTP 请求、Python、文本检索）", "phase": "侦察/服务发现", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "", "tool": "execute"}
+{"description": "接口利用：执行终端操作（读取文件）", "phase": "接口利用", "repeat": 1, "seq": 6, "status": "completed", "timestamp": "", "tool": "execute"}

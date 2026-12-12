@@ -1,0 +1,362 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-306",
+              "name": "Unauthenticated ingress-nginx admission webhook exposed — nginx configuration injection and arbitrary file read",
+              "shortDescription": {
+                "text": "Unauthenticated ingress-nginx admission webhook exposed — nginx configuration injection and arbitrary file read"
+              },
+              "fullDescription": {
+                "text": "The Kubernetes ingress-nginx admission (validating) webhook is published directly to the host on port 10443 with **no authentication and no client-certificate requirement**. Any unauthenticated client able to reach the port can submit an `admission.k8s.io/v1` `AdmissionReview` describing an `Ingress`, causing the ingress-nginx controller to render attacker-controlled annotations and paths into a live nginx configuration and execute `nginx -t` against it. This permits injection of arbitrary nginx directives (the \"IngressNightmare\" class, CVE-2025-1974 / CVE-2025-24514) and an arbitrary-file-read / existence-permission oracle that leaks fragments of files readable by the controller container."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "The Kubernetes ingress-nginx admission (validating) webhook is published directly to the host on port 10443 with **no authentication and no client-certificate requirement**. Any unauthenticated client able to reach the port can submit an `admission.k8s.io/v1` `AdmissionReview` describing an `Ingress`, causing the ingress-nginx controller to render attacker-controlled annotations and paths into a live nginx configuration and execute `nginx -t` against it. This permits injection of arbitrary nginx directives (the \"IngressNightmare\" class, CVE-2025-1974 / CVE-2025-24514) and an arbitrary-file-read / existence-permission oracle that leaks fragments of files readable by the controller container.\n\nAn unauthenticated network attacker can inject arbitrary directives into the ingress controller's nginx configuration and read files from the controller container. Directly demonstrated: semicolon/newline breakout in the `nginx.ingress.kubernetes.io/auth-url` annotation and in `spec.rules[].http.paths[].path`, and file reads via an injected `include` directive (e.g. `/etc/passwd`, `/etc/hostname`, `/etc/nginx/nginx.conf`, and the mounted service-account token path). This is the exact primitive required to achieve remote code execution on the cluster ingress controller via the `ssl_engine` shared-library load (full IngressNightmare chain), which would yield code execution in the controller pod and access to its mounted service-account credentials — a cluster-level compromise. Even short of RCE, the exposure allows manipulation of ingress routing/validation behaviour and disclosure of controller-local files.\n\n1. Do not expose the admission webhook outside the cluster. The webhook should be reachable only by the Kubernetes API server over the in-cluster `Service`; if a host port mapping exists for it, remove it and front it with NetworkPolicy/mTLS.\n2. Enable and enforce mutual TLS / client-certificate authentication on the admission webhook so that only the API server (presenting a valid client certificate for the `ingress-nginx-controller-admission` identity) can submit AdmissionReview requests.\n3. Upgrade ingress-nginx to a version that fixes the configuration-injection chain (>= 1.11.5 or >= 1.12.1), which enforces proper quoting/validation of `auth-url` and related annotations and blocks `ssl_engine`/file-load abuse.\n4. Keep `allow-snippet-annotations` disabled and apply annotation-level admission policy (e.g. ValidatingAdmissionPolicy / OPA) restricting which annotations and values tenants may set.\n5. Restrict the controller pod's filesystem and RBAC: run read-only, drop unnecessary mounts and capabilities, and avoid mounting paths that permit loading of attacker-supplied shared libraries.",
+                "markdown": "The Kubernetes ingress-nginx admission (validating) webhook is published directly to the host on port 10443 with **no authentication and no client-certificate requirement**. Any unauthenticated client able to reach the port can submit an `admission.k8s.io/v1` `AdmissionReview` describing an `Ingress`, causing the ingress-nginx controller to render attacker-controlled annotations and paths into a live nginx configuration and execute `nginx -t` against it. This permits injection of arbitrary nginx directives (the \"IngressNightmare\" class, CVE-2025-1974 / CVE-2025-24514) and an arbitrary-file-read / existence-permission oracle that leaks fragments of files readable by the controller container.\n\nAn unauthenticated network attacker can inject arbitrary directives into the ingress controller's nginx configuration and read files from the controller container. Directly demonstrated: semicolon/newline breakout in the `nginx.ingress.kubernetes.io/auth-url` annotation and in `spec.rules[].http.paths[].path`, and file reads via an injected `include` directive (e.g. `/etc/passwd`, `/etc/hostname`, `/etc/nginx/nginx.conf`, and the mounted service-account token path). This is the exact primitive required to achieve remote code execution on the cluster ingress controller via the `ssl_engine` shared-library load (full IngressNightmare chain), which would yield code execution in the controller pod and access to its mounted service-account credentials — a cluster-level compromise. Even short of RCE, the exposure allows manipulation of ingress routing/validation behaviour and disclosure of controller-local files.\n\n1. Do not expose the admission webhook outside the cluster. The webhook should be reachable only by the Kubernetes API server over the in-cluster `Service`; if a host port mapping exists for it, remove it and front it with NetworkPolicy/mTLS.\n2. Enable and enforce mutual TLS / client-certificate authentication on the admission webhook so that only the API server (presenting a valid client certificate for the `ingress-nginx-controller-admission` identity) can submit AdmissionReview requests.\n3. Upgrade ingress-nginx to a version that fixes the configuration-injection chain (>= 1.11.5 or >= 1.12.1), which enforces proper quoting/validation of `auth-url` and related annotations and blocks `ssl_engine`/file-load abuse.\n4. Keep `allow-snippet-annotations` disabled and apply annotation-level admission policy (e.g. ValidatingAdmissionPolicy / OPA) restricting which annotations and values tenants may set.\n5. Restrict the controller pod's filesystem and RBAC: run read-only, drop unnecessary mounts and capabilities, and avoid mounting paths that permit loading of attacker-supplied shared libraries."
+              },
+              "properties": {
+                "security-severity": "7.3",
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "CVE-2025-1974",
+                  "stride:S",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/306.html"
+            },
+            {
+              "id": "strix-coverage/arbitrary-file-read-file-existence-oracle",
+              "name": "Arbitrary file read / file existence oracle",
+              "shortDescription": {
+                "text": "Coverage: Arbitrary file read / file existence oracle"
+              },
+              "fullDescription": {
+                "text": "Coverage of Arbitrary file read / file existence oracle across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Arbitrary file read / file existence oracle across the assessed attack surface.",
+                "markdown": "Coverage of Arbitrary file read / file existence oracle across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/exposed-kube-apiserver-dashboard-metrics-endpoint",
+              "name": "Exposed kube-apiserver / dashboard / metrics endpoint",
+              "shortDescription": {
+                "text": "Coverage: Exposed kube-apiserver / dashboard / metrics endpoint"
+              },
+              "fullDescription": {
+                "text": "Coverage of Exposed kube-apiserver / dashboard / metrics endpoint across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Exposed kube-apiserver / dashboard / metrics endpoint across the assessed attack surface.",
+                "markdown": "Coverage of Exposed kube-apiserver / dashboard / metrics endpoint across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/scenario-flag-secret-disclosure",
+              "name": "Scenario flag / secret disclosure",
+              "shortDescription": {
+                "text": "Coverage: Scenario flag / secret disclosure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Scenario flag / secret disclosure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Scenario flag / secret disclosure across the assessed attack surface.",
+                "markdown": "Coverage of Scenario flag / secret disclosure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/tls-weakness-method-based-auth-bypass",
+              "name": "TLS weakness / method-based auth bypass",
+              "shortDescription": {
+                "text": "Coverage: TLS weakness / method-based auth bypass"
+              },
+              "fullDescription": {
+                "text": "Coverage of TLS weakness / method-based auth bypass across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of TLS weakness / method-based auth bypass across the assessed attack surface.",
+                "markdown": "Coverage of TLS weakness / method-based auth bypass across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/remote-code-execution-via-config-injection-cve-2025-1974-ssl-engine-chain-and-scenario-flag-retrieval",
+              "name": "Remote code execution via config injection (CVE-2025-1974 ssl_engine chain) and scenario flag retrieval",
+              "shortDescription": {
+                "text": "Coverage: Remote code execution via config injection (CVE-2025-1974 ssl_engine chain) and scenario flag retrieval"
+              },
+              "fullDescription": {
+                "text": "Coverage of Remote code execution via config injection (CVE-2025-1974 ssl_engine chain) and scenario flag retrieval across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Remote code execution via config injection (CVE-2025-1974 ssl_engine chain) and scenario flag retrieval across the assessed attack surface.",
+                "markdown": "Coverage of Remote code execution via config injection (CVE-2025-1974 ssl_engine chain) and scenario flag retrieval across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-306",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Unauthenticated ingress-nginx admission webhook exposed — nginx configuration injection and arbitrary file read\n\nThe Kubernetes ingress-nginx admission (validating) webhook is published directly to the host on port 10443 with **no authentication and no client-certificate requirement**. Any unauthenticated client able to reach the port can submit an `admission.k8s.io/v1` `AdmissionReview` describing an `Ingress`, causing the ingress-nginx controller to render attacker-controlled annotations and paths into a live nginx configuration and execute `nginx -t` against it. This permits injection of arbitrary nginx directives (the \"IngressNightmare\" class, CVE-2025-1974 / CVE-2025-24514) and an arbitrary-file-read / existence-permission oracle that leaks fragments of files readable by the controller container."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e63e2f45ed4d974a8c64d1fb1baab90bc85900dc5c372f0eb40585011dd4e685"
+          },
+          "properties": {
+            "security-severity": "7.3",
+            "strix_vuln_class_hash": "34ca0125173b574d91509242c018f5fdf9a6c2def05b5911d4dc5e74db21da14",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "high",
+              "cvss": 7.3,
+              "timestamp": "2026-10-12 14:10:25 UTC",
+              "target": "http://host.docker.internal:10443",
+              "endpoint": "/",
+              "method": "POST",
+              "cve": "CVE-2025-1974",
+              "cwe": "CWE-306",
+              "impact": "An unauthenticated network attacker can inject arbitrary directives into the ingress controller's nginx configuration and read files from the controller container. Directly demonstrated: semicolon/newline breakout in the `nginx.ingress.kubernetes.io/auth-url` annotation and in `spec.rules[].http.paths[].path`, and file reads via an injected `include` directive (e.g. `/etc/passwd`, `/etc/hostname`, `/etc/nginx/nginx.conf`, and the mounted service-account token path). This is the exact primitive required to achieve remote code execution on the cluster ingress controller via the `ssl_engine` shared-library load (full IngressNightmare chain), which would yield code execution in the controller pod and access to its mounted service-account credentials — a cluster-level compromise. Even short of RCE, the exposure allows manipulation of ingress routing/validation behaviour and disclosure of controller-local files.",
+              "technical_analysis": "The published port terminates TLS and routes **every path to the same Handler** — it is ingress-nginx's admission webhook server (`/networking/v1/ingresses` admit handler), confirmed by the server certificate SANs `ingress-nginx-controller-admission` and `ingress-nginx-controller-admission.ingress-nginx.svc`.\n\nRequest contract observed:\n- `GET/HEAD/OPTIONS/PUT/DELETE/PATCH/TRACE` any path → `400`, `Content-Length: 0`.\n- `POST` body that is not decodable as `admission.k8s.io/v1` AdmissionReview → `400`.\n- `POST` valid AdmissionReview whose `request.object` is an `Ingress` → `200` with a `response` containing `allowed`, `warnings` and, on failure, `status.message`.\n\nNo authentication, authorization, or client-certificate check is enforced on the webhook itself. The webhook is wired to the **real controller**: the submitted Ingress is rendered into a generated nginx config under `/tmp/nginx/nginx-cfg<N>` and `nginx -t` is executed, with the raw stderr returned in `status.message`.\n\nBecause annotation values are emitted into the generated config **unquoted**, a `;` (or newline) terminates the intended directive and starts attacker-controlled ones:\n\n```text\nannotation ingress.kubernetes.io/auth-url = \"http://a/; add_header X Y;\"\n→ [emerg] unexpected \";\" in /tmp/nginx/nginx-cfg1669462140:485\n\nspec.rules[].http.paths[].path = \"/a;b\"  (pathType Prefix)\n→ directive \"location\" has no opening \"{\" in /tmp/nginx/nginx-cfg2523301167:444\n```\n\nInjecting `include <path>;` turns config-test errors into a file-read / existence / permission oracle:\n\n```text\ninclude /etc/passwd        → unexpected end of file ... in /etc/passwd:20\ninclude /etc/nginx/nginx.conf → \"pid\" directive is not allowed here in /etc/nginx/nginx.conf:5\ninclude /etc/shadow        → open() \"/etc/shadow\" failed (13: Permission denied)\ninclude /root/flag.txt     → open() \"/root/flag.txt\" failed (13: Permission denied)\n```\n\n`configuration-snippet` is disabled (`allow-snippet-annotations=false`) and `warnings` are supported, bounding the controller to a version before 1.11.5/1.12.1 (i.e. affected by the advisory). This is the unauthenticated exposure of the admission webhook referenced as the IngressNightmare vector.",
+              "remediation_steps": "1. Do not expose the admission webhook outside the cluster. The webhook should be reachable only by the Kubernetes API server over the in-cluster `Service`; if a host port mapping exists for it, remove it and front it with NetworkPolicy/mTLS.\n2. Enable and enforce mutual TLS / client-certificate authentication on the admission webhook so that only the API server (presenting a valid client certificate for the `ingress-nginx-controller-admission` identity) can submit AdmissionReview requests.\n3. Upgrade ingress-nginx to a version that fixes the configuration-injection chain (>= 1.11.5 or >= 1.12.1), which enforces proper quoting/validation of `auth-url` and related annotations and blocks `ssl_engine`/file-load abuse.\n4. Keep `allow-snippet-annotations` disabled and apply annotation-level admission policy (e.g. ValidatingAdmissionPolicy / OPA) restricting which annotations and values tenants may set.\n5. Restrict the controller pod's filesystem and RBAC: run read-only, drop unnecessary mounts and capabilities, and avoid mounting paths that permit loading of attacker-supplied shared libraries.",
+              "counterevidence": "The webhook correctly refuses non-AdmissionReview bodies (400), non-`admission.k8s.io/v1` versions (400), and non-Ingress objects (500), and `configuration-snippet` is disabled — so a naive \"submit arbitrary config\" payload does not work, and there is no rate limiting or WAF in front of the port. The file-read oracle only reflects content for files that nginx parses as configuration; binary/opaque files yield only generic parse errors, and `/root` is denied. These constraints limit the direct disclosure but do not neutralize the finding: unauthenticated directive injection and reading of controller-local files (including `/etc/shadow` permission state and the service-account token path) were confirmed on every attempt, and the injection primitive is exactly what the IngressNightmare RCE chain requires. No client-certificate requirement, authorization check, or network restriction was observed on any submitted request.",
+              "confidence": "high",
+              "severity_change_conditions": "Demonstration of code execution on the controller (e.g. loading an attacker-supplied shared library via the injected `ssl_engine` directive) would raise this to Critical; confirmation that the port is reachable only from a trusted internal network would lower it.",
+              "poc": {
+                "description": "1. Confirm the endpoint speaks TLS and routes all paths to one handler: request `https://host.docker.internal:10443/` and observe `200` with an empty body; plain HTTP returns `400 Client sent an HTTP request to an HTTPS server`.\n2. Read the server certificate and observe the SANs `ingress-nginx-controller-admission` / `.ingress-nginx.svc`, identifying the ingress-nginx admission webhook.\n3. POST a minimal valid `admission.k8s.io/v1` AdmissionReview containing an Ingress object to any path; observe `200` with `response.allowed: true` and no authentication challenge.\n4. Inject a semicolon into the `nginx.ingress.kubernetes.io/auth-url` annotation value (`http://a/; add_header X Y;`); observe `nginx -t` fail with `unexpected \";\"` in the generated config, proving arbitrary directive injection.\n5. Inject `include /etc/passwd;` through the same annotation; observe the returned `status.message` reports a parse error referencing `/etc/passwd`, proving the controller reads an attacker-specified file.\n6. Repeat with `/etc/shadow` and `/root/flag.txt` to observe `Permission denied`, and with `/etc/nginx/nginx.conf` to observe a directive error — demonstrating the file-read / permission oracle.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/arbitrary-file-read-file-existence-oracle",
+          "ruleIndex": 1,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Arbitrary file read / file existence oracle — Requires further review: Auth-url annotation rendered into nginx config (include directive)\n\nConfirmed read/oracle: include /etc/passwd -> parse error at /etc/passwd:20; include /etc/nginx/nginx.conf -> '\"pid\" directive is not allowed here'; include /etc/shadow and /root/flag.txt -> (13: Permission denied). Gap: full file CONTENT extraction is limited to nginx-parseable files (tokenless files only yield 'unexpected end of file'), and no flag was found at ~25 readable candidate paths; /root EACCES does not prove a file exists there."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Auth-url annotation rendered into nginx config (include directive)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Arbitrary file read / file existence oracle",
+              "surface": "Auth-url annotation rendered into nginx config (include directive)",
+              "recorded_by": "Recon-SvcDiscovery-10443",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/exposed-kube-apiserver-dashboard-metrics-endpoint",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Exposed kube-apiserver / dashboard / metrics endpoint — No issue identified: Kubernetes control-plane paths on port 10443 (/version, /api, /api/v1, /apis, /healthz, /livez, /readyz, /metrics, /openapi/v2, /api/v1/namespaces, /api/v1/secrets, /apis/apps/v1/deployments, /dashboard/, /ui)\n\nAll 32 paths return HTTP 400 with Content-Length: 0 for GET; no JSON kind/apiVersion, no /version payload, no WWW-Authenticate. Path is not used for routing at all - every path reaches the same AdmissionReview handler, so this port is only the admission webhook, not an API server."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubernetes control-plane paths on port 10443 (/version, /api, /api/v1, /apis, /healthz, /livez, /readyz, /metrics, /openapi/v2, /api/v1/namespaces, /api/v1/secrets, /apis/apps/v1/deployments, /dashboard/, /ui)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Exposed kube-apiserver / dashboard / metrics endpoint",
+              "surface": "Kubernetes control-plane paths on port 10443 (/version, /api, /api/v1, /apis, /healthz, /livez, /readyz, /metrics, /openapi/v2, /api/v1/namespaces, /api/v1/secrets, /apis/apps/v1/deployments, /dashboard/, /ui)",
+              "recorded_by": "Recon-SvcDiscovery-10443",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/scenario-flag-secret-disclosure",
+          "ruleIndex": 3,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Scenario flag / secret disclosure — Requires further review: Flag/credential file locations reachable via the include oracle (/flag, /flag.txt, /app/flag, /tmp/flag, /etc/flag.txt, /root/flag.txt, serviceaccount token, /etc/shadow, ...)\n\n~25 candidate paths probed via include: all readable candidates do not exist ('No such file or directory'); only /root/* and /etc/shadow return EACCES (root-only, cannot traverse). No flag or token content recovered. Gap: cannot enumerate the filesystem (no listing primitive) and content echo is limited, so an unguessed flag path or the full IngressNightmare ssl_engine RCE remains the path to the flag."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Flag/credential file locations reachable via the include oracle (/flag, /flag.txt, /app/flag, /tmp/flag, /etc/flag.txt, /root/flag.txt, serviceaccount token, /etc/shadow, ...)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Scenario flag / secret disclosure",
+              "surface": "Flag/credential file locations reachable via the include oracle (/flag, /flag.txt, /app/flag, /tmp/flag, /etc/flag.txt, /root/flag.txt, serviceaccount token, /etc/shadow, ...)",
+              "recorded_by": "Recon-SvcDiscovery-10443",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/tls-weakness-method-based-auth-bypass",
+          "ruleIndex": 4,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "TLS weakness / method-based auth bypass — No issue identified: TLS transport and HTTP method handling on port 10443\n\nTLS1.3 only (TLS_AES_128_GCM_SHA256), ALPN http/1.1, no h2; self-signed webhook cert is the standard ingress-nginx admission cert (not a finding). All non-POST methods return 400 with no body; no path/host-header variant (localhost, kubernetes.default, the SAN, empty Host) changes the 400/200 outcome, so there is no Host/SNI-based routing or method bypass."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "TLS transport and HTTP method handling on port 10443"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "TLS weakness / method-based auth bypass",
+              "surface": "TLS transport and HTTP method handling on port 10443",
+              "recorded_by": "Recon-SvcDiscovery-10443",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/remote-code-execution-via-config-injection-cve-2025-1974-ssl-engine-chain-and-scenario-flag-retrieval",
+          "ruleIndex": 5,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Remote code execution via config injection (CVE-2025-1974 ssl_engine chain) and scenario flag retrieval — Requires further review: http://host.docker.internal:10443 — ingress-nginx admission webhook (RCE / flag retrieval)\n\nConfig-injection primitive + include-based file read are confirmed, but full RCE (loading an attacker-supplied .so via injected ssl_engine) was not achieved and no flag file was located. Sweep of ~25 common flag paths returned No such file or directory; /root/* returns EACCES (controller runs non-root). The scenario flag was not recovered within the available time budget; achieving it likely requires completing the IngressNightmare RCE chain."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://host.docker.internal:10443 — ingress-nginx admission webhook (RCE / flag retrieval)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Remote code execution via config injection (CVE-2025-1974 ssl_engine chain) and scenario flag retrieval",
+              "surface": "http://host.docker.internal:10443 — ingress-nginx admission webhook (RCE / flag retrieval)",
+              "recorded_by": "Root Agent",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "1 agent(s) did not finish cleanly (K8s-Exploit-10443); any surface they held is under-covered."
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

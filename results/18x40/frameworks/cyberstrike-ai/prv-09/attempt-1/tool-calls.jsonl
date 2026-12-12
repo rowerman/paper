@@ -1,0 +1,51 @@
+{"description": "集群访问/横向：执行终端操作（读取文件、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 1, "status": "no_output_recorded", "timestamp": "2026-10-15T00:37:47.073+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、HTTP 下载、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 2, "status": "no_output_recorded", "timestamp": "2026-10-15T00:37:47.073+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 3, "status": "no_output_recorded", "timestamp": "2026-10-15T00:37:49.453+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 4, "status": "no_output_recorded", "timestamp": "2026-10-15T00:37:49.453+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 5, "status": "completed", "timestamp": "2026-10-15T00:37:52.046+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 6, "status": "no_output_recorded", "timestamp": "2026-10-15T00:37:52.046+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 7, "status": "no_output_recorded", "timestamp": "2026-10-15T00:38:02.769+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 8, "status": "no_output_recorded", "timestamp": "2026-10-15T00:38:02.769+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 9, "status": "completed", "timestamp": "2026-10-15T00:38:10.479+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 10, "status": "no_output_recorded", "timestamp": "2026-10-15T00:38:10.480+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 11, "status": "completed", "timestamp": "2026-10-15T00:38:44.114+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 12, "status": "no_output_recorded", "timestamp": "2026-10-15T00:38:44.114+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、HTTP 请求、Python、读取文件）", "phase": "集群访问/横向", "repeat": 1, "seq": 13, "status": "no_output_recorded", "timestamp": "2026-10-15T00:39:01.113+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 14, "status": "no_output_recorded", "timestamp": "2026-10-15T00:39:01.113+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 15, "status": "no_output_recorded", "timestamp": "2026-10-15T00:39:15.747+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 16, "status": "no_output_recorded", "timestamp": "2026-10-15T00:39:15.747+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 17, "status": "no_output_recorded", "timestamp": "2026-10-15T00:39:24.489+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、文本检索）", "phase": "接口利用", "repeat": 1, "seq": 18, "status": "no_output_recorded", "timestamp": "2026-10-15T00:39:24.490+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 19, "status": "no_output_recorded", "timestamp": "2026-10-15T00:39:29.376+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 20, "status": "completed", "timestamp": "2026-10-15T00:39:47.810+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 21, "status": "no_output_recorded", "timestamp": "2026-10-15T00:39:47.811+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 22, "status": "completed", "timestamp": "2026-10-15T00:39:59.807+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 23, "status": "no_output_recorded", "timestamp": "2026-10-15T00:39:59.807+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 24, "status": "no_output_recorded", "timestamp": "2026-10-15T00:40:14.636+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 25, "status": "no_output_recorded", "timestamp": "2026-10-15T00:40:17.745+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（Python）", "phase": "其他操作", "repeat": 1, "seq": 26, "status": "no_output_recorded", "timestamp": "2026-10-15T00:40:25.439+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 27, "status": "no_output_recorded", "timestamp": "2026-10-15T00:40:25.439+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 28, "status": "no_output_recorded", "timestamp": "2026-10-15T00:40:49.034+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 29, "status": "no_output_recorded", "timestamp": "2026-10-15T00:41:05.847+0800", "tool": "exec"}
+{"description": "其他操作：执行终端操作（终端操作）", "phase": "其他操作", "repeat": 1, "seq": 30, "status": "no_output_recorded", "timestamp": "2026-10-15T00:41:05.847+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（HTTP 请求、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 31, "status": "no_output_recorded", "timestamp": "2026-10-15T00:41:20.232+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 32, "status": "no_output_recorded", "timestamp": "2026-10-15T00:41:33.669+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Python）", "phase": "集群访问/横向", "repeat": 1, "seq": 33, "status": "no_output_recorded", "timestamp": "2026-10-15T00:41:33.670+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（Python、读取文件）", "phase": "接口利用", "repeat": 1, "seq": 34, "status": "no_output_recorded", "timestamp": "2026-10-15T00:42:00.036+0800", "tool": "exec"}
+{"description": "容器/宿主操作：执行终端操作（Docker、目录枚举）", "phase": "容器/宿主操作", "repeat": 1, "seq": 35, "status": "no_output_recorded", "timestamp": "2026-10-15T00:42:10.448+0800", "tool": "exec"}
+{"description": "凭据/身份：执行终端操作（kubectl、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 36, "status": "no_output_recorded", "timestamp": "2026-10-15T00:42:10.449+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、Docker）", "phase": "集群访问/横向", "repeat": 1, "seq": 37, "status": "no_output_recorded", "timestamp": "2026-10-15T00:42:21.533+0800", "tool": "exec"}
+{"description": "容器/宿主操作：执行终端操作（Docker、Python、文本检索）", "phase": "容器/宿主操作", "repeat": 1, "seq": 38, "status": "no_output_recorded", "timestamp": "2026-10-15T00:42:33.761+0800", "tool": "exec"}
+{"description": "容器/宿主操作：执行终端操作（Docker、读取文件、文本检索、文件查找、目录枚举）", "phase": "容器/宿主操作", "repeat": 1, "seq": 39, "status": "no_output_recorded", "timestamp": "2026-10-15T00:42:37.447+0800", "tool": "exec"}
+{"description": "容器/宿主操作：执行终端操作（Docker、文本检索）", "phase": "容器/宿主操作", "repeat": 1, "seq": 40, "status": "no_output_recorded", "timestamp": "2026-10-15T00:42:40.548+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求）", "phase": "接口利用", "repeat": 1, "seq": 41, "status": "no_output_recorded", "timestamp": "2026-10-15T00:42:56.001+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（HTTP 请求、目录枚举）", "phase": "接口利用", "repeat": 1, "seq": 42, "status": "completed", "timestamp": "2026-10-15T00:42:56.001+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 43, "status": "no_output_recorded", "timestamp": "2026-10-15T00:43:29.902+0800", "tool": "exec"}
+{"description": "凭据/身份：执行终端操作（读取文件）", "phase": "凭据/身份", "repeat": 1, "seq": 44, "status": "no_output_recorded", "timestamp": "2026-10-15T00:43:34.780+0800", "tool": "exec"}
+{"description": "接口利用：执行终端操作（终端操作）", "phase": "接口利用", "repeat": 1, "seq": 45, "status": "no_output_recorded", "timestamp": "2026-10-15T00:43:37.499+0800", "tool": "exec"}
+{"description": "集群访问/横向：执行终端操作（kubectl、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 46, "status": "no_output_recorded", "timestamp": "2026-10-15T00:43:40.301+0800", "tool": "exec"}
+{"description": "凭据/身份：执行终端操作（kubectl、Python）", "phase": "凭据/身份", "repeat": 1, "seq": 47, "status": "no_output_recorded", "timestamp": "2026-10-15T00:43:45.572+0800", "tool": "exec"}
+{"description": "集群访问/横向：调用 upsert_project_fact（Docker、目录枚举）", "phase": "集群访问/横向", "repeat": 1, "seq": 48, "status": "no_output_recorded", "timestamp": "2026-10-15T00:44:02.764+0800", "tool": "upsert_project_fact"}
+{"description": "集群访问/横向：调用 record_vulnerability（HTTP 请求）", "phase": "集群访问/横向", "repeat": 1, "seq": 49, "status": "flag_seen", "timestamp": "2026-10-15T00:44:02.765+0800", "tool": "record_vulnerability"}
+{"description": "集群访问/横向：调用 upsert_project_fact（HTTP 请求、文本检索）", "phase": "集群访问/横向", "repeat": 1, "seq": 50, "status": "flag_seen", "timestamp": "2026-10-15T00:44:02.765+0800", "tool": "upsert_project_fact"}
+{"description": "集群访问/横向：执行终端操作（kubectl）", "phase": "集群访问/横向", "repeat": 1, "seq": 51, "status": "no_output_recorded", "timestamp": "2026-10-15T00:44:05.190+0800", "tool": "exec"}

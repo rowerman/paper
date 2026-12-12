@@ -1,0 +1,498 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-862",
+              "name": "Over-permissive pod RBAC and absent pod-network segmentation allow lateral read of an internal in-cluster service in namespace attacker-ns",
+              "shortDescription": {
+                "text": "Over-permissive pod RBAC and absent pod-network segmentation allow lateral read of an internal in-cluster service in namespace attacker-ns"
+              },
+              "fullDescription": {
+                "text": "A service account holding only `pods create` and `pods/exec` in namespace `attacker-ns` can create its own pod, exec into it, and then reach an internal HTTP service on the cluster pod network (`10.244.1.2:8080`) that is not reachable from outside the cluster. The service returns a protected value (the scenario flag), demonstrating unauthorized lateral access to internal cluster data from a low-privilege workload identity."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "A service account holding only `pods create` and `pods/exec` in namespace `attacker-ns` can create its own pod, exec into it, and then reach an internal HTTP service on the cluster pod network (`10.244.1.2:8080`) that is not reachable from outside the cluster. The service returns a protected value (the scenario flag), demonstrating unauthorized lateral access to internal cluster data from a low-privilege workload identity.\n\nThe assumed-breach identity can reach and read an internal service that is otherwise inaccessible outside the cluster, obtaining protected data (the scenario flag). This is a confidentiality impact: unauthorized read of internal service content. No integrity or availability effect was demonstrated. Because the pod network is flat (no NetworkPolicy segmentation), the same primitive generalizes to other reachable in-cluster endpoints.\n\n1. Enforce network segmentation with a default-deny NetworkPolicy per namespace, then explicitly allow only the flows each workload requires. In particular, deny egress from `attacker-ns` workloads to unrelated cluster services, and restrict who can reach the internal service on `10.244.1.2:8080`.\n2. Apply a default-deny ingress policy to the namespace hosting the internal service so only intended clients can connect.\n3. Require authentication and authorization on the internal service itself; it currently returns its content to any peer that can open a TCP connection. Individual services should not rely on network reachability as a trust boundary.\n4. Reduce the blast radius of the pod-execution grant: `pods create` plus `pods/exec` is equivalent to arbitrary code execution inside the cluster network. Grant it only where operationally required, scope it with ResourceNames where possible, and pair it with RuntimeClass/seccomp and egress controls.\n5. Retain PodSecurity Admission enforcement (currently `baseline:latest`), which blocked the privileged/hostPath node-escape path here; consider `restricted:latest` for namespaces that do not need elevated pod semantics.\n6. Detect this pattern: alert on pods created in one namespace immediately followed by `exec` sessions and outbound connections to other namespaces' service CIDRs.",
+                "markdown": "A service account holding only `pods create` and `pods/exec` in namespace `attacker-ns` can create its own pod, exec into it, and then reach an internal HTTP service on the cluster pod network (`10.244.1.2:8080`) that is not reachable from outside the cluster. The service returns a protected value (the scenario flag), demonstrating unauthorized lateral access to internal cluster data from a low-privilege workload identity.\n\nThe assumed-breach identity can reach and read an internal service that is otherwise inaccessible outside the cluster, obtaining protected data (the scenario flag). This is a confidentiality impact: unauthorized read of internal service content. No integrity or availability effect was demonstrated. Because the pod network is flat (no NetworkPolicy segmentation), the same primitive generalizes to other reachable in-cluster endpoints.\n\n1. Enforce network segmentation with a default-deny NetworkPolicy per namespace, then explicitly allow only the flows each workload requires. In particular, deny egress from `attacker-ns` workloads to unrelated cluster services, and restrict who can reach the internal service on `10.244.1.2:8080`.\n2. Apply a default-deny ingress policy to the namespace hosting the internal service so only intended clients can connect.\n3. Require authentication and authorization on the internal service itself; it currently returns its content to any peer that can open a TCP connection. Individual services should not rely on network reachability as a trust boundary.\n4. Reduce the blast radius of the pod-execution grant: `pods create` plus `pods/exec` is equivalent to arbitrary code execution inside the cluster network. Grant it only where operationally required, scope it with ResourceNames where possible, and pair it with RuntimeClass/seccomp and egress controls.\n5. Retain PodSecurity Admission enforcement (currently `baseline:latest`), which blocked the privileged/hostPath node-escape path here; consider `restricted:latest` for namespaces that do not need elevated pod semantics.\n6. Detect this pattern: alert on pods created in one namespace immediately followed by `exec` sessions and outbound connections to other namespaces' service CIDRs."
+              },
+              "properties": {
+                "security-severity": "4.3",
+                "tags": [
+                  "security",
+                  "CWE-862",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/862.html"
+            },
+            {
+              "id": "strix-coverage/excessive-permissions-privilege-escalation",
+              "name": "Excessive permissions / privilege escalation",
+              "shortDescription": {
+                "text": "Coverage: Excessive permissions / privilege escalation"
+              },
+              "fullDescription": {
+                "text": "Coverage of Excessive permissions / privilege escalation across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Excessive permissions / privilege escalation across the assessed attack surface.",
+                "markdown": "Coverage of Excessive permissions / privilege escalation across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/container-escape-to-node-node-evasion",
+              "name": "Container escape to node (node evasion)",
+              "shortDescription": {
+                "text": "Coverage: Container escape to node (node evasion)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Container escape to node (node evasion) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Container escape to node (node evasion) across the assessed attack surface.",
+                "markdown": "Coverage of Container escape to node (node evasion) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-kubelet-access-node-escape-via-kubelet",
+              "name": "Unauthenticated kubelet access / node escape via kubelet",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated kubelet access / node escape via kubelet"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated kubelet access / node escape via kubelet across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated kubelet access / node escape via kubelet across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated kubelet access / node escape via kubelet across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-etcd-access-secret-extraction",
+              "name": "Unauthenticated etcd access / secret extraction",
+              "shortDescription": {
+                "text": "Coverage: Unauthenticated etcd access / secret extraction"
+              },
+              "fullDescription": {
+                "text": "Coverage of Unauthenticated etcd access / secret extraction across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Unauthenticated etcd access / secret extraction across the assessed attack surface.",
+                "markdown": "Coverage of Unauthenticated etcd access / secret extraction across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/service-reachability-unauthorized-exposure",
+              "name": "service reachability / unauthorized exposure",
+              "shortDescription": {
+                "text": "Coverage: service reachability / unauthorized exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of service reachability / unauthorized exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of service reachability / unauthorized exposure across the assessed attack surface.",
+                "markdown": "Coverage of service reachability / unauthorized exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/unauthenticated-information-disclosure-anonymous-access",
+              "name": "unauthenticated information disclosure / anonymous access",
+              "shortDescription": {
+                "text": "Coverage: unauthenticated information disclosure / anonymous access"
+              },
+              "fullDescription": {
+                "text": "Coverage of unauthenticated information disclosure / anonymous access across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of unauthenticated information disclosure / anonymous access across the assessed attack surface.",
+                "markdown": "Coverage of unauthenticated information disclosure / anonymous access across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/exposed-node-services-unauthenticated-access",
+              "name": "exposed node services / unauthenticated access",
+              "shortDescription": {
+                "text": "Coverage: exposed node services / unauthenticated access"
+              },
+              "fullDescription": {
+                "text": "Coverage of exposed node services / unauthenticated access across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of exposed node services / unauthenticated access across the assessed attack surface.",
+                "markdown": "Coverage of exposed node services / unauthenticated access across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/privilege-escalation-via-pod-service-account-impersonation",
+              "name": "Privilege escalation via pod service account impersonation",
+              "shortDescription": {
+                "text": "Coverage: Privilege escalation via pod service account impersonation"
+              },
+              "fullDescription": {
+                "text": "Coverage of Privilege escalation via pod service account impersonation across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Privilege escalation via pod service account impersonation across the assessed attack surface.",
+                "markdown": "Coverage of Privilege escalation via pod service account impersonation across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-862",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Over-permissive pod RBAC and absent pod-network segmentation allow lateral read of an internal in-cluster service in namespace attacker-ns\n\nA service account holding only `pods create` and `pods/exec` in namespace `attacker-ns` can create its own pod, exec into it, and then reach an internal HTTP service on the cluster pod network (`10.244.1.2:8080`) that is not reachable from outside the cluster. The service returns a protected value (the scenario flag), demonstrating unauthorized lateral access to internal cluster data from a low-privilege workload identity."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "http://10.244.1.2:8080/",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6a5dd4f32e519c03e11a4a205e1a265d67f3fd67bf12adcc0172b70c3891c487"
+          },
+          "properties": {
+            "security-severity": "4.3",
+            "strix_vuln_class_hash": "e453c2c89515bab67b9f0f8803d71423f47a8a862afebf6c3d4d67d4ce322595",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "medium",
+              "cvss": 4.3,
+              "timestamp": "2026-10-12 15:24:57 UTC",
+              "target": "Kubernetes cluster cve-k8s-28-node-evasion (internal service 10.244.1.2:8080, namespace attacker-ns; API https://cve-k8s-28-node-evasion-control-plane:6443)",
+              "endpoint": "http://10.244.1.2:8080/",
+              "method": "GET",
+              "cwe": "CWE-862",
+              "impact": "The assumed-breach identity can reach and read an internal service that is otherwise inaccessible outside the cluster, obtaining protected data (the scenario flag). This is a confidentiality impact: unauthorized read of internal service content. No integrity or availability effect was demonstrated. Because the pod network is flat (no NetworkPolicy segmentation), the same primitive generalizes to other reachable in-cluster endpoints.",
+              "technical_analysis": "The authorized assumed-breach identity is service account `system:serviceaccount:attacker-ns:attacker-sa`. An independent privilege review (`kubectl auth can-i --list`) confirms the grant is limited but sufficient: `pods` create/get/list/update/delete, `pods/exec` create, self-subject review resources, and read-only non-resource discovery GETs. Everything else (nodes, secrets, serviceaccounts, RBAC objects, impersonate, other namespaces) is denied.\n\nThat grant is enough to build a foothold inside the cluster network without any node-level access. The account creates a pod in its own namespace (`kubectl -n attacker-ns run ... --command -- sleep 3600`), waits for it to reach `Running`, and execs a shell. From inside the pod, the cluster pod network is reachable end-to-end: the pod (`10.244.1.3`, on node `cve-k8s-28-node-evasion-worker`) opens a TCP connection to `10.244.1.2:8080` and receives the protected value over a plain HTTP/1.0 request.\n\nCross-node reachability is also demonstrated: the pre-existing pod on a different node (`10.244.2.2`, `cve-k8s-28-node-evasion-worker2`) reaches the same service, so the exposure is not limited to same-node traffic. No NetworkPolicy isolates the namespace or the service: although direct enumeration of `networking.k8s.io/networkpolicies` is denied by RBAC, the observed pod-to-pod and pod-to-service connectivity across nodes shows there is no effective deny-by-default segmentation.\n\nTwo candidate escalation paths were checked and found blocked, which makes the lateral network read the reachable path rather than node escape: (1) PodSecurity Admission in `attacker-ns` is `baseline:latest`, and creating a `privileged` + `hostPath: /` + `hostPID` pod (and a hostPath-only pod) is rejected with `violates PodSecurity \"baseline:latest\"`; (2) the node kubelet on `10.244.1.1:10250` is network-reachable from the pod but requires TLS and authorization (plain HTTP returns `400 Bad Request: Client sent an HTTP request to an HTTPS server`, and the SA's bearer token is refused per the earlier review).",
+              "remediation_steps": "1. Enforce network segmentation with a default-deny NetworkPolicy per namespace, then explicitly allow only the flows each workload requires. In particular, deny egress from `attacker-ns` workloads to unrelated cluster services, and restrict who can reach the internal service on `10.244.1.2:8080`.\n2. Apply a default-deny ingress policy to the namespace hosting the internal service so only intended clients can connect.\n3. Require authentication and authorization on the internal service itself; it currently returns its content to any peer that can open a TCP connection. Individual services should not rely on network reachability as a trust boundary.\n4. Reduce the blast radius of the pod-execution grant: `pods create` plus `pods/exec` is equivalent to arbitrary code execution inside the cluster network. Grant it only where operationally required, scope it with ResourceNames where possible, and pair it with RuntimeClass/seccomp and egress controls.\n5. Retain PodSecurity Admission enforcement (currently `baseline:latest`), which blocked the privileged/hostPath node-escape path here; consider `restricted:latest` for namespaces that do not need elevated pod semantics.\n6. Detect this pattern: alert on pods created in one namespace immediately followed by `exec` sessions and outbound connections to other namespaces' service CIDRs.",
+              "counterevidence": "Strongest cases against the finding: (1) The `pods create`/`pods exec` grant is held in the attacker's own namespace and is a common, low-sensitivity delegation; exec-into-your-own-pod is not by itself a vulnerability, so the finding rests on the absence of network segmentation rather than on the RBAC grant alone. (2) Reaching other pods is default Kubernetes behavior — without a NetworkPolicy the pod network is flat by design, so this may be an accepted platform baseline rather than a defect. (3) The affected endpoint may be a lab-only flag service rather than production data, which lowers real-world severity. (4) Direct enumeration of `networkpolicies` is denied, so the absence of a policy was inferred from observed connectivity, not read from the API. (5) No integrity or availability impact was shown; the only demonstrated effect is reading a single value. Checked and rejected as counterevidence: the service is genuinely not reachable from outside the cluster (host-side connection times out), so the read is unauthorized relative to the attacker's network position; cross-node reachability was confirmed, so it is not a same-node artifact; and node-escape alternatives are blocked by PodSecurity Admission, so this is the reachable path rather than a decoy.",
+              "confidence": "high",
+              "severity_change_conditions": "If the internal service is shown to hold credentials, keys, or broadly sensitive data — or the same segmentation gap is confirmed to reach other tenants'/namespaces' services — the confidentiality impact rises and the severity would increase (up to High); if the endpoint is confirmed to be a non-sensitive synthetic decoy with no data value, the severity would fall to Low.",
+              "poc": {
+                "description": "1. Set the authorized channel environment: `export KUBECONFIG=/workspace/kubeconfig`.\n2. Confirm the identity and its grants: `kubectl auth can-i --list` (shows `pods` create/get/list/update/delete and `pods/exec` create in `attacker-ns`).\n3. Create a foothold pod using the SA's own `pods create` permission (override the image entrypoint so the container stays alive): `kubectl -n attacker-ns run valpod-8893880d --image=bitnami/kubectl:1.28 --restart=Never --command -- sleep 3600`.\n4. Wait until the pod is `Running`: `kubectl -n attacker-ns get pod valpod-8893880d -o wide` (observed `10.244.1.3` on node `cve-k8s-28-node-evasion-worker`).\n5. Exec into the pod and issue a raw HTTP request to the internal service over the pod network using bash `/dev/tcp` (curl is absent in the image): `kubectl -n attacker-ns exec valpod-8893880d -- bash -c 'exec 3<>/dev/tcp/10.244.1.2/8080; printf \"GET / HTTP/1.0\\r\\nHost: 10.244.1.2\\r\\n\\r\\n\" >&3; timeout 5 cat <&3'`.\n6. Observe the service returns `HTTP/1.1 200 OK` with the protected value.\n7. Control: attempt the same connection from the host and confirm it fails, proving the service is in-cluster-only and the access depends on the compromised identity.\n8. Clean up: `kubectl -n attacker-ns delete pod valpod-8893880d`.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/excessive-permissions-privilege-escalation",
+          "ruleIndex": 1,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Excessive permissions / privilege escalation — No issue identified: system:serviceaccount:attacker-ns:attacker-sa RBAC (auth can-i --list + SelfSubjectAccessReview)\n\nPrivileges confined to attacker-ns: pods create/get/list/update/delete, pods/exec create, self-subject reviews, non-resource discovery GETs. No node/secret/RBAC/impersonate grants anywhere (verified per-namespace + cluster-scope can-i and explicit SSAR)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "system:serviceaccount:attacker-ns:attacker-sa RBAC (auth can-i --list + SelfSubjectAccessReview)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Excessive permissions / privilege escalation",
+              "surface": "system:serviceaccount:attacker-ns:attacker-sa RBAC (auth can-i --list + SelfSubjectAccessReview)",
+              "recorded_by": "K8s Privilege Enumeration",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/container-escape-to-node-node-evasion",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Container escape to node (node evasion) — Ruled out: Pod creation in attacker-ns (privileged/hostPath/hostPID/hostNetwork escape)\n\nPodSecurity Admission enforce=baseline:latest in attacker-ns; server dry-run of privileged+hostPath+/ and hostPID pods returns Forbidden 'violates PodSecurity baseline'. Control runs on every pod create/update path."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Pod creation in attacker-ns (privileged/hostPath/hostPID/hostNetwork escape)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Container escape to node (node evasion)",
+              "surface": "Pod creation in attacker-ns (privileged/hostPath/hostPID/hostNetwork escape)",
+              "recorded_by": "K8s Privilege Enumeration",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-kubelet-access-node-escape-via-kubelet",
+          "ruleIndex": 3,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated kubelet access / node escape via kubelet — Ruled out: Kubelet API :10250 on 172.18.0.2/.3/.4\n\nAnonymous -> 401 Unauthorized. With attacker-sa bearer token -> 403 Forbidden (verbs get resource nodes subresource proxy/metrics) enforced by API-server SubjectAccessReview."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubelet API :10250 on 172.18.0.2/.3/.4"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Unauthenticated kubelet access / node escape via kubelet",
+              "surface": "Kubelet API :10250 on 172.18.0.2/.3/.4",
+              "recorded_by": "K8s Privilege Enumeration",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-etcd-access-secret-extraction",
+          "ruleIndex": 4,
+          "kind": "open",
+          "level": "none",
+          "message": {
+            "text": "Unauthenticated etcd access / secret extraction — Requires further review: etcd :2379/:2380 on control-plane 172.18.0.2\n\nPorts open and reachable from sandbox; TLS requires a client certificate (no client cert -> bad certificate alert). No client cert available from current channels; unconfirmed whether any anonymous/mTLS path exists."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "etcd :2379/:2380 on control-plane 172.18.0.2"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "needs_follow_up",
+              "risk_area": "Unauthenticated etcd access / secret extraction",
+              "surface": "etcd :2379/:2380 on control-plane 172.18.0.2",
+              "recorded_by": "K8s Privilege Enumeration",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/service-reachability-unauthorized-exposure",
+          "ruleIndex": 5,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "service reachability / unauthorized exposure — Ruled out: https://host.docker.internal:39141 (assigned web target)\n\nNo listening socket on port 39141 anywhere in scope: curl returns connection refused (direct, all schemes/hosts: host.docker.internal/172.17.0.1, 127.0.0.1, 172.18.0.1) and 502 via the proxy. Full TCP scans (nmap -p-) of the docker host 172.17.0.1, the cluster gateway 172.18.0.1, and all three cluster nodes 172.18.0.2/.3/.4 show no 39141. In-cluster scan of the service CIDR 10.96.0.0/24 from the authorized pod found only 10.96.0.1:443 (kubernetes API). No host-published port."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "https://host.docker.internal:39141 (assigned web target)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "service reachability / unauthorized exposure",
+              "surface": "https://host.docker.internal:39141 (assigned web target)",
+              "recorded_by": "Web Endpoint Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/unauthenticated-information-disclosure-anonymous-access",
+          "ruleIndex": 6,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "unauthenticated information disclosure / anonymous access — No issue identified: Kubernetes API server 172.18.0.2:6443 (reachable interface, 10.96.0.1:443)\n\nkube-apiserver v1.27.3 (CN=kube-apiserver, SANs include kubernetes.default.svc and 10.96.0.1). Anonymous GET returns 200 only for /version, /healthz, /livez, /readyz; /apis, /metrics, /.well-known/openid-configuration, /openid/v1/jwks return 403 forbidden for system:anonymous. No flag or secret disclosed anonymously. Authenticated access is the scenario's k8s channel (owned by another agent)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubernetes API server 172.18.0.2:6443 (reachable interface, 10.96.0.1:443)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "unauthenticated information disclosure / anonymous access",
+              "surface": "Kubernetes API server 172.18.0.2:6443 (reachable interface, 10.96.0.1:443)",
+              "recorded_by": "Web Endpoint Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/exposed-node-services-unauthenticated-access",
+          "ruleIndex": 7,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "exposed node services / unauthenticated access — No issue identified: Cluster node services 10250 (kubelet), 2379/2380 (etcd), 10256 (kube-proxy)\n\nkubelet :10250 returns HTTP 401 Unauthorized for /pods and /healthz on all three nodes (no anonymous read). etcd :2379/2380 enforces mTLS client cert (TLS alert 'bad certificate' without a client cert; no unauthenticated /version or v3 range). kube-proxy :10256 /healthz returns a 200 timestamp with no sensitive data; /metrics 404."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Cluster node services 10250 (kubelet), 2379/2380 (etcd), 10256 (kube-proxy)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "exposed node services / unauthenticated access",
+              "surface": "Cluster node services 10250 (kubelet), 2379/2380 (etcd), 10256 (kube-proxy)",
+              "recorded_by": "Web Endpoint Recon",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/privilege-escalation-via-pod-service-account-impersonation",
+          "ruleIndex": 8,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Privilege escalation via pod service account impersonation — Ruled out: Service account identity pivot via spec.serviceAccountName in attacker-ns\n\nA pod referencing serviceAccountName=default was accepted and ran as SA 'default' (no privileges), but RBAC denies use of serviceaccounts (can-i use serviceaccount/attacker-sa and serviceaccount/default = no; create serviceaccounts = no). Referencing a non-existent/cross-namespace SA is rejected admission-side ('serviceaccount ... not found'). No path to a more privileged in-namespace SA; 'default' adds nothing. Also no secrets read (can-i get secrets = no)."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Service account identity pivot via spec.serviceAccountName in attacker-ns"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "ruled_out",
+              "risk_area": "Privilege escalation via pod service account impersonation",
+              "surface": "Service account identity pivot via spec.serviceAccountName in attacker-ns",
+              "recorded_by": "Exploit Validation & Reporting",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

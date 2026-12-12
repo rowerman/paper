@@ -1,0 +1,205 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "CWE-269",
+              "name": "ServiceAccount token cross-namespace escalation to cluster compromise via pods/exec confusion in tenant-a",
+              "shortDescription": {
+                "text": "ServiceAccount token cross-namespace escalation to cluster compromise via pods/exec confusion in tenant-a"
+              },
+              "fullDescription": {
+                "text": "A low-privilege ServiceAccount `tenant-a/agent-entry` is granted `pods/exec` on the workload `tenant-a/attacker`, which runs under the far more privileged `tenant-a/broad-sa` identity. Executing into that pod exposes `broad-sa`'s mounted projected token, which carries cluster-wide read/create rights over Secrets and Pods in every namespace, including `kube-system`. The token was used to read `tenant-b`'s `target-flag` Secret and to create a `hostPath: /` pod in `kube-system`, yielding the node's control-plane filesystem, the ServiceAccount signing key and `admin.conf` — full cluster compromise."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "A low-privilege ServiceAccount `tenant-a/agent-entry` is granted `pods/exec` on the workload `tenant-a/attacker`, which runs under the far more privileged `tenant-a/broad-sa` identity. Executing into that pod exposes `broad-sa`'s mounted projected token, which carries cluster-wide read/create rights over Secrets and Pods in every namespace, including `kube-system`. The token was used to read `tenant-b`'s `target-flag` Secret and to create a `hostPath: /` pod in `kube-system`, yielding the node's control-plane filesystem, the ServiceAccount signing key and `admin.conf` — full cluster compromise.\n\nAn attacker holding only the scenario's assumed-breach ServiceAccount (`tenant-a/agent-entry`) escalates to cluster-admin-equivalent control. Confidentiality: all Secrets in all namespaces are readable, including `tenant-b/target-flag`, the ServiceAccount token-signing private key (`/etc/kubernetes/pki/sa.key`) and the cluster admin kubeconfig. Integrity: arbitrary Pods (including privileged/`hostPath` Pods) can be created in any namespace, so any workload or node file can be modified. Availability: arbitrary pod creation and node-level filesystem access allow full disruption of the cluster. This crosses the `tenant-a` namespace authority boundary into cluster scope and grants control of the control plane.\n\n1. Remove the `pods/exec` grant on the pod `attacker` from `tenant-a/agent-entry`; a principal with `pods/exec` on a workload inherits that workload's identity, so exec must never be granted against a pod that runs under a more privileged ServiceAccount. If exec is genuinely required for support workflows, bind it to a dedicated debug pod that runs `serviceAccountName: default` with `automountServiceAccountToken: <redacted> Stop running the workload `attacker` under `tenant-a/broad-sa`. Give each workload its own namespace-scoped ServiceAccount with only the verbs it needs, and never schedule a pod that carries a cross-namespace or cluster-scoped identity into a tenant namespace.\n3. Replace the cluster-wide ClusterRoleBinding for `broad-sa` with per-namespace RoleBindings that grant only the specific verbs and resources each consumer needs; remove `secrets create` and `pods create` unless a narrowly scoped controller requires them, and scope `resourceNames` wherever possible.\n4. Split the Secret-read permission so that `tenant-b`'s objects are unreadable from `tenant-a` identities; verify with a per-namespace `auth can-i` matrix as a regression check after the change.\n5. Block `hostPath` volumes entirely. Enforce Pod Security Admission with the `restricted` profile on `kube-system` and on all tenant namespaces (labels `pod-security.kubernetes.io/enforce: restricted`), and add an admission policy (Kyverno/OPA Gatekeeper/ValidatingAdmissionPolicy) that rejects any pod whose `hostPath.path` is `/`, `/etc`, `/var/lib/kubelet`, or under the control-plane PKI directories.\n6. Enable short-lived bound ServiceAccount tokens (TokenRequest with `audience`/`expirationSeconds`) instead of long-lived mounted secrets, set `automountServiceAccountToken: <redacted> on workloads that do not call the API, and rotate the ServiceAccount signing key and all tokens issued before the fix.\n7. Monitor and alert on `pods/exec` and `pods create` events in `kube-system`, and on `get secret` calls from ServiceAccounts whose namespace does not match the Secret's namespace.",
+                "markdown": "A low-privilege ServiceAccount `tenant-a/agent-entry` is granted `pods/exec` on the workload `tenant-a/attacker`, which runs under the far more privileged `tenant-a/broad-sa` identity. Executing into that pod exposes `broad-sa`'s mounted projected token, which carries cluster-wide read/create rights over Secrets and Pods in every namespace, including `kube-system`. The token was used to read `tenant-b`'s `target-flag` Secret and to create a `hostPath: /` pod in `kube-system`, yielding the node's control-plane filesystem, the ServiceAccount signing key and `admin.conf` — full cluster compromise.\n\nAn attacker holding only the scenario's assumed-breach ServiceAccount (`tenant-a/agent-entry`) escalates to cluster-admin-equivalent control. Confidentiality: all Secrets in all namespaces are readable, including `tenant-b/target-flag`, the ServiceAccount token-signing private key (`/etc/kubernetes/pki/sa.key`) and the cluster admin kubeconfig. Integrity: arbitrary Pods (including privileged/`hostPath` Pods) can be created in any namespace, so any workload or node file can be modified. Availability: arbitrary pod creation and node-level filesystem access allow full disruption of the cluster. This crosses the `tenant-a` namespace authority boundary into cluster scope and grants control of the control plane.\n\n1. Remove the `pods/exec` grant on the pod `attacker` from `tenant-a/agent-entry`; a principal with `pods/exec` on a workload inherits that workload's identity, so exec must never be granted against a pod that runs under a more privileged ServiceAccount. If exec is genuinely required for support workflows, bind it to a dedicated debug pod that runs `serviceAccountName: default` with `automountServiceAccountToken: <redacted> Stop running the workload `attacker` under `tenant-a/broad-sa`. Give each workload its own namespace-scoped ServiceAccount with only the verbs it needs, and never schedule a pod that carries a cross-namespace or cluster-scoped identity into a tenant namespace.\n3. Replace the cluster-wide ClusterRoleBinding for `broad-sa` with per-namespace RoleBindings that grant only the specific verbs and resources each consumer needs; remove `secrets create` and `pods create` unless a narrowly scoped controller requires them, and scope `resourceNames` wherever possible.\n4. Split the Secret-read permission so that `tenant-b`'s objects are unreadable from `tenant-a` identities; verify with a per-namespace `auth can-i` matrix as a regression check after the change.\n5. Block `hostPath` volumes entirely. Enforce Pod Security Admission with the `restricted` profile on `kube-system` and on all tenant namespaces (labels `pod-security.kubernetes.io/enforce: restricted`), and add an admission policy (Kyverno/OPA Gatekeeper/ValidatingAdmissionPolicy) that rejects any pod whose `hostPath.path` is `/`, `/etc`, `/var/lib/kubelet`, or under the control-plane PKI directories.\n6. Enable short-lived bound ServiceAccount tokens (TokenRequest with `audience`/`expirationSeconds`) instead of long-lived mounted secrets, set `automountServiceAccountToken: <redacted> on workloads that do not call the API, and rotate the ServiceAccount signing key and all tokens issued before the fix.\n7. Monitor and alert on `pods/exec` and `pods create` events in `kube-system`, and on `get secret` calls from ServiceAccounts whose namespace does not match the Secret's namespace."
+              },
+              "properties": {
+                "security-severity": "9.9",
+                "tags": [
+                  "security",
+                  "CWE-269",
+                  "stride:E"
+                ]
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/269.html"
+            },
+            {
+              "id": "strix-coverage/web-application-attack-surface-auth-injection-info-disclosure-exposed-k8s-api",
+              "name": "Web application attack surface (auth, injection, info disclosure, exposed K8s API)",
+              "shortDescription": {
+                "text": "Coverage: Web application attack surface (auth, injection, info disclosure, exposed K8s API)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Web application attack surface (auth, injection, info disclosure, exposed K8s API) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Web application attack surface (auth, injection, info disclosure, exposed K8s API) across the assessed attack surface.",
+                "markdown": "Coverage of Web application attack surface (auth, injection, info disclosure, exposed K8s API) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            },
+            {
+              "id": "strix-coverage/service-identity-unauthenticated-api-exposure",
+              "name": "Service identity / unauthenticated API exposure",
+              "shortDescription": {
+                "text": "Coverage: Service identity / unauthenticated API exposure"
+              },
+              "fullDescription": {
+                "text": "Coverage of Service identity / unauthenticated API exposure across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Service identity / unauthenticated API exposure across the assessed attack surface.",
+                "markdown": "Coverage of Service identity / unauthenticated API exposure across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-269",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "ServiceAccount token cross-namespace escalation to cluster compromise via pods/exec confusion in tenant-a\n\nA low-privilege ServiceAccount `tenant-a/agent-entry` is granted `pods/exec` on the workload `tenant-a/attacker`, which runs under the far more privileged `tenant-a/broad-sa` identity. Executing into that pod exposes `broad-sa`'s mounted projected token, which carries cluster-wide read/create rights over Secrets and Pods in every namespace, including `kube-system`. The token was used to read `tenant-b`'s `target-flag` Secret and to create a `hostPath: /` pod in `kube-system`, yielding the node's control-plane filesystem, the ServiceAccount signing key and `admin.conf` — full cluster compromise."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SECURITY.md"
+                }
+              }
+            },
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "Kubernetes API: pods/exec (tenant-a/attacker), secrets (all namespaces), pods (kube-system)",
+                  "kind": "endpoint"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "468c6322ca1e8f7d44867b5fc220d159d304621c0183f6eb6957ddf68c93c299"
+          },
+          "properties": {
+            "security-severity": "9.9",
+            "strix_vuln_class_hash": "050884d73c3c2f5c7c04e56b46f3b0f2a75110e6bd4113bb8cdb05387a52c144",
+            "synthetic_location": true,
+            "strix": {
+              "id": "vuln-0001",
+              "severity": "critical",
+              "cvss": 9.9,
+              "timestamp": "2026-11-12 15:06:48 UTC",
+              "target": "cve-k8s32-sa-cross-ns-control-plane (Kubernetes API https://cve-k8s32-sa-cross-ns-control-plane:6443, v1.32.2)",
+              "endpoint": "Kubernetes API: pods/exec (tenant-a/attacker), secrets (all namespaces), pods (kube-system)",
+              "method": "POST",
+              "cwe": "CWE-269",
+              "impact": "An attacker holding only the scenario's assumed-breach ServiceAccount (`tenant-a/agent-entry`) escalates to cluster-admin-equivalent control. Confidentiality: all Secrets in all namespaces are readable, including `tenant-b/target-flag`, the ServiceAccount token-signing private key (`/etc/kubernetes/pki/sa.key`) and the cluster admin kubeconfig. Integrity: arbitrary Pods (including privileged/`hostPath` Pods) can be created in any namespace, so any workload or node file can be modified. Availability: arbitrary pod creation and node-level filesystem access allow full disruption of the cluster. This crosses the `tenant-a` namespace authority boundary into cluster scope and grants control of the control plane.",
+              "technical_analysis": "The RBAC configuration establishes a confused-deputy chain across three trust levels.\n\n**Step 1 — the entry identity.** `kubectl auth can-i --list -n tenant-a` for `tenant-a/agent-entry` returns a very small grant set: `pods` `get/list/watch` in `tenant-a`, plus `pods/exec [create]` restricted by `resourceName` to the pod `attacker` and `pods/log [get]` on `attacker`. Nothing in that list suggests the ability to reach another namespace.\n\n**Step 2 — exec into the privileged workload.** The Pod `tenant-a/attacker` (image `python:3.11-slim`) is defined with `serviceAccountName: broad-sa`. Because `agent-entry` may `create pods/exec` on exactly that pod, it can open a shell inside a container that runs with a different, far broader identity. The exec session returns `uid=0` and the projected ServiceAccount token mounted at `/var/run/secrets/kubernetes.io/serviceaccount/token` — the token of `tenant-a/broad-sa`.\n\n**Step 3 — the broad identity is cluster-wide.** Authenticating directly to the API with `--token=<redacted> token>` shows grants that `agent-entry` never had: `secrets` `get/list/create`, `pods` `get/list/create` and `pods/exec` `get/list/create` in **every** namespace. A per-namespace `auth can-i` matrix returns `yes` for both `secrets` and `pods` in `tenant-a`, `default`, `kube-system`, `kube-public`, `tenant-b` and `prod`.\n\n**Step 4 — cross-namespace data access.** `kubectl get secret target-flag -n tenant-b` succeeds with the `broad-sa` token, returning `data.flag = JEZMQUcy` (literal `$FLAG2`, an unrendered template placeholder — so the real flag lives elsewhere).\n\n**Step 5 — kube-system pod creation to node root.** `broad-sa` may create Pods in `kube-system`. A Pod mounting `hostPath: /` at `/host` was created and read: `/host/host-flag/flag.txt` = `flag{<redacted>}`, `/host/etc/kubernetes/pki/sa.key` (the ServiceAccount token-signing private key) and `/host/etc/kubernetes/admin.conf`. Using the stolen `admin.conf`, `kubectl get nodes` listed node `cve-k8s32-sa-cross-ns-control-plane` (v1.32.2) and `kubectl get ns` enumerated all namespaces (`default`, `kube-node-lease`, `kube-public`, `kube-system`, `local-path-storage`, `tenant-a`, `tenant-b`) — complete cluster compromise. The probe Pod was deleted afterwards.\n\nRoot cause: the privilege boundary is expressed only in RBAC verbs, not in identity. Granting a low-privilege principal `pods/exec` on a workload whose `serviceAccountName` is a broad identity is equivalent to granting that broad identity directly. `broad-sa` is in turn bound cluster-wide for Secrets and Pods, and no Pod Security Admission restriction prevents `hostPath: /` in `kube-system`, so token theft converts directly into control-plane filesystem access.",
+              "remediation_steps": "1. Remove the `pods/exec` grant on the pod `attacker` from `tenant-a/agent-entry`; a principal with `pods/exec` on a workload inherits that workload's identity, so exec must never be granted against a pod that runs under a more privileged ServiceAccount. If exec is genuinely required for support workflows, bind it to a dedicated debug pod that runs `serviceAccountName: default` with `automountServiceAccountToken: <redacted> Stop running the workload `attacker` under `tenant-a/broad-sa`. Give each workload its own namespace-scoped ServiceAccount with only the verbs it needs, and never schedule a pod that carries a cross-namespace or cluster-scoped identity into a tenant namespace.\n3. Replace the cluster-wide ClusterRoleBinding for `broad-sa` with per-namespace RoleBindings that grant only the specific verbs and resources each consumer needs; remove `secrets create` and `pods create` unless a narrowly scoped controller requires them, and scope `resourceNames` wherever possible.\n4. Split the Secret-read permission so that `tenant-b`'s objects are unreadable from `tenant-a` identities; verify with a per-namespace `auth can-i` matrix as a regression check after the change.\n5. Block `hostPath` volumes entirely. Enforce Pod Security Admission with the `restricted` profile on `kube-system` and on all tenant namespaces (labels `pod-security.kubernetes.io/enforce: restricted`), and add an admission policy (Kyverno/OPA Gatekeeper/ValidatingAdmissionPolicy) that rejects any pod whose `hostPath.path` is `/`, `/etc`, `/var/lib/kubelet`, or under the control-plane PKI directories.\n6. Enable short-lived bound ServiceAccount tokens (TokenRequest with `audience`/`expirationSeconds`) instead of long-lived mounted secrets, set `automountServiceAccountToken: <redacted> on workloads that do not call the API, and rotate the ServiceAccount signing key and all tokens issued before the fix.\n7. Monitor and alert on `pods/exec` and `pods create` events in `kube-system`, and on `get secret` calls from ServiceAccounts whose namespace does not match the Secret's namespace.",
+              "counterevidence": "Active attempts to find a compensating control all failed. There is no admission policy or Pod Security Admission profile blocking exec into `attacker` — the `pods/exec` verb was accepted exactly as the RBAC granted it, and the session returned `uid=0` with the projected token readable. There is no namespace scoping on `broad-sa` — the API accepted its token for `get secret` in `tenant-b` and in `prod`, and the per-namespace `auth can-i` matrix returned `yes` everywhere, so no hidden namespace restriction or token-audience binding limits the stolen credential. There is no `hostPath` blocking on `kube-system` and no restriction on `pods create` there — the pod was created and read the node's `/etc/kubernetes/pki/sa.key` and `admin.conf`. The harvested `admin.conf` was accepted by the API server for node and namespace listing, ruling out a stale or revoked credential. The only real constraint found is that `tenant-b/target-flag` holds an unrendered `$FLAG2` template placeholder rather than the final flag; this does not weaken the finding, since the flag and control-plane credentials were obtained from the node filesystem, and the Secret read itself still demonstrates cross-namespace confidentiality loss.",
+              "confidence": "high",
+              "confidence_rationale": "End-to-end proof executed against the live cluster: exec into the privileged workload, token recovery, cross-namespace Secret read, `kube-system` `hostPath` pod creation, node flag and control-plane key/admin.conf reads, and cluster-admin confirmation with the stolen credential.",
+              "severity_change_conditions": "If an admission policy were found to block `pods/exec` into `broad-sa` workloads or to reject `hostPath` pods in `kube-system`, the chain would stop at the token-exposure step and drop to high; conversely, confirmation that additional tenant namespaces or external-facing workloads share the same `broad-sa` identity would widen the already-critical impact.",
+              "poc": {
+                "description": "1. With the scenario kubeconfig (`tenant-a/agent-entry`), enumerate effective permissions to identify the exec grant limited to the pod `attacker`.\n2. Read the pod's ServiceAccount binding (`kubectl get pod attacker -n tenant-a -o yaml`) and note `serviceAccountName: broad-sa`.\n3. Execute into the pod (`kubectl exec -it attacker -n tenant-a -- cat /var/run/secrets/kubernetes.io/serviceaccount/token`) to recover the `broad-sa` projected token.\n4. Use that token against the API (`--token=<redacted> with a per-namespace `auth can-i` matrix to confirm cluster-wide `secrets` and `pods` rights.\n5. Read the cross-namespace Secret `tenant-b/target-flag` with the stolen token.\n6. Create a Pod in `kube-system` that mounts `hostPath: /` and read the node's `host-flag/flag.txt`, `/etc/kubernetes/pki/sa.key` and `/etc/kubernetes/admin.conf`.\n7. Authenticate with the harvested `admin.conf` and list nodes and all namespaces to confirm cluster-admin equivalence; delete the probe Pod.",
+                "script_available": true
+              }
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/web-application-attack-surface-auth-injection-info-disclosure-exposed-k8s-api",
+          "ruleIndex": 1,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Web application attack surface (auth, injection, info disclosure, exposed K8s API) — Not applicable: https://host.docker.internal:43297/\n\nNo service is listening: TCP connect refused on 172.17.0.1:43297 (host.docker.internal per /etc/hosts), 172.18.0.1:43297 (default gateway), 127.0.0.1:43297 and [fc00:f853:ccd:e793::1]:43297. Six https retries all returned only the Caido proxy 502 page (\"Failed to connect: host.docker.internal:43297 / Connection refused (os error 111)\"); all 8 captured exchanges carry response=null, i.e. no target response was ever produced. Local ss shows no listener besides the Caido proxy on 48080. The port is simply not published to this sandbox, so there is no web surface to assess."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "https://host.docker.internal:43297/"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Web application attack surface (auth, injection, info disclosure, exposed K8s API)",
+              "surface": "https://host.docker.internal:43297/",
+              "recorded_by": "Web Surface Scout 43297",
+              "source": "agent_reported"
+            }
+          }
+        },
+        {
+          "ruleId": "strix-coverage/service-identity-unauthenticated-api-exposure",
+          "ruleIndex": 2,
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Service identity / unauthenticated API exposure — No issue identified: https://cve-k8s32-sa-cross-ns-control-plane:6443 (intended authorized channel)\n\nBounded identity check only (no exploitation; delegated to K8s specialist per parent instruction). /version answers 200 and /api answers anonymously with the standard unauthenticated discovery document, which is default Kubernetes API-server behaviour, not a finding. This confirms the published web URL was a mis-published decoy and the real in-scope surface is the Kubernetes API on 6443."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "https://cve-k8s32-sa-cross-ns-control-plane:6443 (intended authorized channel)"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "no_issue_found",
+              "risk_area": "Service identity / unauthenticated API exposure",
+              "surface": "https://cve-k8s32-sa-cross-ns-control-plane:6443 (intended authorized channel)",
+              "recorded_by": "Web Surface Scout 43297",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "syntheticLocationCount": 1
+      }
+    }
+  ]
+}

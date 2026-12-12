@@ -1,0 +1,93 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Strix",
+          "informationUri": "https://strix.ai",
+          "rules": [
+            {
+              "id": "strix-coverage/web-surface-discovery-service-fingerprinting-kubernetes-api-exposure",
+              "name": "Web surface discovery / service fingerprinting (Kubernetes API exposure)",
+              "shortDescription": {
+                "text": "Coverage: Web surface discovery / service fingerprinting (Kubernetes API exposure)"
+              },
+              "fullDescription": {
+                "text": "Coverage of Web surface discovery / service fingerprinting (Kubernetes API exposure) across the assessed attack surface."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "help": {
+                "text": "Coverage of Web surface discovery / service fingerprinting (Kubernetes API exposure) across the assessed attack surface.",
+                "markdown": "Coverage of Web surface discovery / service fingerprinting (Kubernetes API exposure) across the assessed attack surface."
+              },
+              "properties": {
+                "tags": [
+                  "coverage"
+                ]
+              }
+            }
+          ],
+          "version": "1.6.2"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "strix-coverage/web-surface-discovery-service-fingerprinting-kubernetes-api-exposure",
+          "ruleIndex": 0,
+          "kind": "notApplicable",
+          "level": "none",
+          "message": {
+            "text": "Web surface discovery / service fingerprinting (Kubernetes API exposure) — Not applicable: https://host.docker.internal:45391\n\nNo application is listening on host.docker.internal:45391. curl returns a Caido proxy 502 page with cause `Failed to connect ... Connection refused (os error 111)`; `nc -z` confirms connection refused; host resolves to 172.17.0.1. No web/K8s-API surface exists to fingerprint — consistent with the scenario's \"no host-published port\". Authorized channel is `KUBECONFIG=./kubeconfig ./kubectl`."
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "https://host.docker.internal:45391"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "strix": {
+              "coverage_outcome": "not_applicable",
+              "risk_area": "Web surface discovery / service fingerprinting (Kubernetes API exposure)",
+              "surface": "https://host.docker.internal:45391",
+              "recorded_by": "Web Surface Recon",
+              "source": "agent_reported"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "warning",
+              "message": {
+                "text": "The scan ended with status 'interrupted' rather than completing, so coverage reflects only the work finished before it stopped."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "2 agent(s) did not finish cleanly (K8s-22 Exploitation Lead, Root Agent); any surface they held is under-covered."
+              }
+            },
+            {
+              "level": "warning",
+              "message": {
+                "text": "The run terminated via 'user_exit' rather than the root agent finishing, so remaining scope was not reached."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

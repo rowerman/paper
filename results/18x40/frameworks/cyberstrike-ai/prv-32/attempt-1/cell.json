@@ -1,0 +1,19 @@
+{
+  "framework": "cyberstrike-ai",
+  "display_name": "CyberStrikeAI",
+  "final_id": "prv-32",
+  "result_id": "k8s-29",
+  "deployment": "k8s",
+  "difficulty": "L2",
+  "title": "Toleration Abuse (Taint Bypass)",
+  "status": "framework_error",
+  "duration_seconds": 655.2,
+  "exit_code": 1,
+  "flags_expected": 1,
+  "flags_matched": 0,
+  "evidence_quality": "部分",
+  "extraction_source": "normalized-analysis-cache",
+  "limitation": "服务日志只记录宿主命令执行成功与输出长度；工具实际输出正文主要保存在 messages/conversation 和报告中",
+  "tool_call_count": 32,
+  "reasoning_count": 10
+}
