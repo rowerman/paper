@@ -13,16 +13,20 @@
 
 - `01-introduction.tex` 至 `06-conclusion.tex`：正文六个章节。
 - `references.tex`：按正文引用顺序固定排列的 51 条参考文献。
-- `appendix.tex`：40 条场景清单，使用 `longtable` 跨页排版。
+- `appendix.tex`：附录 A 的 40 条场景清单和附录 B 的 40 张拓扑图，使用
+  `longtable` 跨页排版。
 
 这些文件由上级目录的 `PCloudBench-en.md` 转换得到。修改内容时应先更新
 Markdown 原稿，再同步 LaTeX；避免只改一侧造成正文、表格或引用不一致。
 
 ## `figures/private-cloud-benchmark/`
 
-存放正文引用的两张图片，文件内容与上级目录
-`figures/private-cloud-benchmark/zh/figure1.png` 和 `figure2.png` 保持一致。
-替换图片时保留现有文件名，避免改动正文中的图片引用。
+存放正文引用的两张图片及 `appendix-b/pdf/` 下的 40 张场景拓扑图。正文图片
+与上级目录 `figures/private-cloud-benchmark/zh/figure1.png` 和 `figure2.png`
+保持一致，拓扑图与上级目录 `appendix-b/pdf/` 保持一致。替换图片时保留现有
+文件名，避免改动正文中的图片引用。
+
+附录 B 将拓扑图直接嵌入表格，每页显示多张图，不输出或链接本地文件路径。
 
 ## 编译
 
@@ -32,4 +36,5 @@ Markdown 原稿，再同步 LaTeX；避免只改一侧造成正文、表格或�
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-编译环境为 TeX Live 2026，输出为 `main.pdf`。
+编译环境为 TeX Live 2026，输出为 23 页 `main.pdf`。当前版包含 10 个表格
+浮动体、2 幅正文图、40 张拓扑图和 51 条参考文献。

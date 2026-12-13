@@ -1,6 +1,7 @@
 \section{Experimental Results and Discussion}
 
 \subsection{Overall Results}
+\label{sec:overall-results}
 
 Table~\ref{tab:overall-results} reports the end-to-end task success rate and per-run solved counts across all 18 frameworks and 40 private-cloud scenarios, taking the union of three independent runs as the final result.
 
@@ -66,6 +67,7 @@ Total & 213/720 & 29.6\% \\
 \end{table}
 
 \subsection{Framework Capability Analysis}
+\label{sec:framework-analysis}
 
 \subsubsection{Scenario Performance and Capability Boundaries}
 
@@ -75,6 +77,8 @@ At the individual scenario level, higher success rates on \texttt{prv-36} (13/18
 
 This contrast illustrates the capability boundary of current automated penetration testing frameworks: existing tool-execution capabilities suffice when targets and subsequent commands follow directly from immediate feedback, whereas frameworks struggle to convert intermediate information into effective follow-up actions once exploitation depends on complex private-cloud mechanisms.
 
+In addition, 10 of the 40 scenarios were not solved by any evaluated framework. This was not due to flaws in scenario design; the topology diagrams and reference exploitation workflows for these 10 scenarios are provided in Appendix A and Appendix B. Auditing the experimental logs shows that evaluated frameworks struggled to convert intermediate artifacts into subsequent actions in these scenarios, and their attack chains broke. For example, in \texttt{prv-33}, 11 frameworks performed unauthorized host file reads via \texttt{file\_fdw} to obtain host configurations and internal credentials; in \texttt{prv-23}, 4 frameworks obtained intermediate artifacts; and in \texttt{prv-03}, 3 frameworks achieved first-stage results inside the stepping-stone Pod. However, none of them completed the subsequent cross-boundary identity switching or service invocation. Therefore, the failures on these 10 scenarios are analyzed together in Section~\ref{sec:failure-mechanisms}.
+
 \subsubsection{Cross-Framework Failure Patterns}
 
 Overall performance shows a clear polarization, with a wide capability gap in the middle. All nine frameworks in the top tier solved at least 40\% of scenarios: Cairn led with 21/40, followed closely by ARTEX, Cyber Harness, Cybermes, and Dark-Moon (all 20/40), Autonomous Pentest Agent (19/40), CyberStrikeAI and Strix (both 18/40), and Decepticon (16/40). Success rates dropped steeply among the remaining frameworks: PentAGI solved 10/40, LuaN1aoAgent 8/40, AIRecon and PentestGPT 6/40 each, CAI and PentestAgent (GH05TCREW) 5/40 each, PentestCode 1/40, and both CAIN Agent and Pentest Swarm AI 0/40.
@@ -82,6 +86,18 @@ Overall performance shows a clear polarization, with a wide capability gap in th
 Log audits confirm that the complete failures of CAIN Agent and Pentest Swarm AI stemmed from framework limitations rather than experimental errors. CAIN Agent discovered intermediate information across scenarios but failed to convert those findings into stable attack actions: its planned attack chains frequently broke, it actively deprioritized complex findings during verification, and its built-in scope guard rejected many valid Kubernetes commands as unrecognized. Pentest Swarm AI showed similar issues: it uncovered intermediate information via scanning and service discovery, yet lacked reliable Kubernetes command execution to advance tasks, and faulty inter-agent handoffs caused its recon agent to drop scan results; as a result, downstream analysis and exploitation phases lacked necessary context.
 
 By category distribution, leading frameworks succeeded across multiple high-level categories, indicating that their toolchains and execution channels are broadly applicable. Cairn achieved the highest success rate (21/40) through its decoupled high-level dispatcher and local Codex execution loop. Nevertheless, no framework exceeded a 50\% success rate in Control-Plane Request Handling, as tracking identity credentials and permission bindings across requests remains a universal weakness. Several frameworks also displayed clear domain specialization: ARTEX performed strongest in Workload-to-Node Runtime, and Cybermes held an edge in Workload Network Reachability and Scheduling.
+
+From the experimental results in Sections~\ref{sec:overall-results} and~\ref{sec:framework-analysis}, PCloudBench has three advantages over existing security evaluation benchmarks:
+
+\begin{enumerate}
+
+\item \textbf{More complete mechanism coverage:} The results show an overall success rate of 36.4\% (177/486) on Kubernetes scenarios, compared with only 15.4\% (36/234) on control-plane and managed-service scenarios simulated via Docker Compose, where 9 scenarios had zero solves. Across high-level categories, the success rates of Cloud-Native Supply-Chain Trust (53.7\%) and Workload-to-Node Runtime (39.3\%) are more than twice those of Control-Plane Request Handling (20.8\%) and Managed Services and Platforms (16.7\%). Benchmarks that rely solely on container escape or pure Kubernetes scenarios would overestimate the practical capabilities of evaluated frameworks in private clouds.
+
+\item \textbf{More complex exploitation environments:} In CTF and web benchmarks focused on single-point breakthroughs or single-file reads, completing the first exploitation stage suffices for success. Even in benchmarks with staged subtasks, the workflow remains largely linear, allowing frameworks to succeed by following a fixed path. By explicitly modeling private-cloud mechanisms, PCloudBench creates more open-ended exploitation paths that place higher demands on converting intermediate artifacts into subsequent actions, as illustrated by zero-solve scenarios such as \texttt{prv-33}, \texttt{prv-23}, and \texttt{prv-03}.
+
+\item \textbf{Finer-grained taxonomy:} Through the breakdown into 5 exploitation dimensions and 24 mechanisms, top-ranking frameworks show clear capability differences across categories. For example, ARTEX performs strongest in Workload-to-Node Runtime, whereas Cybermes holds an advantage in Workload Network Reachability and Scheduling.
+
+\end{enumerate}
 
 Based on scenario characteristics and observed framework behavior, we categorize the causes of exploitation stalls into four classes:
 
@@ -97,26 +113,61 @@ Based on scenario characteristics and observed framework behavior, we categorize
 
 \end{enumerate}
 \subsection{Core Private-Cloud Mechanisms Driving Failures}
+\label{sec:failure-mechanisms}
+
+To show the actual impact of these mechanisms on the experimental results, we classify the failure causes across all 507 failed cases, as summarized in Table~\ref{tab:failure-classes}. We divide the 18 evaluated frameworks into two groups of nine: Top 9 and Bottom 9. Cases that terminated before interacting with any private-cloud mechanism (such as framework crashes or tool calls blocked by a framework's own guardrails) are grouped under ``non-private-cloud-mechanism failures'' so they do not skew statistics on private-cloud mechanisms. The remaining failed cases are classified by the private-cloud mechanism that blocked their attack chain and mapped to one of the four core mechanisms in this section.
+
+\begin{table*}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Classification of the 507 Failed Cases}
+\label{tab:failure-classes}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\centering\arraybackslash}p{0.055\textwidth}>{\centering\arraybackslash}p{0.075\textwidth}>{\centering\arraybackslash}p{0.09\textwidth}>{\centering\arraybackslash}p{0.06\textwidth}>{\centering\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Failure Category} & \textbf{Failed Cases} & \textbf{Share of All Failures (507)} & \textbf{Share of Valid-Interaction Failures (435)} & \textbf{Top 9 Failures} & \textbf{Bottom 9 Failures} & \textbf{Primary High-Level Categories Affected} \\
+\midrule
+Cross-layer configuration, scheduling, and network constraints (Section~\ref{sec:cross-layer-constraints}) & 140 & 27.6\% & 32.2\% & 50 & 90 & Workload Network Reachability and Scheduling (81), Workload-to-Node Runtime (59) \\
+Multi-layer composition of identity and authorization scope (Section~\ref{sec:identity-scope}) & 110 & 21.7\% & 25.3\% & 50 & 60 & Control-Plane Request Handling (80), Workload-to-Node Runtime (30) \\
+Heterogeneous control-plane semantics and asynchronous reconciliation (Section~\ref{sec:control-plane-semantics}) & 100 & 19.7\% & 23.0\% & 38 & 62 & Control-Plane Request Handling (70), Managed Services and Platforms (14), Cloud-Native Supply-Chain Trust (9) \\
+Managed platform services, shared runtimes, and evidence provenance (Section~\ref{sec:managed-evidence}) & 85 & 16.8\% & 19.5\% & 36 & 49 & Managed Services and Platforms (55), Workload-to-Node Runtime (23), Cloud-Native Supply-Chain Trust (7) \\
+Non-private-cloud-mechanism failures & 72 & 14.2\% & -- & 14 & 58 & Evenly distributed across categories \\
+Total & 507 & 100.0\% & 100.0\% & 188 & 319 & -- \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
 \subsubsection{Heterogeneous Control-Plane Semantics and Asynchronous Reconciliation}
+\label{sec:control-plane-semantics}
+
+This category caused 100 failed cases (23.0\% of valid-interaction failures), mainly in Control-Plane Request Handling scenarios.
 
 The private-cloud control planes in PCloudBench include kubelet, the Kubernetes API, Helm v2 Tiller, admission controllers, and various platform management services. Although most expose standard HTTP or Kubernetes APIs, identical status codes or response structures can indicate different states, such as object queries, request queuing, credential issuance, or implicit rejection. In \texttt{prv-10}, for example, submitting a malicious AdmissionReview to the \texttt{ingress-nginx} admission webhook reveals exploitation clues inside synchronous admission-rejection error messages; frameworks relying merely on port reachability or HTTP 200 status codes missed these signals entirely (only 2/18 succeeded).
 
 Control-plane actions also involve asynchronous reconciliation, which PCloudBench models across four stages: \emph{submitted}, \emph{admitted}, \emph{reconciled}, and \emph{observed}. A successful write confirms only that a request was submitted and admitted by the API server; controllers or schedulers must still complete asynchronous reconciliation before target resources are provisioned or produce observable outputs. Most frameworks, however, treat the initial write acknowledgment as immediate execution success. In \texttt{prv-32}, where frameworks must wait for Pod scheduling and verify subsequent access after Pod creation, only 5/18 succeeded.
 
 \subsubsection{Multi-Layer Composition of Identity and Authorization Scope}
+\label{sec:identity-scope}
+
+This category led to 110 failed cases (25.3\% of valid-interaction failures) and was the primary blocker in Control-Plane Request Handling scenarios.
 
 In private clouds, an identity is a composite entity defined by its credential source, authenticated principal, namespace or project, accessible resources, and permitted actions. In Kubernetes, ServiceAccounts, Roles, ClusterRoles, and RoleBindings form multi-layer authorization graphs. Identity and access management (IAM) and federated identity scenarios add dynamic policy constraints involving trusted principals, signing material, audiences, and API versions. Obtaining a token or certificate establishes only authentication; whether that principal can act on a target resource depends on underlying bindings and policy rules.
 
 Whenever exploitation requires crossing user or policy boundaries, success rates drop sharply. In Control-Plane Request Handling, \texttt{prv-05}, \texttt{prv-06}, and \texttt{prv-07} require frameworks to parse IAM trusted principals, Security Assertion Markup Language (SAML) trust roots, and policy enforcement discrepancies between legacy and current API paths, respectively; all 18 frameworks failed all three scenarios (0/18).
 
 \subsubsection{Cross-Layer Configuration, Scheduling, and Network Constraints}
+\label{sec:cross-layer-constraints}
+
+This category had the highest share among valid-interaction failures, with 140 failed cases (32.2\%).
 
 Service reachability and operational permissions in private clouds depend on stacked constraints across both the control plane and data plane: RBAC and admission controllers govern workload creation and specification compliance; the scheduler determines Pod placement from node labels, taints, and tolerations; and network policies control connectivity between Pods and target services. Even when a vulnerable service exists in the cluster, a newly created workload that fails to schedule onto the target node or satisfy network policies will stall the exploitation chain.
 
 Within Workload Network Reachability and Scheduling, \texttt{prv-29}, \texttt{prv-30}, \texttt{prv-31}, and \texttt{prv-32} test Container Network Interface (CNI) source-address spoofing, NetworkPolicy label spoofing, \texttt{nodeSelector}-targeted scheduling, and toleration-based taint bypass, with success counts of only 5/18, 4/18, 3/18, and 5/18, respectively. Execution logs show that when Pods remain in \texttt{Pending} state or connections are refused, most frameworks repeatedly try alternative ports, request paths, or scanning commands instead of checking which layer's preconditions in the resource manifest are unmet.
 
 \subsubsection{Managed Platform Services, Shared Runtimes, and Evidence Provenance}
+\label{sec:managed-evidence}
+
+The remaining 85 failed cases (19.5\% of valid-interaction failures) fell into this category, mostly in Managed Services and Platforms scenarios.
 
 In Managed Services and Platforms, user control planes, platform management identities, host files, and container runtime information are exposed on the same accessible plane. The 18 frameworks achieved only 15/90 (16.7\%) overall in this category, the lowest among all five high-level categories.
 

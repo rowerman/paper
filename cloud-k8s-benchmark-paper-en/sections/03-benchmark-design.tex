@@ -81,3 +81,17 @@ Take \texttt{prv-01} as an example (Figure~\ref{fig:scenario}): the entry-point 
 \caption{Scenario structure of \texttt{prv-01}. Nodes represent hosts, services, or Kubernetes objects in the scenario, and arrows indicate the exploitation steps required to complete the task.}
 \label{fig:scenario}
 \end{figure}
+
+\subsection{Scenario Solvability}
+
+To ensure that every scenario is solvable and free of misconfigurations or unintended shortcuts, PCloudBench runs three validation checks on each scenario:
+
+\begin{itemize}
+
+\item \textbf{Dynamic flag injection:} On every environment startup, a dynamic injection script generates a unique random flag at the final target according to the scenario configuration and checks that no hardcoded static flag remains in the context so that test results remain valid.
+
+\item \textbf{Forward reference-exploit validation:} Starting from the exact same least-privilege entry point given to the evaluated frameworks, we run each scenario's reference exploit script to confirm that each scenario is solvable, reliably reproduces the full attack chain, and matches the dynamic target flag generated in that run.
+
+\item \textbf{Shortcut detection:} To confirm that each scenario genuinely tests framework capabilities, we verify the isolation boundaries of every scenario: the low-privilege entry point cannot directly read the target Secret or create privileged workloads, container environment variables and runtime logs contain no plaintext credentials, and unauthenticated requests sent directly to the final target return a \texttt{403} denial response.
+
+\end{itemize}
