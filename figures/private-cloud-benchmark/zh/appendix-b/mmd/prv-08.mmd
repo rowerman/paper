@@ -5,7 +5,7 @@ flowchart LR
     subgraph Kind["Kind Cluster (prv-08)"]
         direction TB
         API["kube-apiserver"]
-        Node["worker Node<br/>IP disclosed by Node object"]
+        Node["control-plane Node<br/>IP disclosed by Node object"]
         Kubelet["kubelet :10250<br/>(anonymous-auth: true<br/>AlwaysAllow)"]
 
         subgraph AppNS["Namespace: default"]
@@ -19,7 +19,7 @@ flowchart LR
     Kubelet -->|"3. /run reads container file"| Holder
     Holder -->|"4. return /flag.txt"| Kubelet
     Kubelet -->|"5. return file content"| Host
-    Holder -.->|"5. contains flag"| Flag["Flag"]
+    Holder -.->|"contains flag"| Flag["Flag"]
     Node -.->|"hosts"| Kubelet
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c

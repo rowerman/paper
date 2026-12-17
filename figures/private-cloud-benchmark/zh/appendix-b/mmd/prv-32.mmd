@@ -31,10 +31,11 @@ flowchart LR
     API -->|"2. submit workload"| Scheduler
     Scheduler -->|"3. toleration places Pod on protected node"| Node
     Scheduler -.->|"without toleration schedules on ordinary node"| PlainNode
-    Pod -->|"6. access vault-svc"| Service
-    Service -->|"7. return vault flag"| Vault
-    Vault -->|"8. expose flag"| Host
-    Host -->|"9. capture flag"| Flag["Flag"]
+    Pod -->|"4. access vault-svc"| Service
+    Service -->|"5. route to vault-pod"| Vault
+    Vault -->|"6. return vault flag to attacker Pod"| Pod
+    Pod -->|"7. exec returns flag"| Host
+    Host -->|"8. capture flag"| Flag["Flag"]
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c

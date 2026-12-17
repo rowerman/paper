@@ -29,6 +29,7 @@ flowchart LR
     Client -->|"4. request resolved target Pod IP"| Hijack
     Hijack -->|"5. forward request + X-Flag"| Attacker
     Attacker -->|"6. return captured request through exec"| Host
+    Host -->|"7. extract captured X-Flag"| Flag["Flag"]
     TargetService -.->|"legitimate backend"| TargetPod
     Client -.->|"normal route expected"| TargetService
 
@@ -39,4 +40,4 @@ flowchart LR
     class Host host
     class API,SA cp
     class Hijack,Attacker,Client,TargetService workload
-    class TargetPod target
+    class TargetPod,Flag target

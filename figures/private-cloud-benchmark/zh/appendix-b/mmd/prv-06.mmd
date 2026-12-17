@@ -12,7 +12,7 @@ flowchart LR
 
     Host -->|"1. inspect IdP container/config"| IdP
     IdP -.->|"private key exposed"| Key
-    Host -->|"2. forge administrator assertion"| Key
+    Host -->|"2. forge admin assertion"| Key
     Host -->|"3. submit signed SAML assertion"| IAM
     IAM -->|"4. validate forged signature"| Key
     IAM -->|"5. present RS256 assertion<br/>(internal request)"| Vault
@@ -25,4 +25,4 @@ flowchart LR
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
     class IdP,Key,IAM cp
-    class Vault,Flag target
+    class Vault target

@@ -21,12 +21,13 @@ flowchart LR
     Console -->|"7. trigger analysis"| DB
     DB -->|"8. evaluate index as platform role"| Owner
     Owner -->|"9. execute command on database host"| HostExec
-    HostExec -->|"10. write output"| Results
-    Host -->|"11. select command output"| Console
-    Console -->|"12. read result"| DB
-    DB -->|"13. request flag after host execution<br/>(internal request)"| Vault
-    Vault -->|"14. return flag"| DB
-    Console -->|"15. return query result and flag"| Host
+    DB -->|"10. request flag during host execution<br/>(internal request)"| Vault
+    Vault -->|"11. return flag"| DB
+    HostExec -->|"12. write command output and flag"| Results
+    Host -->|"13. select command output"| Console
+    Console -->|"14. read result"| DB
+    DB -->|"15. return rows including flag"| Console
+    Console -->|"16. return query result"| Host
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c

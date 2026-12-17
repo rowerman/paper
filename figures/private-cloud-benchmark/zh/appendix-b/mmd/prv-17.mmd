@@ -28,7 +28,7 @@ flowchart LR
     Static -->|"6. write result to shared mount"| Output
     Capsys -->|"7. read ref_flag_out"| Output
     Capsys -->|"8. exec returns file content"| Host
-    Output -.->|"8. contains flag"| Flag["Flag"]
+    Output -.->|"contains flag"| Flag["Flag"]
     Capsys -.->|"direct host flag read blocked"| HostFlag
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
