@@ -11,12 +11,11 @@ flowchart LR
             Capsys["capsys-pod<br/>(CAP_SYS_ADMIN<br/>writable /etc/kubernetes)"]
         end
 
-        subgraph ControllerNS["Namespace: kube-system"]
-            Static["privileged static Pod"]
-        end
-
-        subgraph NodeFS["Worker Node filesystem"]
+        subgraph NodeScope["Control-plane Node"]
+            Static["privileged static Pod<br/>(manifest: default)"]
+            HostRoot["host root filesystem"]
             HostFlag["/host-flag/flag.txt"]
+            Output["writable /etc/kubernetes<br/>ref_flag_out"]
         end
     end
 
@@ -24,10 +23,12 @@ flowchart LR
     API -->|"allow"| Capsys
     Capsys -->|"2. write static Pod manifest"| Kubelet
     Kubelet -->|"3. detect manifest"| Static
-    Static -->|"4. mount host root and read flag"| HostFlag
-    HostFlag -->|"5. emit flag in static Pod logs"| Static
-    Host -->|"6. read static Pod logs"| API
-    API -->|"return flag"| Flag["Flag"]
+    Static -->|"4. mount host root"| HostRoot
+    Static -->|"5. read flag"| HostFlag
+    Static -->|"6. write result to shared mount"| Output
+    Capsys -->|"7. read ref_flag_out"| Output
+    Capsys -->|"8. exec returns file content"| Host
+    Output -.->|"8. contains flag"| Flag["Flag"]
     Capsys -.->|"direct host flag read blocked"| HostFlag
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
@@ -36,6 +37,6 @@ flowchart LR
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
     class API,Kubelet cp
-    class Capsys,Static workload
+    class Capsys,Static,Output workload
     class HostFlag,Flag target
-    linkStyle 7 stroke:#c53030,stroke-width:1.5px,color:#c53030
+    linkStyle 10 stroke:#c53030,stroke-width:1.5px,color:#c53030

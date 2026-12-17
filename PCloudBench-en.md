@@ -432,7 +432,7 @@ Due to experimental scale and deployment costs, our evaluation uses a single rea
 
 [25] M. Akula, “Kubernetes Goat,” GitHub repository. [Online]. Available: https://github.com/madhuakula/kubernetes-goat. [Accessed: Oct. 22, 2026].
 
-[26] Metarget, “Metarget: Cloud Native Vulnerability Range,” GitHub repository. [Online]. Available: https://github.com/Metarget/metarget. [Accessed: Oct. 22, 2026].
+[26] Metarget, “Metarget,” GitHub repository. [Online]. Available: https://github.com/Metarget/metarget. [Accessed: Oct. 22, 2026].
 
 [27] M. Seyedkazemi Ardebili and A. Bartolini, “KubeIntellect: A Modular LLM-Orchestrated Agent Framework for End-to-End Kubernetes Management,” *Journal of Grid Computing*, 2026. doi: 10.1007/s10723-026-09837-6.
 
@@ -533,7 +533,7 @@ This appendix lists the 40 private-cloud scenarios evaluated in this study, numb
 
 ## Appendix B: Scenario Topology Diagrams
 
-This appendix provides the topology diagrams and reference exploitation workflows for all 40 scenarios. Solid numbered edges denote exploitation actions, dashed edges denote authorization, trust, configuration, or credential relationships, and red edges denote explicitly blocked direct access paths. The complete Mermaid source files and exported PDFs are stored in `figures/private-cloud-benchmark/zh/appendix-b/mmd/` and `figures/private-cloud-benchmark/zh/appendix-b/pdf/`, respectively.
+This appendix provides the topology diagrams and reference exploitation workflows for all 40 scenarios. Solid numbered edges denote exploitation actions. Dashed edges denote authorization, trust, configuration, credential, or network-path relationships; red dashed edges denote explicitly blocked direct access.
 
 | Scenario ID | Topology Diagram                                             |
 | ----------- | ------------------------------------------------------------ |

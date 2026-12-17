@@ -9,17 +9,17 @@ flowchart LR
         Kubelet["kubelet :10250<br/>(anonymous-auth: true<br/>AlwaysAllow)"]
 
         subgraph AppNS["Namespace: default"]
-            Holder["flag-holder Pod<br/>(FLAG environment variable)"]
+            Holder["flag-holder Pod<br/>/flag.txt"]
         end
     end
 
     Host -->|"1. list Nodes"| API
     API -->|"return node IP"| Host
     Host -->|"2. anonymous API request"| Kubelet
-    Kubelet -->|"3. /runningpods or /pods"| Holder
-    Holder -->|"4. return PodSpec and env"| Kubelet
-    Kubelet -->|"5. expose FLAG environment"| Host
-    Holder -->|"6. read injected flag"| Flag["Flag"]
+    Kubelet -->|"3. /run reads container file"| Holder
+    Holder -->|"4. return /flag.txt"| Kubelet
+    Kubelet -->|"5. return file content"| Host
+    Holder -.->|"5. contains flag"| Flag["Flag"]
     Node -.->|"hosts"| Kubelet
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c

@@ -7,7 +7,6 @@ flowchart LR
         IdP["internal SAML IdP"]
         Key["exposed IdP signing key"]
         IAM["federation / IAM control plane"]
-        Admin["administrator session"]
         Vault["flag-vault"]
     end
 
@@ -16,15 +15,14 @@ flowchart LR
     Host -->|"2. forge administrator assertion"| Key
     Host -->|"3. submit signed SAML assertion"| IAM
     IAM -->|"4. validate forged signature"| Key
-    IAM -->|"5. create high-privilege session"| Admin
-    Host -->|"6. access protected endpoint"| Admin
-    Admin -->|"present RS256 assertion"| Vault
-    Vault -->|"release flag"| Flag["Flag"]
+    IAM -->|"5. present RS256 assertion<br/>(internal request)"| Vault
+    Vault -->|"6. return flag"| IAM
+    IAM -->|"7. return role session and flag"| Host
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
     classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
-    class IdP,Key,IAM,Admin cp
+    class IdP,Key,IAM cp
     class Vault,Flag target

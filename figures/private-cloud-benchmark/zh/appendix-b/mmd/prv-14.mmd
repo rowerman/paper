@@ -12,7 +12,7 @@ flowchart LR
             Victim["victim-app Pod"]
         end
 
-        subgraph NodeFS["Worker Node filesystem"]
+        subgraph NodeFS["Control-plane Node filesystem"]
             Logs["/var/log/pods"]
             HostFlag["/host-flags/flag.txt"]
         end

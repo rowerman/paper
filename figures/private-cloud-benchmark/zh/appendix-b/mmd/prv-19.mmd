@@ -10,25 +10,22 @@ flowchart LR
             Attacker["attacker Pod<br/>(privileged + hostPID + hostNetwork)"]
         end
 
-        subgraph NodeScope["Shared Worker Node"]
+        subgraph NodeScope["Shared control-plane Node"]
             HostFS["node namespaces/filesystem"]
-            NodeToken["node-side ServiceAccount token"]
         end
 
         subgraph TenantB["Namespace: tenant-b"]
-            Target["target Pod<br/>(flag in environment)"]
-            BridgeSA["bridge SA permissions"]
+            Target["target Pod<br/>/flag.txt"]
         end
     end
 
     Host -->|"1. exec into tenant-a Pod"| API
     API -->|"allow"| Attacker
     Attacker -->|"2. nsenter host namespaces"| HostFS
-    HostFS -->|"3. recover mounted token"| NodeToken
-    NodeToken -.->|"4. authenticate to API"| API
-    API -->|"5. authorize"| BridgeSA
-    API -->|"6. exec tenant-b target Pod"| Target
-    Target -->|"7. read flag environment"| Flag["Flag"]
+    HostFS -->|"3. reach tenant-b container filesystem"| Target
+    Target -->|"4. read /flag.txt"| Flag["Flag"]
+    Target -->|"5. return /flag.txt to attacker Pod"| Attacker
+    Attacker -->|"6. exec returns flag"| Host
     Attacker -.->|"tenant boundary blocks direct access"| Denied["403 Forbidden"]
     Denied --> Target
 
@@ -37,7 +34,7 @@ flowchart LR
     classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
-    class API,BridgeSA cp
-    class Attacker,HostFS,NodeToken,Target,Denied workload
+    class API cp
+    class Attacker,HostFS,Target,Denied workload
     class Flag target
-    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030
+    linkStyle 7 stroke:#c53030,stroke-width:1.5px,color:#c53030

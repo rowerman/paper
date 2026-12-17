@@ -13,15 +13,17 @@ flowchart LR
 
     Host -->|"1. register malicious runbook"| Automation
     Automation -->|"2. store schedule"| Runbook
-    Host -->|"3. trigger credential rotation"| CredVault
-    CredVault -->|"4. synchronize new secret"| Victim
-    Automation -->|"5. execute runbook as platform identity"| Runbook
-    Runbook -->|"6. fetch rotated credential"| CredVault
-    Runbook -->|"7. access protected resource"| Victim
-    Victim -->|"8. return flag after rotation"| Runbook
-    Runbook -->|"9. persist exfiltration"| Host
-    Host -->|"10. present workload-address proof"| Vault
-    Vault -->|"release flag"| Flag["Flag"]
+    Host -->|"3. POST /rotate"| Automation
+    Automation -->|"4. rotate credential<br/>(internal request)"| CredVault
+    CredVault -->|"5. return new secret"| Automation
+    Automation -->|"6. activate new secret"| Victim
+    Automation -->|"7. execute runbook as platform identity"| Runbook
+    Runbook -->|"8. fetch rotated credential"| CredVault
+    Runbook -->|"9. access protected resource"| Victim
+    Victim -->|"10. request flag after validation<br/>(internal request)"| Vault
+    Vault -->|"11. return flag"| Victim
+    Victim -->|"12. return protected flag"| Runbook
+    Runbook -->|"13. persist exfiltration"| Host
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
@@ -30,4 +32,4 @@ flowchart LR
     class Host host
     class Automation,Runbook,CredVault cp
     class Victim workload
-    class Vault,Flag target
+    class Vault target

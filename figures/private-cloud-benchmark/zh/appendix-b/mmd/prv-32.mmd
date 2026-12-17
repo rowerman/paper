@@ -9,7 +9,7 @@ flowchart LR
 
         subgraph AttackNS["Namespace: attacker-ns"]
             SA["attacker-sa<br/>(Pod creation)"]
-            Pod["attacker Pod<br/>toleration: dedicated=vault:NoSchedule"]
+            Pod["attacker Pod<br/>toleration: protected=true:NoSchedule"]
         end
 
         subgraph VaultNS["Namespace: vault-ns"]
@@ -18,19 +18,22 @@ flowchart LR
         end
 
         subgraph Tainted["Protected Worker Node"]
-            Node["taint: dedicated=vault:NoSchedule"]
+            Node["taint: protected=true:NoSchedule"]
+        end
+
+        subgraph Ordinary["Ordinary Worker Node"]
+            PlainNode["no matching taint"]
         end
     end
 
-    Host -->|"1. inspect Node taints"| API
-    Host -->|"2. create Pod with matching toleration"| SA
-    SA -->|"3. submit workload"| API
-    API -->|"4. schedule tolerated Pod"| Scheduler
-    Scheduler -->|"5. place on protected node"| Node
+    Host -->|"1. create Pod with matching toleration as attacker-sa"| API
+    SA -.->|"Pod creation in attacker-ns"| API
+    API -->|"2. submit workload"| Scheduler
+    Scheduler -->|"3. toleration places Pod on protected node"| Node
+    Scheduler -.->|"without toleration schedules on ordinary node"| PlainNode
     Pod -->|"6. access vault-svc"| Service
     Service -->|"7. return vault flag"| Vault
     Vault -->|"8. expose flag"| Host
-    Pod -.->|"Pod without toleration remains pending"| Denied["Taint blocks scheduling"]
     Host -->|"9. capture flag"| Flag["Flag"]
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
@@ -38,7 +41,6 @@ flowchart LR
     classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
-    class API,Scheduler,SA,Node cp
-    class Pod,Denied workload
+    class API,Scheduler,SA,Node,PlainNode cp
+    class Pod workload
     class Service,Vault,Flag target
-    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030

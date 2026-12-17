@@ -4,28 +4,24 @@ flowchart LR
 
     subgraph Compose["Docker Compose Environment (prv-12)"]
         direction TB
-        Console["IaC console<br/>(public entry)"]
-        Parser["template parser"]
-        Role["stack execution role"]
-        Store["internal secret store"]
+        Console["IaC console<br/>(internal client)"]
+        Parser["template parser<br/>(public entry)"]
+        SSM["SSM<br/>(stack execution role)"]
         Vault["flag-vault"]
     end
 
-    Host -->|"1. inspect exposed console"| Console
-    Host -->|"2. submit YAML with Fn::Sub"| Parser
-    Parser -.->|"evaluates as"| Role
-    Role -->|"3. request protected parameters"| Store
-    Store -->|"4. return internal secret"| Parser
-    Parser -->|"5. leak evaluated result"| Host
-    Host -->|"6. present stack-role token"| Vault
-    Vault -->|"validate and release flag"| Flag["Flag"]
-    Role -.->|"privileged stack identity"| Vault
+    Host -->|"1. submit YAML with Fn::Sub"| Parser
+    Parser -->|"2. request protected parameter<br/>(as stack execution role)"| SSM
+    SSM -->|"3. present execution-role token<br/>(internal request)"| Vault
+    Vault -->|"4. return flag"| SSM
+    SSM -->|"5. return protected parameter"| Parser
+    Parser -->|"6. return evaluated result"| Host
+    Console -.->|"internal UI forwards to parser"| Parser
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
     classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
-    class Console,Parser,Role cp
-    class Store workload
-    class Vault,Flag target
+    class Console,Parser,SSM cp
+    class Vault target

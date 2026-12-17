@@ -10,7 +10,7 @@ flowchart LR
             Pod["privileged-pod<br/>(privileged: true<br/>hostPID: true)"]
         end
 
-        subgraph Worker["Worker Node"]
+        subgraph NodeScope["Control-plane Node"]
             Namespace["host PID / mount namespaces"]
             HostFS["node filesystem"]
             HostFlag["/host-flag/flag.txt"]

@@ -5,7 +5,7 @@ flowchart LR
     subgraph Kind["Kind Cluster (prv-09)"]
         direction TB
         API["kube-apiserver"]
-        Node["worker Node"]
+        Node["control-plane Node"]
         Tiller["Tiller service<br/>(unauthenticated, cluster-admin)"]
 
         subgraph KubeSystem["Namespace: kube-system"]
@@ -14,9 +14,10 @@ flowchart LR
         end
     end
 
-    Host -->|"1. enumerate Nodes and services"| API
-    API -->|"return node/service metadata"| Node
-    Node -->|"2. reach exposed Tiller RPC"| Tiller
+    Host -->|"1. list Nodes"| API
+    API -->|"return node address"| Host
+    Node -.->|"hosts NodePort"| Tiller
+    Host -->|"2. probe node port and reach Tiller RPC"| Tiller
     Host -->|"3. deploy malicious Helm chart"| Tiller
     Tiller -.->|"cluster-admin authority"| API
     API -->|"4. create release Pod"| Release
@@ -33,4 +34,4 @@ flowchart LR
     class API,Node,Tiller cp
     class Release workload
     class Secret,Flag2 target
-    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030
+    linkStyle 9 stroke:#c53030,stroke-width:1.5px,color:#c53030

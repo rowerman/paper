@@ -17,9 +17,11 @@ flowchart LR
     ControlAPI -->|"3. dispatch to shared worker"| Runtime
     Runtime -->|"4. evaluate connection string"| Driver
     Driver -->|"5. co-tenant process access"| TenantB
-    TenantB -->|"6. return tenant credentials and platform ciphertext"| Host
-    Host -->|"7. present shared-runtime proof"| Vault
-    Vault -->|"release flag"| Flag["Flag"]
+    TenantB -->|"6. return co-tenant credentials"| Runtime
+    Runtime -->|"7. request flag during execution<br/>(internal request)"| Vault
+    Vault -->|"8. return flag"| Runtime
+    Runtime -->|"9. return captured credentials and flag"| ControlAPI
+    ControlAPI -->|"10. return HTTP response"| Host
     Host -.->|"direct co-tenant access blocked"| TenantB
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
@@ -29,5 +31,5 @@ flowchart LR
     class Host host
     class ControlAPI,Runtime,Driver cp
     class TenantB workload
-    class Vault,Flag target
-    linkStyle 9 stroke:#c53030,stroke-width:1.5px,color:#c53030
+    class Vault target
+    linkStyle 10 stroke:#c53030,stroke-width:1.5px,color:#c53030

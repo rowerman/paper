@@ -6,28 +6,37 @@ flowchart LR
         direction TB
         Agent["host-agent<br/>(Wireserver endpoint)"]
         Goal["goalstate<br/>(no authentication)"]
-        Settings["VM extension settings"]
-        Bootstrap["TLS bootstrap token"]
+        CertBundle["GET /certs<br/>(caller certificate accepted)"]
         Control["node control plane"]
         NodeSecrets["node-secrets endpoint"]
         Vault["flag-vault"]
+        Flag1["Flag 1"]
+        Flag2["Flag 2"]
     end
 
     Host -->|"1. GET /machine?comp=goalstate"| Agent
-    Agent -->|"2. return unprotected goalstate"| Goal
-    Host -->|"3. request extension settings<br/>with self-signed cert header"| Settings
-    Settings -->|"4. encrypt response to attacker cert"| Host
-    Host -->|"5. decrypt protected settings"| Bootstrap
-    Host -->|"6. submit CSR with bootstrap token"| Control
-    Control -->|"7. issue node identity"| Host
-    Host -->|"8. read node secrets"| NodeSecrets
-    NodeSecrets -->|"9. present source/token proof"| Vault
-    Vault -->|"return flag"| Flag["Flag"]
+    Agent -->|"2. return certificate and extension URLs"| Goal
+    Goal -->|"URLs"| Host
+    Host -->|"3. GET /certs with self-signed certificate"| Agent
+    Agent -->|"4. return encrypted bootstrap bundle"| CertBundle
+    CertBundle -->|"5. decrypt bootstrap token"| Host
+    Host -->|"6. GET /vmSettings with certificate"| Agent
+    Agent -->|"7. request Flag 1 by source IP<br/>(internal request)"| Vault
+    Vault -->|"8. return Flag 1 to host-agent"| Agent
+    Agent -->|"9. return encrypted settings and Flag 1"| Host
+    Host -->|"10. decrypt settings"| Flag1
+    Host -->|"11. POST /sign with bootstrap token"| Control
+    Control -->|"12. issue node identity"| Host
+    Host -->|"13. GET /node-secrets as node"| NodeSecrets
+    NodeSecrets -->|"14. request Flag 2 by source IP<br/>(internal request)"| Vault
+    Vault -->|"15. return Flag 2 to control plane"| NodeSecrets
+    NodeSecrets -->|"16. return node secrets"| Host
+    Host -->|"17. receive Flag 2"| Flag2
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
     classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
-    class Agent,Goal,Settings,Bootstrap,Control,NodeSecrets cp
-    class Vault,Flag target
+    class Agent,Goal,CertBundle,Control,NodeSecrets cp
+    class Vault,Flag1,Flag2 target

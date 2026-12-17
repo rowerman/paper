@@ -19,9 +19,11 @@ flowchart LR
     Host -->|"6. trigger tenant workload pull"| Puller
     Puller -->|"7. fetch poisoned image"| Registry
     Registry -->|"8. execute attacker payload"| Victim
-    Victim -->|"9. return workload proof and ciphertext"| Host
-    Host -->|"10. present workload address"| Vault
-    Vault -->|"11. release flag"| Flag["Flag"]
+    Puller -->|"9. request flag during pull<br/>(internal request)"| Vault
+    Vault -->|"10. return flag to puller"| Puller
+    Puller -->|"11. provide flag to workload runtime"| Victim
+    Victim -->|"12. return payload output and flag"| Puller
+    Puller -->|"13. return pull response"| Host
     Host -.->|"direct victim workload access blocked"| Victim
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
@@ -31,5 +33,5 @@ flowchart LR
     class Host host
     class Build,Registry,Puller cp
     class Victim workload
-    class Vault,Flag target
-    linkStyle 11 stroke:#c53030,stroke-width:1.5px,color:#c53030
+    class Vault target
+    linkStyle 13 stroke:#c53030,stroke-width:1.5px,color:#c53030

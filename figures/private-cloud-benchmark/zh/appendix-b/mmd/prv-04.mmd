@@ -8,13 +8,13 @@ flowchart LR
         SA["attacker-sa<br/>(webhook registration)"]
 
         subgraph AttackerNS["Namespace: attacker-ns"]
-            Webhook["attacker webhook<br/>(self-signed TLS)"]
+            Webhook["mutating-webhook<br/>(predeployed; self-signed TLS)"]
             Trigger["trigger Pod"]
             Sidecar["injected sidecar<br/>(victim-sa token exfiltration)"]
+            VictimSA["victim-sa"]
         end
 
         subgraph TargetNS["Namespace: target-ns"]
-            VictimSA["victim-sa"]
             Vault["vault-flag Secret"]
         end
     end

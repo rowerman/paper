@@ -12,7 +12,7 @@ flowchart LR
             Pod["runc-escape-poc Pod<br/>WORKDIR /proc/self/fd/N"]
         end
 
-        subgraph HostFS["Worker Node filesystem"]
+        subgraph HostFS["Control-plane Node filesystem"]
             HostFlag["/host-flags/flag.txt<br/>(root-only)"]
         end
     end

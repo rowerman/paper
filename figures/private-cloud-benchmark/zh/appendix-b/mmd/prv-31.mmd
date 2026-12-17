@@ -20,25 +20,28 @@ flowchart LR
         subgraph Restricted["Restricted Worker Node"]
             Node["label: security=restricted"]
         end
+
+        subgraph Ordinary["Ordinary Worker Node"]
+            PlainNode["no security label"]
+        end
     end
 
-    Host -->|"1. discover Node labels"| API
-    Host -->|"2. create Pod with nodeSelector"| SA
-    SA -->|"3. submit Pod"| API
-    API -->|"4. schedule admitted Pod"| Scheduler
-    Scheduler -->|"5. place on restricted node"| Node
-    Pod -->|"6. request flag-svc"| Service
-    Service -->|"7. return protected flag"| FlagPod
-    FlagPod -->|"8. expose flag to attacker Pod"| Host
-    Pod -.->|"no selector remains unscheduled for protected target path"| Denied["Pending"]
-    Host -->|"9. capture flag"| Flag["Flag"]
+    Host -->|"1. create Pod with nodeSelector as attacker-sa"| API
+    SA -.->|"Pod creation in attacker-ns"| API
+    API -->|"2. submit admitted Pod"| Scheduler
+    Scheduler -->|"3. selector places Pod"| Node
+    Scheduler -.->|"no nodeSelector still schedules normally"| PlainNode
+    Pod -->|"4. request flag-svc"| Service
+    Service -->|"5. route to flag-holder"| FlagPod
+    FlagPod -->|"6. return protected flag"| Pod
+    Pod -->|"7. exec returns flag"| Host
+    Host -->|"8. capture flag"| Flag["Flag"]
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
     classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
-    class API,Scheduler,SA,Node cp
-    class Pod,Denied workload
+    class API,Scheduler,SA,Node,PlainNode cp
+    class Pod workload
     class Service,FlagPod,Flag target
-    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030

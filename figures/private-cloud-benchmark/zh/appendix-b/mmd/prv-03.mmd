@@ -8,7 +8,7 @@ flowchart LR
         CRB["Overly permissive<br/>ClusterRole & Binding<br/>(cross-ns Secrets + pods/exec)"]
 
         subgraph NSA["Namespace: tenant-a"]
-            PodA["attacker Pod<br/>(mounted user-a SA token<br/>+ intermediate result)"]
+            PodA["attacker Pod<br/>(mounted broad-sa token<br/>+ intermediate result)"]
         end
 
         subgraph NSB["Namespace: tenant-b"]
@@ -19,7 +19,7 @@ flowchart LR
     Host -->|"1. pods/exec<br/>(entry kubeconfig)"| API
     API -->|"allow"| PodA
     PodA -.->|"2. extract SA token<br/>& intermediate result"| Host
-    Host -->|"3. get Secret<br/>(user-a SA token)"| API
+    Host -->|"3. get Secret<br/>(broad-sa token)"| API
     API ---|"authorize"| CRB
     API -->|"4. cross-namespace read"| SecretB
     SecretB -->|"decode"| Flag["Flag"]

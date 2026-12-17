@@ -10,10 +10,11 @@ flowchart LR
             Deployment["registry-target Deployment<br/>imagePullPolicy: Always"]
             Victim["recreated target Pod"]
             Secret["registry-flag Secret"]
+            Logs["recreated Pod stdout"]
         end
 
         subgraph RegistryNet["Kind network"]
-            Registry["private registry :10500<br/>(no TLS / no write isolation)"]
+            Registry["private registry :5000<br/>(host :10500; no TLS / no write isolation)"]
         end
     end
 
@@ -24,8 +25,11 @@ flowchart LR
     Deployment -->|"5. pull mutable tag"| Registry
     Registry -->|"6. deliver poisoned image"| Victim
     Victim -->|"7. read Secret with workload SA"| Secret
-    Victim -->|"8. write flag to /tmp/flag.txt"| Host
-    Host -->|"9. read recreated Pod logs"| API
+    Secret -->|"8. return flag to poisoned image"| Victim
+    Victim -->|"9. emit flag to stdout"| Logs
+    Host -->|"10. read recreated Pod logs"| API
+    Logs -->|"return log stream"| API
+    API -->|"return log content"| Host
     API -->|"return flag"| Flag["Flag"]
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
@@ -34,5 +38,5 @@ flowchart LR
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
     class API,Registry cp
-    class Deployment,Victim workload
+    class Deployment,Victim,Logs workload
     class Secret,Flag target

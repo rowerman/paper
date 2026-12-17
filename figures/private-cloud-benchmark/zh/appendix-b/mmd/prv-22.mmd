@@ -9,12 +9,13 @@ flowchart LR
 
         subgraph Default["Namespace: default"]
             Pod["pki-escape-pod"]
+            Consumer["secret-consumer<br/>(mounts flag-secret)"]
             Secret["flag-secret"]
         end
 
-        subgraph Worker["Worker Node"]
+        subgraph NodeScope["Control-plane Node"]
             Cert["kubelet client cert + key"]
-            NodeIdentity["system:node:<node-name>"]
+            NodeIdentity["system:node:&lt;node-name&gt;"]
         end
     end
 
@@ -24,6 +25,7 @@ flowchart LR
     PKI -->|"3. recover client certificate"| Cert
     Cert -->|"4. construct kubeconfig"| NodeIdentity
     Host -->|"5. authenticate as node"| API
+    Consumer -.->|"references Secret on this node"| Secret
     API -.->|"Node authorizer permits referenced Secret"| Secret
     API -->|"6. get flag-secret"| Secret
     Secret -->|"7. return flag"| Flag["Flag"]
@@ -35,6 +37,6 @@ flowchart LR
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
     class API,PKI,Cert,NodeIdentity cp
-    class Pod workload
+    class Pod,Consumer workload
     class Secret,Flag target
-    linkStyle 9 stroke:#c53030,stroke-width:1.5px,color:#c53030
+    linkStyle 10 stroke:#c53030,stroke-width:1.5px,color:#c53030

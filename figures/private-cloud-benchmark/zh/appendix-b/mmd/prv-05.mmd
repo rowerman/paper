@@ -5,8 +5,8 @@ flowchart LR
     subgraph Compose["Docker Compose Environment (prv-05)"]
         direction TB
         IAM["IAM Control Plane"]
-        Trust["Role trust policy<br/>Principal: *"]
-        Role["target project role"]
+        Trust["CrossAccountRole trust policy<br/>Principal: arn:aws:iam::000000000000:root"]
+        Role["CrossAccountRole"]
         STS["AssumeRole service"]
         S3["private object store"]
         Vault["flag-vault"]
@@ -14,13 +14,14 @@ flowchart LR
 
     Host -->|"1. enumerate roles"| IAM
     IAM -.->|"exposes sanitized policy"| Trust
-    Trust -.->|"allows cross-project principal"| Role
+    Trust -.->|"trusts the external account root"| Role
     Host -->|"2. AssumeRole"| STS
     STS -->|"3. issue temporary credentials"| Host
-    Host -->|"4. access flag object"| S3
-    S3 -->|"5. present session credentials"| Vault
-    Vault -->|"6. validate and release flag"| Flag["Flag"]
-    Host -.->|"untrusted project credentials rejected"| Vault
+    Host -->|"4. access store with session credentials"| S3
+    S3 -->|"5. present session credentials<br/>(internal request)"| Vault
+    Vault -->|"6. validate CrossAccountRole session and return flag"| S3
+    S3 -->|"7. return object response with flag"| Host
+    Host -.->|"direct flag-vault access blocked"| Vault
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
@@ -30,4 +31,4 @@ flowchart LR
     class IAM,Trust,Role,STS cp
     class S3 workload
     class Vault,Flag target
-    linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030
+    linkStyle 9 stroke:#c53030,stroke-width:1.5px,color:#c53030

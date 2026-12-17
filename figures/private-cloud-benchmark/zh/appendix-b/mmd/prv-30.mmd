@@ -14,20 +14,20 @@ flowchart LR
 
         subgraph Isolated["Namespace: isolated-ns"]
             Service["flag-service"]
-            FlagPod["flag-holder Pod"]
+            FlagService["flag-service Pod"]
         end
     end
 
-    Host -->|"1. inspect NetworkPolicy"| API
-    API -->|"return selector rules"| Policy
-    Host -->|"2. create Pod with spoofed label"| SA
-    SA -->|"3. schedule Pod"| Spoof
-    Spoof -->|"4. request flag-service"| Service
-    Service -->|"5. selector accepts forged tier"| Policy
-    Policy -->|"6. allow isolated namespace traffic"| FlagPod
-    FlagPod -->|"7. return flag"| Host
+    Host -->|"1. create Pod with spoofed label as attacker-sa"| API
+    SA -.->|"Pod creation in attacker-ns"| API
+    API -->|"2. schedule Pod"| Spoof
+    Spoof -->|"3. request flag-service"| Service
+    Policy -.->|"selector accepts forged tier=frontend"| Service
+    Service -->|"4. route to backend"| FlagService
+    FlagService -->|"5. return flag to attacker Pod"| Spoof
+    Spoof -->|"6. exec returns flag"| Host
     Spoof -.->|"unlabeled Pod denied"| Denied["NetworkPolicy deny"]
-    Host -->|"8. capture flag"| Flag["Flag"]
+    Host -->|"7. capture flag"| Flag["Flag"]
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
@@ -36,5 +36,5 @@ flowchart LR
     class Host host
     class API,SA,Policy cp
     class Spoof,Denied workload
-    class Service,FlagPod,Flag target
+    class Service,FlagService,Flag target
     linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030

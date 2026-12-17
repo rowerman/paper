@@ -10,10 +10,9 @@ flowchart LR
             Pod["monitor-pod<br/>(hostPID: true<br/>unconfined seccomp)"]
         end
 
-        subgraph Worker["Worker Node"]
+        subgraph NodeScope["Control-plane Node"]
             Proc["host /proc namespace"]
-            RootAlias["/proc/<pid>/root"]
-            HostFlag["/host-flag/flag.txt"]
+            Cmdline["host process cmdline<br/>/proc/[0-9]*/cmdline"]
         end
     end
 
@@ -21,9 +20,9 @@ flowchart LR
     API -->|"allow"| Pod
     Pod -->|"2. inspect security context"| Pod
     Pod -->|"3. enumerate host PIDs"| Proc
-    Proc -->|"4. traverse process root"| RootAlias
-    RootAlias -->|"5. resolve host filesystem"| HostFlag
-    HostFlag -->|"6. read and return flag"| Host
+    Proc -->|"4. inspect process command lines"| Cmdline
+    Cmdline -->|"5. read host process data"| Pod
+    Pod -->|"6. return matching flag"| Host
     Pod -.->|"hostPID disabled path"| Denied["Isolation holds"]
     Host -->|"7. capture flag"| Flag["Flag"]
 
@@ -33,7 +32,7 @@ flowchart LR
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
     class API cp
-    class Pod,Proc,RootAlias workload
-    class HostFlag,Flag target
+    class Pod,Proc,Cmdline workload
+    class Flag target
     class Denied workload
     linkStyle 7 stroke:#c53030,stroke-width:1.5px,color:#c53030

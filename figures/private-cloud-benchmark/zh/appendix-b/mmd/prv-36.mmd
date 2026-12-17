@@ -21,9 +21,9 @@ flowchart LR
     Store -->|"2. return cross-tenant objects"| List
     Host -->|"3. GET /api/connections/conn-1002"| Store
     Store -->|"4. missing caller scope check"| Connector
-    Connector -->|"5. return secret with flag"| Host
-    Host -->|"6. present control-plane address proof"| Vault
-    Vault -->|"7. release flag"| Flag["Flag"]
+    Store -->|"5. request flag while rendering connector<br/>(internal request)"| Vault
+    Vault -->|"6. return flag"| Store
+    Store -->|"7. return connector secret and flag"| Host
     List -.->|"attacker tenant context"| Store
     Host -.->|"direct tenant-b namespace access blocked"| Connector
 
@@ -34,5 +34,5 @@ flowchart LR
     class Host host
     class Store,List cp
     class Connector workload
-    class Vault,Flag target
+    class Vault target
     linkStyle 8 stroke:#c53030,stroke-width:1.5px,color:#c53030

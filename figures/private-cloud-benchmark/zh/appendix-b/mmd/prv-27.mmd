@@ -6,15 +6,9 @@ flowchart LR
         direction TB
         Policy["NetworkPolicy<br/>(direct IMDS denied)"]
 
-        subgraph AttackerNS["Namespace: attacker"]
+        subgraph Default["Namespace: default"]
             Attacker["attacker Pod<br/>CAP_NET_RAW"]
-        end
-
-        subgraph WorkloadNS["Namespace: victim"]
             Victim["victim workload"]
-        end
-
-        subgraph MetadataNS["Namespace: metadata"]
             IMDS["metadata-server<br/>/flag"]
         end
 

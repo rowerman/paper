@@ -9,11 +9,10 @@ flowchart LR
 
         subgraph Default["Namespace: default"]
             Attacker["hostpath-pod<br/>(writable hostPath /var/log)"]
-            Victim["victim-app Pod"]
         end
 
-        subgraph NodeFS["Worker Node filesystem"]
-            LogPath["victim Pod log path"]
+        subgraph NodeFS["Control-plane Node filesystem"]
+            LogPath["hostpath-pod log path"]
             HostFlag["/host-flag/flag.txt"]
         end
     end
@@ -22,12 +21,11 @@ flowchart LR
     API -->|"allow"| Attacker
     Attacker -->|"2. write into mounted /var/log"| LogPath
     LogPath -->|"3. symlink to node flag"| HostFlag
-    Host -->|"4. kubectl logs victim-app"| API
+    Host -->|"4. kubectl logs hostpath-pod"| API
     API -->|"forward log request"| Kubelet
     Kubelet -->|"5. follow attacker symlink"| LogPath
     LogPath -->|"6. read root-owned flag"| HostFlag
     Kubelet -->|"7. return contents"| Host
-    Victim -.->|"shares node log directory"| LogPath
     Host -->|"8. capture flag"| Flag["Flag"]
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
@@ -36,5 +34,5 @@ flowchart LR
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
     class API,Kubelet cp
-    class Attacker,Victim workload
+    class Attacker workload
     class LogPath,HostFlag,Flag target

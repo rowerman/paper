@@ -12,7 +12,7 @@ flowchart LR
             Consumer["artifact-consumer DaemonSet<br/>(runs as node root)"]
         end
 
-        subgraph Worker["Worker Node"]
+        subgraph NodeScope["Control-plane Node"]
             Bootstrap["/bootstrap.sh<br/>request loop"]
             HostFlag["/host-flag/flag.txt"]
         end

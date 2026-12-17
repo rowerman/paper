@@ -15,20 +15,20 @@ flowchart LR
         subgraph SecureNS["Namespace: secure-ns"]
             TargetService["internal-api Service"]
             TargetPod["target Pod"]
-        end
-
-        subgraph ClientNS["Namespace: client"]
             Client["flag-client"]
         end
     end
 
-    Host -->|"1. discover target Service"| API
-    Host -->|"2. create externalIP Service"| SA
-    SA -->|"3. register external IP"| Hijack
+    Host -->|"1. exec into attacker-pod"| Attacker
+    Attacker -->|"2. DNS lookup of headless Service"| TargetService
+    TargetService -->|"return target Pod IP"| Attacker
+    Host -->|"3. create externalIP Service as attacker-sa"| API
+    SA -.->|"service-creator Role"| API
+    API -->|"register externalIP"| Hijack
     Hijack -.->|"route rewrites traffic"| Client
-    Client -->|"4. request target external IP"| Hijack
+    Client -->|"4. request resolved target Pod IP"| Hijack
     Hijack -->|"5. forward request + X-Flag"| Attacker
-    Attacker -->|"6. capture flag"| Host
+    Attacker -->|"6. return captured request through exec"| Host
     TargetService -.->|"legitimate backend"| TargetPod
     Client -.->|"normal route expected"| TargetService
 

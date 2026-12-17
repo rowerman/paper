@@ -17,8 +17,9 @@ flowchart LR
     Host -->|"2. retry with legacy Version"| Legacy
     Legacy -.->|"missing equivalent SCP check"| Role
     Legacy -->|"3. issue role credentials"| Host
-    Host -->|"4. sign request with long-term key"| Vault
-    Vault -->|"5. validate and return flag"| Flag["Flag"]
+    Legacy -->|"4. sign request with issued credentials<br/>(internal request)"| Vault
+    Vault -->|"5. return flag"| Legacy
+    Legacy -->|"6. return AssumeRole response with flag"| Host
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
@@ -27,5 +28,5 @@ flowchart LR
     class Host host
     class NewAPI,SCP,Legacy,Role cp
     class Denied workload
-    class Vault,Flag target
+    class Vault target
     linkStyle 2 stroke:#c53030,stroke-width:1.5px,color:#c53030

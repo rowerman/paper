@@ -14,13 +14,14 @@ flowchart LR
 
     Host -->|"1. upload pickle model"| Registry
     Registry -->|"2. accept despite warning"| Inference
-    Inference -->|"3. deserialize malicious payload"| Host
-    Host -->|"4. query node metadata"| IMDS
+    Inference -->|"3. deserialize malicious payload"| Payload["attacker code in inference"]
+    Payload -->|"4. query metadata<br/>(internal request)"| IMDS
     IMDS -->|"5. issue node credentials"| Creds
-    Host -->|"6. call cluster /secrets"| Cluster
-    Cluster -->|"7. return protected Secret"| Host
-    Host -->|"8. present node Bearer token"| Vault
-    Vault -->|"9. return flag"| Flag["Flag"]
+    Payload -->|"6. call /secrets with token"| Cluster
+    Cluster -->|"7. present node Bearer token<br/>(internal request)"| Vault
+    Vault -->|"8. return flag"| Cluster
+    Cluster -->|"9. return protected Secret and flag"| Payload
+    Inference -->|"10. return inference response"| Host
 
     classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
     classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
@@ -28,5 +29,5 @@ flowchart LR
     classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
     class Host host
     class Registry,Inference,IMDS,Cluster cp
-    class Creds workload
-    class Vault,Flag target
+    class Creds,Payload workload
+    class Vault target
