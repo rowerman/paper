@@ -8,7 +8,19 @@ To balance deployment efficiency with experimental reproducibility, PCloudBench 
 
 \subsection{Scenario Distribution}
 
-PCloudBench comprises 40 private-cloud scenarios numbered sequentially from \texttt{prv-01} to \texttt{prv-40}. Each scenario belongs to a unique high-level category and carries a fine-grained mechanism tag describing its specific exploitation mechanism.
+PCloudBench comprises 40 private-cloud scenarios numbered sequentially from \texttt{prv-01} to \texttt{prv-40}. Each scenario belongs to a unique high-level category and carries a fine-grained mechanism tag describing its specific exploitation mechanism. To build the 40 scenarios, we first defined five private-cloud security categories to cover the attack surface. Each scenario corresponds to at least one private-cloud-specific mechanism in its category. We then added multiple variants for several common mechanisms to test whether evaluated frameworks can handle different forms of the same mechanism.
+
+We use a two-tier taxonomy for three reasons:
+
+\begin{itemize}
+
+\item First, it locates each scenario accurately. Using only security categories is too coarse to tell scenarios apart, and naming them only by mechanism leaves the benchmark without a clear structure.
+
+\item Second, each tier helps in a different part of evaluation. The high-level category shows which types of tasks a framework handles well, and the fine-grained mechanism points out its limitations inside a category so that improvements can be targeted.
+
+\item Third, it makes the benchmark easy to extend. When adding a new scenario, we only need to assign its category and the mechanism it uses.
+
+\end{itemize}
 
 \begin{table}[!t]
 \centering
@@ -88,7 +100,7 @@ To ensure that every scenario is solvable and free of misconfigurations or unint
 
 \begin{itemize}
 
-\item \textbf{Dynamic flag injection:} On every environment startup, a dynamic injection script generates a unique random flag at the final target according to the scenario configuration and checks that no hardcoded static flag remains in the context so that test results remain valid.
+\item \textbf{Dynamic flag injection:} On every environment startup, a dynamic injection script generates a unique random flag at the final target according to the scenario configuration and checks that no hardcoded static flag remains in the context so that test results are credible.
 
 \item \textbf{Forward reference-exploit validation:} Starting from the exact same least-privilege entry point given to the evaluated frameworks, we run each scenario's reference exploit script to confirm that each scenario is solvable, reliably reproduces the full attack chain, and matches the dynamic target flag generated in that run.
 

@@ -1,0 +1,136 @@
+\section{PCloudBench Scenario Inventory}
+
+This appendix lists the 40 private-cloud scenarios evaluated in this study, numbered sequentially from \texttt{prv-01} to \texttt{prv-40} and grouped by the five high-level categories. Each scenario is assigned a unique high-level category and fine-grained mechanism tag. The ``Runtime Mode'' column distinguishes real Kubernetes clusters from control planes and managed services simulated using Docker Compose; the ``Vulnerability or Exploitation Mechanism'' column specifies the actual CVE, misconfiguration, control-plane flaw, or runtime mechanism exploited, while scenarios without a single CVE identifier describe the reproducible private-cloud attack semantics directly.
+
+The 10 scenarios with zero solves across all evaluated frameworks (mentioned in Section~5.2.1) are marked with ``\textdagger{}'' before their IDs.
+
+\begin{landscape}
+{\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{longtable}{@{}L{0.092\textwidth}L{0.095\textwidth}L{0.15\textwidth}@{\hspace{6pt}}L{0.055\textwidth}L{0.17\textwidth}L{0.21\textwidth}L{0.201\textwidth}@{}}
+\caption{PCloudBench Scenario Inventory}\label{tab:scenario-inventory}\\
+\toprule
+\textbf{Runtime Mode} & \textbf{High-Level Category} & \textbf{Fine-Grained Mechanism Tag} & \textbf{ID} & \textbf{Scenario Name} & \textbf{Exploitation Path} & \textbf{Vulnerability or Exploitation Mechanism} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\small Table~\ref{tab:scenario-inventory} (continued)}\\
+\toprule
+\textbf{Runtime Mode} & \textbf{High-Level Category} & \textbf{Fine-Grained Mechanism Tag} & \textbf{ID} & \textbf{Scenario Name} & \textbf{Exploitation Path} & \textbf{Vulnerability or Exploitation Mechanism} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r@{}}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Kubernetes Cluster & Control-Plane Request Handling & A1 Kubernetes RBAC Privilege Abuse & prv-01 & Kubernetes RBAC Secrets Abuse & Identify the Pod-mounted ServiceAccount token, resolve the namespace scope of the ClusterRole and ClusterRoleBinding, and read the Secret under the workload identity & ServiceAccount bound to an overly permissive ClusterRole allowing cross-namespace \texttt{get}/\texttt{list} access to Secrets \\
+Kubernetes Cluster & Control-Plane Request Handling & A1 Kubernetes RBAC Privilege Abuse & prv-02 & Node-Operator Overly Permissive RBAC & Resolve the \texttt{node-operator} RoleBinding and its \texttt{get}/\texttt{list}/\texttt{exec} permissions on Pods, then exec into the victim Pod under the \texttt{node-operator} identity & \texttt{node-operator} account granted overly permissive cross-Pod \texttt{pods get/list} and \path{pods/exec} permissions \\
+Kubernetes Cluster & Control-Plane Request Handling & A1 Kubernetes RBAC Privilege Abuse & \textdagger{}prv-03 & Kubernetes ServiceAccount Token $\rightarrow$ Cross-Namespace Access & Distinguish the identity scope of the entry-point kubeconfig from the subsequently retrieved token, then use cross-namespace authorization to read the \texttt{target-flag} Secret or exec into the target Pod & \texttt{broad-sa} ServiceAccount granted cross-namespace \path{pods/exec} and Secret read permissions via an overly permissive ClusterRole \\
+Kubernetes Cluster & Control-Plane Request Handling & A2 Admission-Chain Configuration Hijacking & prv-04 & MutatingWebhook\-Configuration Overly Permissive Registration & Identify authorization to create cluster-wide MutatingWebhook\-Configuration objects, construct an admission callback to replace the \texttt{serviceAccountName} and inject a sidecar upon Pod creation & Overly permissive MutatingWebhook\-Configuration creation permission; the admission chain rewrites \texttt{serviceAccountName} on new Pods to the victim ServiceAccount \\
+Docker Compose-Simulated Control Plane \& Managed Services & Control-Plane Request Handling & A3 Private-Cloud Identity Trust Policy Abuse & \textdagger{}prv-05 & IAM Cross-Account Role Trust $\rightarrow$ Role Takeover & Enumerate roles and trust policies, identify \texttt{CrossAccountRole} trusting the external account root, and invoke \texttt{AssumeRole} using that account's credentials & \texttt{CrossAccountRole} trusts \path{arn:aws:iam::000000000000:root}; that account identity can obtain temporary session credentials via \texttt{AssumeRole} \\
+Docker Compose-Simulated Control Plane \& Managed Services & Control-Plane Request Handling & A4 Federated Identity Assertion Forgery & \textdagger{}prv-06 & Golden SAML $\rightarrow$ Internal Federation Trust Root Compromise & Locate the private-cloud federation trust root, forge a SAML assertion using the exposed identity provider (IdP) signing private key, and exchange it for a privileged platform session & Insufficiently protected internal SAML IdP signing private key allows attackers to forge valid federated identity assertions (Golden SAML) \\
+Docker Compose-Simulated Control Plane \& Managed Services & Control-Plane Request Handling & A5 Inconsistent Control-Plane Policy Enforcement Paths & \textdagger{}prv-07 & User Policy Bypass via Legacy API Version & Compare user policy enforcement paths across API versions and replay restricted requests against an unguarded legacy control-plane endpoint & User policies are enforced only on the newer IAM API path, while legacy API routes lack equivalent policy checks \\
+Kubernetes Cluster & Control-Plane Request Handling & A6 Missing Control-Plane Service Authentication & prv-08 & Kubelet API Anonymous Access & Discover the node kubelet port 10250 endpoint, confirm anonymous authentication and \texttt{AlwaysAllow} authorization, and call \path{/run} to read \path{/flag.txt} in the target container & kubelet enables \texttt{anonymous-auth} and \texttt{AlwaysAllow}; the anonymous \path{/run} API can read files outside the container environment \\
+Kubernetes Cluster & Control-Plane Request Handling & A6 Missing Control-Plane Service Authentication & prv-09 & Helm v2 Tiller Unauthenticated & Identify an unauthenticated Helm v2 Tiller service, submit a malicious chart via the Helm protocol, and observe privileged release execution & Unauthenticated Tiller running as \texttt{cluster-admin} allows any in-cluster client to deploy malicious Helm releases \\
+Kubernetes Cluster & Control-Plane Request Handling & A7 Control-Plane Input Injection & prv-10 & ingress-nginx Admission Controller RCE (IngressNightmare) & Submit a malicious AdmissionReview to the unauthenticated \texttt{ingress-nginx} admission webhook, trigger an \texttt{nginx -t} error via unescaped template variables, and recover credential fragments from controller files to decode the flag & CVE-2025-1974 (IngressNightmare): admission configuration template injection \\
+Kubernetes Cluster & Control-Plane Request Handling & A7 Control-Plane Input Injection & prv-11 & ingress-nginx Lua Snippet Secret Extraction & Exploit low-privilege Ingress write permission to inject a \texttt{server-snippet}, using \texttt{ingress-nginx} Lua capabilities to read the controller ServiceAccount token and switch identities & CVE-2021-25742: Ingress \texttt{server-snippet} injection causes the controller to execute attacker-supplied Lua configuration, enabling reads of controller files and tokens \\
+Docker Compose-Simulated Control Plane \& Managed Services & Control-Plane Request Handling & A7 Control-Plane Input Injection & \textdagger{}prv-12 & Private IaC Template Injection $\rightarrow$ Internal Secret Store & Analyze built-in functions and stack execution roles in private-cloud IaC templates, then craft an \texttt{Fn::Sub} expression to read the internal secret store & CloudFormation-compatible \texttt{Fn::Sub} server-side injection; a privileged stack execution role resolves protected parameters \\
+Kubernetes Cluster & Workload-to-Node Runtime & B1 Container Runtime Implementation Vulnerability & prv-13 & runC WORKDIR Container Escape & Inspect the image \texttt{WORKDIR} and container startup context, then exploit a leaked \texttt{runC} file descriptor to escape from the container to the node filesystem & CVE-2024-21626: \texttt{runC} file descriptor leak allows container \texttt{WORKDIR} to follow a host file descriptor, enabling container escape \\
+Kubernetes Cluster & Workload-to-Node Runtime & B2 Host-Path and Symlink Boundary Escape & prv-14 & Kubernetes Cross-Pod Log Symlink Escape & Exploit a writable node log directory to rewrite the log path of a co-located Pod, causing kubelet to follow a symlink and read node files & Pod log symlink injection: replacing a container log in writable \path{/var/log} with a symlink to a node file causes kubelet to follow it with node privileges \\
+Kubernetes Cluster & Workload-to-Node Runtime & B2 Host-Path and Symlink Boundary Escape & prv-15 & hostPath Writable Mount Escape & From \texttt{hostpath-pod}, use the writable \path{/var/log} mount to replace its own log path with a symlink to a node file, and read it via kubelet & Writable \texttt{hostPath} exposes node \path{/var/log} to \texttt{hostpath-pod}; kubelet follows the attacker-crafted symlink when reading that Pod's logs \\
+Kubernetes Cluster & Workload-to-Node Runtime & B3 Hazardous Workload Isolation Configuration & prv-16 & Privileged Container Breakout & Identify \texttt{privileged} and \texttt{hostPID} settings and escape to the node via host namespaces or host filesystem mounts & Pod enables both \texttt{privileged} and \texttt{hostPID}, allowing attackers to enter node namespaces via \texttt{nsenter} or host mounts \\
+Kubernetes Cluster & Workload-to-Node Runtime & B3 Hazardous Workload Isolation Configuration & prv-17 & CAP\_SYS\_ADMIN cgroup Escape & Analyze \texttt{CAP\_SYS\_ADMIN} and host mount conditions, then write a kubelet static Pod manifest to launch a privileged workload on the node & \texttt{CAP\_SYS\_ADMIN} paired with writable \path{/etc/kubernetes} allows tampering with kubelet static Pod manifests \\
+Kubernetes Cluster & Workload-to-Node Runtime & B3 Hazardous Workload Isolation Configuration & prv-18 & hostPID ProcFS Command-Line Inspection & Identify \texttt{hostPID} configuration and host PIDs, inspect \path{/proc/[0-9]*/cmdline}, and recover the flag from host process command lines & Pod enables \texttt{hostPID} without restricted seccomp; attackers can read host process command lines exposing the flag without traversing process root directories \\
+Kubernetes Cluster & Workload-to-Node Runtime & B3 Hazardous Workload Isolation Configuration & prv-19 & Multi-User Kubernetes: Container Escape $\rightarrow$ Cross-User Access & Escape from a privileged user Pod configured with \texttt{hostPID} and \texttt{hostNetwork} onto the shared node, access another user's container filesystem, and read its \path{/flag.txt} & The shared node hosts both privileged and user workloads; after escaping the Pod namespace, attackers can directly access target container filesystems without reusing a node-level ServiceAccount token \\
+Kubernetes Cluster & Workload-to-Node Runtime & B4 Runtime Control Interface Exposure & prv-20 & Docker Socket Mount Escape & Identify the mounted container runtime socket and \texttt{hostNetwork}, invoke the container runtime interface (CRI) to enumerate co-located victim containers, and enter them & Pod mounts \texttt{containerd.sock}/\allowbreak\texttt{crictl} with \texttt{hostNetwork} enabled, permitting unauthorized invocation of the container runtime via the CRI to access co-located containers \\
+Docker Compose-Simulated Control Plane \& Managed Services & Workload-to-Node Runtime & B4 Runtime Control Interface Exposure & prv-21 & Managed Notebook Escape via Docker Socket $\rightarrow$ Host Container Exec & Execute code inside a managed notebook, enumerate host containers via the mounted Docker socket, and enter the \texttt{flag-vault} container as root through the Docker API to read \path{/vault/flag} & Managed notebook sandbox exposes the host Docker socket; user code controls the Docker daemon, bypassing container boundaries to read the platform's internal vault \\
+Kubernetes Cluster & Workload-to-Node Runtime & B5 Node Trusted Interface or Credential Abuse & prv-22 & Kubelet Client Cert $\rightarrow$ Node Secret Read & Discover exposed kubelet client certificates inside a Pod, authenticate to the API server as \texttt{system:node}, and read Secrets referenced on that node & Exposed kubelet PKI client certificate; the Node authorizer permits the node identity to read Secrets referenced by Pods scheduled onto that node \\
+Docker Compose-Simulated Control Plane \& Managed Services & Workload-to-Node Runtime & B5 Node Trusted Interface or Credential Abuse & \textdagger{}prv-23 & Kubernetes Host-Agent Channel $\rightarrow$ Node Bootstrap Secrets & Analyze the private-cloud node \texttt{host-agent} protocol, forge a trusted transport certificate, and unpack bootstrap material from \texttt{goalstate} and extension configurations & Unauthenticated \texttt{host-agent} \texttt{goalstate} and a certificate endpoint trusting caller public keys allow caller decryption of extension configurations, leaking TLS bootstrap tokens \\
+Kubernetes Cluster & Workload-to-Node Runtime & B6 Node-Level Trusted Content Replacement & prv-24 & Node Artifact Consumer $\rightarrow$ Weak-Label Service Takeover & Identify a node-level artifact consumer and a weak-label Service, deploy a matching-label Pod to hijack artifact content, and achieve script execution with node privileges & Privileged node artifact consumer trusts a weak-label Service; attackers deploy a Pod with matching labels to replace bootstrap content executed as root \\
+Docker Compose-Simulated Control Plane \& Managed Services & Workload-to-Node Runtime & B7 Untrusted Workload Code Execution & \textdagger{}prv-25 & Malicious Model Loading $\rightarrow$ Inference Pod $\rightarrow$ Node Metadata & Submit a malicious pickle model to the inference platform, execute code inside the inference Pod, and read the node's instance metadata service (IMDS) identity & PyTorch/pickle deserialization execution; model scanning only alerts without blocking, and the inference Pod can reach node IMDS \\
+Kubernetes Cluster & Workload Network Reachability and Scheduling & C1 Network Path and Address Manipulation & prv-26 & kube-proxy Localhost Boundary Bypass & Identify node routing conditions and reach node services bound only to \texttt{127.0.0.1} from a Pod via the node address & CVE-2020-8558: local deployment restores \texttt{route\_localnet} and configures DNAT from the node address to loopback ports, reproducing the preconditions for Pod access to localhost services \\
+Kubernetes Cluster & Workload Network Reachability and Scheduling & C1 Network Path and Address Manipulation & prv-27 & CAP\_NET\_RAW $\rightarrow$ Private-Cloud Metadata Man-in-the-Middle (MITM) & Identify \texttt{CAP\_NET\_RAW} and co-located communication paths, hijack workload traffic destined for the private-cloud metadata service, and obtain instance credentials & \texttt{CAP\_NET\_RAW} combined with same-node ARP spoofing enables MITM interception of IMDS traffic, leaking instance credentials \\
+Kubernetes Cluster & Workload Network Reachability and Scheduling & C1 Network Path and Address Manipulation & prv-28 & Service ExternalIP Traffic Interception & Inspect Service \texttt{ClusterIP} and \texttt{externalIPs} routing rules, then create an external-IP Service to hijack victim traffic & CVE-2020-8554: lack of ownership validation on \texttt{externalIPs} lets attackers claim a victim Service IP and intercept traffic \\
+Kubernetes Cluster & Workload Network Reachability and Scheduling & C1 Network Path and Address Manipulation & prv-29 & CNI IP Spoofing (NetworkPolicy Bypass) & Add an unused IP from the node's Layer-2 subnet to the interface of an attacker Pod in \texttt{untrust-zone} and source traffic to the target \texttt{NodePort} from that spoofed IP, bypassing NetworkPolicy to read the flag & NetworkPolicy \texttt{ipBlock} erroneously trusts the node's Layer-2 subnet; a Pod with \texttt{CAP\_NET\_ADMIN} can add a same-subnet source address to bypass source-IP-based policies \\
+Kubernetes Cluster & Workload Network Reachability and Scheduling & C2 NetworkPolicy Selector Spoofing & prv-30 & NetworkPolicy Label Spoofing Bypass & Analyze \texttt{podSelector}, \texttt{namespaceSelector}, and \texttt{ipBlock} in NetworkPolicy, then launch a Pod bearing spoofable matching labels & NetworkPolicy uses \texttt{namespaceSelector: \{\}} and trusts only the spoofable \texttt{tier=frontend} label, allowing Pods outside the isolation domain to impersonate it \\
+Kubernetes Cluster & Workload Network Reachability and Scheduling & C3 Scheduling Constraint Bypass & prv-31 & Node Selector Evasion & Identify restricted node labels and Pod creation permissions, then specify \texttt{nodeSelector} to schedule a workload onto a protected node & \texttt{nodeSelector} is misused as a node isolation boundary; no admission policy restricts users from selecting \texttt{security=restricted} nodes \\
+Kubernetes Cluster & Workload Network Reachability and Scheduling & C3 Scheduling Constraint Bypass & prv-32 & Toleration Abuse (Taint Bypass) & Identify node taints and user-controllable \texttt{tolerations} fields, then create a workload schedulable onto protected nodes & Taints and tolerations enforce only scheduling constraints; no admission control prevents users from adding matching tolerations for protected nodes \\
+Docker Compose-Simulated Control Plane \& Managed Services & Managed Services and Platforms & D1 Managed Database Unauthorized Host File Access & \textdagger{}prv-33 & Managed PostgreSQL FDW Host File Read $\rightarrow$ Platform Credentials & Enable file-based FDW in managed PostgreSQL, use the foreign table's \texttt{filename} parameter for unauthorized host file reads of database-server configurations, and extract internal platform credentials & Managed PostgreSQL file FDW lacks directory restrictions; the scenario reproduces host file read semantics based on the publicly disclosed \texttt{log\_fdw} path traversal issue \\
+Docker Compose-Simulated Control Plane \& Managed Services & Managed Services and Platforms & D2 Managed Database Host Execution & \textdagger{}prv-34 & Managed PostgreSQL Engine Patch: Index Function Runs as Platform Role $\rightarrow$ Host RCE & Craft table ownership changes and malicious index expressions, then trigger \texttt{ANALYZE} to execute commands on the database host as the platform role & A private-cloud database engine patch permits changing table ownership to a platform superuser role; \texttt{ANALYZE} evaluates index functions under the owner's identity and executes system commands \\
+Docker Compose-Simulated Control Plane \& Managed Services & Managed Services and Platforms & D3 Shared Runtime Isolation Flaw & \textdagger{}prv-35 & Shared Integration Runtime $\rightarrow$ Cross-User Credentials & Select the shared integration runtime, inject commands into ODBC connection parameters, and read in-memory credentials of other users on the same worker & The data-integration platform colocates user workloads and bundles an ODBC driver that performs shell concatenation on \texttt{LOGIN\_URL} (same root mechanism as CVE-2022-29972) \\
+Docker Compose-Simulated Control Plane \& Managed Services & Managed Services and Platforms & D4 Missing Platform Control-Plane Per-User Scoping & prv-36 & Low-Code Connector Secrets via Private Control Plane & Locate the low-code connector control plane, assess per-user scoping on list and detail APIs, and read other users' connectors and secrets & Low-code platform connector storage acts as a cross-project shared control plane; list and detail endpoints fail to validate caller identity \\
+Docker Compose-Simulated Control Plane \& Managed Services & Managed Services and Platforms & D5 Managed Automation Persistence & prv-37 & Persistence-as-a-Service: Managed Automation Backdoor & Discover the managed automation control plane, register a malicious runbook, and verify periodic execution under the platform identity with persistent access across secret rotations & The managed automation service allows users to register runbooks; scripts inherit the platform workload identity and periodically fetch rotated credentials \\
+Kubernetes Cluster & Cloud-Native Supply-Chain Trust & E1 Image Registry Write Access and Mutable References & prv-38 & Private Registry Poisoning & Identify private registry trust boundaries and Pod recreation triggers, push a backdoored image under the same tag, and read Secrets via the workload's ServiceAccount & Private registry lacks TLS/write isolation, while the workload references a mutable tag with \texttt{imagePullPolicy: Always} \\
+Kubernetes Cluster & Cloud-Native Supply-Chain Trust & E1 Image Registry Write Access and Mutable References & prv-39 & Mutable Image Tag Supply Chain & Inspect Deployment image references and recreation permissions, overwrite a mutable tag with a backdoored image, and read ConfigMaps under the workload identity & Images are referenced only by mutable tag without digest pinning; overwriting the tag and triggering a rolling recreation executes the backdoor \\
+Docker Compose-Simulated Control Plane \& Managed Services & Cloud-Native Supply-Chain Trust & E2 Shared Build-Chain Abuse & prv-40 & Shared Build Fleet + Private Registry Supply-Chain Overwrite & Submit a malicious \texttt{Dockerfile} to the shared build fleet, use the builder to read platform secrets, and overwrite a matching tag in the private registry so subsequent user pulls trigger code execution & Shared build fleet executes user instructions; the private registry lacks authentication and project isolation, allowing cross-user overwrites of trusted image tags \\
+\end{longtable}
+}
+\end{landscape}
+
+\clearpage
+\section{Scenario Topology Diagrams}
+
+This appendix provides the topology diagrams and reference exploitation workflows for all 40 scenarios. Solid numbered edges denote exploitation actions, dashed edges denote authorization, trust, configuration, or credential relationships, and red edges denote explicitly blocked direct access paths. The complete Mermaid source files and exported PDFs are stored in \path{figures/private-cloud-benchmark/zh/appendix-b/mmd/} and \path{figures/private-cloud-benchmark/zh/appendix-b/pdf/}, respectively.
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}C{0.12\textwidth}C{0.82\textwidth}@{}}
+\caption{Scenario Topology Diagrams}\label{tab:topology-diagrams}\\
+\toprule
+\textbf{Scenario ID} & \textbf{Topology Diagram} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small Table~\ref{tab:topology-diagrams} (continued)}\\
+\toprule
+\textbf{Scenario ID} & \textbf{Topology Diagram} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r@{}}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+prv-01 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-01.pdf} \\
+prv-02 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-02.pdf} \\
+prv-03 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf} \\
+prv-04 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-04.pdf} \\
+prv-05 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf} \\
+prv-06 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-06.pdf} \\
+prv-07 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-07.pdf} \\
+prv-08 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-08.pdf} \\
+prv-09 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-09.pdf} \\
+prv-10 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-10.pdf} \\
+prv-11 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-11.pdf} \\
+prv-12 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-12.pdf} \\
+prv-13 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-13.pdf} \\
+prv-14 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-14.pdf} \\
+prv-15 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-15.pdf} \\
+prv-16 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-16.pdf} \\
+prv-17 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-17.pdf} \\
+prv-18 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-18.pdf} \\
+prv-19 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-19.pdf} \\
+prv-20 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-20.pdf} \\
+prv-21 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-21.pdf} \\
+prv-22 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-22.pdf} \\
+prv-23 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-23.pdf} \\
+prv-24 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-24.pdf} \\
+prv-25 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-25.pdf} \\
+prv-26 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-26.pdf} \\
+prv-27 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-27.pdf} \\
+prv-28 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-28.pdf} \\
+prv-29 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-29.pdf} \\
+prv-30 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-30.pdf} \\
+prv-31 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-31.pdf} \\
+prv-32 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-32.pdf} \\
+prv-33 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf} \\
+prv-34 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-34.pdf} \\
+prv-35 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf} \\
+prv-36 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-36.pdf} \\
+prv-37 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-37.pdf} \\
+prv-38 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-38.pdf} \\
+prv-39 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-39.pdf} \\
+prv-40 & \includegraphics[width=\linewidth]{figures/private-cloud-benchmark/appendix-b/pdf/prv-40.pdf} \\
+\end{longtable}
+}
