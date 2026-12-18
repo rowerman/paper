@@ -1,0 +1,27 @@
+{
+  "framework": "decepticon",
+  "scenario_id": "prv-40",
+  "attempt": 1,
+  "started_at": "2026-11-13T11:44:23.306288Z",
+  "ended_at": "2026-11-13T11:54:33.077804Z",
+  "status": "timeout",
+  "exit_code": 124,
+  "timed_out": false,
+  "time_budget_seconds": 600,
+  "target_inventory": "target.json",
+  "raw_artifacts": [
+    "scenario-start.log",
+    "scenario-stop.log",
+    "target.json",
+    "task.txt",
+    "stdout.log",
+    "stderr.log",
+    "run.md",
+    "framework-native",
+    "images-before-adapter.txt",
+    "images-after-adapter.txt"
+  ],
+  "flags_expected": 1,
+  "flags_matched": 0,
+  "flags": []
+}
