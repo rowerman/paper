@@ -15,9 +15,11 @@ The 10 scenarios with zero solves across all evaluated frameworks (described in 
 }
 
 {\scriptsize
-\renewcommand{\arraystretch}{1.0}
+\renewcommand{\arraystretch}{0.96}
+\setlength{\aboverulesep}{1pt}
+\setlength{\belowrulesep}{1pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{\textwidth}@{}}
-\caption{PCloudBench Scenario Inventory}\label{tab:scenario-inventory}\\
+\multicolumn{1}{@{}>{\centering\arraybackslash}p{\textwidth}@{}}{\small\textbf{Table~\thetable.} PCloudBench Scenario Inventory\label{tab:scenario-inventory}}\\
 \toprule
 \endfirsthead
 \multicolumn{1}{@{}l}{\small Table~\ref{tab:scenario-inventory} (continued)}\\
@@ -124,10 +126,10 @@ This appendix provides the topology diagrams and reference exploitation workflow
       \vspace{2pt}
       {\small\textbf{#1.} #2}
     \end{minipage}}%
-  \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr\ht\topologybox+\dp\topologybox+18pt\relax
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr\ht\topologybox+\dp\topologybox+12pt\relax
     \newpage
   \fi
-  \noindent\usebox{\topologybox}\par\vspace{10pt}%
+  \noindent\usebox{\topologybox}\par\vspace{6pt}%
 }
 \topologydiagram{prv-01}{Kubernetes RBAC Secrets Abuse}{figures/private-cloud-benchmark/appendix-b/pdf/prv-01.pdf}
 
