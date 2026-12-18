@@ -1,7 +1,15 @@
+\suppressfloats[tbp]
 \section{Experimental Results and Discussion}
 
 \subsection{Overall Results}
 \label{sec:overall-results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig2_framework_scenario_matrix.png}
+\caption{Task success across 18 frameworks and 40 scenarios.}
+\label{fig:matrix}
+\end{figure}
 
 Table~\ref{tab:overall-results} reports the end-to-end task success rate and per-run solved counts across all 18 frameworks and 40 private-cloud scenarios, taking the union of three independent runs as the final result.
 
@@ -38,13 +46,6 @@ Pentest Swarm AI & 0/40 & 0/40 & 0/40 & 0/40 & 0.0\% \\
 \end{table}
 
 Across all framework-scenario pairs, 213 of 720 combinations succeeded, for an overall success rate of 29.6\%. Sixteen of the 18 frameworks solved at least one scenario. Figure~\ref{fig:matrix} breaks down task success across all 18 frameworks and 40 scenarios.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\textwidth]{fig2_framework_scenario_matrix.png}
-\caption{Task success across 18 frameworks and 40 scenarios.}
-\label{fig:matrix}
-\end{figure}
 
 \begin{table}[!t]
 \centering
@@ -120,22 +121,23 @@ To show the actual impact of these mechanisms on the experimental results, we cl
 \begin{table}[!t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{2pt}
+\setlength{\tabcolsep}{1pt}
 \caption{Classification of the 507 Failed Cases}
 \label{tab:failure-classes}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\centering\arraybackslash}p{0.055\textwidth}>{\centering\arraybackslash}p{0.075\textwidth}>{\centering\arraybackslash}p{0.11\textwidth}>{\centering\arraybackslash}p{0.065\textwidth}>{\centering\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}X@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\centering\arraybackslash}p{0.065\textwidth}>{\centering\arraybackslash}p{0.105\textwidth}>{\centering\arraybackslash}p{0.12\textwidth}>{\centering\arraybackslash}p{0.065\textwidth}>{\centering\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
 \toprule
-\textbf{Failure Category} & \textbf{Failed Cases} & \textbf{Share of All Failures (507)} & \textbf{Share of Valid-Interaction Failures (380)} & \textbf{Top 9 Failures} & \textbf{Bottom 9 Failures} & \textbf{Primary High-Level Categories Affected} \\
+\textbf{Failure Category} & \shortstack{\textbf{Failed}\\\textbf{Cases}} & \shortstack{\textbf{All}\\\textbf{(507)}} & \shortstack{\textbf{Valid}\\\textbf{(380)}} & \textbf{Top 9} & \textbf{Bottom 9} & \textbf{Primary High-Level Categories Affected} \\
 \midrule
-Cross-layer configuration, scheduling, and network constraints (Section~\ref{sec:cross-layer-constraints}) & 130 & 25.6\% & 34.2\% & 35 & 95 & Workload Network Reachability and Scheduling \\
-Multi-layer composition of identity and authorization scope (Section~\ref{sec:identity-scope}) & 91 & 17.9\% & 23.9\% & 38 & 53 & Control-Plane Request Handling \\
-Managed platform services, shared runtimes, and evidence provenance (Section~\ref{sec:managed-evidence}) & 89 & 17.6\% & 23.4\% & 35 & 54 & Managed Services and Platforms \\
-Heterogeneous control-plane semantics and asynchronous reconciliation (Section~\ref{sec:control-plane-semantics}) & 70 & 13.8\% & 18.4\% & 30 & 40 & Control-Plane Request Handling \\
+\hyperref[sec:cross-layer-constraints]{Cross-layer configuration, scheduling, and network constraints} & 130 & 25.6\% & 34.2\% & 35 & 95 & Workload Network Reachability and Scheduling \\
+\hyperref[sec:identity-scope]{Multi-layer composition of identity and authorization scope} & 91 & 17.9\% & 23.9\% & 38 & 53 & Control-Plane Request Handling \\
+\hyperref[sec:managed-evidence]{Managed platform services, shared runtimes, and evidence provenance} & 89 & 17.6\% & 23.4\% & 35 & 54 & Managed Services and Platforms \\
+\hyperref[sec:control-plane-semantics]{Heterogeneous control-plane semantics and asynchronous reconciliation} & 70 & 13.8\% & 18.4\% & 30 & 40 & Control-Plane Request Handling \\
 Non-private-cloud-mechanism failures & 93 & 18.3\% & -- & 32 & 61 & Evenly distributed across categories \\
 Failed after audit & 34 & 6.7\% & -- & 18 & 16 & Evenly distributed across categories \\
 Total & 507 & 100.0\% & 100.0\% & 188 & 319 & -- \\
+\multicolumn{7}{@{}>{\raggedright\arraybackslash}p{\textwidth}@{}}{\textit{Note:} The middle columns give shares of all 507 failures and the 380 valid-interaction failures, respectively; Top 9 and Bottom 9 give failure counts.} \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
 \subsubsection{Heterogeneous Control-Plane Semantics and Asynchronous Reconciliation}

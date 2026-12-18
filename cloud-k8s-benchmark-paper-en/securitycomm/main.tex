@@ -1,4 +1,4 @@
-\documentclass[runningheads]{llncs}
+\documentclass[a4paper,runningheads]{llncs}
 
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext}
@@ -9,8 +9,8 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{longtable}
+\usepackage{float}
 \usepackage{url}
-\usepackage{pdflscape}
 \usepackage[hidelinks]{hyperref}
 
 \hypersetup{
@@ -21,10 +21,16 @@
 
 \graphicspath{{../figures/private-cloud-benchmark/}{../}}
 \setlength{\emergencystretch}{1em}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcommand{\sid}[1]{\texttt{prv-#1}}
 \newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\PCloudBench}{\mbox{PCloudBench}}
+\newcommand{\tiedcite}[2]{\mbox{#1}~\mbox{\cite{#2}}}
 
 \begin{document}
 

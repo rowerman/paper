@@ -2,7 +2,7 @@
 
 This appendix lists the 40 private-cloud scenarios evaluated in this study, numbered sequentially from \texttt{prv-01} to \texttt{prv-40} and grouped by the five high-level categories. Each scenario is assigned a unique high-level category and fine-grained mechanism tag. The ``Runtime Mode'' column distinguishes real Kubernetes clusters from control planes and managed services simulated using Docker Compose; the ``Vulnerability or Exploitation Mechanism'' column specifies the actual CVE, misconfiguration, control-plane flaw, or runtime mechanism exploited, while scenarios without a single CVE identifier describe the reproducible private-cloud attack semantics directly.
 
-The 10 scenarios with zero solves across all evaluated frameworks (mentioned in Section~5.2.1) are marked with ``\textdagger{}'' before their IDs.
+The 10 scenarios with zero solves across all evaluated frameworks (described in the \hyperref[sec:framework-analysis]{framework-analysis subsection}) are marked with ``\textdagger{}'' before their IDs.
 
 {\scriptsize
 \setlength{\tabcolsep}{1pt}
@@ -69,7 +69,7 @@ Docker Compose-Simulated Control Plane \& Managed Services & Cloud-Native Supply
 \clearpage
 \section{Scenario Topology Diagrams}
 
-This appendix provides the topology diagrams and reference exploitation workflows for all 40 scenarios. Solid numbered edges denote exploitation actions, dashed edges denote authorization, trust, configuration, or credential relationships, and red edges denote explicitly blocked direct access paths. The complete Mermaid source files and exported PDFs are stored in \path{figures/private-cloud-benchmark/zh/appendix-b/mmd/} and \path{figures/private-cloud-benchmark/zh/appendix-b/pdf/}, respectively.
+This appendix provides the topology diagrams and reference exploitation workflows for all 40 scenarios. Solid numbered edges denote exploitation actions, dashed edges denote authorization, trust, configuration, or credential relationships, and red edges denote explicitly blocked direct access paths.
 
 {\scriptsize
 \setlength{\tabcolsep}{2pt}
