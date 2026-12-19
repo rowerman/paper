@@ -11,9 +11,9 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 
 NODE_STYLES = {
-    "host": ("#ffffff", "#111111", 2.0, "-"),
-    "cp": ("#f0f0f0", "#111111", 1.5, "-"),
-    "target": ("#cfcfcf", "#000000", 2.2, "-"),
+    "host": ("#f6f7f9", "#6b7280", 0.8, "-"),
+    "cp": ("#ebf4ff", "#6b7c93", 0.85, "-"),
+    "target": ("#fed7d7", "#9b6b6b", 0.9, "-"),
 }
 LABEL_BACKGROUND = "#f4ddff"
 
@@ -54,9 +54,9 @@ def add_arrow(ax, start, end, label, position, *, dashed=False, rad=0.0):
             arrowstyle="-|>",
             mutation_scale=7.5,
             connectionstyle=f"arc3,rad={rad}",
-            linewidth=1.1,
+            linewidth=0.8,
             linestyle=(0, (3, 2)) if dashed else "-",
-            color="#333333",
+            color="#555555",
             zorder=2,
         )
     )
@@ -84,9 +84,9 @@ def render_prv12(output_path: Path) -> None:
             75,
             38,
             boxstyle="round,pad=0.45,rounding_size=1",
-            facecolor="#f7f9ff",
+            facecolor="#f6f7f9",
             edgecolor="#555555",
-            linewidth=1.0,
+            linewidth=0.8,
             zorder=0,
         )
     )
