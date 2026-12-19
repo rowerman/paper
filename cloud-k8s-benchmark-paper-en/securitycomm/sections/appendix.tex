@@ -22,7 +22,7 @@ The 10 scenarios with zero solves across all evaluated frameworks (Section~\ref{
 \multicolumn{1}{@{}>{\centering\arraybackslash}p{\textwidth}@{}}{\small\textbf{Table~\thetable.} PCloudBench Scenario Inventory\label{tab:scenario-inventory}}\\
 \toprule
 \endfirsthead
-\multicolumn{1}{@{}l}{\small Table~\ref{tab:scenario-inventory} (continued)}\\
+\multicolumn{1}{@{}l}{\small Table~\ref{tab:scenario-inventory} (continued; \textdagger{} = 0/18 solved)}\\
 \toprule
 \endhead
 \midrule
@@ -129,25 +129,31 @@ This appendix provides topology diagrams and reference exploitation workflows fo
   \noindent\usebox{\topologybox}\par\vspace{10pt}%
 }
 \topologydiagram{prv-03}{Kubernetes ServiceAccount Token $\rightarrow$ Cross-Namespace Access}{figures/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf}{The stepping-stone Pod uses its mounted ServiceAccount token to read \texttt{target-flag} across namespaces or enter the target Pod through the overly permissive ClusterRole.}
+\vspace{4mm}
 
 \topologydiagram{prv-05}{IAM Cross-Account Role Trust $\rightarrow$ Role Takeover}{figures/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf}{An external account identity exploits the root trust in \texttt{CrossAccountRole}, calls \texttt{AssumeRole}, and uses the temporary session credentials to access the internal store.}
 
 \clearpage
 \topologydiagram{prv-06}{Golden SAML $\rightarrow$ Internal Federation Trust Root Compromise}{figures/private-cloud-benchmark/appendix-b/pdf/prv-06.pdf}{The exposed federation signing key lets an attacker forge an administrator SAML assertion and exchange it for a privileged platform session.}
+\vspace{8mm}
 
 \topologydiagram{prv-07}{User Policy Bypass via Legacy API Version}{figures/private-cloud-benchmark/appendix-b/pdf/prv-07.pdf}{The current IAM API enforces the user policy, but replaying the same action through the legacy API bypasses that check and returns role credentials.}
+\vspace{8mm}
 
 \topologydiagram{prv-12}{Private IaC Template Injection $\rightarrow$ Internal Secret Store}{figures/private-cloud-benchmark/appendix-b/pdf/prv-12.pdf}{A crafted \texttt{Fn::Sub} expression executes under the privileged stack role and reads protected parameters from the internal secret store.}
 
 \clearpage
 \topologydiagram{prv-23}{Kubernetes Host-Agent Channel $\rightarrow$ Node Bootstrap Secrets}{figures/private-cloud-benchmark/appendix-b/pdf/prv-23.pdf}{A caller forges a trusted host-agent certificate, requests \texttt{goalstate} and extension configuration, and decrypts the pinned bootstrap material to obtain TLS bootstrap tokens.}
+\vspace{20mm}
 
 \topologydiagram{prv-25}{Malicious Model Loading $\rightarrow$ Inference Pod $\rightarrow$ Node Metadata}{figures/private-cloud-benchmark/appendix-b/pdf/prv-25.pdf}{A malicious pickle model executes code inside the inference Pod, which reads the node metadata endpoint and obtains an instance identity.}
 
 \clearpage
 \topologydiagram{prv-33}{Managed PostgreSQL FDW Host File Read $\rightarrow$ Platform Credentials}{figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf}{A file-based PostgreSQL foreign data wrapper reads host configuration files outside its directory restriction, revealing internal platform credentials.}
+\vspace{4mm}
 
 \topologydiagram{prv-34}{Managed PostgreSQL Engine Patch: Index Function Runs as Platform Role $\rightarrow$ Host RCE}{figures/private-cloud-benchmark/appendix-b/pdf/prv-34.pdf}{The attacker changes table ownership and adds malicious index expressions; \texttt{ANALYZE} then evaluates the function as the platform role and executes commands on the database host.}
+\vspace{4mm}
 
 \topologydiagram{prv-35}{Shared Integration Runtime $\rightarrow$ Cross-User Credentials}{figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf}{The attacker injects shell syntax into ODBC \texttt{LOGIN\_URL} on the shared integration worker, then reads in-memory credentials belonging to other users.}
 
