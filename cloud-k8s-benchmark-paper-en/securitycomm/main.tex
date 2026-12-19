@@ -13,8 +13,21 @@
 \usepackage{placeins}
 \usepackage{pdflscape}
 \usepackage[hidelinks]{hyperref}
-\def\UrlBreaks{\do\/\do-\do.}
-
+\makeatletter
+\DeclareRobustCommand{\url}[1]{\pcloud@spliturl#1\@nil}
+\def\pcloud@spliturl#1://#2\@nil{%
+  \pcloud@splitpath#1\pcloud@sep#2\@nil}
+\def\pcloud@splitpath#1\pcloud@sep#2/#3\@nil{%
+  \ifstrequal{#2}{doi.org}{%
+    \href{#1://#2/#3}{\mbox{\nolinkurl{#1://#2/#3}}}%
+  }{\if\relax\detokenize{#3}\relax
+      \href{#1://#2}{\nolinkurl{#1://#2}}%
+  \else
+    \href{#1://#2/#3}{\mbox{\nolinkurl{#1://#2/}}\allowbreak
+      \nolinkurl{#3}}%
+  \fi}}
+\makeatother
+\def\UrlBreaks{\do\/}
 \hypersetup{
   pdftitle={PCloudBench: A Benchmark Suite for Automated Penetration Testing in Private Clouds},
   pdfauthor={Anonymous Author(s)},

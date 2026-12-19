@@ -20,24 +20,28 @@
 
 - 参考文献中需要保留大小写的名称使用嵌套花括号，例如 `{GitHub}` 和
   `{{Dark-Moon}}`，避免 `splncs04.bst` 改写大小写。
-- URL 使用 `url` 包，并仅允许在 `/`、`-`、`.` 等分隔符处断行；不要恢复
-  `xurl` 的任意字母断行。
+- URL 使用 `url` 包。协议和域名前缀作为不可断行单元，只在后续路径的 `/`
+  处换行；不要恢复 `xurl` 的任意字母断行，也不要把 DOI 数字拆到两行。
 - 参考文献的压缩行距只作用于参考文献分组，不得改变正文行距。
 
 ## 表格与浮动体
 
 - 小版心中的表格优先明确分配列宽，并在含义明确处主动换行；不要依赖 LaTeX 拆词。
 - 框架名与引用号保持在同一文本块，`PCloudBench` 使用 `\PCloudBench` 防止跨行断开。
-- Section 5.1 的结果矩阵使用竖向 `figure[!t]`，图幅宽度等于正文版心宽度。
-  图注说明成功与失败标记、最终计数以及 C1–C5 的场景范围。改为固定位置会
-  造成明显留白和后续分页后移，因此不要重新裁剪原图或使用 `[H]`。
+- Section 5.1 先排版章节标题、小节标题和图表引导文字，再放置 Table 5 与
+  `figure[!bp]` 的结果矩阵。禁止顶部浮动是为了防止图表跑到章节标题之前，
+  不要改用 `[H]`，也不要重新裁剪原图。图注说明成功与失败标记、最终计数以及
+  C1–C5 的场景范围。
 
 ## Alt Text 与灰度
 
-- 当前官方 `llncs.cls` 与 LaTeX 自动 tagging 的 `proof` 环境冲突，不能直接打开
-  `DocumentMetadata` tagging。投稿系统的图表 Alt Text 字段需要单独填写。
+- SecureComm 当前规则要求图和表具有描述性文字，并未要求 PDF/UA 标签树。
+  当前官方 `llncs.cls` 与 LaTeX 自动 tagging 的 `proof` 环境冲突，不能直接打开
+  `DocumentMetadata` tagging。源码中的 `alt` 不作为已生成的 PDF 标签。
 - Fig. 1 和 Fig. 2 的源码保留 `\includegraphics` 的 `alt` 描述；修改图片含义时
   同步更新，但不要把源码中的 `alt` 当作已生成的 PDF 标签。
+- 图表的可见题注或紧邻正文必须能独立说明内容。`securitycomm/alt-text.md`
+  按最终编号提供可复制到投稿系统的描述；调整图号或图表内容时同步更新。
 - Fig. 2 用实心圆表示成功、空心圆表示失败，并保留 C1–C5 分隔线；修改配色后
   必须重新做灰度预览，不能只依赖蓝色和浅灰色的色差。
 - Fig. 1 的白边裁剪只在使用处设置，不能修改共享原图。
@@ -46,7 +50,7 @@
 
 - Appendix A 使用 `\scenarioentry` 输出每条场景。修改场景数据时仍按七个字段传入，不要只改生成的 PDF。
 - Appendix B 仅展示 Table 8 中标有 `\textdagger{}` 的 10 个零解场景。其余 30 个场景只指向匿名补充仓库，不得写入 URL 或真实账号名。
-- Appendix B 使用 `\topologydiagram` 测量每张图的实际尺寸后决定分页，并保留 `\refstepcounter{figure}` 与 `alt` 属性。不要改成固定每页图数，也不要重新放回窄列 `longtable`。
+- Appendix B 使用 `\topologydiagram` 测量每张图的实际尺寸后决定分页，并保留 `\refstepcounter{figure}` 与 `alt` 属性。首个可选参数是高度上限，默认 `0.80\textheight`，`prv-03` 使用 `0.64\textheight` 以避免标题页近乎空白，并容纳新增图注。每个调用同时提供可见的流程说明和同文 `alt` 描述。不要改成固定每页图数，也不要重新放回窄列 `longtable`。
 - 横向附录页使用 `\pagestyle{empty}`，退出 `landscape` 后恢复 `\pagestyle{headings}`。
 - 拓扑图保持完整版心宽度；增加图片后需要重新检查是否出现只剩标题、空白页或跨页图组。
 - 图路径和面向读者的说明不得暴露包含 `zh` 的内部目录。
