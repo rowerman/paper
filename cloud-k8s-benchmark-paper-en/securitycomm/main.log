@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.23)  19 DEC 2026 08:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.23)  19 DEC 2026 08:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -971,368 +971,372 @@ LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
 [25] [26] [27]
 \topologybox=\box111
 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-01.pdf, id=511, 602.25pt
- x 195.6108pt>
+ x 241.86359pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-01.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-01.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 01.pdf  used on input line 135.
-(pdftex.def)             Requested size: 427.48102pt x 138.84583pt.
+(pdftex.def)             Requested size: 538.20631pt x 216.14363pt.
 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-02.pdf, id=512, 602.25pt
- x 144.54pt>
+ x 161.64389pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-02.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-02.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 02.pdf  used on input line 137.
-(pdftex.def)             Requested size: 538.20631pt x 129.1695pt.
+(pdftex.def)             Requested size: 538.20631pt x 144.45456pt.
  [28
 
 
  <../figures/private-cloud-benchmark/appendix-b/pdf/prv-01.pdf>]
 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf, id=549, 602.25pt
- x 299.19778pt>
+ x 387.36719pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 03.pdf  used on input line 139.
-(pdftex.def)             Requested size: 279.49197pt x 138.8516pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-04.pdf, id=550, 602.25pt
- x 138.5175pt>
+(pdftex.def)             Requested size: 431.76337pt x 277.71019pt.
+ [29 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-02.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-04.pdf, id=580, 602.25pt
+ x 180.675pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-04.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-04.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 04.pdf  used on input line 141.
-(pdftex.def)             Requested size: 538.20631pt x 123.78743pt.
- [29 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-02.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf, id=608, 602.25pt
- x 168.63pt>
+(pdftex.def)             Requested size: 538.20631pt x 161.46188pt.
+
+[30 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf, id=612, 602.25pt
+ x 213.67828pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 05.pdf  used on input line 143.
-(pdftex.def)             Requested size: 495.88828pt x 138.84871pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-06.pdf, id=609, 602.25pt
+(pdftex.def)             Requested size: 538.20631pt x 190.95557pt.
+ [31 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-04.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-06.pdf, id=651, 602.25pt
  x 168.63pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-06.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-06.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 06.pdf  used on input line 145.
-(pdftex.def)             Requested size: 495.88828pt x 138.84871pt.
- [30 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-04.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-07.pdf, id=672, 602.25pt
+(pdftex.def)             Requested size: 538.20631pt x 150.69775pt.
+ [32 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-07.pdf, id=681, 602.25pt
  x 179.7114pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-07.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-07.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 07.pdf  used on input line 147.
-(pdftex.def)             Requested size: 465.32373pt x 138.85258pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-08.pdf, id=673, 602.25pt
- x 123.5817pt>
+(pdftex.def)             Requested size: 538.20631pt x 160.60074pt.
+ [33 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-06.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-08.pdf, id=707, 602.25pt
+ x 194.6472pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-08.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-08.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 08.pdf  used on input line 149.
-(pdftex.def)             Requested size: 538.20631pt x 110.43991pt.
- [31 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-06.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-07.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-09.pdf, id=725, 602.25pt
- x 112.50029pt>
+(pdftex.def)             Requested size: 538.20631pt x 173.94827pt.
+ [34 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-07.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-09.pdf, id=737, 602.25pt
+ x 251.9814pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-09.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-09.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 09.pdf  used on input line 151.
-(pdftex.def)             Requested size: 538.20631pt x 100.53691pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-10.pdf, id=726, 602.25pt
- x 74.1972pt>
+(pdftex.def)             Requested size: 538.20631pt x 225.1855pt.
+ [35 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-08.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-10.pdf, id=767, 602.25pt
+ x 113.4639pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-10.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-10.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 10.pdf  used on input line 153.
-(pdftex.def)             Requested size: 538.20631pt x 66.307pt.
- [32 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-08.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-09.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-11.pdf, id=783, 602.25pt
- x 86.2422pt>
+(pdftex.def)             Requested size: 538.20631pt x 101.39806pt.
+ [36 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-09.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-11.pdf, id=799, 602.25pt
+ x 154.6578pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-11.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-11.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 11.pdf  used on input line 155.
-(pdftex.def)             Requested size: 538.20631pt x 77.07112pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-12.pdf, id=784, 602.25pt
- x 75.40169pt>
+(pdftex.def)             Requested size: 538.20631pt x 138.21136pt.
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-12.pdf, id=800, 602.25pt
+ x 120.45pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-12.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-12.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 12.pdf  used on input line 157.
-(pdftex.def)             Requested size: 538.20631pt x 67.3834pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-13.pdf, id=785, 602.25pt
- x 94.4328pt>
+(pdftex.def)             Requested size: 538.20631pt x 107.64125pt.
+ [37 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-10.pdf> <../figures
+/private-cloud-benchmark/appendix-b/pdf/prv-11.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-13.pdf, id=864, 602.25pt
+ x 147.67169pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-13.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-13.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 13.pdf  used on input line 159.
-(pdftex.def)             Requested size: 538.20631pt x 84.39073pt.
- [33 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-10.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-11.pdf> <../figures/private-cloud-b
-enchmark/appendix-b/pdf/prv-12.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-14.pdf, id=869, 602.25pt
- x 157.54858pt>
+(pdftex.def)             Requested size: 538.20631pt x 131.96817pt.
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-14.pdf, id=865, 602.25pt
+ x 234.8775pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-14.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-14.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 14.pdf  used on input line 161.
-(pdftex.def)             Requested size: 530.76274pt x 138.8475pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-15.pdf, id=870, 602.25pt
- x 141.6492pt>
+(pdftex.def)             Requested size: 538.20631pt x 209.90045pt.
+ [38 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-12.pdf> <../figures
+/private-cloud-benchmark/appendix-b/pdf/prv-13.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-15.pdf, id=923, 602.25pt
+ x 195.6108pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-15.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-15.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 15.pdf  used on input line 163.
-(pdftex.def)             Requested size: 538.20631pt x 126.5861pt.
- [34 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-13.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-14.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-16.pdf, id=938, 602.25pt
- x 105.2733pt>
+(pdftex.def)             Requested size: 538.20631pt x 174.80939pt.
+ [39 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-14.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-16.pdf, id=959, 602.25pt
+ x 177.7842pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-16.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-16.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 16.pdf  used on input line 165.
-(pdftex.def)             Requested size: 538.20631pt x 94.07846pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-17.pdf, id=939, 602.25pt
- x 117.3183pt>
+(pdftex.def)             Requested size: 538.20631pt x 158.87848pt.
+ [40 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-15.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-17.pdf, id=993, 602.25pt
+ x 158.51219pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-17.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-17.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 17.pdf  used on input line 167.
-(pdftex.def)             Requested size: 538.20631pt x 104.84258pt.
- [35 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-15.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-16.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-18.pdf, id=1004, 602.25p
-t x 113.4639pt>
+(pdftex.def)             Requested size: 538.20631pt x 141.65588pt.
+ [41 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-16.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-18.pdf, id=1029, 602.25p
+t x 192.72pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-18.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-18.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 18.pdf  used on input line 169.
-(pdftex.def)             Requested size: 538.20631pt x 101.39806pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-19.pdf, id=1005, 602.25p
-t x 96.36pt>
+(pdftex.def)             Requested size: 538.20631pt x 172.226pt.
+
+[42 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-17.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-19.pdf, id=1067, 602.25p
+t x 134.4222pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-19.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-19.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 19.pdf  used on input line 171.
-(pdftex.def)             Requested size: 538.20631pt x 86.11298pt.
- [36 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-17.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-18.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-20.pdf, id=1072, 602.25p
-t x 180.675pt>
+(pdftex.def)             Requested size: 538.20631pt x 120.12764pt.
+ [43 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-18.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-20.pdf, id=1102, 602.25p
+t x 229.81859pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-20.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-20.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 20.pdf  used on input line 173.
-(pdftex.def)             Requested size: 462.82416pt x 138.84723pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-21.pdf, id=1073, 602.25p
-t x 92.2647pt>
+(pdftex.def)             Requested size: 538.20631pt x 205.37952pt.
+ [44 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-19.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-21.pdf, id=1138, 602.25p
+t x 144.54pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-21.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-21.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 21.pdf  used on input line 175.
-(pdftex.def)             Requested size: 538.20631pt x 82.45319pt.
- [37 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-19.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-20.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-22.pdf, id=1137, 602.25p
-t x 85.2786pt>
+(pdftex.def)             Requested size: 538.20631pt x 129.1695pt.
+ [45 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-20.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-22.pdf, id=1170, 602.25p
+t x 170.5572pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-22.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-22.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 22.pdf  used on input line 177.
-(pdftex.def)             Requested size: 538.20631pt x 76.20999pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-23.pdf, id=1138, 602.25p
-t x 289.08pt>
+(pdftex.def)             Requested size: 538.20631pt x 152.42001pt.
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-23.pdf, id=1171, 602.25p
+t x 317.26529pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-23.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-23.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 23.pdf  used on input line 179.
-(pdftex.def)             Requested size: 289.2605pt x 138.84503pt.
- [38 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-21.pdf> <../figures
+(pdftex.def)             Requested size: 527.16043pt x 277.7081pt.
+ [46 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-21.pdf> <../figures
 /private-cloud-benchmark/appendix-b/pdf/prv-22.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-24.pdf, id=1203, 602.25p
-t x 86.2422pt>
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-24.pdf, id=1236, 602.25p
+t x 143.5764pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-24.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-24.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 24.pdf  used on input line 181.
-(pdftex.def)             Requested size: 538.20631pt x 77.07112pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-25.pdf, id=1204, 602.25p
-t x 179.7114pt>
+(pdftex.def)             Requested size: 538.20631pt x 128.30836pt.
+ [47 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-23.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-25.pdf, id=1273, 602.25p
+t x 221.8689pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-25.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-25.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 25.pdf  used on input line 183.
-(pdftex.def)             Requested size: 465.32373pt x 138.85258pt.
- [39 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-23.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-24.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-26.pdf, id=1271, 602.25p
-t x 127.4361pt>
+(pdftex.def)             Requested size: 538.20631pt x 198.27519pt.
+
+[48 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-24.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-26.pdf, id=1309, 602.25p
+t x 182.6022pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-26.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-26.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 26.pdf  used on input line 185.
-(pdftex.def)             Requested size: 538.20631pt x 113.88445pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-27.pdf, id=1272, 602.25p
-t x 138.5175pt>
+(pdftex.def)             Requested size: 538.20631pt x 163.18414pt.
+ [49 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-25.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-27.pdf, id=1342, 602.25p
+t x 213.67828pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-27.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-27.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 27.pdf  used on input line 187.
-(pdftex.def)             Requested size: 538.20631pt x 123.78743pt.
- [40 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-25.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-26.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-28.pdf, id=1336, 602.25p
-t x 128.3997pt>
+(pdftex.def)             Requested size: 538.20631pt x 190.95557pt.
+ [50 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-26.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-28.pdf, id=1378, 602.25p
+t x 256.07669pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-28.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-28.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 28.pdf  used on input line 189.
-(pdftex.def)             Requested size: 538.20631pt x 114.74557pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-29.pdf, id=1337, 602.25p
-t x 110.3322pt>
+(pdftex.def)             Requested size: 538.20631pt x 228.8453pt.
+ [51 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-27.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-29.pdf, id=1412, 602.25p
+t x 176.5797pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-29.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-29.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 29.pdf  used on input line 191.
-(pdftex.def)             Requested size: 538.20631pt x 98.59937pt.
- [41 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-27.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-28.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-30.pdf, id=1404, 602.25p
-t x 108.405pt>
+(pdftex.def)             Requested size: 538.20631pt x 157.80206pt.
+ [52 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-28.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-30.pdf, id=1450, 602.25p
+t x 221.8689pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-30.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-30.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 30.pdf  used on input line 193.
-(pdftex.def)             Requested size: 538.20631pt x 96.87712pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-31.pdf, id=1405, 602.25p
-t x 150.5625pt>
+(pdftex.def)             Requested size: 538.20631pt x 198.27519pt.
+ [53 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-29.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-31.pdf, id=1488, 602.25p
+t x 215.84639pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-31.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-31.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 31.pdf  used on input line 195.
-(pdftex.def)             Requested size: 538.20631pt x 134.55156pt.
- [42 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-29.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-30.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-32.pdf, id=1476, 602.25p
-t x 147.67169pt>
+(pdftex.def)             Requested size: 538.20631pt x 192.89313pt.
+ [54 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-30.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-32.pdf, id=1526, 602.25p
+t x 237.7683pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-32.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-32.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 32.pdf  used on input line 197.
-(pdftex.def)             Requested size: 538.20631pt x 131.96817pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf, id=1477, 602.25p
-t x 164.5347pt>
+(pdftex.def)             Requested size: 538.20631pt x 212.48383pt.
+ [55 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-31.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf, id=1571, 602.25p
+t x 252.945pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 33.pdf  used on input line 199.
-(pdftex.def)             Requested size: 508.22989pt x 138.84837pt.
- [43 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-31.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-32.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-34.pdf, id=1561, 602.25p
-t x 82.3878pt>
+(pdftex.def)             Requested size: 538.20631pt x 226.04665pt.
+ [56 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-32.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-34.pdf, id=1615, 602.25p
+t x 219.70079pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-34.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-34.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 34.pdf  used on input line 201.
-(pdftex.def)             Requested size: 538.20631pt x 73.6266pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf, id=1562, 602.25p
-t x 113.4639pt>
+(pdftex.def)             Requested size: 538.20631pt x 196.33765pt.
+ [57 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf, id=1650, 602.25p
+t x 216.81pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 35.pdf  used on input line 203.
-(pdftex.def)             Requested size: 538.20631pt x 101.39806pt.
- [44 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-34.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-36.pdf, id=1621, 602.25p
+(pdftex.def)             Requested size: 538.20631pt x 193.75426pt.
+ [58 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-34.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-36.pdf, id=1680, 602.25p
 t x 295.1025pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-36.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-36.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 36.pdf  used on input line 205.
-(pdftex.def)             Requested size: 283.3608pt x 138.84677pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-37.pdf, id=1622, 602.25p
-t x 126.4725pt>
+(pdftex.def)             Requested size: 538.20631pt x 263.72107pt.
+ [59 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-37.pdf, id=1708, 602.25p
+t x 216.81pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-37.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-37.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 37.pdf  used on input line 207.
-(pdftex.def)             Requested size: 538.20631pt x 113.02332pt.
- [45 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-36.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-38.pdf, id=1675, 602.25p
-t x 121.4136pt>
+(pdftex.def)             Requested size: 538.20631pt x 193.75426pt.
+ [60 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-36.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-38.pdf, id=1738, 602.25p
+t x 253.90858pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-38.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-38.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 38.pdf  used on input line 209.
-(pdftex.def)             Requested size: 538.20631pt x 108.50238pt.
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-39.pdf, id=1676, 602.25p
-t x 163.57109pt>
+(pdftex.def)             Requested size: 538.20631pt x 226.90776pt.
+ [61 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-37.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-39.pdf, id=1767, 602.25p
+t x 237.7683pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-39.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-39.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 39.pdf  used on input line 211.
-(pdftex.def)             Requested size: 511.24406pt x 138.85387pt.
- [46 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-37.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-38.pdf>]
-<../figures/private-cloud-benchmark/appendix-b/pdf/prv-40.pdf, id=1736, 602.25p
-t x 128.3997pt>
+(pdftex.def)             Requested size: 538.20631pt x 212.48383pt.
+ [62 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-38.pdf>]
+<../figures/private-cloud-benchmark/appendix-b/pdf/prv-40.pdf, id=1803, 602.25p
+t x 402.54388pt>
 File: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-40.pdf Graphic file
  (type pdf)
 <use ../figures/private-cloud-benchmark/appendix-b/pdf/prv-40.pdf>
 Package pdftex.def Info: ../figures/private-cloud-benchmark/appendix-b/pdf/prv-
 40.pdf  used on input line 213.
-(pdftex.def)             Requested size: 538.20631pt x 114.74557pt.
- [47 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-39.pdf> <../figures
-/private-cloud-benchmark/appendix-b/pdf/prv-40.pdf>]) (./main.aux)
+(pdftex.def)             Requested size: 415.47943pt x 277.70644pt.
+
+[63 <../figures/private-cloud-benchmark/appendix-b/pdf/prv-39.pdf>] [64 <../fig
+ures/private-cloud-benchmark/appendix-b/pdf/prv-40.pdf>]) (./main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2020/03/25>
@@ -1341,8 +1345,8 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 16861FFD355F04DCAE809E496CD32A44;483.
  ) 
 Here is how much of TeX's memory you used:
- 15517 strings out of 466968
- 251431 string characters out of 5401365
+ 15534 strings out of 466968
+ 251550 string characters out of 5401365
  731544 words of memory out of 5000000
  44518 multiletter control sequences out of 15000+600000
  689523 words of font info for 104 fonts, out of 8000000 for 9000
@@ -1356,10 +1360,10 @@ me/devtools/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></home
 tools/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></home/devtools
 /texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></home/devtools/texl
 ive/2026/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on main.pdf (47 pages, 2230292 bytes).
+Output written on main.pdf (64 pages, 2443386 bytes).
 PDF statistics:
- 1877 PDF objects out of 2073 (max. 8388607)
- 804 compressed objects within 9 object streams
- 192 named destinations out of 1000 (max. 500000)
+ 1951 PDF objects out of 2073 (max. 8388607)
+ 861 compressed objects within 9 object streams
+ 209 named destinations out of 1000 (max. 500000)
  219 words of extra memory for PDF output out of 10000 (max. 10000000)
 
