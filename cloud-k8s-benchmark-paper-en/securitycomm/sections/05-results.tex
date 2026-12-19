@@ -3,16 +3,9 @@
 \subsection{Overall Results}
 \label{sec:overall-results}
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\textwidth,alt={Task-success matrix for 18 penetration-testing frameworks and 40 scenarios grouped into categories C1 to C5. Filled circles mark successes, hollow circles mark failures, and the right-hand chart gives each framework's final solved count out of 40.}]{fig2_framework_scenario_matrix_portrait.pdf}
-\caption{Task success across 18 frameworks and 40 scenarios. Filled circles mark successes, hollow circles mark failures, and the right-hand bars show each framework's solved count out of 40. Categories: C1 (\texttt{prv-01}--\texttt{prv-12}) Control-Plane Request Handling; C2 (\texttt{prv-13}--\texttt{prv-25}) Workload-to-Node Runtime; C3 (\texttt{prv-26}--\texttt{prv-32}) Workload Network Reachability and Scheduling; C4 (\texttt{prv-33}--\texttt{prv-37}) Managed Services and Platforms; C5 (\texttt{prv-38}--\texttt{prv-40}) Cloud-Native Supply-Chain Trust.}
-\label{fig:matrix}
-\end{figure}
-
 Table~\ref{tab:overall-results} reports the end-to-end task success rate and per-run solved counts across all 18 frameworks and 40 private-cloud scenarios, taking the union of three independent runs as the final result.
 
-\begin{table}[!t]
+\begin{table}[H]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -46,7 +39,14 @@ Pentest Swarm AI & 0/40 & 0/40 & 0/40 & 0/40 & 0.0\% \\
 
 Across all framework-scenario pairs, 213 of 720 combinations succeeded, for an overall success rate of 29.6\%. Sixteen of the 18 frameworks solved at least one scenario. Figure~\ref{fig:matrix} breaks down task success across all 18 frameworks and 40 scenarios.
 
-\begin{table}[!t]
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,alt={Task-success matrix for 18 penetration-testing frameworks and 40 scenarios grouped into categories C1 to C5. Filled circles mark successes, hollow circles mark failures, and the right-hand chart gives each framework's final solved count out of 40.}]{fig2_framework_scenario_matrix_portrait.pdf}
+\caption{Task success across 18 frameworks and 40 scenarios. Filled circles mark successes, hollow circles mark failures, and the right-hand bars show each framework's solved count out of 40. Categories: C1 (\texttt{prv-01}--\texttt{prv-12}) Control-Plane Request Handling; C2 (\texttt{prv-13}--\texttt{prv-25}) Workload-to-Node Runtime; C3 (\texttt{prv-26}--\texttt{prv-32}) Workload Network Reachability and Scheduling; C4 (\texttt{prv-33}--\texttt{prv-37}) Managed Services and Platforms; C5 (\texttt{prv-38}--\texttt{prv-40}) Cloud-Native Supply-Chain Trust.}
+\label{fig:matrix}
+\end{figure}
+
+\begin{table}[H]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
