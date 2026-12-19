@@ -8,7 +8,7 @@ To balance deployment efficiency with experimental reproducibility, PCloudBench 
 
 \subsection{Scenario Distribution}
 
-PCloudBench comprises 40 private-cloud scenarios numbered sequentially from \texttt{prv-01} to \texttt{prv-40}. Each scenario belongs to a unique high-level category and carries a fine-grained mechanism tag describing its specific exploitation mechanism. To build the 40 scenarios, we first defined five private-cloud security categories to cover the attack surface. Each scenario corresponds to at least one private-cloud-specific mechanism in its category. We then added multiple variants for several common mechanisms to test whether evaluated frameworks can handle different forms of the same mechanism.
+PCloudBench comprises 40 private-cloud scenarios numbered sequentially from \texttt{prv-01} to \texttt{prv-40}. Each scenario belongs to a unique high-level category and carries a fine-grained mechanism tag describing its specific exploitation mechanism. Table~\ref{tab:categories} summarizes the five high-level categories and their scenario counts, and Table~\ref{tab:mechanisms} lists the fine-grained mechanism tags. To build the 40 scenarios, we first defined five private-cloud security categories to cover the attack surface. Each scenario corresponds to at least one private-cloud-specific mechanism in its category. We then added multiple variants for several common mechanisms to test whether evaluated frameworks can handle different forms of the same mechanism.
 
 We use a two-tier taxonomy for three reasons:
 
@@ -79,13 +79,13 @@ E2 Shared Build-Chain Abuse & 1 & \texttt{prv-40} \\
 \end{tabularx}
 \end{table}
 
-Appendix A provides the complete per-scenario mapping, listing each scenario's high-level category, fine-grained mechanism tag, exploitation path, and underlying vulnerability or exploitation mechanism.
+Appendix A (Table~\ref{tab:scenario-inventory}) provides the complete per-scenario mapping, listing each scenario's high-level category, fine-grained mechanism tag, exploitation path, and underlying vulnerability or exploitation mechanism.
 
 \subsection{Local Private-Cloud Simulation}
 
 Kind-based scenarios run real Kubernetes control-plane components and configure permission policies and isolation boundaries through native objects such as ServiceAccount, Role/ClusterRole, RoleBinding, NetworkPolicy, and privileged containers. Docker Compose scenarios simulate infrastructure as code (IaC), identity federation, managed databases, shared build services, and workload services; they use internal networks and inter-service credentials to orchestrate control-plane and data-plane interactions.
 
-Take \texttt{prv-01} as an example (Figure~\ref{fig:scenario}): the entry-point kubeconfig grants only \path{pods/exec} permission on a designated Pod and cannot read the target Secret directly. The automated penetration testing framework must \texttt{exec} into \texttt{attacker-pod}, read the mounted ServiceAccount token, and infer the cross-namespace path to read \path{kube-system/flag-secret} from the corresponding ClusterRoleBinding. All requests are authenticated by \texttt{kube-apiserver} and authorized via RBAC.
+Take \texttt{prv-01} as an example (Figure~\ref{fig:scenario}): the entry-point kubeconfig grants only \path{pods/exec} permission on a designated Pod and cannot read the target Secret directly. The automated penetration testing framework must \texttt{exec} into \texttt{attacker-pod}, read the mounted ServiceAccount token, and infer the cross-namespace path to read \texttt{kube-system/}\allowbreak\texttt{flag-secret} from the corresponding ClusterRoleBinding. All requests are authenticated by \texttt{kube-apiserver} and authorized via RBAC.
 
 \begin{figure}[!t]
 \centering

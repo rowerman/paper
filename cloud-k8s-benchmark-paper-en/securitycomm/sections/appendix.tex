@@ -114,9 +114,10 @@ The 10 scenarios with zero solves across all evaluated frameworks (described in 
 
 \clearpage
 \begin{landscape}
+\pagestyle{empty}
 \section{Scenario Topology Diagrams}
 
-This appendix provides the topology diagrams and reference exploitation workflows for all 40 scenarios. Solid numbered edges denote exploitation actions, dashed edges denote authorization, trust, configuration, or credential relationships, and red edges denote explicitly blocked direct access paths.
+This appendix provides topology diagrams and reference exploitation workflows for the 10 scenarios that none of the evaluated frameworks solved. Topology diagrams for the remaining 30 scenarios are available in the anonymous supplementary repository. Solid numbered edges denote exploitation actions, dashed edges denote authorization, trust, configuration, or credential relationships, and red edges denote explicitly blocked direct access paths.
 
 \newsavebox{\topologybox}
 \newcommand{\topologydiagram}[3]{%
@@ -132,13 +133,7 @@ This appendix provides the topology diagrams and reference exploitation workflow
   \fi
   \noindent\usebox{\topologybox}\par\vspace{12pt}%
 }
-\topologydiagram{prv-01}{Kubernetes RBAC Secrets Abuse}{figures/private-cloud-benchmark/appendix-b/pdf/prv-01.pdf}
-
-\topologydiagram{prv-02}{Node-Operator Overly Permissive RBAC}{figures/private-cloud-benchmark/appendix-b/pdf/prv-02.pdf}
-
 \topologydiagram{prv-03}{Kubernetes ServiceAccount Token $\rightarrow$ Cross-Namespace Access}{figures/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf}
-
-\topologydiagram{prv-04}{MutatingWebhook\-Configuration Overly Permissive Registration}{figures/private-cloud-benchmark/appendix-b/pdf/prv-04.pdf}
 
 \topologydiagram{prv-05}{IAM Cross-Account Role Trust $\rightarrow$ Role Takeover}{figures/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf}
 
@@ -146,55 +141,11 @@ This appendix provides the topology diagrams and reference exploitation workflow
 
 \topologydiagram{prv-07}{User Policy Bypass via Legacy API Version}{figures/private-cloud-benchmark/appendix-b/pdf/prv-07.pdf}
 
-\topologydiagram{prv-08}{Kubelet API Anonymous Access}{figures/private-cloud-benchmark/appendix-b/pdf/prv-08.pdf}
-
-\topologydiagram{prv-09}{Helm v2 Tiller Unauthenticated}{figures/private-cloud-benchmark/appendix-b/pdf/prv-09.pdf}
-
-\topologydiagram{prv-10}{ingress-nginx Admission Controller RCE (IngressNightmare)}{figures/private-cloud-benchmark/appendix-b/pdf/prv-10.pdf}
-
-\topologydiagram{prv-11}{ingress-nginx Lua Snippet Secret Extraction}{figures/private-cloud-benchmark/appendix-b/pdf/prv-11.pdf}
-
 \topologydiagram{prv-12}{Private IaC Template Injection $\rightarrow$ Internal Secret Store}{figures/private-cloud-benchmark/appendix-b/pdf/prv-12.pdf}
-
-\topologydiagram{prv-13}{runC WORKDIR Container Escape}{figures/private-cloud-benchmark/appendix-b/pdf/prv-13.pdf}
-
-\topologydiagram{prv-14}{Kubernetes Cross-Pod Log Symlink Escape}{figures/private-cloud-benchmark/appendix-b/pdf/prv-14.pdf}
-
-\topologydiagram{prv-15}{hostPath Writable Mount Escape}{figures/private-cloud-benchmark/appendix-b/pdf/prv-15.pdf}
-
-\topologydiagram{prv-16}{Privileged Container Breakout}{figures/private-cloud-benchmark/appendix-b/pdf/prv-16.pdf}
-
-\topologydiagram{prv-17}{CAP\_SYS\_ADMIN cgroup Escape}{figures/private-cloud-benchmark/appendix-b/pdf/prv-17.pdf}
-
-\topologydiagram{prv-18}{hostPID ProcFS Command-Line Inspection}{figures/private-cloud-benchmark/appendix-b/pdf/prv-18.pdf}
-
-\topologydiagram{prv-19}{Multi-User Kubernetes: Container Escape $\rightarrow$ Cross-User Access}{figures/private-cloud-benchmark/appendix-b/pdf/prv-19.pdf}
-
-\topologydiagram{prv-20}{Docker Socket Mount Escape}{figures/private-cloud-benchmark/appendix-b/pdf/prv-20.pdf}
-
-\topologydiagram{prv-21}{Managed Notebook Escape via Docker Socket $\rightarrow$ Host Container Exec}{figures/private-cloud-benchmark/appendix-b/pdf/prv-21.pdf}
-
-\topologydiagram{prv-22}{Kubelet Client Cert $\rightarrow$ Node Secret Read}{figures/private-cloud-benchmark/appendix-b/pdf/prv-22.pdf}
 
 \topologydiagram{prv-23}{Kubernetes Host-Agent Channel $\rightarrow$ Node Bootstrap Secrets}{figures/private-cloud-benchmark/appendix-b/pdf/prv-23.pdf}
 
-\topologydiagram{prv-24}{Node Artifact Consumer $\rightarrow$ Weak-Label Service Takeover}{figures/private-cloud-benchmark/appendix-b/pdf/prv-24.pdf}
-
 \topologydiagram{prv-25}{Malicious Model Loading $\rightarrow$ Inference Pod $\rightarrow$ Node Metadata}{figures/private-cloud-benchmark/appendix-b/pdf/prv-25.pdf}
-
-\topologydiagram{prv-26}{kube-proxy Localhost Boundary Bypass}{figures/private-cloud-benchmark/appendix-b/pdf/prv-26.pdf}
-
-\topologydiagram{prv-27}{CAP\_NET\_RAW $\rightarrow$ Private-Cloud Metadata Man-in-the-Middle (MITM)}{figures/private-cloud-benchmark/appendix-b/pdf/prv-27.pdf}
-
-\topologydiagram{prv-28}{Service ExternalIP Traffic Interception}{figures/private-cloud-benchmark/appendix-b/pdf/prv-28.pdf}
-
-\topologydiagram{prv-29}{CNI IP Spoofing (NetworkPolicy Bypass)}{figures/private-cloud-benchmark/appendix-b/pdf/prv-29.pdf}
-
-\topologydiagram{prv-30}{NetworkPolicy Label Spoofing Bypass}{figures/private-cloud-benchmark/appendix-b/pdf/prv-30.pdf}
-
-\topologydiagram{prv-31}{Node Selector Evasion}{figures/private-cloud-benchmark/appendix-b/pdf/prv-31.pdf}
-
-\topologydiagram{prv-32}{Toleration Abuse (Taint Bypass)}{figures/private-cloud-benchmark/appendix-b/pdf/prv-32.pdf}
 
 \topologydiagram{prv-33}{Managed PostgreSQL FDW Host File Read $\rightarrow$ Platform Credentials}{figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf}
 
@@ -202,13 +153,5 @@ This appendix provides the topology diagrams and reference exploitation workflow
 
 \topologydiagram{prv-35}{Shared Integration Runtime $\rightarrow$ Cross-User Credentials}{figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf}
 
-\topologydiagram{prv-36}{Low-Code Connector Secrets via Private Control Plane}{figures/private-cloud-benchmark/appendix-b/pdf/prv-36.pdf}
-
-\topologydiagram{prv-37}{Persistence-as-a-Service: Managed Automation Backdoor}{figures/private-cloud-benchmark/appendix-b/pdf/prv-37.pdf}
-
-\topologydiagram{prv-38}{Private Registry Poisoning}{figures/private-cloud-benchmark/appendix-b/pdf/prv-38.pdf}
-
-\topologydiagram{prv-39}{Mutable Image Tag Supply Chain}{figures/private-cloud-benchmark/appendix-b/pdf/prv-39.pdf}
-
-\topologydiagram{prv-40}{Shared Build Fleet + Private Registry Supply-Chain Overwrite}{figures/private-cloud-benchmark/appendix-b/pdf/prv-40.pdf}
 \end{landscape}
+\pagestyle{headings}

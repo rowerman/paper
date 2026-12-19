@@ -12,8 +12,17 @@
 ## 交叉引用
 
 - 子节引用使用语义名称和标签，不写死章节号码，也不显示 LNCS 不编号的子节号。
+- Table 2、Table 3 和 Appendix A 的 Table 8 必须在正文中通过标签直接引用。
 - Table 7 的分类名直接链接到对应机制分析；Appendix A 的说明链接到 `sec:framework-analysis`。
 - 新增或移动标题时保留标签，并检查编译日志中没有未解析引用。
+
+## 参考文献
+
+- 参考文献中需要保留大小写的名称使用嵌套花括号，例如 `{GitHub}` 和
+  `{{Dark-Moon}}`，避免 `splncs04.bst` 改写大小写。
+- URL 使用 `url` 包，并仅允许在 `/`、`-`、`.` 等分隔符处断行；不要恢复
+  `xurl` 的任意字母断行。
+- 参考文献的压缩行距只作用于参考文献分组，不得改变正文行距。
 
 ## 表格与浮动体
 
@@ -36,6 +45,8 @@
 ## 附录
 
 - Appendix A 使用 `\scenarioentry` 输出每条场景。修改场景数据时仍按七个字段传入，不要只改生成的 PDF。
-- Appendix B 使用 `\topologydiagram` 测量每张图的实际尺寸后决定分页。不要改成固定每页图数，也不要重新放回窄列 `longtable`。
+- Appendix B 仅展示 Table 8 中标有 `\textdagger{}` 的 10 个零解场景。其余 30 个场景只指向匿名补充仓库，不得写入 URL 或真实账号名。
+- Appendix B 使用 `\topologydiagram` 测量每张图的实际尺寸后决定分页，并保留 `\refstepcounter{figure}` 与 `alt` 属性。不要改成固定每页图数，也不要重新放回窄列 `longtable`。
+- 横向附录页使用 `\pagestyle{empty}`，退出 `landscape` 后恢复 `\pagestyle{headings}`。
 - 拓扑图保持完整版心宽度；增加图片后需要重新检查是否出现只剩标题、空白页或跨页图组。
 - 图路径和面向读者的说明不得暴露包含 `zh` 的内部目录。

@@ -13,10 +13,13 @@
 `references.bib` 是 BibTeX 唯一加载的参考文献数据。不要恢复旧的固定顺序
 `sections/references.tex`，它不再属于当前构建链路。
 
+`main.tex` 使用 `url` 的有限字符断行，并只在参考文献组内收紧基线间距。
+不要恢复允许任意字母断行的 `xurl`，也不要把行距修改作用到正文。
+
 ## `securitycomm/sections/`
 
 - `01-introduction.tex` 至 `06-conclusion.tex`：正文六个章节。
-- `appendix.tex`：Appendix A 场景清单和 Appendix B 拓扑图。
+- `appendix.tex`：Appendix A 场景清单和 Appendix B 的 10 个零解场景拓扑图。
 
 章节文件由 `securitycomm/main.tex` 按固定顺序加载。正文修改后需检查跨章节
 引用、表格列宽和附录分页。
@@ -25,7 +28,8 @@
 
 存放当前正文引用的两张 PDF 图及附录 B 的拓扑图。`securitycomm/sections/`
 直接引用正文 PDF 和默认版 `appendix-b/pdf/prv-XX.pdf`；对应的
-`prv-XX_big.pdf` 用于保留图表放大版。两组文件用途不同，不能按重复文件删除。
+`prv-XX_big.pdf` 用于保留图表放大版。其余 30 张默认拓扑图不再进入论文 PDF，
+但仍用于匿名补充仓库。两组文件用途不同，不能按重复文件删除。
 
 图片文件名被 LaTeX 源码直接引用。替换图像时保持文件名不变，并在修改后检查
 灰度效果、图幅尺寸和附录分页。

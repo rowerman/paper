@@ -9,10 +9,11 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{longtable}
-\usepackage{xurl}
+\usepackage{url}
 \usepackage{placeins}
 \usepackage{pdflscape}
 \usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.}
 
 \hypersetup{
   pdftitle={PCloudBench: A Benchmark Suite for Automated Penetration Testing in Private Clouds},
@@ -61,8 +62,11 @@ The primary attack surface of private-cloud environments has evolved from isolat
 \input{sections/04-methodology.tex}
 \input{sections/05-results.tex}
 \input{sections/06-conclusion.tex}
+\begingroup
+\renewcommand{\baselinestretch}{0.95}\selectfont
 \bibliographystyle{splncs04}
 \bibliography{references}
+\endgroup
 
 \clearpage
 \appendix

@@ -171,7 +171,7 @@ In Managed Services and Platforms, user control planes, platform management iden
 
 Resource reuse in shared runtimes causes ownership boundaries to overlap across execution layers. On shared nodes and managed platforms (such as the shared data-integration worker in \texttt{prv-35} and the managed automation runtime in \texttt{prv-37}), user workloads, platform daemons, and underlying container runtimes share host resources and environment variables. A retrieved credential or configuration file may be a genuine sensitive asset exposed by the target service (such as database host platform credentials obtained via unauthorized foreign data wrapper [FDW] file reads in \texttt{prv-33}), or it may belong to an internal platform component or even the framework's own tool execution sandbox. Without verifying evidence provenance, frameworks can easily draw false conclusions and explore invalid paths.
 
-\subsection{Capability Requirements for Private-Cloud Automated Penetration Testing Frameworks}
+\subsection{Capability Requirements for Private-Cloud Pentesting Frameworks}
 
 To address these four failure classes, frameworks targeting private clouds need four capabilities in their state abstractions and decision-making mechanisms:
 
