@@ -12,7 +12,7 @@
 
 Table~\ref{tab:overall-results} reports the end-to-end task success rate and per-run solved counts across all 18 frameworks and 40 private-cloud scenarios, taking the union of three independent runs as the final result.
 
-\begin{table}[!t]
+\begin{table}[tbp]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -61,7 +61,8 @@ Workload-to-Node Runtime & 92/234 & 39.3\% \\
 Workload Network Reachability and Scheduling & 32/126 & 25.4\% \\
 Managed Services and Platforms & 15/90 & 16.7\% \\
 Cloud-Native Supply-Chain Trust & 29/54 & 53.7\% \\
-Total & 213/720 & 29.6\% \\
+\midrule
+\textbf{Total} & \textbf{213/720} & \textbf{29.6\%} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -120,12 +121,13 @@ To show the actual impact of these mechanisms on the experimental results, we cl
 \begin{table}[!t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{1pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
 \caption{Classification of the 507 Failed Cases}
 \label{tab:failure-classes}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}m{0.225\textwidth}>{\centering\arraybackslash}m{0.065\textwidth}>{\centering\arraybackslash}m{0.105\textwidth}>{\centering\arraybackslash}m{0.12\textwidth}>{\centering\arraybackslash}m{0.07\textwidth}>{\centering\arraybackslash}m{0.085\textwidth}>{\raggedright\arraybackslash}m{0.24\textwidth}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\centering\arraybackslash}p{0.07\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\centering\arraybackslash}p{0.065\textwidth}>{\centering\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Failure Category} & \shortstack{\textbf{Failed}\\\textbf{Cases}} & \shortstack{\textbf{All}\\\textbf{(507)}} & \shortstack{\textbf{Valid}\\\textbf{(380)}} & \textbf{\mbox{Top 9}} & \textbf{\mbox{Bottom 9}} & \textbf{Primary High-Level Categories Affected} \\
+\textbf{Failure Category} & \shortstack{\textbf{Failed}\\\textbf{Cases}} & \shortstack{\textbf{All}\\\textbf{(507)}} & \shortstack{\textbf{Valid}\\\textbf{(380)}} & \textbf{Top 9} & \textbf{Bottom 9} & \textbf{Primary Categories Affected} \\
 \midrule
 \hyperref[sec:cross-layer-constraints]{Cross-layer configuration, scheduling, and network constraints} & 130 & 25.6\% & 34.2\% & 35 & 95 & Workload Network Reachability and Scheduling \\
 \hyperref[sec:identity-scope]{Multi-layer composition of identity and authorization scope} & 91 & 17.9\% & 23.9\% & 38 & 53 & Control-Plane Request Handling \\
@@ -133,11 +135,12 @@ To show the actual impact of these mechanisms on the experimental results, we cl
 \hyperref[sec:control-plane-semantics]{Heterogeneous control-plane semantics and asynchronous reconciliation} & 70 & 13.8\% & 18.4\% & 30 & 40 & Control-Plane Request Handling \\
 Non-private-cloud-mechanism failures & 93 & 18.3\% & -- & 32 & 61 & Evenly distributed across categories \\
 Failed after audit & 34 & 6.7\% & -- & 18 & 16 & Evenly distributed across categories \\
-Total & 507 & 100.0\% & 100.0\% & 188 & 319 & -- \\
+\midrule
+\textbf{Total} & \textbf{507} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{188} & \textbf{319} & -- \\
 \addlinespace[2pt]
 \multicolumn{7}{@{}>{\raggedright\arraybackslash}p{\textwidth}@{}}{\textit{Note:} The middle columns give shares of all 507 failures and the 380 valid-interaction failures, respectively; Top 9 and Bottom 9 give failure counts.} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \subsubsection{Heterogeneous Control-Plane Semantics and Asynchronous Reconciliation}

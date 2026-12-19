@@ -12,6 +12,8 @@ Recent work has also integrated long-term memory and external knowledge retrieva
 
 The open-source community has also developed systems with diverse engineering architectures. Systems such as ARTEX, PentAGI, Cybermes, and CyberStrikeAI build execution engines around REST services, containerized workflows, or CLI workspaces \cite{ref37,ref42,ref43,ref47}, while Decepticon, LuaN1aoAgent, Strix, and Autonomous Pentest Agent combine multi-role planning loops with sandbox isolation \cite{ref38,ref45,ref46,ref51}. Interactive agents including AIRecon, Dark-Moon, and PentestAgent (GH05TCREW) integrate Kali environments with Model Context Protocol (MCP) reconnaissance toolchains \cite{ref36,ref44,ref49}. Finally, CAIN Agent, Cairn, Pentest Swarm AI, PentestCode, and Cyber Harness focus on lightweight task-pipeline decomposition and terminal state tracking \cite{ref39,ref40,ref41,ref48,ref50}.
 
+\FloatBarrier
+
 \subsection{Benchmark Evolution and Coverage Boundaries}
 
 The design focus of automated penetration testing benchmarks has shifted from static security question answering toward end-to-end exploitation verification in executable environments. Table~\ref{tab:comparison} summarizes representative benchmarks in terms of primary task targets, private-cloud semantic coverage, and outcome verification methods.
@@ -19,7 +21,8 @@ The design focus of automated penetration testing benchmarks has shifted from st
 \begin{table}[!t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
 \caption{Capability Comparison of Representative Penetration Testing Benchmarks and \PCloudBench}
 \label{tab:comparison}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}

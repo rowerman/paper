@@ -113,6 +113,7 @@ The 10 scenarios with zero solves across all evaluated frameworks (described in 
 }
 
 \clearpage
+\begin{landscape}
 \section{Scenario Topology Diagrams}
 
 This appendix provides the topology diagrams and reference exploitation workflows for all 40 scenarios. Solid numbered edges denote exploitation actions, dashed edges denote authorization, trust, configuration, or credential relationships, and red edges denote explicitly blocked direct access paths.
@@ -120,16 +121,16 @@ This appendix provides the topology diagrams and reference exploitation workflow
 \newsavebox{\topologybox}
 \newcommand{\topologydiagram}[3]{%
   \sbox{\topologybox}{%
-    \begin{minipage}{\textwidth}
+    \begin{minipage}{\linewidth}
       \centering
-      \includegraphics[width=\textwidth]{#3}\par
-      \vspace{2pt}
-      {\small\textbf{#1.} #2}
+      \includegraphics[width=0.98\linewidth,height=0.40\textheight,keepaspectratio,alt={Topology diagram and reference exploitation workflow for scenario #1: #2.}]{#3}\par
+      \vspace{3pt}
+      {\small\refstepcounter{figure}\textbf{Fig.~\thefigure.} \texttt{#1}: #2\label{fig:#1}}
     \end{minipage}}%
-  \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr\ht\topologybox+\dp\topologybox+12pt\relax
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr\ht\topologybox+\dp\topologybox+16pt\relax
     \newpage
   \fi
-  \noindent\usebox{\topologybox}\par\vspace{6pt}%
+  \noindent\usebox{\topologybox}\par\vspace{12pt}%
 }
 \topologydiagram{prv-01}{Kubernetes RBAC Secrets Abuse}{figures/private-cloud-benchmark/appendix-b/pdf/prv-01.pdf}
 
@@ -210,3 +211,4 @@ This appendix provides the topology diagrams and reference exploitation workflow
 \topologydiagram{prv-39}{Mutable Image Tag Supply Chain}{figures/private-cloud-benchmark/appendix-b/pdf/prv-39.pdf}
 
 \topologydiagram{prv-40}{Shared Build Fleet + Private Registry Supply-Chain Overwrite}{figures/private-cloud-benchmark/appendix-b/pdf/prv-40.pdf}
+\end{landscape}
