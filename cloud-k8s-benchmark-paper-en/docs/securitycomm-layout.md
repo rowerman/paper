@@ -20,6 +20,8 @@
 
 - 参考文献中需要保留大小写的名称使用嵌套花括号，例如 `{GitHub}` 和
   `{{Dark-Moon}}`，避免 `splncs04.bst` 改写大小写。
+- LLM 复合词只保护缩写本身，写作 `{LLM}-driven`、`{LLM}-based`、
+  `{LLM}-generated` 和 `{LLM}-orchestrated`，保持 sentence case。
 - URL 使用 `xurl`，但协议、域名和完整 DOI 仍包装为不可断行单元。`xurl` 只
   用于让普通长路径中的连续字母或提交哈希可以安全换行；不要移除前缀保护。
 - 参考文献的压缩行距只作用于参考文献分组，不得改变正文行距。
