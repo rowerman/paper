@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import argparse
 import csv
 from pathlib import Path
 
@@ -62,163 +61,6 @@ CATEGORY_LEGEND_COLORS = (
 CATEGORY_GAP = 0.35
 
 
-def plot_submission_matrix(
-    output_path: Path,
-    outcomes: dict[str, dict[str, bool]],
-    frameworks: list[str],
-    counts: dict[str, int],
-    ordered: list[str],
-    positions: list[float],
-    category_rows: list[tuple[str, float, float]],
-) -> None:
-    fig = plt.figure(figsize=(4.8, 3.05))
-    grid = fig.add_gridspec(
-        1,
-        2,
-        width_ratios=(5.0, 0.85),
-        wspace=0.08,
-        left=0.37,
-        right=0.985,
-        bottom=0.25,
-        top=0.82,
-    )
-    matrix_ax = fig.add_subplot(grid[0, 0])
-    count_ax = fig.add_subplot(grid[0, 1])
-
-    for category_index, (_, left, right) in enumerate(category_rows):
-        matrix_ax.axvspan(
-            left,
-            right,
-            color="#F1F1F1" if category_index % 2 else "white",
-            linewidth=0,
-            zorder=0,
-        )
-    for current, following in zip(category_rows, category_rows[1:]):
-        matrix_ax.axvline(
-            (current[2] + following[1]) / 2,
-            color="#555555",
-            linewidth=1.25,
-            zorder=1,
-        )
-
-    for row, framework in enumerate(frameworks):
-        for column, scenario in enumerate(ordered):
-            success = outcomes[scenario][framework]
-            matrix_ax.scatter(
-                positions[column],
-                row,
-                s=12.5 if success else 10.5,
-                marker="o",
-                facecolor="#222222" if success else "white",
-                edgecolor="#222222",
-                linewidth=0.8 if success else 0.7,
-                zorder=3,
-            )
-
-    matrix_ax.set_yticks(
-        np.arange(len(frameworks)),
-        [f"{FRAMEWORKS[name]} ({counts[name]}/40)" for name in frameworks],
-    )
-    matrix_ax.invert_yaxis()
-    matrix_ax.set_xticks(
-        positions,
-        [""] * len(ordered),
-    )
-    matrix_ax.set_xlim(positions[0] - 0.7, positions[-1] + 0.7)
-    matrix_ax.set_ylim(len(frameworks) - 0.5, -0.5)
-    matrix_ax.tick_params(axis="x", length=2.2, width=0.6, pad=2.5)
-    matrix_ax.tick_params(axis="y", length=0, pad=4.5, labelsize=5.3)
-    matrix_ax.grid(False)
-    matrix_ax.spines["top"].set_visible(False)
-    matrix_ax.spines["right"].set_visible(False)
-    matrix_ax.spines["left"].set_linewidth(0.7)
-    matrix_ax.spines["bottom"].set_linewidth(0.7)
-
-    for column, (position, scenario) in enumerate(zip(positions, ordered)):
-        matrix_ax.text(
-            position,
-            -0.07 if column % 2 == 0 else -0.19,
-            scenario,
-            transform=matrix_ax.get_xaxis_transform(),
-            rotation=90,
-            ha="center",
-            va="top",
-            fontsize=5.0,
-            clip_on=False,
-        )
-
-    for category_index, (_, left, right) in enumerate(category_rows):
-        matrix_ax.text(
-            (left + right) / 2,
-            1.015,
-            f"C{category_index + 1}",
-            transform=matrix_ax.get_xaxis_transform(),
-            ha="center",
-            va="bottom",
-            fontsize=5.8,
-            fontweight="bold",
-        )
-
-    handles = [
-        Line2D(
-            [0],
-            [0],
-            marker="o",
-            linestyle="",
-            markerfacecolor="#222222",
-            markeredgecolor="#222222",
-            markersize=4.2,
-            label="success",
-        ),
-        Line2D(
-            [0],
-            [0],
-            marker="o",
-            linestyle="",
-            markerfacecolor="white",
-            markeredgecolor="#222222",
-            markeredgewidth=0.8,
-            markersize=4.2,
-            label="failure",
-        ),
-    ]
-    fig.legend(
-        handles=handles,
-        frameon=False,
-        ncol=2,
-        loc="upper center",
-        bbox_to_anchor=(0.52, 0.985),
-        columnspacing=1.0,
-        handletextpad=0.35,
-        fontsize=5.8,
-    )
-
-    row_positions = np.arange(len(frameworks))
-    solved = [counts[name] for name in frameworks]
-    count_ax.barh(row_positions, solved, color="#333333", height=0.62)
-    for row, value in enumerate(solved):
-        count_ax.text(
-            value + 0.8,
-            row,
-            str(value),
-            ha="left",
-            va="center",
-            fontsize=5.2,
-        )
-    count_ax.set_xlim(0, 25)
-    count_ax.set_ylim(len(frameworks) - 0.5, -0.5)
-    count_ax.set_yticks([])
-    count_ax.set_xticks([])
-    count_ax.set_title("Solved", fontsize=5.8, pad=3)
-    count_ax.grid(False)
-    for spine in count_ax.spines.values():
-        spine.set_visible(False)
-
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output_path, metadata={"Date": None})
-    plt.close(fig)
-
-
 def load_matrix(matrix_path: Path) -> dict[str, dict[str, bool]]:
     with matrix_path.open(encoding="utf-8-sig", newline="") as handle:
         source = {row["场景"]: row for row in csv.DictReader(handle)}
@@ -250,14 +92,6 @@ def ordered_frameworks(outcomes: dict[str, dict[str, bool]]) -> list[str]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--submission-only",
-        action="store_true",
-        help="write only the English submission portrait PDF",
-    )
-    args = parser.parse_args()
-
     root = Path(__file__).resolve().parents[1]
     matrix_path = root / "extra_experiments" / "docs" / "framework-results-matrix.csv"
     output_dir = root / "figures" / "private-cloud-benchmark" / "zh"
@@ -379,31 +213,17 @@ def main() -> None:
         fontsize=5.8,
     )
     fig.subplots_adjust(left=0.165, right=0.995, bottom=0.30, top=0.88)
-    if not args.submission_only:
-        for stem in ("fig2_framework_scenario_matrix", "figure2"):
-            for suffix, kwargs in (
-                (".png", {"dpi": 300}),
-                (".svg", {"metadata": {"Date": None}}),
-            ):
-                fig.savefig(
-                    output_dir / f"{stem}{suffix}",
-                    bbox_inches="tight",
-                    **kwargs,
-                )
+    for stem in ("fig2_framework_scenario_matrix", "figure2"):
+        for suffix, kwargs in (
+            (".png", {"dpi": 300}),
+            (".svg", {"metadata": {"Date": None}}),
+        ):
+            fig.savefig(
+                output_dir / f"{stem}{suffix}",
+                bbox_inches="tight",
+                **kwargs,
+            )
     plt.close(fig)
-    plot_submission_matrix(
-        root
-        / "cloud-k8s-benchmark-paper-en"
-        / "figures"
-        / "private-cloud-benchmark"
-        / "fig2_framework_scenario_matrix_portrait.pdf",
-        outcomes,
-        frameworks,
-        counts,
-        ordered,
-        positions,
-        category_rows,
-    )
     print(f"wrote 18x40 audited matrix to {output_dir}")
 
 
