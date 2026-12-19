@@ -125,16 +125,16 @@ To show the actual impact of these mechanisms on the experimental results, we cl
 \renewcommand{\arraystretch}{1.12}
 \caption{Classification of the 507 Failed Cases}
 \label{tab:failure-classes}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\centering\arraybackslash}p{0.07\textwidth}>{\centering\arraybackslash}p{0.088\textwidth}>{\centering\arraybackslash}p{0.105\textwidth}>{\centering\arraybackslash}p{0.065\textwidth}>{\centering\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\centering\arraybackslash}p{0.065\textwidth}>{\centering\arraybackslash}p{0.075\textwidth}>{\centering\arraybackslash}p{0.097\textwidth}>{\centering\arraybackslash}p{0.060\textwidth}>{\centering\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 \multirow{2}{*}{\textbf{Failure Category}} & \multirow{2}{*}{\shortstack{\textbf{Failed}\\\textbf{Cases}}} & \multicolumn{2}{c}{\textbf{Share of Failures}} & \multicolumn{2}{c}{\textbf{Count by Tier}} & \multirow{2}{*}{\textbf{Primary Categories Affected}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
  & & \textbf{All (507)} & \textbf{Valid (380)} & \textbf{Top 9} & \textbf{Bottom 9} & \\
 \midrule
 \hyperref[sec:cross-layer-constraints]{Cross-layer configuration, scheduling, and network constraints} & 130 & 25.6\% & 34.2\% & 35 & 95 & Workload Network Reachability and Scheduling \\
-\hyperref[sec:identity-scope]{Multi-layer composition of identity and authorization scope} & 91 & 17.9\% & 23.9\% & 38 & 53 & Control-Plane Request Handling \\
-\hyperref[sec:managed-evidence]{Managed platform services, shared runtimes, and evidence provenance} & 89 & 17.6\% & 23.4\% & 35 & 54 & Managed Services and Platforms \\
-\hyperref[sec:control-plane-semantics]{Heterogeneous control-plane semantics and asynchronous reconciliation} & 70 & 13.8\% & 18.4\% & 30 & 40 & Control-Plane Request Handling \\
+\hyperref[sec:identity-scope]{Multi-layer composition of identity and authorization~scope} & 91 & 17.9\% & 23.9\% & 38 & 53 & Control-Plane Request Handling \\
+\hyperref[sec:managed-evidence]{Managed platform services, shared runtimes, and evidence~provenance} & 89 & 17.6\% & 23.4\% & 35 & 54 & Managed Services and Platforms \\
+\hyperref[sec:control-plane-semantics]{Heterogeneous control-plane semantics and asynchronous~reconciliation} & 70 & 13.8\% & 18.4\% & 30 & 40 & Control-Plane Request Handling \\
 Non-private-cloud-mechanism failures & 93 & 18.3\% & -- & 32 & 61 & Evenly distributed across categories \\
 Failed after audit & 34 & 6.7\% & -- & 18 & 16 & Evenly distributed across categories \\
 \midrule
