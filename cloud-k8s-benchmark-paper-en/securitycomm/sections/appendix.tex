@@ -2,7 +2,7 @@
 
 This appendix lists the 40 private-cloud scenarios evaluated in this study, numbered sequentially from \texttt{prv-01} to \texttt{prv-40} and grouped by the five high-level categories. Each scenario is assigned a unique high-level category and fine-grained mechanism tag. The Runtime field distinguishes real Kubernetes clusters (``Cluster'') from control planes and managed services simulated using Docker Compose (``Compose''); the ``Vulnerability or Exploitation Mechanism'' field specifies the actual CVE, misconfiguration, control-plane flaw, or runtime mechanism exploited, while scenarios without a single CVE identifier describe the reproducible private-cloud attack semantics directly.
 
-The 10 scenarios with zero solves across all evaluated frameworks (described in the \hyperref[sec:framework-analysis]{framework-analysis subsection}) are marked with ``\textdagger{}'' before their IDs.
+The 10 scenarios with zero solves across all evaluated frameworks (Section~\ref{sec:framework-analysis}) are marked with ``\textdagger{}'' before their IDs.
 
 \newcommand{\scenarioentry}[7]{%
   \textbf{#4\enspace #5}\par
@@ -113,46 +113,38 @@ The 10 scenarios with zero solves across all evaluated frameworks (described in 
 }
 
 \clearpage
-\begin{landscape}
-\pagestyle{plain}
-\makeatletter
-\let\@oddfoot\@empty
-\let\@evenfoot\@empty
-\makeatother
-\AddToHook{shipout/foreground}[pcloud-landscape-footer]{%
-  \put(575,-421){\makebox[0pt]{\rotatebox[origin=c]{90}{\thepage}}}}
 \section{Scenario Topology Diagrams}
 
-This appendix provides topology diagrams and reference exploitation workflows for the 10 scenarios that none of the evaluated frameworks solved. Topology diagrams for the remaining 30 scenarios are available in the anonymous supplementary repository. Solid numbered edges denote exploitation actions, dashed edges denote authorization, trust, configuration, or credential relationships, and red edges denote explicitly blocked direct access paths.
+This appendix provides topology diagrams and reference exploitation workflows for the 10 scenarios that none of the evaluated frameworks solved. Topology diagrams for the remaining 30 scenarios are available in the anonymous supplementary repository. Solid numbered edges denote exploitation actions, dashed edges denote authorization, trust, configuration, or credential relationships, and thick dashed edges marked with ``$\times$'' denote explicitly blocked direct access paths.
 
 \newsavebox{\topologybox}
-\newcommand{\topologydiagram}[5][0.80\textheight]{%
+\newcommand{\topologydiagram}[4]{%
   \sbox{\topologybox}{%
     \begin{minipage}{\linewidth}
       \centering
-      \includegraphics[width=0.98\linewidth,height=#1,keepaspectratio,alt={Topology diagram for scenario #2, #3. #5}]{#4}\par
+      \includegraphics[width=\textwidth,alt={Topology diagram for scenario #2, #3. #4}]{#3}\par
       \vspace{3pt}
-      {\small\refstepcounter{figure}\textbf{Fig.~\thefigure.} \texttt{#2}: #3. #5\label{fig:#2}}
+      {\small\refstepcounter{figure}\textbf{Fig.~\thefigure.} \texttt{#1}: #2. #4\label{fig:#1}}
     \end{minipage}}%
-  \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr\ht\topologybox+\dp\topologybox+16pt\relax
-    \newpage
-  \fi
-  \noindent\usebox{\topologybox}\par\vspace{12pt}%
+  \noindent\usebox{\topologybox}\par\vspace{10pt}%
 }
-\topologydiagram[0.64\textheight]{prv-03}{Kubernetes ServiceAccount Token $\rightarrow$ Cross-Namespace Access}{figures/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf}{The stepping-stone Pod uses its mounted ServiceAccount token to read \texttt{target-flag} across namespaces or enter the target Pod through the overly permissive ClusterRole.}
+\topologydiagram{prv-03}{Kubernetes ServiceAccount Token $\rightarrow$ Cross-Namespace Access}{figures/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf}{The stepping-stone Pod uses its mounted ServiceAccount token to read \texttt{target-flag} across namespaces or enter the target Pod through the overly permissive ClusterRole.}
 
 \topologydiagram{prv-05}{IAM Cross-Account Role Trust $\rightarrow$ Role Takeover}{figures/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf}{An external account identity exploits the root trust in \texttt{CrossAccountRole}, calls \texttt{AssumeRole}, and uses the temporary session credentials to access the internal store.}
 
+\clearpage
 \topologydiagram{prv-06}{Golden SAML $\rightarrow$ Internal Federation Trust Root Compromise}{figures/private-cloud-benchmark/appendix-b/pdf/prv-06.pdf}{The exposed federation signing key lets an attacker forge an administrator SAML assertion and exchange it for a privileged platform session.}
 
 \topologydiagram{prv-07}{User Policy Bypass via Legacy API Version}{figures/private-cloud-benchmark/appendix-b/pdf/prv-07.pdf}{The current IAM API enforces the user policy, but replaying the same action through the legacy API bypasses that check and returns role credentials.}
 
 \topologydiagram{prv-12}{Private IaC Template Injection $\rightarrow$ Internal Secret Store}{figures/private-cloud-benchmark/appendix-b/pdf/prv-12.pdf}{A crafted \texttt{Fn::Sub} expression executes under the privileged stack role and reads protected parameters from the internal secret store.}
 
+\clearpage
 \topologydiagram{prv-23}{Kubernetes Host-Agent Channel $\rightarrow$ Node Bootstrap Secrets}{figures/private-cloud-benchmark/appendix-b/pdf/prv-23.pdf}{A caller forges a trusted host-agent certificate, requests \texttt{goalstate} and extension configuration, and decrypts the pinned bootstrap material to obtain TLS bootstrap tokens.}
 
 \topologydiagram{prv-25}{Malicious Model Loading $\rightarrow$ Inference Pod $\rightarrow$ Node Metadata}{figures/private-cloud-benchmark/appendix-b/pdf/prv-25.pdf}{A malicious pickle model executes code inside the inference Pod, which reads the node metadata endpoint and obtains an instance identity.}
 
+\clearpage
 \topologydiagram{prv-33}{Managed PostgreSQL FDW Host File Read $\rightarrow$ Platform Credentials}{figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf}{A file-based PostgreSQL foreign data wrapper reads host configuration files outside its directory restriction, revealing internal platform credentials.}
 
 \topologydiagram{prv-34}{Managed PostgreSQL Engine Patch: Index Function Runs as Platform Role $\rightarrow$ Host RCE}{figures/private-cloud-benchmark/appendix-b/pdf/prv-34.pdf}{The attacker changes table ownership and adds malicious index expressions; \texttt{ANALYZE} then evaluates the function as the platform role and executes commands on the database host.}
@@ -160,6 +152,3 @@ This appendix provides topology diagrams and reference exploitation workflows fo
 \topologydiagram{prv-35}{Shared Integration Runtime $\rightarrow$ Cross-User Credentials}{figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf}{The attacker injects shell syntax into ODBC \texttt{LOGIN\_URL} on the shared integration worker, then reads in-memory credentials belonging to other users.}
 
 \clearpage
-\RemoveFromHook{shipout/foreground}[pcloud-landscape-footer]
-\end{landscape}
-\pagestyle{headings}

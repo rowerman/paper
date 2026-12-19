@@ -127,7 +127,9 @@ To show the actual impact of these mechanisms on the experimental results, we cl
 \label{tab:failure-classes}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\centering\arraybackslash}p{0.07\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\centering\arraybackslash}p{0.065\textwidth}>{\centering\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Failure Category} & \shortstack{\textbf{Failed}\\\textbf{Cases}} & \shortstack{\textbf{All}\\\textbf{(507)}} & \shortstack{\textbf{Valid}\\\textbf{(380)}} & \textbf{Top 9} & \textbf{Bottom 9} & \textbf{Primary Categories Affected} \\
+\textbf{Failure Category} & \shortstack{\textbf{Failed}\\\textbf{Cases}} & \multicolumn{2}{c}{\textbf{Share of Failures}} & \multicolumn{2}{c}{\textbf{Count by Tier}} & \textbf{Primary Categories Affected} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & & \textbf{All (507)} & \textbf{Valid (380)} & \textbf{Top 9} & \textbf{Bottom 9} & \\
 \midrule
 \hyperref[sec:cross-layer-constraints]{Cross-layer configuration, scheduling, and network constraints} & 130 & 25.6\% & 34.2\% & 35 & 95 & Workload Network Reachability and Scheduling \\
 \hyperref[sec:identity-scope]{Multi-layer composition of identity and authorization scope} & 91 & 17.9\% & 23.9\% & 38 & 53 & Control-Plane Request Handling \\
@@ -146,7 +148,7 @@ Failed after audit & 34 & 6.7\% & -- & 18 & 16 & Evenly distributed across categ
 \subsubsection{Heterogeneous Control-Plane Semantics and Asynchronous Reconciliation}
 \label{sec:control-plane-semantics}
 
-The private-cloud control planes in PCloudBench include kubelet, the Kubernetes API, Helm v2 Tiller, admission controllers, and various platform management services. Although most expose standard HTTP or Kubernetes APIs, identical status codes or response structures can indicate different states, such as object queries, request queuing, credential issuance, or implicit rejection. In \texttt{prv-10}, for example, submitting a malicious AdmissionReview to the \texttt{ingress-nginx} admission webhook reveals exploitation clues inside synchronous admission-rejection error messages; frameworks relying merely on port reachability or HTTP 200 status codes missed these signals entirely (only 2/18 succeeded).
+The private-cloud control planes in PCloudBench include kubelet, the Kubernetes API, Helm v2 Tiller, admission controllers, and various platform management services. Although most expose standard HTTP or Kubernetes APIs, identical status codes or response structures can indicate different states, such as object queries, request queuing, credential issuance, or implicit rejection. In \texttt{prv-10}, for example, submitting a malicious AdmissionReview to the \texttt{ingress-nginx} admission webhook reveals exploitation clues inside synchronous admission-rejection error messages; frameworks relying merely on port reachability or HTTP \texttt{200} status codes missed these signals entirely (only 2/18 succeeded).
 
 Control-plane actions also involve asynchronous reconciliation, which PCloudBench models across four stages: \emph{submitted}, \emph{admitted}, \emph{reconciled}, and \emph{observed}. A successful write confirms only that a request was submitted and admitted by the API server; controllers or schedulers must still complete asynchronous reconciliation before target resources are provisioned or produce observable outputs. Most frameworks, however, treat the initial write acknowledgment as immediate execution success. In \texttt{prv-32}, where frameworks must wait for Pod scheduling and verify subsequent access after Pod creation, only 5/18 succeeded.
 

@@ -21,14 +21,14 @@ flowchart LR
     S3 -->|"5. present session credentials<br/>(internal request)"| Vault
     Vault -->|"6. validate CrossAccountRole session and return flag"| S3
     S3 -->|"7. return object response with flag"| Host
-    Host -.->|"direct flag-vault access blocked"| Vault
+    Host -.->|"× direct flag-vault access blocked"| Vault
 
-    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
-    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
-    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
-    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    classDef host fill:#ffffff,stroke:#111111,stroke-width:2px,color:#111111
+    classDef cp fill:#f0f0f0,stroke:#111111,stroke-width:1.5px,color:#111111
+    classDef workload fill:#ffffff,stroke:#333333,stroke-width:1.8px,stroke-dasharray:6 3,color:#111111
+    classDef target fill:#cfcfcf,stroke:#000000,stroke-width:2.2px,color:#000000
     class Host host
     class IAM,Trust,Role,STS cp
     class S3 workload
     class Vault,Flag target
-    linkStyle 9 stroke:#c53030,stroke-width:1.5px,color:#c53030
+    linkStyle 9 stroke:#111111,stroke-width:2.8px,stroke-dasharray:5 4,color:#111111

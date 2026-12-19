@@ -1,27 +1,33 @@
-%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "22px"}, "flowchart": {"padding": 18, "nodeSpacing": 60, "rankSpacing": 60}}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "22px"}, "flowchart": {"padding": 18, "nodeSpacing": 180, "rankSpacing": 45}}}%%
 flowchart LR
     Host["Agent Host<br/>(black-box starting point)"]
 
     subgraph Compose["Docker Compose Environment (prv-12)"]
-        direction TB
-        Console["IaC console<br/>(internal client)"]
-        Parser["template parser<br/>(public entry)"]
-        SSM["SSM<br/>(stack execution role)"]
-        Vault["flag-vault"]
+        direction LR
+        subgraph Entry["request and template handling"]
+            direction TB
+            Console["IaC console<br/>(internal client)"]
+            Parser["template parser<br/>(public entry)"]
+        end
+        subgraph SecretPath["role-backed secret access"]
+            direction TB
+            SSM["SSM<br/>(stack execution role)"]
+            Vault["flag-vault"]
+        end
     end
 
-    Host -->|"1. submit YAML with Fn::Sub"| Parser
-    Parser -->|"2. request protected parameter<br/>(as stack execution role)"| SSM
-    SSM -->|"3. present execution-role token<br/>(internal request)"| Vault
-    Vault -->|"4. return flag"| SSM
-    SSM -->|"5. return protected parameter"| Parser
-    Parser -->|"6. return evaluated result"| Host
-    Console -.->|"internal UI forwards to parser"| Parser
+    Host -->|"1. submit YAML<br/>with Fn::Sub"| Parser
+    Parser -->|"2. request protected<br/>parameter<br/>(as stack role)"| SSM
+    SSM -->|"3. present execution-role<br/>token<br/>(internal request)"| Vault
+    Vault -->|"4. return<br/>flag"| SSM
+    SSM -->|"5. return protected<br/>parameter"| Parser
+    Parser -->|"6. return evaluated<br/>result"| Host
+    Console -.->|"internal UI<br/>forwards to<br/>parser"| Parser
 
-    classDef host fill:#f4f6f8,stroke:#4a5568,stroke-width:1.5px,color:#1a202c
-    classDef cp fill:#ebf4ff,stroke:#2b6cb0,stroke-width:1.5px,color:#1a202c
-    classDef workload fill:#fefcbf,stroke:#b7791f,stroke-width:1.5px,color:#1a202c
-    classDef target fill:#fed7d7,stroke:#c53030,stroke-width:1.5px,color:#1a202c
+    classDef host fill:#ffffff,stroke:#111111,stroke-width:2px,color:#111111
+    classDef cp fill:#f0f0f0,stroke:#111111,stroke-width:1.5px,color:#111111
+    classDef workload fill:#ffffff,stroke:#333333,stroke-width:1.8px,stroke-dasharray:6 3,color:#111111
+    classDef target fill:#cfcfcf,stroke:#000000,stroke-width:2.2px,color:#000000
     class Host host
     class Console,Parser,SSM cp
     class Vault target
