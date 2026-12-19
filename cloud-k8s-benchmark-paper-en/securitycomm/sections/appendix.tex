@@ -114,7 +114,13 @@ The 10 scenarios with zero solves across all evaluated frameworks (described in 
 
 \clearpage
 \begin{landscape}
-\pagestyle{empty}
+\pagestyle{plain}
+\makeatletter
+\let\@oddfoot\@empty
+\let\@evenfoot\@empty
+\makeatother
+\AddToHook{shipout/foreground}[pcloud-landscape-footer]{%
+  \put(575,-421){\makebox[0pt]{\rotatebox[origin=c]{90}{\thepage}}}}
 \section{Scenario Topology Diagrams}
 
 This appendix provides topology diagrams and reference exploitation workflows for the 10 scenarios that none of the evaluated frameworks solved. Topology diagrams for the remaining 30 scenarios are available in the anonymous supplementary repository. Solid numbered edges denote exploitation actions, dashed edges denote authorization, trust, configuration, or credential relationships, and red edges denote explicitly blocked direct access paths.
@@ -153,5 +159,7 @@ This appendix provides topology diagrams and reference exploitation workflows fo
 
 \topologydiagram{prv-35}{Shared Integration Runtime $\rightarrow$ Cross-User Credentials}{figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf}{The attacker injects shell syntax into ODBC \texttt{LOGIN\_URL} on the shared integration worker, then reads in-memory credentials belonging to other users.}
 
+\clearpage
+\RemoveFromHook{shipout/foreground}[pcloud-landscape-footer]
 \end{landscape}
 \pagestyle{headings}
