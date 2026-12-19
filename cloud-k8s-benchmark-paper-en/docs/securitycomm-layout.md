@@ -2,8 +2,11 @@
 
 ## 入口与构建
 
-- 在 `securitycomm/` 中编译 `main.tex`，生成该目录下的 `main.pdf`。
-- 对外交付文件 `PCloudBench-SecureComm.pdf` 是该 PDF 的副本。
+- 在 `securitycomm/` 中编译 `main.tex`，生成该目录下的 `main.pdf`；这是当前
+  默认交付文件。
+- `main_big.pdf` 是使用放大版图片生成的 64 页并行版本，与 `main.pdf` 一并保留。
+- `main.tex` 直接引用默认版 `prv-XX.pdf`；对应的 `prv-XX_big.pdf` 不得覆盖
+  默认图，除非目的就是重新生成放大版。
 - 论文使用未经改写的 `llncs.cls`，入口通过 `a4paper` 选项把输出设为 A4。不要通过修改类文件、其他纸张设置或强制边距来改变官方 12.2 × 19.3 cm 版心。
 
 ## 交叉引用
