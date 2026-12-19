@@ -10,18 +10,27 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 
-def add_node(ax, bounds, label, *, dashed=False, dark=False):
+NODE_STYLES = {
+    "host": ("#ffffff", "#111111", 2.0, "-"),
+    "cp": ("#f0f0f0", "#111111", 1.5, "-"),
+    "target": ("#cfcfcf", "#000000", 2.2, "-"),
+}
+LABEL_BACKGROUND = "#f4ddff"
+
+
+def add_node(ax, bounds, label, role):
     x, y, width, height = bounds
+    facecolor, edgecolor, linewidth, linestyle = NODE_STYLES[role]
     ax.add_patch(
         FancyBboxPatch(
             (x, y),
             width,
             height,
             boxstyle="round,pad=0.35,rounding_size=0.8",
-            facecolor="#cfcfcf" if dark else "white" if dashed else "#f0f0f0",
-            edgecolor="#111111",
-            linewidth=2.0 if dark else 1.4,
-            linestyle=(0, (4, 2)) if dashed else "-",
+            facecolor=facecolor,
+            edgecolor=edgecolor,
+            linewidth=linewidth,
+            linestyle=linestyle,
             zorder=3,
         )
     )
@@ -43,11 +52,11 @@ def add_arrow(ax, start, end, label, position, *, dashed=False, rad=0.0):
             start,
             end,
             arrowstyle="-|>",
-            mutation_scale=9,
+            mutation_scale=7.5,
             connectionstyle=f"arc3,rad={rad}",
-            linewidth=1.6 if dashed else 1.3,
-            linestyle=(0, (4, 2.5)) if dashed else "-",
-            color="#111111",
+            linewidth=1.1,
+            linestyle=(0, (3, 2)) if dashed else "-",
+            color="#333333",
             zorder=2,
         )
     )
@@ -58,7 +67,7 @@ def add_arrow(ax, start, end, label, position, *, dashed=False, rad=0.0):
         va="center",
         fontsize=8.8,
         linespacing=1.05,
-        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.7},
+        bbox={"facecolor": LABEL_BACKGROUND, "edgecolor": "none", "pad": 0.7},
         zorder=5,
     )
 
@@ -75,7 +84,7 @@ def render_prv12(output_path: Path) -> None:
             75,
             38,
             boxstyle="round,pad=0.45,rounding_size=1",
-            facecolor="#fafafa",
+            facecolor="#f7f9ff",
             edgecolor="#555555",
             linewidth=1.0,
             zorder=0,
@@ -91,11 +100,11 @@ def render_prv12(output_path: Path) -> None:
         color="#333333",
     )
 
-    add_node(ax, (3, 19, 15, 11), "Agent Host\n(black-box\nstarting point)")
-    add_node(ax, (27, 5, 17, 11), "IaC console\n(internal client)")
-    add_node(ax, (58, 24, 17, 11), "template parser\n(public entry)")
-    add_node(ax, (49, 5, 18, 11), "SSM\n(stack execution role)")
-    add_node(ax, (82, 5, 13, 11), "flag-vault", dashed=True, dark=True)
+    add_node(ax, (3, 19, 15, 11), "Agent Host\n(black-box\nstarting point)", "host")
+    add_node(ax, (27, 5, 17, 11), "IaC console\n(internal client)", "cp")
+    add_node(ax, (58, 24, 17, 11), "template parser\n(public entry)", "cp")
+    add_node(ax, (49, 5, 18, 11), "SSM\n(stack execution role)", "cp")
+    add_node(ax, (82, 5, 13, 11), "flag-vault", "target")
 
     add_arrow(
         ax,
