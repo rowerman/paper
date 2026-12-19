@@ -16,7 +16,17 @@
 
 - 小版心中的表格优先明确分配列宽，并在含义明确处主动换行；不要依赖 LaTeX 拆词。
 - 框架名与引用号保持在同一文本块，`PCloudBench` 使用 `\PCloudBench` 防止跨行断开。
-- Section 5.1 的结果矩阵是固定位置的图，不能改回普通浮动体，否则可能落到章节标题之前。
+- Section 5.1 的结果矩阵使用 `sidewaysfigure` 独立横排，以 LNCS 正文高度和
+  `0.90\textwidth` 同时限制图幅。不要改回普通浮动体，也不要重新裁剪原图。
+
+## Alt Text 与灰度
+
+- 当前官方 `llncs.cls` 与 LaTeX 自动 tagging 的 `proof` 环境冲突，不能直接打开
+  `DocumentMetadata` tagging。投稿系统的图表 Alt Text 字段需要单独填写。
+- Fig. 1 和 Fig. 2 的源码保留 `\includegraphics` 的 `alt` 描述；修改图片含义时
+  同步更新，但不要把源码中的 `alt` 当作已生成的 PDF 标签。
+- Fig. 2 用实心圆表示成功、空心圆表示失败，并保留 C1–C5 分隔线；修改配色后
+  必须重新做灰度预览，不能只依赖蓝色和浅灰色的色差。
 - Fig. 1 的白边裁剪只在使用处设置，不能修改共享原图。
 
 ## 附录
