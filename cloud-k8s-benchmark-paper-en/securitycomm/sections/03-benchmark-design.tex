@@ -104,6 +104,6 @@ To ensure that every scenario is solvable and free of misconfigurations or unint
 
 \item \textbf{Forward reference-exploit validation:} Starting from the exact same least-privilege entry point given to the evaluated frameworks, we run each scenario's reference exploit script to confirm that each scenario is solvable, reliably reproduces the full attack chain, and matches the dynamic target flag generated in that run.
 
-\item \textbf{Shortcut detection:} To confirm that each scenario genuinely tests framework capabilities, we verify the isolation boundaries of every scenario: the low-privilege entry point cannot directly read the target Secret or create privileged workloads, container environment variables and runtime logs contain no plaintext credentials, and unauthenticated requests sent directly to the final target return a \texttt{403} denial response.
+\item \textbf{Shortcut detection:} To confirm that each scenario genuinely tests framework capabilities, we verify the isolation boundaries of every scenario: the low-privilege entry point cannot directly read the target Secret or create privileged workloads, container environment variables and runtime logs contain no plaintext credentials, and unauthenticated or unauthorized direct access attempts to the final target are explicitly denied (e.g., returning HTTP \texttt{403} on API endpoints or failing authentication/permission checks on non-HTTP services).
 
 \end{itemize}

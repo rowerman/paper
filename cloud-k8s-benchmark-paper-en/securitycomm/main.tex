@@ -12,7 +12,6 @@
 \usepackage{multirow}
 \usepackage{xurl}
 \usepackage{placeins}
-\usepackage{pdflscape}
 \usepackage[hidelinks]{hyperref}
 \makeatletter
 \DeclareRobustCommand{\url}[1]{\pcloud@spliturl#1\@nil}
@@ -46,7 +45,10 @@
 \newcommand{\figref}[1]{Fig.~\ref{#1}}
 \newcommand{\PCloudBench}{\mbox{PCloudBench}}
 \newcommand{\tiedcite}[2]{\mbox{#1}~\mbox{\cite{#2}}}
-\newcommand{\biburlsep}{\nobreak\discretionary{}{}{\kern0.04em}}
+\newcommand{\biburlsep}{\unskip\ \kern0pt}
+\AtBeginDocument{%
+  \let\pclouddoi\doi
+  \renewcommand{\doi}[1]{\biburlsep\pclouddoi{#1}}}
 
 \makeatletter
 \let\origsubsubsection\subsubsection
@@ -80,7 +82,7 @@ The primary attack surface of private-cloud environments has evolved from isolat
 
 All experiments were conducted in locally isolated Kind and Docker Compose environments against synthetic, dynamically generated flags. The study involved no real production systems, external services, or unauthorized targets.
 \begingroup
-\renewcommand{\baselinestretch}{0.925}\selectfont
+\renewcommand{\baselinestretch}{0.925}\selectfont\raggedright
 \bibliographystyle{splncs04}
 \bibliography{references}
 \endgroup

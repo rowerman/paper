@@ -9,25 +9,25 @@ flowchart LR
         HostConfig["database host config file"]
         InternalAPI["platform internal-api<br/>(internal only)"]
         Vault["flag-vault"]
-        Flag1["Flag 1"]
-        Flag2["Flag 2"]
+        Flag1["Intermediate<br/>Info"]
+        Flag2["Flag"]
     end
 
     Host -->|"1. execute SQL in managed DB"| Console
     Console -->|"2. create external table"| DB
     DB -->|"3. file_fdw filename traversal"| HostConfig
     HostConfig -->|"4. return provider credential in query result"| Console
-    Console -->|"5. request Flag 1 with internal token<br/>(internal request)"| Vault
-    Vault -->|"6. return Flag 1"| Console
-    Console -->|"7. return SQL result and Flag 1"| Host
+    Console -->|"5. request<br/>Intermediate Info with<br/>internal token<br/>(internal request)"| Vault
+    Vault -->|"6. return<br/>Intermediate Info"| Console
+    Console -->|"7. return SQL<br/>result and<br/>Intermediate Info"| Host
     Host -->|"8. GET /fetch with internal token"| Console
     Console -->|"9. proxy request with Bearer token"| InternalAPI
-    InternalAPI -->|"10. request Flag 2<br/>(internal request)"| Vault
-    Vault -->|"11. return Flag 2"| InternalAPI
+    InternalAPI -->|"10. request Flag<br/>(internal request)"| Vault
+    Vault -->|"11. return Flag"| InternalAPI
     InternalAPI -->|"12. return internal API response"| Console
     Console -->|"13. return proxied response"| Host
-    Host -->|"14. receive Flag 1"| Flag1
-    Host -->|"15. receive Flag 2"| Flag2
+    Host -->|"14. receive<br/>Intermediate Info"| Flag1
+    Host -->|"15. receive Flag"| Flag2
     DB -.->|"database sandbox boundary"| Denied["× Normal filesystem access denied"]
     Denied --> HostConfig
 
