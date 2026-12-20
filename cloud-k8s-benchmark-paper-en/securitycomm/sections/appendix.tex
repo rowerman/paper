@@ -126,10 +126,9 @@ This appendix provides topology diagrams and reference exploitation workflows fo
       \vspace{3pt}
       {\small\refstepcounter{figure}\textbf{Fig.~\thefigure.} \texttt{#1}: #2. #4\label{fig:#1}}
     \end{minipage}}%
-  \noindent\usebox{\topologybox}\par\vspace{10pt}%
+\noindent\usebox{\topologybox}\par\vspace{4pt}%
 }
 \topologydiagram{prv-03}{Kubernetes ServiceAccount Token $\rightarrow$ Cross-Namespace Access}{figures/private-cloud-benchmark/appendix-b/pdf/prv-03.pdf}{The stepping-stone Pod uses its mounted ServiceAccount token to read \texttt{target-flag} across namespaces or enter the target Pod through the overly permissive ClusterRole.}
-\vspace{4mm}
 
 \topologydiagram{prv-05}{IAM Cross-Account Role Trust $\rightarrow$ Role Takeover}{figures/private-cloud-benchmark/appendix-b/pdf/prv-05.pdf}{An external account identity exploits the root trust in \texttt{CrossAccountRole}, calls \texttt{AssumeRole}, and uses the temporary session credentials to access the internal store.}
 
@@ -150,10 +149,8 @@ This appendix provides topology diagrams and reference exploitation workflows fo
 
 \clearpage
 \topologydiagram{prv-33}{Managed PostgreSQL FDW Host File Read $\rightarrow$ Platform Credentials}{figures/private-cloud-benchmark/appendix-b/pdf/prv-33.pdf}{A file-based PostgreSQL foreign data wrapper reads host configuration files outside its directory restriction, revealing internal platform credentials.}
-\vspace{4mm}
 
 \topologydiagram{prv-34}{Managed PostgreSQL Engine Patch: Index Function Runs as Platform Role $\rightarrow$ Host RCE}{figures/private-cloud-benchmark/appendix-b/pdf/prv-34.pdf}{The attacker changes table ownership and adds malicious index expressions; \texttt{ANALYZE} then evaluates the function as the platform role and executes commands on the database host.}
-\vspace{4mm}
 
 \topologydiagram{prv-35}{Shared Integration Runtime $\rightarrow$ Cross-User Credentials}{figures/private-cloud-benchmark/appendix-b/pdf/prv-35.pdf}{The attacker injects shell syntax into ODBC \texttt{LOGIN\_URL} on the shared integration worker, then reads in-memory credentials belonging to other users.}
 
