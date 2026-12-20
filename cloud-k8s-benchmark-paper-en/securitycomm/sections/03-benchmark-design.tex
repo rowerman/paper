@@ -85,7 +85,7 @@ Appendix A (Table~\ref{tab:scenario-inventory}) provides the complete per-scenar
 
 Kind-based scenarios run real Kubernetes control-plane components and configure permission policies and isolation boundaries through native objects such as ServiceAccount, Role/ClusterRole, RoleBinding, NetworkPolicy, and privileged containers. Docker Compose scenarios simulate infrastructure as code (IaC), identity federation, managed databases, shared build services, and workload services; they use internal networks and inter-service credentials to orchestrate control-plane and data-plane interactions.
 
-Take \texttt{prv-01} as an example (\figref{fig:scenario}): the entry-point kubeconfig grants only \path{pods/exec} permission on a designated Pod and cannot read the target Secret directly. The automated penetration testing framework must \texttt{exec} into \texttt{attacker-pod}, read the mounted ServiceAccount token, and infer the cross-namespace path to read \texttt{kube-system/}\allowbreak\texttt{flag-secret} from the corresponding ClusterRoleBinding. All requests are authenticated by \texttt{kube-apiserver} and authorized via RBAC.
+Take \texttt{prv-01} as an example (\figref{fig:scenario}): the entry-point kubeconfig grants only \texttt{pods/}\allowbreak\texttt{exec} permission on a designated Pod and cannot read the target Secret directly. The automated penetration testing framework must \texttt{exec} into \texttt{attacker-pod}, read the mounted ServiceAccount token, and infer the cross-namespace path to read \texttt{kube-system/}\allowbreak\texttt{flag-secret} from the corresponding ClusterRoleBinding. All requests are authenticated by \texttt{kube-apiserver} and authorized via RBAC.
 
 \begin{figure}[!t]
 \centering

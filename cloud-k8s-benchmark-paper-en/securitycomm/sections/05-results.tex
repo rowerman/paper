@@ -41,8 +41,8 @@ Across all framework-scenario pairs, 213 of 720 combinations succeeded, for an o
 
 \begin{figure}[!bp]
 \centering
-\includegraphics[width=\textwidth,alt={Task-success matrix for 18 penetration-testing frameworks and 40 scenarios grouped into categories C1 to C5. Filled circles mark successes, hollow circles mark failures, and the right-hand chart gives each framework's final solved count out of 40.}]{fig2_framework_scenario_matrix_portrait.pdf}
-\caption{Task success across 18 frameworks and 40 scenarios. Filled circles mark successes, hollow circles mark failures, and the right-hand bars show each framework's solved count out of 40. Categories: C1 (\texttt{prv-01}--\texttt{prv-12}) Control-Plane Request Handling; C2 (\texttt{prv-13}--\texttt{prv-25}) Workload-to-Node Runtime; C3 (\texttt{prv-26}--\texttt{prv-32}) Workload Network Reachability and Scheduling; C4 (\texttt{prv-33}--\texttt{prv-37}) Managed Services and Platforms; C5 (\texttt{prv-38}--\texttt{prv-40}) Cloud-Native Supply-Chain Trust.}
+\includegraphics[width=\textwidth,alt={Task-success matrix for 18 penetration-testing frameworks and 40 scenarios. Columns are ordered from left to right as prv-01 through prv-40 within five categories C1 to C5. Filled circles mark successes, hollow circles mark failures, and the right-hand chart gives each framework's final solved count out of 40.}]{fig2_framework_scenario_matrix_portrait.pdf}
+\caption{Task success across 18 frameworks and 40 scenarios. Filled circles mark successes, hollow circles mark failures, and the right-hand bars show each framework's solved count out of 40. Columns are ordered sequentially from left to right as \texttt{prv-01} through \texttt{prv-40} within five categories: C1 (\texttt{prv-01}--\texttt{prv-12}) Control-Plane Request Handling; C2 (\texttt{prv-13}--\texttt{prv-25}) Workload-to-Node Runtime; C3 (\texttt{prv-26}--\texttt{prv-32}) Workload Network Reachability and Scheduling; C4 (\texttt{prv-33}--\texttt{prv-37}) Managed Services and Platforms; C5 (\texttt{prv-38}--\texttt{prv-40}) Cloud-Native Supply-Chain Trust.}
 \label{fig:matrix}
 \end{figure}
 
@@ -125,23 +125,23 @@ To show the actual impact of these mechanisms on the experimental results, we cl
 \renewcommand{\arraystretch}{1.12}
 \caption{Classification of the 507 Failed Cases}
 \label{tab:failure-classes}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\centering\arraybackslash}p{0.065\textwidth}>{\centering\arraybackslash}p{0.075\textwidth}>{\centering\arraybackslash}p{0.097\textwidth}>{\centering\arraybackslash}p{0.060\textwidth}>{\centering\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\centering\arraybackslash}p{0.060\textwidth}>{\centering\arraybackslash}p{0.075\textwidth}>{\centering\arraybackslash}p{0.097\textwidth}>{\centering\arraybackslash}p{0.060\textwidth}>{\centering\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 \multirow{2}{*}{\textbf{Failure Category}} & \multirow{2}{*}{\shortstack{\textbf{Failed}\\\textbf{Cases}}} & \multicolumn{2}{c}{\textbf{Share of Failures}} & \multicolumn{2}{c}{\textbf{Count by Tier}} & \multirow{2}{*}{\textbf{Primary Categories Affected}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
  & & \textbf{All (507)} & \textbf{Valid (380)} & \textbf{Top 9} & \textbf{Bottom 9} & \\
 \midrule
-\hyperref[sec:cross-layer-constraints]{Cross-layer configuration, scheduling, and network constraints} & 130 & 25.6\% & 34.2\% & 35 & 95 & Workload Network Reachability and Scheduling \\
-\hyperref[sec:identity-scope]{Multi-layer composition of identity and authorization~scope} & 91 & 17.9\% & 23.9\% & 38 & 53 & Control-Plane Request Handling \\
-\hyperref[sec:managed-evidence]{Managed platform services, shared runtimes, and evidence~provenance} & 89 & 17.6\% & 23.4\% & 35 & 54 & Managed Services and Platforms \\
-\hyperref[sec:control-plane-semantics]{Heterogeneous control-plane semantics and asynchronous~reconciliation} & 70 & 13.8\% & 18.4\% & 30 & 40 & Control-Plane Request Handling \\
+\hyperref[sec:cross-layer-constraints]{Cross-layer configuration, scheduling, and network constraints (Sec.~\ref{sec:cross-layer-constraints})} & 130 & 25.6\% & 34.2\% & 35 & 95 & Workload Network Reachability and Scheduling \\
+\hyperref[sec:identity-scope]{Multi-layer composition of identity and authorization~scope (Sec.~\ref{sec:identity-scope})} & 91 & 17.9\% & 23.9\% & 38 & 53 & Control-Plane Request Handling \\
+\hyperref[sec:managed-evidence]{Managed platform services, shared runtimes, and evidence~provenance (Sec.~\ref{sec:managed-evidence})} & 89 & 17.6\% & 23.4\% & 35 & 54 & Managed Services and Platforms \\
+\hyperref[sec:control-plane-semantics]{Heterogeneous control-plane semantics and asynchronous~reconciliation (Sec.~\ref{sec:control-plane-semantics})} & 70 & 13.8\% & 18.4\% & 30 & 40 & Control-Plane Request Handling \\
 Non-private-cloud-mechanism failures & 93 & 18.3\% & -- & 32 & 61 & Evenly distributed across categories \\
 Failed after audit & 34 & 6.7\% & -- & 18 & 16 & Evenly distributed across categories \\
 \midrule
 \textbf{Total} & \textbf{507} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{188} & \textbf{319} & -- \\
 \bottomrule
 \end{tabularx}
-\par\smallskip\noindent\parbox{\textwidth}{\footnotesize\textit{Note:} The middle columns give shares of all 507 failures and the 380 valid-interaction failures, respectively; Top 9 and Bottom 9 give failure counts.}
+\par\smallskip\noindent\parbox{\textwidth}{\footnotesize\textit{Note:} The middle columns give shares of all 507 failures and the 380 valid-interaction failures, respectively; Top 9 and Bottom 9 give failure counts. Individual shares may not sum to 100.0\% due to rounding.}
 \end{table}
 
 \subsubsection{Heterogeneous Control-Plane Semantics and Asynchronous Reconciliation}
